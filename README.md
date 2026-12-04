@@ -1,6 +1,6 @@
 # Læringsspil
 
-Læringsspil til dansk i udskolingen. Spillene kører direkte i browseren via GitHub Pages, kræver ikke login og gemmer ingen data om eleverne.
+Læringsspil til dansk i udskolingen. Spillene kører direkte i browseren via GitHub Pages. Kommajagten kræver ikke login og gemmer ingen data. Stavejagten logger elevernes svar under et kaldenavn (se nedenfor).
 
 | Spil | Klassetrin | Indhold | Link |
 |---|---|---|---|
