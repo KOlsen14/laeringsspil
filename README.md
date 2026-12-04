@@ -9,4 +9,4 @@ Læringsspil til dansk i udskolingen. Spillene kører direkte i browseren via Gi
 
 Kommajagtens indhold bygger på lærerens eget regelark og er tjekket mod Dansk Sprognævns kommaregler.
 
-Stavejagtens opgaver er skrevet til spillet (ikke ST8-prøvens egne ord) og tjekket mod Retskrivningsordbogen. Spillet er en prototype: klassekammeraterne er computerstyrede, og brugernavn og point gemmes kun i elevens egen browser.
+Stavejagtens opgaver er skrevet til spillet (ikke ST8-prøvens egne ord) og tjekket mod Retskrivningsordbogen. Eleverne logger ind med klassekode, kaldenavn og en 4-cifret kode. Svarene logges pr. fejltype på en Supabase-server i EU (Frankfurt) under kaldenavnet – rigtige navne gemmes kun i lærerens egen browser. Læreren følger udviklingen på `stavejagten/laerer.html`. Klassekammeraterne på gulvet er stadig computerstyrede.
