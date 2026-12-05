@@ -32,6 +32,7 @@ canvas{display:block;width:100%;height:auto;image-rendering:pixelated;touch-acti
 .timer{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .timer b{font:800 34px/1 "Baloo 2",sans-serif;font-variant-numeric:tabular-nums}
 .phase{font-weight:800;font-size:14px}
+.fin{font-weight:800;font-size:13px;color:#e04848;margin-top:2px;font-variant-numeric:tabular-nums}
 .pts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
 .pts div{border-radius:10px;padding:8px 4px;background:color-mix(in srgb,var(--edge) 35%,transparent)}
 .pts b{display:block;font:800 26px/1.1 "Baloo 2",sans-serif;font-variant-numeric:tabular-nums}
@@ -105,7 +106,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
       </div>
     </div>
     <aside class="side">
-      <div class="card timer"><div><div class="phase" id="phase">Gulvet</div><span class="sub" id="phaseSub">Arenaen åbner om</span></div><b id="clock">5:00</b></div>
+      <div class="card timer"><div><div class="phase" id="phase">Runde 1 · Skolegården</div><span class="sub" id="phaseSub">Arenaen åbner om</span><div class="fin" id="fin">Finale om 30:00</div></div><b id="clock">5:00</b></div>
       <div class="card pts">
         <div><b id="pSafe">0</b><span>Sikre</span></div>
         <div><b id="pArena">0</b><span>Arena</span></div>
@@ -118,7 +119,8 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
         <span><kbd>E</kbd> ved en ?-klods: 3 opgaver. Klodsen afslører først fejltypen, når du åbner den</span>
         <span><kbd>E</kbd> ved en klassekammerat: udfordr til duel. Du ser først bagefter, hvem det var. Nej tak koster 5 point</span>
         <span>Saml mønter: 1 hurtig opgave</span>
-        <span>Højt græs: pas på dystmesteren</span>
+        <span>Højt græs, snedriver, læsehjørner og klitgræs: pas på dystmesteren</span>
+        <span>Hver runde foregår på en ny bane. Når finale-uret går ud, venter den afsluttende arenakamp</span>
         <span><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> vælg svar · <kbd>Enter</kbd> videre</span></p>
       </div>
     </aside>
@@ -151,24 +153,45 @@ const rnd = n => Math.floor(Math.random() * n);
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 
-/* ---------- verden ---------- */
-const SPOTS = [[5,4],[14,3],[23,5],[32,3],[40,5],[8,11],[18,10],[28,12],[38,11],[4,18],[13,17],[22,19],[31,17],[41,18],[7,25],[17,25],[27,25],[37,25]];
-const stations = SPOTS.map(([x, y]) => ({x, y, b: null, cool: 0}));
+/* ---------- verden: fire baner, en ny for hver runde ---------- */
+const WORLDS = [
+  {name: "Skolegården", tallName: "højt græs", obst: "oak", ground: ["#8fcf6b", "#86c763"], dot: "#f7f3c6", tall: ["#3f8f3f", "#2f7334", "#58a84f"], wall: ["#14202b", "#24364a"], mini: "#6fae52",
+   spots: [[5,4],[14,3],[23,5],[32,3],[40,5],[8,11],[18,10],[28,12],[38,11],[4,18],[13,17],[22,19],[31,17],[41,18],[7,25],[17,25],[27,25],[37,25]],
+   build(P) { P.tall([1,7,6,3],[10,6,6,3],[33,7,8,2],[20,14,8,3],[1,21,8,3],[34,21,10,3],[12,28,10,1],[42,12,3,4],[24,1,6,2]); P.water([9,20,3,2],[33,14,3,2]);
+     P.obst([2,2],[11,13],[25,9],[35,9],[44,2],[2,13],[19,21],[29,21],[44,26],[3,28],[24,28],[15,1]); }},
+  {name: "Vinterskoven", tallName: "snedriver", obst: "pine", ground: ["#eef4f8", "#e3ecf2"], dot: "#c6d7e5", tall: ["#b7cddd", "#8fb0c7", "#d6e4ee"], wall: ["#22313f", "#3a5068"], mini: "#cfdde8", ice: "#a9dcf2",
+   spots: [[4,3],[12,5],[21,3],[30,5],[41,3],[6,12],[16,13],[25,11],[34,13],[42,10],[3,19],[12,21],[22,20],[31,22],[40,19],[8,27],[20,27],[35,27]],
+   build(P) { P.tall([7,8,5,2],[27,6,6,2],[36,16,6,3],[2,24,6,2],[24,24,8,2],[14,16,4,3]); P.ice([17,7,6,3],[3,14,7,3],[27,16,6,4],[11,24,7,2],[38,24,6,3]);
+     const pines = [[2,2],[3,2],[9,2],[16,2],[17,2],[26,2],[35,2],[36,2],[44,5],[44,6],[10,9],[11,9],[20,11],[31,10],[38,7],[2,10],[45,14],[9,17],[19,17],[24,17],[33,19],[44,20],[5,22],[16,22],[28,25],[39,26],[14,28],[26,28],[43,28],[30,14]]; P.obst(...pines); }},
+  {name: "Biblioteket", tallName: "læsehjørner", obst: "shelf", ground: ["#c9a77f", "#c19d74"], dot: "#d8bb94", tall: ["#9b3b3b", "#7f2c2c", "#b85454"], wall: ["#3b2416", "#5a3a24"], mini: "#b89169",
+   spots: [[6,3],[16,3],[28,3],[39,3],[4,9],[15,9],[27,9],[40,9],[9,15],[22,15],[35,15],[4,21],[16,21],[29,21],[41,21],[10,27],[23,27],[36,27]],
+   build(P) { for (const y of [6, 12, 18, 24]) { for (let x = 3; x <= 42; x++) if (![11, 12, 21, 22, 33, 34].includes(x)) P.obst([x, y]); }
+     P.tall([2,1,4,3],[40,13,4,3],[17,19,4,3],[30,25,5,3],[8,13,3,3],[24,7,4,3]); }},
+  {name: "Stranden", tallName: "klitgræs", obst: "parasol", ground: ["#f3dc9b", "#eed38a"], dot: "#e2c277", tall: ["#9fbf5a", "#7d9e3f", "#c3d97a"], wall: ["#5b4632", "#7a5f45"], mini: "#e9cf86",
+   spots: [[4,3],[13,4],[22,3],[31,4],[41,3],[7,9],[18,10],[29,9],[39,10],[3,15],[12,16],[23,15],[34,16],[43,15],[8,20],[19,20],[30,20],[40,21]],
+   build(P) { P.tall([1,1,8,3],[16,1,5,2],[26,6,7,2],[36,6,8,2],[2,11,5,2],[40,11,5,2]); P.water([1,24,44,5],[8,22,6,2],[30,22,8,2]);
+     P.obst([10,7],[25,12],[36,13],[6,13],[16,18],[27,17],[45,8],[21,8],[33,2],[14,13]); }}
+];
+let W = WORLDS[0];
+const stations = [];
+const grass = new Set(), trees = new Set(), water = new Set(), ice = new Set();
+function buildWorld(i) {
+  W = WORLDS[i % WORLDS.length];
+  grass.clear(); trees.clear(); water.clear(); ice.clear(); stations.length = 0;
+  const fill = set => (...rs) => rs.forEach(([x0, y0, w, h]) => { for (let x = x0; x < x0 + w; x++) for (let y = y0; y < y0 + h; y++) set.add(x + "," + y); });
+  W.build({tall: fill(grass), water: fill(water), ice: fill(ice), obst: (...ps) => ps.forEach(([x, y]) => trees.add(x + "," + y))});
+  W.spots.forEach(([x, y]) => { const k = x + "," + y; trees.delete(k); water.delete(k); grass.delete(k); ice.delete(k); stations.push({x, y, b: null, cool: 0}); });
+  dealBoxes();
+}
 function dealBoxes() { const codes = shuffle(PRIORITY); stations.forEach((s, i) => { s.b = codes[i]; s.cool = 0; }); }
-dealBoxes();
-const grass = new Set(), trees = new Set(), water = new Set();
-const patch = (set, x0, y0, w, h) => { for (let x = x0; x < x0 + w; x++) for (let y = y0; y < y0 + h; y++) set.add(x + "," + y); };
-patch(grass, 1, 7, 6, 3); patch(grass, 10, 6, 6, 3); patch(grass, 33, 7, 8, 2); patch(grass, 20, 14, 8, 3); patch(grass, 1, 21, 8, 3);
-patch(grass, 34, 21, 10, 3); patch(grass, 12, 28, 10, 1); patch(grass, 42, 12, 3, 4); patch(grass, 24, 1, 6, 2);
-patch(water, 9, 20, 3, 2); patch(water, 33, 14, 3, 2);
-[[2,2],[11,13],[25,9],[35,9],[44,2],[2,13],[19,21],[29,21],[44,26],[3,28],[24,28],[15,1]].forEach(([x, y]) => trees.add(x + "," + y));
 const isWall = (x, y) => x <= 0 || y <= 0 || x >= COLS - 1 || y >= ROWS - 1;
 const solid = (x, y) => isWall(x, y) || trees.has(x + "," + y) || water.has(x + "," + y) || stations.some(s => s.x === x && s.y === y);
 function hits(px, py) {
   for (let tx = Math.floor(px - R); tx <= Math.floor(px + R); tx++) for (let ty = Math.floor(py - R); ty <= Math.floor(py + R); ty++) if (solid(tx, ty)) return true;
   return false;
 }
-function freeSpot() { for (;;) { const x = 1 + rnd(COLS - 2), y = 1 + rnd(ROWS - 2); if (!solid(x, y) && !grass.has(x + "," + y)) return {x: x + .5, y: y + .5}; } }
+function freeSpot() { for (;;) { const x = 1 + rnd(COLS - 2), y = 1 + rnd(ROWS - 2); if (!solid(x, y) && !grass.has(x + "," + y) && !ice.has(x + "," + y)) return {x: x + .5, y: y + .5}; } }
+buildWorld(0);
 
 /* ---------- tilstand ---------- */
 const LS = "stavejagten-v2";
@@ -177,9 +200,9 @@ try { save = JSON.parse(localStorage.getItem(LS) || "{}"); } catch (e) { save = 
 const S = {
   name: save.name || "", safe: save.safe || 0, arena: save.arena || 0,
   lvl: save.lvl || {}, hist: save.hist || {}, stats: save.stats || {}, seen: {},
-  me: {x: 23.5, y: 8.5, dir: 1, moving: false},
+  me: {x: 23.5, y: 8.5, dir: 1, moving: false, vx: 0, vy: 0},
   bots: BOTNAMES.map((b, i) => { const p = freeSpot(); return {name: b[0], skill: b[1], col: b[2], x: p.x, y: p.y, dir: 1, tx: p.x, ty: p.y, safe: rnd(15), arena: 0, cool: 0, chase: false}; }),
-  coins: [], clock: FLOOR_SECS, phase: "floor", busy: false, lastMet: [], keys: new Set(), pad: null,
+  coins: [], clock: FLOOR_SECS, phase: "floor", round: 1, roundLen: FLOOR_SECS, gameLen: 1800, gameLeft: 1800, started: false, ended: false, sess: {}, busy: false, lastMet: [], keys: new Set(), pad: null,
   cam: {x: 12, y: 1}, grassAcc: 0, nextChallenge: 60 + rnd(40), banner: null
 };
 const SB_URL = "https://atgbqpsfecvdxnnbkjlr.supabase.co", SB_KEY = "sb_publishable_bL-h6Wm71eNQvtD1PavIlQ_z7U6CakZ";
@@ -188,7 +211,8 @@ let saveT = null;
 function logAnswer(q, ok, secs) { if (!sb || !S.token) return; sb.rpc("record_answer", {p_token: S.token, p_qid: q.i, p_bane: q.b, p_niveau: q.n, p_correct: ok, p_secs: secs || 0, p_context: S.ctx || ""}).then(r => { if (r.error) { toast("Forbindelsen drillede – dit svar blev ikke gemt"); return; } if (r.data && r.data.lvl) S.lvl[q.b] = r.data.lvl; }); }
 function pushPoints() { if (!sb || !S.token) return; clearTimeout(saveT); saveT = setTimeout(() => sb.rpc("save_points", {p_token: S.token, p_safe: S.safe, p_arena: S.arena}), 800); }
 const persist = () => { pushPoints(); try { localStorage.setItem(LS, JSON.stringify({name: S.name, safe: S.safe, arena: S.arena, lvl: S.lvl, hist: S.hist, stats: S.stats})); } catch (e) {} };
-const lvlOf = b => S.lvl[b] || 1;
+function baseLvl() { const v = Object.values(S.lvl).map(Number).filter(n => n >= 1); return v.length ? Math.max(1, Math.min(3, Math.round(v.reduce((a, n) => a + n, 0) / v.length))) : 1; }
+const lvlOf = b => S.lvl[b] || baseLvl();
 function weakest() {
   let best = null, bs = 9;
   for (const b of PRIORITY) { const st = S.stats[b] || {n: 0, c: 0}; const sc = (st.c + 1) / (st.n + 2) + PRIORITY.indexOf(b) * 0.001; if (sc < bs) { bs = sc; best = b; } }
@@ -206,12 +230,14 @@ function pick(b) {
 function record(q, ok, secs) {
   const b = q.b; logAnswer(q, ok, secs);
   const st = S.stats[b] = S.stats[b] || {n: 0, c: 0}; st.n++; if (ok) st.c++;
-  const h = S.hist[b] = S.hist[b] || []; h.push(ok ? 1 : 0); if (h.length > 10) h.shift();
+  const ss = S.sess[b] = S.sess[b] || {n: 0, c: 0}; ss.n++; if (ok) ss.c++;
+  if (!S.lvl[b]) S.lvl[b] = lvlOf(b);
+  const h = S.hist[b] = S.hist[b] || []; h.push(ok ? 1 : 0); if (h.length > 5) h.shift();
   let msg = "";
-  if (h.length >= 10) {
+  if (h.length >= 5) {
     const c = h.reduce((a, v) => a + v, 0);
-    if (c >= 8 && lvlOf(b) < 3) { S.lvl[b] = lvlOf(b) + 1; S.hist[b] = []; msg = "Niveau op i " + BANER[b][0] + "!"; }
-    else if (c <= 4 && lvlOf(b) > 1) { S.lvl[b] = lvlOf(b) - 1; S.hist[b] = []; msg = "Niveau ned i " + BANER[b][0] + ". Du får lidt lettere opgaver et stykke tid."; }
+    if (c >= 4 && lvlOf(b) < 3) { S.lvl[b] = lvlOf(b) + 1; S.hist[b] = []; msg = "Niveau op i " + BANER[b][0] + "!"; }
+    else if (c <= 1 && lvlOf(b) > 1) { S.lvl[b] = lvlOf(b) - 1; S.hist[b] = []; msg = "Niveau ned i " + BANER[b][0] + ". Du får lidt lettere opgaver et stykke tid."; }
   }
   persist(); return msg;
 }
@@ -315,6 +341,15 @@ function challenge(bot, theyAsked) { S.ctx = "udfordring";
 }
 
 /* ---------- arena ---------- */
+function nextRound() {
+  if (S.gameLeft <= 20) return finale();
+  S.round++; S.phase = "floor"; S.clock = Math.min(S.roundLen, S.gameLeft);
+  buildWorld(S.round - 1);
+  const p = freeSpot(); S.me.x = p.x; S.me.y = p.y; S.me.vx = S.me.vy = 0;
+  S.bots.forEach(b => { const q = freeSpot(); b.x = b.tx = q.x; b.y = b.ty = q.y; b.chase = false; });
+  S.coins = []; for (let i = 0; i < 7; i++) S.coins.push(freeSpot());
+  close(); toast("Runde " + S.round + ": " + W.name);
+}
 function arena() { S.ctx = "arena";
   S.busy = true; S.phase = "arena"; S.keys.clear(); hud();
   const avail = S.bots.filter(b => !S.lastMet.includes(b.name));
@@ -338,8 +373,46 @@ function arena() { S.ctx = "arena";
       persist();
       const rows = rank.map((p, i) => "<tr><td>" + (i + 1) + ".</td><td>" + esc(p.name) + '</td><td class="n">' + p.c + '/5</td><td class="n">' + p.t.toFixed(1) + " s</td></tr>").join("");
       info("<h3>" + (win.me ? "Du vandt arenaen!" : esc(win.name) + " vandt arenaen") + "</h3><p>Nu kan du se, hvem du dystede mod. " + (win.me ? "Du tager " + pot + " arenapoint fra de andre." : esc(win.name) + " tager " + pot + " arenapoint. Dine sikre point er i behold.") +
-        '</p><div class="scroll"><table><tr><th></th><th>Spiller</th><th class="n">Rigtige</th><th class="n">Tid</th></tr>' + rows + '</table></div><p class="sub">Klodserne bliver blandet om til næste runde.</p>', "Ny runde på gulvet", () => { S.phase = "floor"; S.clock = FLOOR_SECS; dealBoxes(); close(); });
+        '</p><div class="scroll"><table><tr><th></th><th>Spiller</th><th class="n">Rigtige</th><th class="n">Tid</th></tr>' + rows + '</table></div><p class="sub">' + (S.gameLeft <= 20 ? "Tiden er gået. Nu venter finalen." : "Næste runde foregår på en ny bane: " + esc(WORLDS[S.round % WORLDS.length].name) + ".") + '</p>', S.gameLeft <= 20 ? "Til finalen" : "Næste runde", nextRound);
     }));
+}
+
+/* ---------- finale ---------- */
+function finale() { S.ctx = "finale";
+  S.busy = true; S.phase = "finale"; S.keys.clear(); hud();
+  const opp = shuffle(S.bots).slice(0, 3);
+  const b = weakest();
+  const players = [{name: S.name, me: true, arena: S.arena, c: 0, t: 0, marks: ""}].concat(opp.map(o => ({name: o.name, bot: o, arena: o.arena, c: 0, t: 0, marks: ""})));
+  const board = () => '<div class="arena">' + players.map((p, i) => '<div class="' + (p.me ? "me" : "") + '">' + esc(p.me ? p.name : "Spiller " + i) + "<b>" + p.c + '</b><span class="dots">' + (p.marks || "&nbsp;") + "</span></div>").join("") + "</div>";
+  info('<span class="tag" style="background:#e04848;color:#fff">Finale</span><h3>Den afsluttende arenakamp</h3><p>7 spørgsmål i <b>' + esc(BANER[b][0]) +
+    "</b>, hver på jeres eget niveau. Vinderen tager halvdelen af de andres arenapoint. Derefter er spillet slut.</p>" + board(), "Start finalen", () =>
+    series(b, 7, (i) => '<p class="sub">Finale · spørgsmål ' + (i + 1) + " af 7</p>" + board(), (ok, secs) => {
+      const me = players[0]; if (ok) { me.c++; S.safe += 10; } me.t += secs; me.marks += ok ? "●" : "○";
+      for (const p of players.slice(1)) { const r = Math.random() < p.bot.skill; if (r) p.c++; p.t += 3 + Math.random() * 7; p.marks += r ? "●" : "○"; }
+      hud();
+    }, () => {
+      const rank = players.slice().sort((a, z) => z.c - a.c || a.t - z.t), win = rank[0];
+      let pot = 0;
+      for (const p of players) if (p !== win) { const take = Math.floor(p.arena * 0.5); pot += take; if (p.me) S.arena -= take; else p.bot.arena -= take; }
+      if (win.me) S.arena += pot; else win.bot.arena += pot;
+      persist();
+      const rows = rank.map((p, i) => "<tr><td>" + (i + 1) + ".</td><td>" + esc(p.name) + '</td><td class="n">' + p.c + '/7</td><td class="n">' + p.t.toFixed(1) + " s</td></tr>").join("");
+      info("<h3>" + (win.me ? "Du vandt finalen!" : esc(win.name) + " vandt finalen") + '</h3><div class="scroll"><table><tr><th></th><th>Spiller</th><th class="n">Rigtige</th><th class="n">Tid</th></tr>' + rows + "</table></div>", "Se dit resultat", ending);
+    }));
+}
+function ending() {
+  S.ended = true; S.busy = true; S.phase = "slut"; hud();
+  const list = [{me: 1, s: S.safe + S.arena}].concat(S.bots.map(b => ({s: b.safe + b.arena}))).sort((a, z) => z.s - a.s);
+  const place = list.findIndex(p => p.me) + 1;
+  const tried = Object.entries(S.sess).filter(([, v]) => v.n >= 2).map(([b, v]) => ({b, p: Math.round(v.c / v.n * 100), n: v.n})).sort((a, z) => z.p - a.p);
+  const best = tried.slice(0, 2), worst = tried.slice(-2).reverse().filter(x => !best.includes(x));
+  const line = x => "<li>" + esc(BANER[x.b][0]) + ": " + x.p + " % rigtige (" + x.n + " svar), niveau " + lvlOf(x.b) + "</li>";
+  info('<span class="tag" style="background:#f2b705">Slut</span><h3>Spillet er slut</h3><p>Du sluttede som nummer <b>' + place + " af " + list.length + "</b> med <b>" + (S.safe + S.arena) + " point</b>.</p>" +
+    (best.length ? "<p><b>Det gik bedst i</b></p><ul>" + best.map(line).join("") + "</ul>" : "") +
+    (worst.length ? "<p><b>Øv dig mest i</b></p><ul>" + worst.map(line).join("") + "</ul>" : "") +
+    '<p class="sub">' + (S.token ? "Dine svar er gemt hos din lærer." : "Som gæst blev dine svar ikke gemt.") + "</p>", "Spil igen", () => {
+      S.round = 0; S.gameLeft = S.gameLen; S.ended = false; S.sess = {}; S.lastMet = []; nextRound();
+    });
 }
 
 /* ---------- lærervisning ---------- */
@@ -357,9 +430,12 @@ function teacher() {
 /* ---------- HUD ---------- */
 function hud() {
   $("pSafe").textContent = S.safe; $("pArena").textContent = S.arena; $("pTot").textContent = S.safe + S.arena;
-  const m = Math.max(0, Math.ceil(S.clock)); $("clock").textContent = Math.floor(m / 60) + ":" + String(m % 60).padStart(2, "0");
-  $("phase").textContent = S.phase === "arena" ? "Arenaen" : "Gulvet";
-  $("phaseSub").textContent = S.phase === "arena" ? "Duel i gang" : "Arenaen åbner om";
+  const fmt = v => { const m = Math.max(0, Math.ceil(v)); return Math.floor(m / 60) + ":" + String(m % 60).padStart(2, "0"); };
+  const rounds = Math.max(1, Math.ceil(S.gameLen / S.roundLen));
+  $("clock").textContent = S.phase === "floor" ? fmt(S.clock) : S.phase === "slut" ? "–" : "0:00";
+  $("phase").textContent = S.phase === "finale" ? "Finale" : S.phase === "slut" ? "Spillet er slut" : "Runde " + S.round + " af " + rounds + " · " + W.name;
+  $("phaseSub").textContent = S.phase === "arena" ? "Duel i gang" : S.phase === "finale" ? "Den afsluttende arenakamp" : S.phase === "slut" ? "Tak for spillet" : "Arenaen åbner om";
+  $("fin").textContent = S.phase === "floor" || S.phase === "arena" ? "Finale om " + fmt(S.gameLeft) : "";
   const list = [{name: S.name || "Dig", s: S.safe + S.arena, me: 1}].concat(S.bots.map(b => ({name: "Klassekammerat", s: b.safe + b.arena})));
   list.sort((a, z) => z.s - a.s);
   $("hs").innerHTML = list.map((p, i) => '<li class="' + (p.me ? "me" : "") + '"><i>' + (i + 1) + "</i><span>" + esc(p.name) + "</span><b>" + p.s + "</b></li>").join("");
@@ -383,7 +459,7 @@ document.querySelectorAll("#pad button[data-d]").forEach(b => {
   ["pointerup", "pointerleave", "pointercancel"].forEach(ev => b.addEventListener(ev, () => S.pad = null));
 });
 document.querySelector("#pad [data-act]").onclick = () => use();
-$("btnArena").onclick = () => { if (!S.busy) S.clock = 0; };
+$("btnArena").onclick = () => { if (!S.busy && S.phase === "floor") S.clock = 0; };
 $("btnLog").onclick = teacher;
 function target() {
   const m = S.me;
@@ -410,24 +486,48 @@ function drawGround(t) {
   for (let y = y0; y <= y0 + VH + 1; y++) for (let x = x0; x <= x0 + VW + 1; x++) {
     if (x < 0 || y < 0 || x >= COLS || y >= ROWS) continue;
     const px = x * T, py = y * T, key = x + "," + y;
-    if (isWall(x, y)) { cx.fillStyle = "#14202b"; cx.fillRect(px, py, T + 1, T + 1); cx.fillStyle = "#24364a"; cx.fillRect(px + 2, py + 2, T - 4, T - 4); continue; }
-    cx.fillStyle = (x + y) % 2 ? "#8fcf6b" : "#86c763"; cx.fillRect(px, py, T + 1, T + 1);
+    if (isWall(x, y)) { cx.fillStyle = W.wall[0]; cx.fillRect(px, py, T + 1, T + 1); cx.fillStyle = W.wall[1]; cx.fillRect(px + 2, py + 2, T - 4, T - 4); continue; }
+    cx.fillStyle = (x + y) % 2 ? W.ground[0] : W.ground[1]; cx.fillRect(px, py, T + 1, T + 1);
+    if (W.obst === "shelf" && (x + y) % 2 === 0) { cx.fillStyle = "rgba(0,0,0,.05)"; cx.fillRect(px, py + T * .48, T + 1, 2); }
     const h = hash(x, y);
-    if (h > .86) { cx.fillStyle = "#f7f3c6"; cx.beginPath(); cx.arc(px + T * .3, py + T * .6, T * .06, 0, 7); cx.fill(); }
+    if (ice.has(key)) { cx.fillStyle = W.ice; cx.fillRect(px, py, T + 1, T + 1); cx.strokeStyle = "rgba(255,255,255,.8)"; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(px + T * (.2 + h * .3), py + T * .3); cx.lineTo(px + T * (.45 + h * .3), py + T * .15); cx.stroke(); continue; }
+    if (h > .86) { cx.fillStyle = W.dot; cx.beginPath(); cx.arc(px + T * .3, py + T * .6, T * .06, 0, 7); cx.fill(); }
     if (water.has(key)) {
       cx.fillStyle = "#3aa0d8"; cx.fillRect(px, py, T + 1, T + 1);
       cx.strokeStyle = "rgba(255,255,255,.55)"; cx.lineWidth = 2; cx.beginPath();
       const o = Math.sin(t / 500 + x + y) * T * .08; cx.moveTo(px + T * .15, py + T * .45 + o); cx.quadraticCurveTo(px + T * .35, py + T * .3 + o, px + T * .55, py + T * .45 + o); cx.stroke();
     }
     if (grass.has(key)) {
-      cx.fillStyle = "#3f8f3f"; cx.fillRect(px, py, T + 1, T + 1);
+      cx.fillStyle = W.tall[0]; cx.fillRect(px, py, T + 1, T + 1);
       const sway = Math.sin(t / 420 + x * .7 + y * .3) * T * .07;
-      for (let i = 0; i < 3; i++) { const gx = px + T * (.12 + i * .3), gy = py + T * .9; cx.fillStyle = i % 2 ? "#2f7334" : "#58a84f"; cx.beginPath(); cx.moveTo(gx, gy); cx.lineTo(gx + T * .09 + sway, gy - T * .7); cx.lineTo(gx + T * .18, gy); cx.fill(); }
+      if (W.obst === "shelf") { cx.fillStyle = W.tall[2]; cx.fillRect(px + T * .1, py + T * .1, T * .8, T * .8); cx.fillStyle = W.tall[1]; cx.fillRect(px + T * .25, py + T * .25, T * .5, T * .5); continue; }
+      if (W.obst === "pine") { cx.fillStyle = W.tall[2]; cx.beginPath(); cx.ellipse(px + T * .5, py + T * .7, T * .55, T * .3, 0, Math.PI, 0); cx.fill(); continue; }
+      for (let i = 0; i < 3; i++) { const gx = px + T * (.12 + i * .3), gy = py + T * .9; cx.fillStyle = i % 2 ? W.tall[1] : W.tall[2]; cx.beginPath(); cx.moveTo(gx, gy); cx.lineTo(gx + T * .09 + sway, gy - T * .7); cx.lineTo(gx + T * .18, gy); cx.fill(); }
     }
   }
 }
 function drawTree(x, y) {
   const px = x * T + T / 2, py = y * T + T / 2;
+  if (W.obst === "shelf") {
+    cx.fillStyle = "#14202b"; cx.fillRect(x * T - 1, y * T - T * .45, T + 2, T * 1.45);
+    cx.fillStyle = "#6b4226"; cx.fillRect(x * T + 1, y * T - T * .42, T - 2, T * 1.38);
+    const cols = ["#e04848", "#3d7fe0", "#f2b705", "#2bb3a3", "#9b5de5", "#f08a24"];
+    for (const ry of [-.36, .14]) for (let i = 0; i < 4; i++) { cx.fillStyle = cols[(x * 3 + y + i + (ry > 0 ? 2 : 0)) % cols.length]; cx.fillRect(x * T + 3 + i * (T - 6) / 4, y * T + ry * T, (T - 6) / 4 - 1, T * .42); }
+    return;
+  }
+  if (W.obst === "pine") {
+    cx.fillStyle = "rgba(0,0,0,.15)"; cx.beginPath(); cx.ellipse(px, py + T * .42, T * .42, T * .12, 0, 0, 7); cx.fill();
+    cx.fillStyle = "#6b4226"; cx.fillRect(px - T * .07, py + T * .1, T * .14, T * .32);
+    for (const [w, yy, c] of [[.55, .2, "#1f5e45"], [.42, -.15, "#2a7556"], [.3, -.48, "#368c66"]]) { cx.fillStyle = "#14202b"; cx.beginPath(); cx.moveTo(px - T * w - 2, py + T * yy + 2); cx.lineTo(px, py + T * (yy - .55) - 2); cx.lineTo(px + T * w + 2, py + T * yy + 2); cx.fill(); cx.fillStyle = c; cx.beginPath(); cx.moveTo(px - T * w, py + T * yy); cx.lineTo(px, py + T * (yy - .55)); cx.lineTo(px + T * w, py + T * yy); cx.fill(); }
+    cx.fillStyle = "#fff"; cx.beginPath(); cx.moveTo(px - T * .14, py - T * .95); cx.lineTo(px, py - T * 1.05); cx.lineTo(px + T * .14, py - T * .95); cx.fill();
+    return;
+  }
+  if (W.obst === "parasol") {
+    cx.fillStyle = "rgba(0,0,0,.18)"; cx.beginPath(); cx.ellipse(px + T * .15, py + T * .4, T * .5, T * .14, 0, 0, 7); cx.fill();
+    cx.fillStyle = "#14202b"; cx.fillRect(px - T * .04, py - T * .4, T * .08, T * .8);
+    for (let i = 0; i < 4; i++) { cx.fillStyle = i % 2 ? "#fff" : "#e04848"; cx.beginPath(); cx.moveTo(px, py - T * .55); cx.arc(px, py - T * .25, T * .55, Math.PI + i * Math.PI / 4, Math.PI + (i + 1) * Math.PI / 4); cx.fill(); }
+    return;
+  }
   cx.fillStyle = "rgba(0,0,0,.2)"; cx.beginPath(); cx.ellipse(px, py + T * .4, T * .45, T * .14, 0, 0, 7); cx.fill();
   cx.fillStyle = "#6b4226"; cx.fillRect(px - T * .08, py, T * .16, T * .42);
   cx.fillStyle = "#14202b"; cx.beginPath(); cx.arc(px, py - T * .15, T * .5, 0, 7); cx.fill();
@@ -476,8 +576,10 @@ function label(txt, wx, wy, col) {
 function drawMini() {
   const s = Math.max(2, T * .12), mw = COLS * s, mh = ROWS * s, ox = VW * T - mw - 8, oy = 8;
   cx.fillStyle = "rgba(20,32,43,.75)"; cx.fillRect(ox - 3, oy - 3, mw + 6, mh + 6);
-  cx.fillStyle = "#6fae52"; cx.fillRect(ox, oy, mw, mh);
-  cx.fillStyle = "#2f7334"; grass.forEach(k => { const [x, y] = k.split(",").map(Number); cx.fillRect(ox + x * s, oy + y * s, s, s); });
+  cx.fillStyle = W.mini; cx.fillRect(ox, oy, mw, mh);
+  cx.fillStyle = "#3aa0d8"; water.forEach(k => { const [x, y] = k.split(",").map(Number); cx.fillRect(ox + x * s, oy + y * s, s, s); });
+  cx.fillStyle = "#5a3a24"; trees.forEach(k => { const [x, y] = k.split(",").map(Number); cx.fillRect(ox + x * s, oy + y * s, s, s); });
+  cx.fillStyle = W.tall[1]; grass.forEach(k => { const [x, y] = k.split(",").map(Number); cx.fillRect(ox + x * s, oy + y * s, s, s); });
   for (const st of stations) { cx.fillStyle = st.cool > 0 ? "#a39a86" : "#f2b705"; cx.fillRect(ox + st.x * s, oy + st.y * s, s * 1.2, s * 1.2); }
   for (const b of S.bots) { cx.fillStyle = "#fff"; cx.fillRect(ox + b.x * s - 1, oy + b.y * s - 1, 3, 3); }
   cx.fillStyle = "#1c5d99"; cx.fillRect(ox + S.me.x * s - 2, oy + S.me.y * s - 2, 5, 5);
@@ -487,15 +589,23 @@ let last = performance.now();
 function frame(t) {
   const dt = Math.min(.05, (t - last) / 1000); last = t;
   const m = S.me;
+  if (S.started && !S.ended && (S.phase === "floor" || S.phase === "arena")) { S.gameLeft = Math.max(0, S.gameLeft - dt); if (S.phase === "floor") S.clock = Math.max(0, Math.min(S.clock - dt, S.gameLeft)); }
   if (!S.busy) {
-    if (S.phase === "floor") { S.clock -= dt; if (S.clock <= 0) { S.clock = 0; arena(); } }
+    if (S.started && S.phase === "floor") { if (S.gameLeft <= 0) finale(); else if (S.clock <= 0) arena(); }
     let vx = 0, vy = 0;
     if (S.keys.has("l")) vx--; if (S.keys.has("r")) vx++; if (S.keys.has("u")) vy--; if (S.keys.has("d")) vy++;
     if (S.pad) { vx = S.pad[0]; vy = S.pad[1]; }
-    const len = Math.hypot(vx, vy); m.moving = len > 0;
+    const len = Math.hypot(vx, vy);
     if (len) {
       vx = vx / len * SPEED; vy = vy / len * SPEED; if (vx) m.dir = Math.sign(vx);
-      const ox = m.x, oy = m.y; moveBody(m, vx, vy, dt);
+    }
+    const onIce = ice.has(Math.floor(m.x) + "," + Math.floor(m.y));
+    const k = onIce ? Math.min(1, dt * 1.6) : 1;
+    m.vx += (vx - m.vx) * k; m.vy += (vy - m.vy) * k;
+    m.moving = Math.hypot(m.vx, m.vy) > .3;
+    if (m.moving) {
+      const ox = m.x, oy = m.y; moveBody(m, m.vx, m.vy, dt);
+      if (Math.abs(m.x - ox) < 1e-6 && Math.abs(m.vx) > 0) m.vx = 0; if (Math.abs(m.y - oy) < 1e-6 && Math.abs(m.vy) > 0) m.vy = 0;
       const moved = Math.hypot(m.x - ox, m.y - oy);
       if (grass.has(Math.floor(m.x) + "," + Math.floor(m.y))) { S.grassAcc += moved; if (S.grassAcc > 1) { S.grassAcc -= 1; if (Math.random() < .08) dyst(); } }
     }
@@ -538,6 +648,11 @@ function frame(t) {
 }
 cv.tabIndex = 0;
 fit(); hud();
+function startGame(spil, runde) {
+  S.gameLen = S.gameLeft = Math.max(5, spil) * 60; S.roundLen = S.clock = Math.max(2, Math.min(runde, spil)) * 60;
+  S.round = 1; S.phase = "floor"; S.started = true; S.ended = false; S.sess = {};
+  close(); toast("Runde 1: " + W.name); hud();
+}
 function loginScreen(err) {
   S.busy = true;
   md.innerHTML = '<h3>Log ind i Stavejagten</h3><p class="sub">Brug klassekoden fra tavlen og dit eget kaldenavn og din kode.</p>' +
@@ -547,7 +662,7 @@ function loginScreen(err) {
     '<p class="err" id="le">' + esc(err || "") + '</p><div class="row" style="justify-content:space-between"><button type="button" id="lg">Spil som gæst</button><button class="main">Log ind</button></div></form>' +
     '<p class="sub" style="margin-top:10px">Som gæst gemmes intet hos din lærer.</p>';
   ov.hidden = false; setTimeout(() => $("lc").focus(), 30);
-  $("lg").onclick = () => { S.name = "Gæst"; S.token = null; close(); };
+  $("lg").onclick = () => { S.name = "Gæst"; S.token = null; startGame(30, 5); };
   $("lf").onsubmit = async e => {
     e.preventDefault();
     if (!sb) { $("le").textContent = "Ingen forbindelse til serveren. Spil som gæst."; return; }
@@ -555,7 +670,7 @@ function loginScreen(err) {
     const r = await sb.rpc("student_login", {p_code: $("lc").value.trim(), p_alias: $("la").value.trim(), p_pin: $("lp").value.trim()});
     if (r.error) { $("le").textContent = r.error.message.replace(/^.*?: /, ""); return; }
     const d = r.data; S.token = d.token; S.name = d.alias; S.safe = d.safe || 0; S.arena = d.arena || 0; S.lvl = d.lvl || {}; S.hist = d.hist || {}; S.stats = {};
-    close();
+    startGame(d.spil_min || 30, d.runde_min || 5);
   };
 }
 loginScreen();

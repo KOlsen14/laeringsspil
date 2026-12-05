@@ -63,7 +63,9 @@ td.c small{display:block;font-weight:600;font-size:11px;opacity:.75}
     </div>
     <div id="vClass" hidden>
       <div class="grid2">
-        <div class="card"><h2>Klassekode</h2><div class="code" id="jcode"></div><p class="sub">Skriv koden på tavlen. Eleverne logger ind på kolsen14.github.io/laeringsspil/stavejagten med koden, deres kaldenavn og deres 4-cifrede kode.</p></div>
+        <div class="card"><h2>Klassekode</h2><div class="code" id="jcode"></div><p class="sub">Skriv koden på tavlen. Eleverne logger ind på kolsen14.github.io/laeringsspil/stavejagten med koden, deres kaldenavn og deres 4-cifrede kode.</p>
+          <form id="fTid" class="row" style="margin-top:14px"><label>Spiltid (min)<input id="spil" type="number" min="5" max="120" style="width:100px"></label><label>Runde (min)<input id="runde" type="number" min="2" max="30" style="width:100px"></label><button>Gem tider</button></form>
+          <p class="sub" id="tidInfo"></p></div>
         <div class="card"><h2>Tilføj elever</h2>
           <form id="fGen" class="row"><label>Antal elever<input id="ngen" type="number" min="1" max="40" value="20" style="width:110px"></label><button>Lav kaldenavne og koder</button></form>
           <p class="note">Spillet finder på kaldenavne og koder. Skriv elevernes rigtige navne i listen – de gemmes kun i denne browser og sendes aldrig til serveren.</p>
@@ -140,8 +142,18 @@ $("fNew").onsubmit = async e => {
 };
 function pick(c) {
   if (!c) return; cur = c; $("cls").value = c.id; try { localStorage.setItem("stavejagten-klasse", c.id); } catch (e) {}
-  $("vClass").hidden = false; $("jcode").textContent = c.join_code; $("vGen").hidden = true; load();
+  $("vClass").hidden = false; $("jcode").textContent = c.join_code; $("spil").value = c.spil_min || 30; $("runde").value = c.runde_min || 5; tidInfo(); $("vGen").hidden = true; load();
 }
+
+function tidInfo() { const sp = +$("spil").value || 30, ru = +$("runde").value || 5; $("tidInfo").textContent = "Eleverne spiller " + Math.ceil(sp / ru) + " runder på skiftende baner og slutter med en finale efter " + sp + " minutter. Tiden starter, når eleven logger ind."; }
+$("spil").oninput = $("runde").oninput = tidInfo;
+$("fTid").onsubmit = async e => {
+  e.preventDefault();
+  const sp = Math.max(5, Math.min(120, +$("spil").value || 30)), ru = Math.max(2, Math.min(30, +$("runde").value || 5));
+  const r = await sb.from("classes").update({spil_min: sp, runde_min: ru}).eq("id", cur.id).select().single();
+  if (r.error) { $("tidInfo").textContent = "Kunne ikke gemme: " + r.error.message; return; }
+  Object.assign(cur, r.data); tidInfo(); $("tidInfo").textContent += " Gemt.";
+};
 
 /* ---------- kaldenavne ---------- */
 const DYR = ["Ræv","Ugle","Los","Odder","Falk","Ulv","Bæver","Grævling","Hjort","Sæl","Ørn","Mår","Hare","Krage","Laks","Pindsvin","Elg","Musvåge","Spætte","Ravn"];
