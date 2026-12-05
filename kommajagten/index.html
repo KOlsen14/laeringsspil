@@ -1,333 +1,610 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="da">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kommajagten</title>
+<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap">
 <style>
-/* VOICE: legende og klar – et spil, der lærer, ikke pynter.
-   IDEA: et skrivehæfte, hvor et lille komma selv løber hen over den linjerede side.
-   PICTURE: spillebanen: linjeret papir, viskelæder-platforme, gule sedler med spørgsmål, røde fejlorme.
-   COLOUR and TYPE: papirhvid, blæk #1d2b53, highlighter-gul #ffd84d, rødpen #e23d3d. Patrick Hand + Nunito.
-   LAYOUT: titel og status øverst, spillet som stor 16:9-flade, touch-styring under på tablet og mobil.
-*/
-:root{color-scheme:light dark;--bg:light-dark(#e9f0fa,#0d1320);--paper:light-dark(#ffffff,#18202f);--ink:light-dark(#1d2b53,#e6ecf8);--muted:light-dark(#55627f,#9fb0cf);--line:light-dark(#c9d9f2,#2a3650);--hl:#ffd84d;--red:#e23d3d;--green:#2f9e6b}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
-.wrap{max-width:1100px;margin:0 auto;padding:clamp(14px,3vw,32px) max(3vw,12px)}
-header{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 24px;margin-bottom:12px}
-h1{font:400 clamp(34px,5vw,50px)/1.05 "Patrick Hand",cursive;margin:0}
-h1 span{background:linear-gradient(transparent 55%,var(--hl) 55%);padding:0 4px}
-#hud{display:flex;flex-wrap:wrap;gap:8px;font-weight:800;font-size:15px}
-#hud>*{background:var(--paper);border:2px solid var(--ink);border-radius:10px;padding:6px 12px;white-space:nowrap}
-#hh{color:var(--red);letter-spacing:2px}
-#hud button{font:inherit;color:inherit;cursor:pointer}
-.stage{position:relative;border:3px solid var(--ink);border-radius:16px;overflow:hidden;box-shadow:6px 6px 0 var(--ink);background:var(--paper)}
-canvas{display:block;width:100%;aspect-ratio:16/9;touch-action:none}
-#pad{display:none;gap:10px;margin-top:14px;user-select:none;-webkit-user-select:none}
-#pad button{flex:1;height:64px;font:800 22px Nunito,sans-serif;color:var(--ink);background:var(--paper);border:3px solid var(--ink);border-radius:14px;touch-action:none}
-#pad button:active{background:var(--hl);color:#1d2b53}
-#pad .j{flex:1.6}
-@media (hover:none),(max-width:700px){#pad{display:flex}}
-.note{color:var(--muted);font-size:14px;margin-top:12px}
-#ov{position:fixed;inset:0;display:none;place-items:center;padding:16px;background:rgba(13,19,32,.55);z-index:5;overflow-y:auto}
-#ov.on{display:grid}
-.card{background:var(--paper);color:var(--ink);border:3px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 var(--ink);padding:clamp(18px,3vw,30px);width:min(640px,100%)}
-.card h2{font:400 clamp(30px,4vw,40px)/1.05 "Patrick Hand",cursive;margin:0 0 10px}
-.tag{display:inline-block;background:var(--hl);color:#1d2b53;font-weight:800;border-radius:8px;padding:2px 10px;font-size:14px}
-.ex{font-family:"Patrick Hand",cursive;font-size:22px;background:light-dark(#f3f7fd,#202a3d);border-left:4px solid var(--hl);padding:4px 12px;margin:6px 0}
-.rule{border:2px dashed var(--line);border-radius:12px;padding:6px 14px;margin:10px 0}
-.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-.b{font:800 16px Nunito,sans-serif;min-height:46px;padding:10px 18px;border-radius:12px;border:3px solid var(--ink);background:var(--hl);color:#1d2b53;cursor:pointer}
-.b.alt{background:var(--paper);color:var(--ink)}
-.b:focus-visible,.gap:focus-visible,.opt:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-.lvls{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;margin-top:12px}
-.lvls .b{font-size:14px;text-align:left}
-.sent{font:400 clamp(24px,3.4vw,30px)/1.6 "Patrick Hand",cursive;display:flex;flex-wrap:wrap;align-items:center;margin:14px 0}
-.gap{width:30px;height:44px;margin:0 1px;border:2px dashed var(--line);border-radius:8px;background:none;cursor:pointer;color:var(--ink);font:inherit;padding:0}
-.gap:hover{border-color:var(--ink);background:light-dark(#fff7cf,#3a3418)}
-.gap.ok{border:2px solid var(--green);background:var(--green);color:#fff}
-.gap.no{border:2px solid var(--red);background:var(--red);color:#fff}
-.opts{display:grid;gap:8px;margin:14px 0}
-.opt{text-align:left;font:700 16px Nunito,sans-serif;min-height:48px;padding:10px 14px;border:2px solid var(--ink);border-radius:12px;background:var(--paper);color:var(--ink);cursor:pointer}
-.opt.ok,.none.ok{background:var(--green);border-color:var(--green);color:#fff}
-.opt.no,.none.no{background:var(--red);border-color:var(--red);color:#fff}
-.fb{border-radius:12px;padding:10px 14px;margin-top:12px;font-weight:700}
-.fb.ok{background:light-dark(#e2f5ec,#173527)}.fb.no{background:light-dark(#fde6e6,#3a1b1d)}
-.fb .ex{font-weight:400}
-table{width:100%;border-collapse:collapse;margin-top:10px}
-td,th{padding:7px 8px;border-bottom:2px solid var(--line);text-align:left}
-td.n,th.n{text-align:right;white-space:nowrap}
-.big{font:400 44px/1 "Patrick Hand",cursive;margin:8px 0}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
-</style>
-</head>
-<body>
-<div class="wrap">
-<header>
-  <h1><span>Kommajagten</span></h1>
-  <div id="hud"><b id="hl">Klar?</b><span id="hh"></span><span id="hn"></span><span id="hs">0 point</span><button id="hr" type="button">Regel</button><button id="hm" type="button">Lyd: til</button></div>
-</header>
-<div class="stage"><canvas id="game" width="960" height="540" aria-label="Platformspil om tegnsætning"></canvas></div>
-<div id="pad"><button data-k="l" aria-label="Venstre">&#8592;</button><button data-k="r" aria-label="Højre">&#8594;</button><button class="j" data-k="j">Hop</button></div>
-<p class="note">Styring: piletaster eller A/D for at gå, mellemrum eller pil op for at hoppe. Hop på de gule sedler for at få et spørgsmål. Porten åbner, når alle sedler på banen er løst. Spillet bygger på elevarket »Tegnsætning til prøven« (8. klasse).</p>
-</div>
-<div id="ov" role="dialog" aria-modal="true"><div class="card" id="card"></div></div>
-<script>
-{
-const $=s=>document.querySelector(s);
-const cv=$('#game'),ctx=cv.getContext('2d'),W=960,H=540;
-let dpr=1;const fit=()=>{dpr=Math.min(window.devicePixelRatio||1,2);cv.width=W*dpr;cv.height=H*dpr};fit();addEventListener('resize',fit);
-
-const RULES={
-punktum:{name:'Punktum',card:'<p>En <b>helsætning</b> = en hovedsætning + eventuelle ledsætninger. Når den er færdig, sætter du <b>punktum</b>. Efter punktum kommer <b>stort bogstav</b>.</p><p class="ex">Jeg blev hjemme, fordi jeg var syg.</p>'},
-at:{name:'Komma før at',card:'<p>Komma før <b>at</b>, når <i>at</i> starter en ny sætning.</p><p class="ex">Jeg ved, at du har ret.</p><p><b>Pas på:</b> at + navneform (at spise, at spille) = intet komma.</p><p class="ex">Det er sjovt at spille håndbold.</p>'},
-men:{name:'Komma før men',card:'<p>Altid komma før <b>men</b> mellem to sætninger.</p><p class="ex">Jeg ville gerne med, men jeg havde ikke tid.</p>'},
-og:{name:'Komma før og',card:'<p>Komma før <b>og</b> kun, når der er en hovedsætning på begge sider.</p><p><b>Testen:</b> Kan delen før <i>og</i> stå alene? Kan delen efter <i>og</i> stå alene? To gange ja = komma.</p><p class="ex">Det er blevet dejligt vejr, og solen skinner hele dagen.</p><p class="ex">Søren kan godt lide ost og spegepølse.</p>'},
-bind:{name:'Fordi, så, da',card:'<p>Komma før bindeordene <b>fordi</b>, <b>så</b> og <b>da</b>.</p><p class="ex">Vi tog jakker på, fordi det var koldt.</p><p class="ex">Det regnede, så vi blev inde.</p><p class="ex">Vi gik hjem, da filmen var slut.</p>'},
-egennavne:{name:'Egennavne',card:'<p>Fornavn, mellemnavn og efternavn med stort.</p><p class="ex">Søren Peter Nielsen</p><p>Alle dele af vejnavnet med stort.</p><p class="ex">Holger Danskes Vej</p>'}
-};
-const ORDER=['punktum','at','men','og','bind','egennavne'];
-const LEVELS=[...ORDER.map((r,i)=>({r,t:`Bane ${i+1} · ${RULES[r].name}`})),{r:'mix',t:'Finale · Prøvebanen'}];
-
-const S=(t,ans,ex,mark=',')=>({t:'slot',w:t.split(' '),ans,ex,mark});
-const M=(q,o,ex)=>({t:'mc',q,o,ex});
-const QB={
-punktum:[
-S('Vi gik i biografen filmen var lang.',4,'To helsætninger: »Vi gik i biografen« og »Filmen var lang«. Punktum efter den første – og stort F.','.'),
-S('Jeg pakkede min taske bussen kom klokken otte.',4,'»Bussen kom klokken otte« er en ny helsætning. Punktum og stort B.','.'),
-S('Klokken ringede alle løb ud i frikvarter.',2,'»Klokken ringede« kan stå alene. Punktum – og stort A.','.'),
-M('Hvad skal der stå efter et punktum?',['Stort bogstav','Lille bogstav','Et komma'],'Efter punktum starter en ny helsætning – med stort bogstav.'),
-M('Hvad er en helsætning?',['En hovedsætning + eventuelle ledsætninger','Kun en ledsætning','Alle ord mellem to kommaer'],'Helsætningen går fra stort bogstav til punktum.'),
-M('Hvilken er rigtig?',['Det regnede hele dagen. Vi blev inde.','Det regnede hele dagen. vi blev inde.','Det regnede hele dagen vi blev inde.'],'To helsætninger: punktum imellem og stort V.'),
-M('Hvor mange punktummer skal der være? »min hund hedder Bobby han elsker at løbe«',['2','1','3'],'Min hund hedder Bobby. Han elsker at løbe. To helsætninger = to punktummer.')],
-at:[
-S('Jeg tror at vi vinder.',2,'»at vi vinder« er en ny sætning. Komma før at.'),
-S('Det er svært at stå på ski.',-1,'at + navneform (at stå) = intet komma.'),
-S('Hun glemte at lukke døren.',-1,'at + navneform (at lukke) = intet komma.'),
-S('Han lovede at han ville komme.',2,'»at han ville komme« er en ny sætning. Komma før at.'),
-S('Vi aftalte at mødes i parken.',-1,'at + navneform (at mødes) = intet komma.'),
-S('Træneren sagde at kampen var aflyst.',2,'»at kampen var aflyst« er en ny sætning. Komma før at.'),
-M('Hvorfor er der komma i »Jeg ved, at du kommer.«?',['Fordi at starter en ny sætning','Fordi der altid er komma før at','Fordi sætningen er lang'],'Komma før at, når at starter en ny sætning. Ikke altid – husk at + navneform.')],
-men:[
-S('Jeg løb hurtigt men bussen kørte alligevel.',3,'Altid komma før men mellem to sætninger.'),
-S('Det var koldt men solen skinnede.',3,'Altid komma før men mellem to sætninger.'),
-S('Vi ville spille fodbold men banen var lukket.',4,'Altid komma før men mellem to sætninger.'),
-S('Pizzaen så lækker ud men den var kold.',4,'Komma før men. Fælde: »så« er her et udsagnsord, ikke et bindeord.'),
-M('Hvilken er rigtig?',['Jeg har læst bogen, men jeg kan ikke huske slutningen.','Jeg har læst bogen men, jeg kan ikke huske slutningen.','Jeg har læst bogen men jeg kan ikke huske slutningen.'],'Kommaet står lige før men.'),
-M('Hvor står kommaet ved men?',['Lige før men','Lige efter men','Der er aldrig komma ved men'],'Komma før men: »…, men …«.')],
-og:[
-S('Hunden gøede og katten løb væk.',2,'»Hunden gøede« og »katten løb væk« kan begge stå alene. To gange ja = komma.'),
-S('Vi købte mælk og brød.',-1,'»brød« kan ikke stå alene. og binder bare to ting sammen = intet komma.'),
-S('Jeg spiste morgenmad og cyklede i skole.',-1,'»cyklede i skole« kan ikke stå alene – der mangler et grundled. Intet komma.'),
-S('Det tordnede og lyset gik ud.',2,'»Det tordnede« og »lyset gik ud« kan begge stå alene. Komma.'),
-S('Mathias og Ida spiller guitar.',-1,'og binder to navne sammen = intet komma.'),
-S('Min far laver mad og min mor dækker bord.',4,'To hovedsætninger: »Min far laver mad« / »min mor dækker bord«. Komma.'),
-M('Hvad er testen for komma før og?',['Kan delen før og delen efter og begge stå alene? Så komma.','Der er altid komma før og.','Der er komma, hvis sætningen er lang.'],'Hovedsætning + hovedsætning = komma. Ellers binder og bare tingene sammen.')],
-bind:[
-S('Vi tog regntøj på fordi det regnede.',4,'Komma før fordi.'),
-S('Jeg var sulten så jeg lavede en mad.',3,'Komma før så, når så binder to sætninger sammen.'),
-S('Alle klappede da sangen var slut.',2,'Komma før da.'),
-S('Hun smilede fordi hun havde vundet.',2,'Komma før fordi.'),
-S('Telefonen var død så jeg kunne ikke ringe.',3,'Komma før så.'),
-S('Jeg blev glad da jeg så karakteren.',3,'Komma før da. Fælde: »så« er her et udsagnsord (at se), ikke et bindeord.'),
-M('Hvilken er rigtig?',['Vi gik ud, da det holdt op med at regne.','Vi gik ud da, det holdt op med at regne.','Vi gik, ud da det holdt op med at regne.'],'Kommaet står lige før da.')],
-egennavne:[
-M('Hvilket navn er skrevet rigtigt?',['Anna Marie Holm','Anna marie Holm','anna Marie holm'],'Fornavn, mellemnavn og efternavn med stort.'),
-M('Hvilken adresse er rigtig?',['Holger Danskes Vej 4','Holger danskes vej 4','holger Danskes vej 4'],'Alle dele af vejnavnet med stort.'),
-M('Hvilke dele af et vejnavn skal have stort?',['Alle dele','Kun det første ord','Kun det sidste ord'],'Alle dele: Holger Danskes Vej.'),
-M('Hvilken er rigtig?',['Jeg bor på Lille Strandvej.','Jeg bor på lille Strandvej.','Jeg bor på Lille strandvej.'],'Alle dele af vejnavnet med stort.'),
-M('Hvilke dele af dit navn skal have stort?',['Fornavn, mellemnavn og efternavn','Kun fornavn','Kun fornavn og efternavn'],'Alle dele af navnet: Søren Peter Nielsen.'),
-M('Hvilken sætning er rigtig?',['Min bror Oliver Emil bor på Nørre Allé.','Min bror oliver emil bor på nørre allé.','Min Bror Oliver Emil bor på Nørre allé.'],'Navn og vejnavn med stort – men ikke almindelige ord som »bror«.')]
-};
-
-let pal,ac=null,sound=true;
-const theme=()=>{const r=document.documentElement.dataset.theme;const dark=r?r==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
-pal=dark?{paper:'#18202f',line:'#27334a',ink:'#e6ecf8',ground:'#22304a',hatch:'#30405f',margin:'rgba(226,61,61,.35)'}:{paper:'#ffffff',line:'#d6e3f5',ink:'#1d2b53',ground:'#e5edf9',hatch:'#c9d7ee',margin:'rgba(226,61,61,.4)'}};
-theme();
-const beep=(f,d=.08,type='square',v=.04)=>{if(!sound)return;try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.value=v;g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}};
-const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
-const hit=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
-const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-
-let state='start',li=0,lv=null,score=0,scoreStart=0,hearts=5,cam=0,t=0,parts=[];
-const P={x:60,y:380,w:30,h:40,vx:0,vy:0,on:false,face:1,coy:0,jb:0,inv:0};
-const keys={l:false,r:false,j:false};
-const used={},stats={};ORDER.forEach(r=>{used[r]=new Set();stats[r]={ok:0,bad:0}});
-let firstTry=0,totalNotes=0;
-
-function build(i){
-  const fin=LEVELS[i].r==='mix',len=fin?4200:3000,R=rng(i*97+13),solids=[],segs=[],enemies=[],coins=[],notes=[];
-  let x=0,first=true;
-  while(x<len-700){const w=first?620:Math.round(380+R()*360);first=false;const s={x,y:460,w,h:120,k:'g'};solids.push(s);segs.push(s);x+=w+Math.round(70+R()*55)}
-  const lastSeg={x,y:460,w:len+500-x,h:120,k:'g'};solids.push(lastSeg);segs.push(lastSeg);
-  segs.forEach((s,k)=>{
-    if(k>0&&k<segs.length-1&&s.w>(fin?380:450))enemies.push({x:s.x+s.w/2,y:438,w:34,h:22,vx:(R()<.5?-1:1)*(1+i*.1),min:s.x+110,max:s.x+s.w-144,alive:true});
-    if(s.w>=300&&s.x>200&&s!==lastSeg&&R()<.6){const px=Math.round(s.x+60+R()*(s.w-230));solids.push({x:px,y:360,w:110,h:22,k:'p'});for(let c=0;c<3;c++)coins.push({x:px+22+c*33,y:325,got:false})}
-    if(k>0&&s!==lastSeg)for(let c=0;c<3;c++)coins.push({x:s.x+40+c*34,y:425,got:false});
-  });
-  const rules=fin?ORDER:[LEVELS[i].r,LEVELS[i].r,LEVELS[i].r];
-  rules.forEach((r,k)=>{
-    let nx=300+(k+.5)*(len-500)/rules.length;
-    let s=segs.find(g=>nx>=g.x+70&&nx<=g.x+g.w-70);
-    if(!s){s=segs.find(g=>g.x>nx)||lastSeg;nx=s.x+90}
-    let ny=410;
-    if(k%2===1&&nx-60>s.x+40&&nx+60<s.x+s.w-40){
-      for(let q=solids.length-1;q>=0;q--){const o=solids[q];if(o.k==='p'&&o.x<nx+150&&o.x+o.w>nx-150)solids.splice(q,1)}
-      solids.push({x:nx-55,y:360,w:110,h:22,k:'p'});ny=300;
-    }
-    notes.push({x:nx-20,y:ny,w:40,h:40,r,done:false,tries:0,cd:0});
-  });
-  coins.forEach(c=>{c.w=14;c.h=18});
-  return{len,end:len+500,solids,enemies,coins,notes,gate:{x:len+20,y:220,w:30,h:240},flag:{x:len+220},cp:{x:60,y:380}};
+/* Layout: ét skolehæfte-ark i midten; sætningen står på linjeret papir, rettelser i rød "lærerpen" */
+:root {
+  --paper: #f4f7fb;
+  --card: #ffffff;
+  --ink: #15213b;
+  --muted: #56657f;
+  --rule: #cdd9ec;
+  --margin-line: #f0a3ad;
+  --accent: #2442c9;
+  --accent-soft: #e4e9fb;
+  --red: #c8233a;
+  --red-soft: #fbe5e8;
+  --green: #17805a;
+  --green-soft: #def3ea;
+  --gold: #c98a00;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --step-0: 1rem;
+  --step-1: 1.25rem;
+  --step-2: 1.6rem;
+  --step-3: 2.2rem;
+  --step-4: 3.2rem;
 }
-
-const show=h=>{$('#card').innerHTML=h;$('#ov').classList.add('on');const f=$('#card').querySelector('button');if(f)f.focus({preventScroll:true})};
-const hide=()=>$('#ov').classList.remove('on');
-const hud=()=>{$('#hl').textContent=lv?LEVELS[li].t:'Klar?';$('#hh').textContent='♥'.repeat(Math.max(hearts,0))+'♡'.repeat(5-Math.max(hearts,0));$('#hn').textContent=lv?`Sedler ${lv.notes.filter(n=>n.done).length}/${lv.notes.length}`:'';$('#hs').textContent=score+' point'};
-
-function startScreen(){state='start';lv=build(0);
-  show(`<span class="tag">8. klasse · tegnsætning</span><h2>Kommajagten</h2><p>Løb gennem skrivehæftet som et lille komma. Hop på de <b>gule sedler</b>, og svar på spørgsmålet. Hop på <b>fejlormene</b>, eller undgå dem. Porten for enden åbner, når alle sedler er løst.</p><div class="btns"><button class="b" id="go">Start fra bane 1</button></div><p style="margin:16px 0 0;font-weight:700">Eller vælg en bane:</p><div class="lvls">${LEVELS.map((L,i)=>`<button class="b alt" data-l="${i}">${L.t}</button>`).join('')}</div>`);
-  $('#go').onclick=()=>startLevel(0);$('#card').querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>startLevel(+b.dataset.l));hud()}
-
-function startLevel(i){li=i;lv=build(i);hearts=5;scoreStart=score;Object.assign(P,{x:60,y:380,vx:0,vy:0,inv:0,jb:0});cam=0;state='intro';hud();
-  const L=LEVELS[i];const cards=L.r==='mix'?'<p>Alle seks regler på én bane – som til prøven. Brug knappen »Regel« oppe til højre, hvis du er i tvivl.</p>':`<div class="rule">${RULES[L.r].card}</div>`;
-  show(`<span class="tag">${L.t}</span><h2>${L.r==='mix'?'Prøvebanen':RULES[L.r].name}</h2>${cards}<div class="btns"><button class="b" id="go">Spil banen</button></div>`);
-  $('#go').onclick=()=>{hide();state='play'}}
-
-let cur=null;
-function ask(n){
-  state='q';keys.l=keys.r=keys.j=false;
-  const pool=QB[n.r];if(used[n.r].size>=pool.length)used[n.r].clear();
-  let idx;do{idx=Math.floor(Math.random()*pool.length)}while(used[n.r].has(idx));used[n.r].add(idx);
-  const q=pool[idx];cur={n,q,hint:false};
-  let body;
-  if(q.t==='slot'){
-    body=`<p>Klik der, hvor ${q.mark==='.'?'punktummet':'kommaet'} skal stå.</p><div class="sent">${q.w.map((w,i)=>(i?`<button class="gap" data-g="${i}" aria-label="Mellem ${q.w[i-1]} og ${w}"></button>`:'')+`<span>${w}</span>`).join('')}</div>${q.mark===','?'<button class="opt none" data-g="-1">Intet komma</button>':''}`;
-  }else{
-    const o=shuffle(q.o.map((txt,i)=>({txt,i})));
-    body=`<p style="font-weight:700;font-size:18px">${q.q}</p><div class="opts">${o.map(x=>`<button class="opt" data-o="${x.i}">${x.txt}</button>`).join('')}</div>`;
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0e1424; --card: #161f35; --ink: #e5ebf7; --muted: #9eabc4; --rule: #27324d;
+    --margin-line: #6b3440; --accent: #8fa3ff; --accent-soft: #232f55; --red: #ff7183; --red-soft: #3a1d26;
+    --green: #4fd29c; --green-soft: #15362b; --gold: #f2bf45; color-scheme: dark;
   }
-  show(`<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><span class="tag">${RULES[n.r].name}</span><button class="b alt" id="hint" style="min-height:36px;padding:4px 12px;font-size:14px">Vis reglen (halve point)</button></div><div id="hb"></div>${body}<div id="fb"></div>`);
-  $('#hint').onclick=()=>{cur.hint=true;$('#hb').innerHTML=`<div class="rule">${RULES[n.r].card}</div>`;$('#hint').remove()};
-  $('#card').querySelectorAll('[data-g],[data-o]').forEach(b=>b.onclick=()=>answer(b));
-  const first=$('#card').querySelector('.gap,.opt');if(first)first.focus({preventScroll:true});
 }
-function fixed(q){const w=[...q.w];if(q.ans>0){w[q.ans-1]+=q.mark;if(q.mark==='.')w[q.ans]=w[q.ans][0].toUpperCase()+w[q.ans].slice(1)}return w.join(' ')}
-function answer(b){
-  const {n,q}=cur;let ok;
-  $('#card').querySelectorAll('[data-g],[data-o]').forEach(x=>x.disabled=true);
-  if(q.t==='slot'){const g=+b.dataset.g;ok=g===q.ans;
-    b.classList.add(ok?'ok':'no');if(g>0)b.textContent=q.mark;
-    if(!ok){const c=$('#card').querySelector(`[data-g="${q.ans}"]`);if(c){c.classList.add('ok');if(q.ans>0)c.textContent=q.mark}}
-  }else{ok=+b.dataset.o===0;b.classList.add(ok?'ok':'no');if(!ok)$('#card').querySelector('[data-o="0"]').classList.add('ok')}
-  const pts=ok?(n.tries===0&&!cur.hint?100:50):0;
-  if(ok){stats[n.r].ok++;n.done=true;score+=pts;lv.cp={x:n.x,y:n.y-10};if(n.tries===0)firstTry++;totalNotes++;beep(660,.09,'triangle');setTimeout(()=>beep(990,.12,'triangle'),90)}
-  else{stats[n.r].bad++;n.tries++;n.cd=120;beep(180,.2,'sawtooth')}
-  const sol=q.t==='slot'?`<p class="ex">${fixed(q)}</p>`:'';
-  $('#fb').innerHTML=`<div class="fb ${ok?'ok':'no'}">${ok?`Rigtigt! +${pts} point`:'Ikke helt. Sedlen giver dig et nyt spørgsmål, når du hopper på den igen.'}${sol}<p style="margin:6px 0 0;font-weight:400">${q.ex}</p></div><div class="btns"><button class="b" id="nx">Videre</button></div>`;
-  $('#nx').onclick=resume;$('#nx').focus({preventScroll:true});hud();
-}
-function resume(){hide();state='play';P.inv=Math.max(P.inv,45)}
-
-function hurt(fall){
-  hearts--;beep(140,.25,'sawtooth');
-  if(fall){Object.assign(P,{x:lv.cp.x,y:lv.cp.y-40,vx:0,vy:0});P.inv=90}
-  else{P.inv=90;P.vx=-P.face*3.5;P.vy=-5}
-  hud();
-  if(hearts<=0){state='over';score=scoreStart;show(`<h2>Av! Hjerterne er brugt.</h2><p>Fejlormene fik dig denne gang. Banen starter forfra – dine point fra banen nulstilles.</p><div class="btns"><button class="b" id="go">Prøv banen igen</button><button class="b alt" id="menu">Vælg en anden bane</button></div>`);$('#go').onclick=()=>startLevel(li);$('#menu').onclick=startScreen}
-}
-function levelDone(){
-  state='done';beep(523,.1,'triangle');setTimeout(()=>beep(784,.18,'triangle'),110);
-  const last=li===LEVELS.length-1;
-  show(`<span class="tag">${LEVELS[li].t}</span><h2>Bane klaret!</h2><p class="big">${score} point</p><p>Du har ${hearts} hjerter tilbage.</p><div class="btns"><button class="b" id="go">${last?'Se dit resultat':'Næste bane'}</button>${last?'':'<button class="b alt" id="end">Stop og se resultat</button>'}</div>`);
-  $('#go').onclick=()=>last?results():startLevel(li+1);const e=$('#end');if(e)e.onclick=results;
-}
-function results(){
-  state='end';const rows=ORDER.filter(r=>stats[r].ok+stats[r].bad>0);
-  const weak=rows.filter(r=>stats[r].bad>0).map(r=>RULES[r].name);
-  show(`<h2>Dit resultat</h2><p class="big">${score} point</p><p>Rigtigt i første forsøg på <b>${firstTry} af ${totalNotes}</b> sedler.</p>${rows.length?`<table><thead><tr><th>Regel</th><th class="n">Rigtige</th><th class="n">Forkerte</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${RULES[r].name}</td><td class="n">${stats[r].ok}</td><td class="n">${stats[r].bad}</td></tr>`).join('')}</tbody></table>`:''}<p>${weak.length?`<b>Øv mere i:</b> ${weak.join(', ')}. Find reglen i oversigten på elevarket, og lav opgaven til den igen.`:'Ingen fejl. Du kan reglerne – prøv Finalen, hvis du ikke har gjort det.'}</p><div class="btns"><button class="b" id="go">Spil igen</button></div>`);
-  $('#go').onclick=()=>{score=0;firstTry=0;totalNotes=0;ORDER.forEach(r=>{stats[r]={ok:0,bad:0}});startScreen()};
+:root[data-theme="dark"] {
+  --paper: #0e1424; --card: #161f35; --ink: #e5ebf7; --muted: #9eabc4; --rule: #27324d;
+  --margin-line: #6b3440; --accent: #8fa3ff; --accent-soft: #232f55; --red: #ff7183; --red-soft: #3a1d26;
+  --green: #4fd29c; --green-soft: #15362b; --gold: #f2bf45; color-scheme: dark;
 }
 
-function step(){
-  const ax=(keys.r?1:0)-(keys.l?1:0);
-  P.vx+=ax*.7;if(!ax)P.vx*=P.on?.72:.94;P.vx=Math.max(-4.8,Math.min(4.8,P.vx));if(ax)P.face=ax;
-  if(P.jb>0&&P.coy>0){P.vy=-12.2;P.jb=0;P.coy=0;beep(520,.06)}if(P.jb>0)P.jb--;
-  P.vy=Math.min(P.vy+(!keys.j&&P.vy<0?1.1:.6),14);
-  const solid=lv.notes.every(n=>n.done)?lv.solids:[...lv.solids,lv.gate];
-  P.x+=P.vx;for(const s of solid)if(hit(P,s)){P.x=P.vx>0?s.x-P.w:s.x+s.w;P.vx=0}
-  P.x=Math.max(0,Math.min(P.x,lv.end-P.w));
-  P.y+=P.vy;P.on=false;for(const s of solid)if(hit(P,s)){if(P.vy>0){P.y=s.y-P.h;P.on=true}else P.y=s.y+s.h;P.vy=0}
-  P.coy=P.on?6:P.coy-1;if(P.inv>0)P.inv--;
-  if(P.y>600){hurt(true);if(state!=='play')return}
-  for(const e of lv.enemies){if(!e.alive)continue;e.x+=e.vx;if(e.x<e.min||e.x>e.max)e.vx*=-1;
-    if(hit(P,e)){if(P.vy>0&&P.y+P.h-e.y<16){e.alive=false;P.vy=-8;score+=50;beep(300,.08);puff(e.x+17,e.y+11,'#e23d3d');hud()}
-      else if(P.inv<=0){hurt(false);if(state!=='play')return}}}
-  for(const c of lv.coins)if(!c.got&&hit(P,c)){c.got=true;score+=10;beep(1200,.04,'triangle',.03);puff(c.x+7,c.y+9,'#4d7cc9');hud()}
-  for(const n of lv.notes){if(n.cd>0)n.cd--;if(!n.done&&n.cd<=0&&hit(P,n)){ask(n);return}}
-  if(lv.notes.every(n=>n.done)&&P.x+P.w>lv.flag.x)levelDone();
-  cam=Math.max(0,Math.min(P.x-360,lv.end-W));
-  parts=parts.filter(p=>(p.life-->0));parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.2});
+* { box-sizing: border-box; }
+body {
+  background: var(--paper); color: var(--ink);
+  font-family: var(--font-body); font-size: var(--step-0); line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 20px 48px;
 }
-const puff=(x,y,c)=>{for(let i=0;i<8;i++)parts.push({x,y,vx:(Math.random()-.5)*4,vy:-Math.random()*4,life:24,c})};
+.wrap { max-width: 860px; margin: 0 auto; display: grid; gap: 22px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; line-height: 1.1; }
+p { margin: 0; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible, .word-btn:focus-visible, .gap:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
-const rr=(x,y,w,h,r)=>{ctx.beginPath();ctx.roundRect(x,y,w,h,r)};
-function commaShape(x,y,s,c){ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,7*s,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.moveTo(x+6*s,y+2*s);ctx.quadraticCurveTo(x+7*s,y+12*s,x-3*s,y+17*s);ctx.quadraticCurveTo(x+2*s,y+10*s,x,y+6*s);ctx.fill()}
-function draw(){
-  if(t%30===0)theme();
-  ctx.setTransform(dpr,0,0,dpr,0,0);
-  ctx.fillStyle=pal.paper;ctx.fillRect(0,0,W,H);
-  ctx.strokeStyle=pal.line;ctx.lineWidth=1.5;for(let y=60;y<H;y+=34){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
-  const mx=70-cam*.5;if(mx>-10){ctx.strokeStyle=pal.margin;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(mx,0);ctx.lineTo(mx,H);ctx.stroke()}
-  if(!lv)return;
-  ctx.save();ctx.translate(-Math.round(cam),0);
-  for(const s of lv.solids){if(s.x+s.w<cam-20||s.x>cam+W+20)continue;
-    if(s.k==='g'){ctx.fillStyle=pal.ground;ctx.fillRect(s.x,s.y,s.w,s.h);ctx.save();ctx.beginPath();ctx.rect(s.x,s.y,s.w,s.h);ctx.clip();ctx.strokeStyle=pal.hatch;ctx.lineWidth=2;for(let hx=s.x-120;hx<s.x+s.w;hx+=16){ctx.beginPath();ctx.moveTo(hx,s.y+s.h);ctx.lineTo(hx+120,s.y);ctx.stroke()}ctx.restore();ctx.fillStyle=pal.ink;ctx.fillRect(s.x,s.y,s.w,4)}
-    else{ctx.fillStyle='rgba(0,0,0,.12)';rr(s.x+4,s.y+6,s.w,s.h,7);ctx.fill();ctx.fillStyle='#f5a3b5';rr(s.x,s.y,s.w,s.h,7);ctx.fill();ctx.fillStyle='#4d7cc9';ctx.fillRect(s.x+s.w*.58,s.y,s.w*.42-6,s.h);ctx.strokeStyle=pal.ink;ctx.lineWidth=2.5;rr(s.x,s.y,s.w,s.h,7);ctx.stroke()}}
-  for(const c of lv.coins)if(!c.got)commaShape(c.x+7,c.y+6+Math.sin(t/12+c.x)*2,1,'#4d7cc9');
-  for(const n of lv.notes){const b=n.done?0:Math.sin(t/14+n.x)*3;ctx.save();ctx.translate(n.x+20,n.y+20+b);ctx.rotate(n.done?.06:-.06);
-    ctx.fillStyle='rgba(0,0,0,.15)';ctx.fillRect(-17,-15,40,40);ctx.fillStyle=n.done?'#2f9e6b':'#ffd84d';ctx.fillRect(-20,-20,40,40);
-    ctx.fillStyle='rgba(0,0,0,.12)';ctx.beginPath();ctx.moveTo(20,8);ctx.lineTo(20,20);ctx.lineTo(8,20);ctx.fill();
-    if(n.tries&&!n.done){ctx.strokeStyle='#e23d3d';ctx.lineWidth=3;ctx.strokeRect(-20,-20,40,40)}
-    ctx.fillStyle=n.done?'#fff':'#1d2b53';ctx.font='32px "Patrick Hand", cursive';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(n.done?'✓':'?',0,2);ctx.restore()}
-  const open=lv.notes.every(n=>n.done),g=lv.gate;
-  if(!open){for(let y=g.y;y<g.y+g.h;y+=20){ctx.fillStyle=((y-g.y)/20)%2?'#ffffff':'#e23d3d';ctx.fillRect(g.x,y,g.w,20)}ctx.strokeStyle=pal.ink;ctx.lineWidth=3;ctx.strokeRect(g.x,g.y,g.w,g.h);
-    const d=lv.notes.filter(n=>n.done).length;ctx.fillStyle=pal.ink;ctx.font='22px "Patrick Hand", cursive';ctx.textAlign='center';ctx.fillText(`Løs alle sedler (${d}/${lv.notes.length})`,g.x+15,g.y-14)}
-  else{ctx.setLineDash([6,6]);ctx.strokeStyle=pal.hatch;ctx.lineWidth=2;ctx.strokeRect(g.x,g.y,g.w,g.h);ctx.setLineDash([])}
-  const f=lv.flag;ctx.fillStyle=pal.ink;ctx.fillRect(f.x,280,5,180);ctx.fillStyle='#ffd84d';ctx.beginPath();ctx.moveTo(f.x+5,284);ctx.lineTo(f.x+75,302+Math.sin(t/10)*4);ctx.lineTo(f.x+5,326);ctx.fill();ctx.strokeStyle=pal.ink;ctx.lineWidth=2.5;ctx.stroke();ctx.fillStyle='#1d2b53';ctx.beginPath();ctx.arc(f.x+30,305,8,0,Math.PI*2);ctx.fill();
-  ctx.font='20px "Patrick Hand", cursive';ctx.fillStyle=pal.ink;ctx.textAlign='center';ctx.fillText('Mål',f.x+3,272);
-  for(const e of lv.enemies){if(!e.alive)continue;const w=Math.sin(t/6+e.x/20)*2;ctx.fillStyle='#e23d3d';rr(e.x,e.y+w*.3,e.w,e.h,11);ctx.fill();
-    ctx.strokeStyle='#ffffff';ctx.lineWidth=2;ctx.beginPath();for(let k=0;k<5;k++)ctx.lineTo(e.x+5+k*6,e.y+15+(k%2?-4:0));ctx.stroke();
-    const ex=e.vx>0?e.x+24:e.x+10;ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(ex,e.y+8,4,0,Math.PI*2);ctx.fill();ctx.fillStyle='#1d2b53';ctx.beginPath();ctx.arc(ex+(e.vx>0?1:-1),e.y+8,2,0,Math.PI*2);ctx.fill()}
-  for(const p of parts){ctx.fillStyle=p.c;ctx.globalAlpha=p.life/24;ctx.fillRect(p.x,p.y,4,4)}ctx.globalAlpha=1;
-  if(!(P.inv>0&&Math.floor(t/4)%2)){const cx=P.x+15,cy=P.y+14,sq=P.on?0:Math.min(Math.abs(P.vy)/14,1)*2;
-    ctx.fillStyle='rgba(0,0,0,.15)';ctx.beginPath();ctx.ellipse(cx,P.y+P.h+2,13,3,0,0,Math.PI*2);ctx.fill();
-    ctx.fillStyle=pal.ink;ctx.beginPath();ctx.arc(cx,cy,14-sq,0,Math.PI*2);ctx.fill();
-    ctx.beginPath();ctx.moveTo(cx+P.face*12,cy+6);ctx.quadraticCurveTo(cx+P.face*12,cy+22,cx-P.face*8,cy+27);ctx.quadraticCurveTo(cx+P.face*2,cy+18,cx-P.face*2,cy+12);ctx.fill();
-    ctx.fillStyle='#ffd84d';ctx.fillRect(cx-13,cy-7,26,4);
-    ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(cx+P.face*5,cy-1,4.5,0,Math.PI*2);ctx.fill();ctx.fillStyle='#1d2b53';ctx.beginPath();ctx.arc(cx+P.face*6.5,cy-1,2.2,0,Math.PI*2);ctx.fill()}
-  ctx.restore();
-}
-let last=0,acc=0;
-function loop(ts){const dt=Math.min(50,ts-last||16);last=ts;if(state==='play'){acc+=dt;while(acc>=1000/60&&state==='play'){step();acc-=1000/60}}else acc=0;t++;draw();requestAnimationFrame(loop)}
+/* Topbar */
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; background: none; border: 0; padding: 0; }
+.brand .glyph { font-family: var(--font-display); font-weight: 800; font-size: 3rem; line-height: .6; color: var(--accent); transform: translateY(-6px); }
+.brand h1 { font-size: var(--step-2); font-weight: 800; letter-spacing: -.01em; }
+.tally { display: flex; gap: 10px; flex-wrap: wrap; }
+.chip { font-size: .85rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 6px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-variant-numeric: tabular-nums; }
+.chip.gold { background: transparent; border: 2px solid var(--gold); color: var(--gold); }
 
-const map={ArrowLeft:'l',a:'l',A:'l',ArrowRight:'r',d:'r',D:'r',ArrowUp:'j',w:'j',W:'j',' ':'j'};
-addEventListener('keydown',e=>{const k=map[e.key];if(state==='play'&&k){e.preventDefault();if(k==='j'&&!keys.j)P.jb=8;keys[k]=true}});
-addEventListener('keyup',e=>{const k=map[e.key];if(k)keys[k]=false});
-addEventListener('blur',()=>{keys.l=keys.r=keys.j=false});
-document.querySelectorAll('#pad button').forEach(b=>{const k=b.dataset.k;
-  b.addEventListener('pointerdown',e=>{e.preventDefault();if(k==='j'&&!keys.j)P.jb=8;keys[k]=true;try{b.setPointerCapture(e.pointerId)}catch(_){}});
-  ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,()=>keys[k]=false))});
-$('#hm').onclick=()=>{sound=!sound;$('#hm').textContent='Lyd: '+(sound?'til':'fra')};
-$('#hr').onclick=()=>{if(state!=='play'||!lv)return;state='rule';const r=LEVELS[li].r;
-  show(`<h2>Reglerne</h2>${(r==='mix'?ORDER:[r]).map(x=>`<p class="tag">${RULES[x].name}</p><div class="rule">${RULES[x].card}</div>`).join('')}<div class="btns"><button class="b" id="go">Tilbage til spillet</button></div>`);$('#go').onclick=resume};
-startScreen();requestAnimationFrame(loop);
+/* Hero */
+.hero { display: grid; gap: 10px; padding-block: 8px; }
+.hero h2 { font-size: var(--step-4); font-weight: 800; letter-spacing: -.02em; }
+.hero h2 .c { color: var(--red); }
+.hero p { color: var(--muted); max-width: 60ch; font-size: var(--step-1); }
+
+/* Baner */
+.levels { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+.level {
+  text-align: left; display: grid; gap: 8px; align-content: start;
+  background: var(--card); border: 2px solid var(--rule); border-radius: 14px; padding: 16px 18px;
+  transition: border-color .15s, transform .15s;
 }
+.level:hover { border-color: var(--accent); transform: translateY(-2px); }
+.level .num { font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.level h3 { font-size: var(--step-1); font-weight: 800; }
+.level p { color: var(--muted); font-size: .95rem; }
+.stars { font-size: 1.15rem; letter-spacing: 2px; color: var(--rule); }
+.stars .on { color: var(--gold); }
+.level.master { border-style: dashed; }
+
+.note { color: var(--muted); font-size: .9rem; border-top: 1px solid var(--rule); padding-top: 14px; max-width: 70ch; }
+
+/* Ark (spil) */
+.sheet {
+  background: var(--card); border-radius: 16px; border: 1px solid var(--rule);
+  padding: 22px clamp(16px, 4vw, 34px) 26px; display: grid; gap: 18px; min-width: 0;
+}
+.sheet-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.sheet-head .lbl { font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.sheet-head h2 { font-size: var(--step-2); font-weight: 800; }
+.progress { height: 8px; background: var(--accent-soft); border-radius: 99px; overflow: hidden; }
+.progress > i { display: block; height: 100%; background: var(--accent); border-radius: 99px; transition: width .3s; }
+.task { font-weight: 700; font-size: var(--step-1); }
+
+.lined {
+  position: relative; padding: 18px 14px 18px 30px; border-radius: 10px;
+  background:
+    linear-gradient(90deg, transparent 18px, var(--margin-line) 18px, var(--margin-line) 20px, transparent 20px),
+    repeating-linear-gradient(to bottom, transparent 0, transparent 51px, var(--rule) 51px, var(--rule) 52px);
+  background-color: var(--paper);
+  min-width: 0;
+}
+.sentence { font-size: clamp(1.25rem, 3.6vw, 1.7rem); line-height: 52px; display: flex; flex-wrap: wrap; align-items: baseline; }
+.sentence.plain { display: block; }
+.unit { display: inline-flex; align-items: baseline; white-space: nowrap; }
+.w { padding: 0 1px; }
+.space { display: inline-block; width: .32em; }
+mark.clause { background: var(--accent-soft); color: var(--ink); border-bottom: 3px solid var(--accent); padding: 0 3px; border-radius: 3px; }
+mark.og { background: none; color: var(--accent); font-weight: 700; border-bottom: 3px solid var(--accent); }
+
+/* Komma-huller */
+.gap {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 34px; height: 44px; margin: 0 1px; padding: 0; vertical-align: middle;
+  border: 0; background: transparent; border-radius: 6px; position: relative; top: 4px;
+  font-family: var(--font-display); font-weight: 800; font-size: 1.9rem; color: var(--accent); line-height: 1;
+}
+.gap::before { content: ""; position: absolute; left: 50%; top: 10px; bottom: 10px; border-left: 2px dotted var(--rule); }
+.gap:hover::before { border-left-color: var(--accent); }
+.gap.on::before, .gap.locked::before { display: none; }
+.gap.on { background: var(--accent-soft); }
+.gap .cm { transform: translateY(-4px); }
+.gap.ok { background: var(--green-soft); color: var(--green); }
+.gap.miss { background: var(--red-soft); color: var(--red); outline: 2px dashed var(--red); outline-offset: -2px; }
+.gap.wrong { background: var(--red-soft); color: var(--red); }
+.gap.wrong .cm { text-decoration: line-through; text-decoration-thickness: 3px; }
+.gap.locked { cursor: default; }
+
+/* Klikbare ord */
+.word-btn { background: transparent; border: 0; padding: 0 3px; border-radius: 6px; font-size: inherit; line-height: 1.3; }
+.word-btn:hover { background: var(--accent-soft); }
+.word-btn.ok { background: var(--green-soft); color: var(--green); font-weight: 700; }
+.word-btn.bad { background: var(--red-soft); color: var(--red); text-decoration: line-through; }
+.word-btn:disabled { cursor: default; }
+
+/* Knapper */
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.btn {
+  border: 2px solid var(--accent); background: var(--accent); color: var(--card);
+  font-weight: 700; padding: 11px 20px; border-radius: 10px; min-height: 48px;
+}
+.btn:hover { filter: brightness(1.08); }
+.btn.ghost { background: transparent; color: var(--accent); }
+.btn.big { font-size: var(--step-1); padding: 14px 26px; }
+.btn:disabled { opacity: .45; cursor: default; filter: none; }
+.choice { flex: 1 1 200px; font-size: var(--step-1); }
+.spacer { flex: 1; }
+
+/* Regel og feedback */
+.rule { background: var(--accent-soft); border-radius: 12px; padding: 16px 18px; display: grid; gap: 8px; max-width: 70ch; }
+.rule h3 { font-size: var(--step-1); }
+.rule p { line-height: 1.6; }
+.rule .ex { font-style: italic; }
+.rule b { color: var(--accent); }
+.feedback { border-radius: 12px; padding: 16px 18px; display: grid; gap: 10px; border: 2px solid; }
+.feedback.good { border-color: var(--green); background: var(--green-soft); }
+.feedback.bad { border-color: var(--red); background: var(--red-soft); }
+.feedback h3 { font-size: var(--step-1); }
+.feedback.good h3 { color: var(--green); }
+.feedback.bad h3 { color: var(--red); }
+.feedback .answer { font-size: var(--step-1); }
+.feedback .answer .cma { color: var(--green); font-weight: 800; }
+.feedback ul { margin: 0; padding-left: 1.2em; }
+.points-pop { font-family: var(--font-display); font-weight: 800; color: var(--green); }
+
+/* Resultat */
+.result-stars { font-size: 3rem; letter-spacing: 8px; color: var(--rule); line-height: 1; }
+.result-stars .on { color: var(--gold); }
+.big-num { font-family: var(--font-display); font-weight: 800; font-size: var(--step-4); font-variant-numeric: tabular-nums; line-height: 1; }
+.mist { display: grid; gap: 10px; }
+.mist-item { border-left: 4px solid var(--red); padding: 4px 0 4px 12px; display: grid; gap: 2px; }
+.mist-item .s { font-size: 1.1rem; }
+.mist-item .s .cma { color: var(--green); font-weight: 800; }
+.mist-item .y { color: var(--muted); font-size: .95rem; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media (max-width: 520px) { .hero h2 { font-size: var(--step-3); } }
+</style>
+
+<div class="wrap">
+  <header class="topbar">
+    <button class="brand" id="homeBtn" aria-label="Til forsiden"><span class="glyph" aria-hidden="true">,</span><h1>Kommajagten</h1></button>
+    <div class="tally">
+      <span class="chip gold" id="starTally">0 / 18 stjerner</span>
+      <span class="chip" id="pointTally">0 point</span>
+    </div>
+  </header>
+  <main id="app"></main>
+</div>
+
+<script>
+/* ===================== INDHOLD ===================== */
+const LEVELS = [
+  {
+    id: "hl", nr: 1, type: "classify",
+    name: "Hoved eller led?",
+    blurb: "Er den markerede del en hovedsætning eller en ledsætning?",
+    task: "Er den markerede del en hovedsætning eller en ledsætning?",
+    rule: `<h3>Hovedsætning og ledsætning</h3>
+      <p>En <b>hovedsætning</b> kan stå alene og give mening. En <b>ledsætning</b> kan ikke stå alene – den hænger på en hovedsætning og starter som regel med en ledsætningsindleder (at, som, der, fordi, når, hvis …).</p>
+      <p><b>Ikke-testen:</b> Sæt »ikke« ind. I en ledsætning står »ikke« <i>før</i> udsagnsleddet: <span class="ex">… fordi jeg ikke er syg.</span> I en hovedsætning står det <i>efter</i>: <span class="ex">Jeg er ikke syg.</span></p>`,
+    items: [
+      { s: "[Jeg bliver hjemme i dag], fordi jeg er syg.", a: "H", why: "»Jeg bliver hjemme i dag« kan stå alene. Ikke-testen: »Jeg bliver ikke hjemme« – ikke står efter udsagnsleddet." },
+      { s: "Jeg bliver hjemme i dag, [fordi jeg er syg].", a: "L", why: "»fordi« er en ledsætningsindleder, og »fordi jeg er syg« kan ikke stå alene. Ikke-testen: »fordi jeg ikke er syg« – ikke står før udsagnsleddet." },
+      { s: "[Når klokken ringer], går vi ud.", a: "L", why: "»når« indleder ledsætningen. Ikke-testen: »når klokken ikke ringer«." },
+      { s: "Når klokken ringer, [går vi ud].", a: "H", why: "Det er hovedsætningen. Udsagnsleddet »går« står før grundleddet »vi«, fordi ledsætningen står først – så bytter de plads. Ikke-testen: »går vi ikke ud«." },
+      { s: "Hun sagde, [at filmen var god].", a: "L", why: "»at« indleder ledsætningen. Ikke-testen: »at filmen ikke var god«." },
+      { s: "Drengen, [som vandt løbet], er min fætter.", a: "L", why: "»som« indleder en ledsætning, der er skudt ind midt i hovedsætningen og fortæller noget om drengen." },
+      { s: "[Min søster spiller fodbold], og min bror spiller håndbold.", a: "H", why: "»Min søster spiller fodbold« kan stå alene. Begge halvdele er hovedsætninger, bundet sammen af »og«." },
+      { s: "Vi ved ikke, [om bussen kommer].", a: "L", why: "»om« indleder ledsætningen. Ikke-testen: »om bussen ikke kommer«." },
+      { s: "[Jeg kan godt lide pizza], men jeg spiser det sjældent.", a: "H", why: "»Jeg kan godt lide pizza« kan stå alene. Ikke-testen: »Jeg kan ikke lide pizza«." },
+      { s: "Det var koldt, [da vi gik hjem].", a: "L", why: "»da« indleder ledsætningen. Ikke-testen: »da vi ikke gik hjem«." },
+      { s: "Han løb hurtigt, [selvom han var træt].", a: "L", why: "»selvom« indleder ledsætningen. Ikke-testen: »selvom han ikke var træt«." },
+      { s: "Hvis det regner, [aflyser vi turen].", a: "H", why: "Det er hovedsætningen. Ledsætningen »Hvis det regner« står først, derfor kommer udsagnsleddet »aflyser« før grundleddet »vi«." },
+      { s: "Vi spiste kage, [mens vi så film].", a: "L", why: "»mens« indleder ledsætningen. Ikke-testen: »mens vi ikke så film«." },
+      { s: "Jeg ved ikke, [hvem der har taget min cykel].", a: "L", why: "»hvem« indleder en spørgende ledsætning. Den kan ikke stå alene som et udsagn." }
+    ]
+  },
+  {
+    id: "ind", nr: 2, type: "pick",
+    name: "Find indlederen",
+    blurb: "Tryk på det ord, der starter ledsætningen.",
+    task: "Tryk på ledsætningsindlederen.",
+    rule: `<h3>Ledsætningsindledere</h3>
+      <p>Ledsætninger starter typisk med et af disse ord: <b>at, som, der, om, hvis, når, da, fordi, selvom, mens, før, efter at, indtil, hvor, hvad, hvem, hvorfor</b>.</p>
+      <p><b>Pas på:</b> »at« foran et udsagnsord i navneform (<span class="ex">at spise, at løbe</span>) er <i>ikke</i> en ledsætningsindleder. Og »der« i <span class="ex">Der står en mand</span> er heller ikke en indleder.</p>`,
+    items: [
+      { s: "Vi går en tur, hvis solen skinner.", a: "hvis", why: "»hvis« starter ledsætningen »hvis solen skinner«." },
+      { s: "Læreren spurgte, om vi havde læst lektier.", a: "om", why: "»om« starter ledsætningen »om vi havde læst lektier«." },
+      { s: "Bogen, som jeg læser, er spændende.", a: "som", why: "»som« starter den indskudte ledsætning »som jeg læser«." },
+      { s: "Jeg tror, at det bliver regnvejr.", a: "at", why: "Her starter »at« en ledsætning med eget grundled (det) og udsagnsled (bliver)." },
+      { s: "Han kom for sent, fordi bussen var forsinket.", a: "fordi", why: "»fordi« starter ledsætningen »fordi bussen var forsinket«." },
+      { s: "Mens vi ventede, begyndte det at sne.", a: "Mens", why: "»Mens« starter ledsætningen. Fælden er »at sne«: »at« står foran et udsagnsord i navneform og er ikke en indleder." },
+      { s: "Det er huset, hvor min mormor bor.", a: "hvor", why: "»hvor« starter ledsætningen »hvor min mormor bor«." },
+      { s: "Da filmen var slut, gik vi hjem.", a: "Da", why: "»Da« starter ledsætningen »Da filmen var slut«, som står før hovedsætningen." },
+      { s: "Selvom det var sent, ville ingen sove.", a: "Selvom", why: "»Selvom« starter ledsætningen »Selvom det var sent«." },
+      { s: "Pigen, der vandt, fik en pokal.", a: "der", why: "Her betyder »der« det samme som »som«: »Pigen, som vandt …«. Så er det en ledsætningsindleder." },
+      { s: "Jeg ved ikke, hvad han mener.", a: "hvad", why: "»hvad« starter den spørgende ledsætning »hvad han mener«." },
+      { s: "Vi blev inde, indtil regnen stoppede.", a: "indtil", why: "»indtil« starter ledsætningen »indtil regnen stoppede«." },
+      { s: "Hun lærte at spille guitar, før hun fyldte ti.", a: "før", why: "»før« starter ledsætningen »før hun fyldte ti«. »at spille« er navneform – det »at« er ikke en indleder." },
+      { s: "Det var så koldt, at søen frøs til.", a: "at", why: "»at« starter ledsætningen »at søen frøs til« med eget grundled (søen) og udsagnsled (frøs)." }
+    ]
+  },
+  {
+    id: "og", nr: 3, type: "og",
+    name: "Komma ved og",
+    blurb: "Skal der komma før »og« – eller ej?",
+    task: "Skal der sættes komma før »og«?",
+    rule: `<h3>Komma ved og</h3>
+      <p>Sæt <b>komma før og</b>, når »og« binder to hovedsætninger sammen – altså når der efter »og« kommer et <i>grundled og et udsagnsled</i> – også selvom det er den samme person igen: <span class="ex">Jeg spiser, og min søster sover.</span> <span class="ex">Jeg spiser, og jeg læser avis.</span></p>
+      <p><b>Intet komma</b>, når »og« binder ord eller led sammen, eller når der ikke står noget grundled efter »og«: <span class="ex">Jeg spiser og læser avis.</span></p>
+      <p>Samme regel gælder for <b>men, for</b> og <b>eller</b>.</p>`,
+    items: [
+      { s: "Jeg spiser morgenmad og min søster sover stadig.", a: true, why: "Efter »og« kommer et nyt grundled (min søster) og et udsagnsled (sover). To hovedsætninger → komma." },
+      { s: "Jeg spiser morgenmad og læser avis.", a: false, why: "Efter »og« står der intet grundled – »jeg« står ikke igen. Det er stadig én hovedsætning → intet komma." },
+      { s: "Mads og Emma går i samme klasse.", a: false, why: "»og« binder to navne sammen til ét grundled. Ingen ny sætning → intet komma." },
+      { s: "Det regnede hele dagen og vi blev indenfor.", a: true, why: "»vi blev indenfor« er en ny hovedsætning med eget grundled (vi) → komma." },
+      { s: "Hun tog jakken på og gik ud.", a: false, why: "Efter »og« står der intet grundled – »hun« står ikke igen foran »gik«. Én hovedsætning → intet komma." },
+      { s: "Vi købte æbler, pærer og bananer.", a: false, why: "En opremsning. »og« binder ord sammen, ikke sætninger → intet komma." },
+      { s: "Klokken ringede og eleverne løb ud i skolegården.", a: true, why: "Nyt grundled (eleverne) og udsagnsled (løb) efter »og« → komma." },
+      { s: "Han trænede hårdt og vandt løbet.", a: false, why: "Efter »og« står der intet grundled – »han« står ikke igen foran »vandt«. Én hovedsætning → intet komma." },
+      { s: "Min far laver mad og min mor dækker bord.", a: true, why: "To hovedsætninger med hver sit grundled (min far / min mor) → komma." },
+      { s: "Jeg har en hund og to katte.", a: false, why: "»og« binder »en hund« og »to katte« sammen. Ingen ny sætning → intet komma." },
+      { s: "Solen skinnede og fuglene sang.", a: true, why: "»fuglene sang« er en ny hovedsætning → komma." },
+      { s: "Vi tog bussen til byen og købte nye sko.", a: false, why: "Efter »og« står der intet grundled – »vi« står ikke igen foran »købte«. Én hovedsætning → intet komma." },
+      { s: "Jeg ringede til ham og han tog den ikke.", a: true, why: "Nyt grundled (han) og udsagnsled (tog) → komma." },
+      { s: "Jeg spiste morgenmad og jeg læste avis.", a: true, why: "Fælde! Det er den samme person, men »jeg« står igen efter »og«. Så er »jeg læste avis« en ny hovedsætning med grundled og udsagnsled → komma." },
+      { s: "Hun gik hjem og hun lavede lektier.", a: true, why: "»hun« står igen efter »og«. Grundled (hun) + udsagnsled (lavede) = ny hovedsætning → komma, selvom det er den samme person." },
+      { s: "Hun smilede og vinkede til os.", a: false, why: "Efter »og« står der intet grundled – »hun« står ikke igen foran »vinkede«. Én hovedsætning → intet komma." }
+    ]
+  },
+  {
+    id: "start", nr: 4, type: "commas",
+    name: "Startkomma",
+    blurb: "Sæt komma foran ledsætningen. Nogle sætninger skal slet ikke have komma.",
+    task: "Tryk mellem ordene for at sætte komma. Nogle sætninger skal ikke have nogen.",
+    rule: `<h3>Startkomma</h3>
+      <p>Sæt <b>komma foran en ledsætning</b>: <span class="ex">Jeg håber, at du kommer.</span> Det gælder også, når indlederen er udeladt: <span class="ex">Jeg tror, du har ret.</span></p>
+      <p><b>Fælder uden komma:</b> »at« + navneform (<span class="ex">Jeg glæder mig til at se filmen</span>) og sammenligninger med »end« som <span class="ex">Han er højere end sin far</span>.</p>`,
+    items: [
+      { s: "Jeg håber, at du kommer til festen.", why: "»at du kommer til festen« er en ledsætning. Startkomma: komma foran den." },
+      { s: "Vi tager til stranden, hvis vejret er godt.", why: "Komma foran ledsætningen, der starter med »hvis«." },
+      { s: "Hun ved ikke, hvor hendes telefon er.", why: "»hvor« indleder ledsætningen → komma foran." },
+      { s: "Jeg blev glad, da jeg fik brevet.", why: "»da« indleder ledsætningen → komma foran." },
+      { s: "Han spurgte, om jeg ville med i biografen.", why: "»om« indleder ledsætningen → komma foran." },
+      { s: "Vi skal øve os, fordi vi har prøve på fredag.", why: "»fordi« indleder ledsætningen → komma foran." },
+      { s: "Det er den bog, som alle taler om.", why: "»som« indleder ledsætningen → komma foran." },
+      { s: "Jeg glæder mig til at se filmen.", why: "Intet komma. »at se« er navneform – der er ingen ledsætning i sætningen." },
+      { s: "Hun har lovet at hjælpe mig med lektierne.", why: "Intet komma. »at hjælpe« er navneform – der er ingen ledsætning." },
+      { s: "Min bror er højere end min far.", why: "Intet komma. »end min far« er en sammenligning uden eget udsagnsled – ikke en ledsætning." },
+      { s: "Jeg kender en pige, der kan tale fem sprog.", why: "»der« indleder ledsætningen (= som) → komma foran." },
+      { s: "Han sagde, at han var træt, fordi han havde spillet hele natten.", why: "To ledsætninger efter hinanden: komma foran »at« og komma foran »fordi«." },
+      { s: "Vi ventede, indtil bussen kom.", why: "»indtil« indleder ledsætningen → komma foran." },
+      { s: "Det var tydeligt, at hun var sur.", why: "»at hun var sur« er en ledsætning → komma foran." }
+    ]
+  },
+  {
+    id: "indsk", nr: 5, type: "commas",
+    name: "Først og indskudt",
+    blurb: "Ledsætninger der står først – eller er skudt ind midt i sætningen.",
+    task: "Tryk mellem ordene for at sætte komma.",
+    rule: `<h3>Ledsætning først og indskudte ledsætninger</h3>
+      <p>Står ledsætningen <b>først</b>, sættes komma <b>efter</b> den: <span class="ex">Når jeg kommer hjem, laver jeg lektier.</span></p>
+      <p>Er ledsætningen <b>skudt ind</b> midt i hovedsætningen, sættes komma på <b>begge sider</b>: <span class="ex">Manden, der bor ved siden af, har tre hunde.</span></p>
+      <p><b>Tip:</b> Står ledsætningen <i>inde i</i> hovedsætningen, så der kommer mere af hovedsætningen bagefter? Så er den indskudt.</p>`,
+    items: [
+      { s: "Når jeg kommer hjem, laver jeg lektier.", why: "Ledsætningen »Når jeg kommer hjem« står først → komma efter den. Bagefter starter hovedsætningen med udsagnsleddet »laver«." },
+      { s: "Hvis du skynder dig, kan du nå bussen.", why: "Ledsætningen står først → komma efter den." },
+      { s: "Fordi det sneede, blev kampen aflyst.", why: "Ledsætningen står først → komma efter den." },
+      { s: "At han vandt, overraskede alle.", why: "»At han vandt« er en ledsætning, der står først (den er faktisk grundled i sætningen) → komma efter den." },
+      { s: "Selvom hun var nervøs, holdt hun en flot tale.", why: "Ledsætningen står først → komma efter den." },
+      { s: "Manden, der bor ved siden af, har tre hunde.", why: "Indskudt ledsætning → komma på begge sider. Løft den ud: »Manden har tre hunde«." },
+      { s: "Cyklen, som jeg fik i fødselsdagsgave, er blevet stjålet.", why: "Indskudt ledsætning → komma på begge sider. Tilbage: »Cyklen er blevet stjålet«." },
+      { s: "Filmen, vi så i går, var uhyggelig.", why: "Indskudt ledsætning, hvor »som« er udeladt (Filmen, som vi så i går …). Komma på begge sider." },
+      { s: "Huset, hvor jeg voksede op, er revet ned.", why: "Indskudt ledsætning → komma på begge sider. Tilbage: »Huset er revet ned«." },
+      { s: "Da vi kom frem, var butikken lukket.", why: "Ledsætningen står først → komma efter den." },
+      { s: "Eleverne, som havde glemt idrætstøj, måtte se på.", why: "Indskudt ledsætning → komma på begge sider. Tilbage: »Eleverne måtte se på«." },
+      { s: "Mens vi spiste, ringede telefonen.", why: "Ledsætningen står først → komma efter den." },
+      { s: "Min mormor, der er 80 år, cykler stadig hver dag.", why: "Indskudt ledsætning → komma på begge sider. Tilbage: »Min mormor cykler stadig hver dag«." },
+      { s: "Efter at vi havde spist, gik vi en tur.", why: "»Efter at« indleder ledsætningen, der står først → komma efter den." }
+    ]
+  },
+  {
+    id: "mester", nr: 6, type: "commas", master: true,
+    name: "Mesterbanen",
+    blurb: "Alle reglerne på én gang. Flere kommaer i hver sætning.",
+    task: "Sæt alle de kommaer, der skal være. Brug alle reglerne.",
+    rule: `<h3>Alle reglerne</h3>
+      <p>1. <b>Komma foran</b> en ledsætning (startkomma).</p>
+      <p>2. <b>Komma efter</b> en ledsætning, der står først.</p>
+      <p>3. <b>Komma på begge sider</b> af en indskudt ledsætning.</p>
+      <p>4. <b>Komma før og, men, for, eller</b>, når der kommer en ny hovedsætning med eget grundled. Intet komma, når der ikke står noget grundled efter »og«.</p>
+      <p>5. <b>Intet komma</b> ved »at« + navneform.</p>`,
+    items: [
+      { s: "Jeg ved, at du har travlt, men kan du hjælpe mig?", why: "Komma foran ledsætningen »at du har travlt«. Komma før »men«, fordi der kommer en ny hovedsætning med eget grundled (du) og udsagnsled (kan)." },
+      { s: "Pigen, som sidder ved vinduet, hedder Sara, og hun er ny i klassen.", why: "Indskudt ledsætning → komma på begge sider. Komma før »og«, fordi »hun er ny i klassen« er en ny hovedsætning." },
+      { s: "Hvis du vil med, skal du skynde dig, for bussen kører nu.", why: "Komma efter ledsætningen, der står først. Komma før »for«, fordi »bussen kører nu« er en ny hovedsætning." },
+      { s: "Jeg spurgte, om han ville med, men han havde ikke tid.", why: "Komma foran »om«-ledsætningen. Komma før »men«, fordi der kommer en ny hovedsætning (han havde)." },
+      { s: "Da kampen var slut, jublede fansene og sang.", why: "Komma efter ledsætningen, der står først. Intet komma før »og«: der står intet grundled foran »sang«." },
+      { s: "Hunden, der havde været væk i to dage, kom hjem og spiste hele skålen.", why: "Indskudt ledsætning → komma på begge sider. Intet komma før »og«: der står intet grundled foran »spiste«." },
+      { s: "Vi spiste pizza og drak sodavand, mens vi så fodbold.", why: "Intet komma før »og«: der står intet grundled foran »drak«. Startkomma foran »mens«-ledsætningen." },
+      { s: "Hun sagde, at hun var syg, og derfor blev hun hjemme.", why: "Komma foran »at«-ledsætningen. Komma før »og«, fordi »derfor blev hun hjemme« er en ny hovedsætning med grundled (hun) og udsagnsled (blev)." },
+      { s: "Selvom vi tabte, var vi glade, fordi vi havde kæmpet.", why: "Komma efter ledsætningen, der står først. Startkomma foran »fordi«-ledsætningen." },
+      { s: "Min ven, der bor i Odense, kommer på besøg, når det bliver jul.", why: "Indskudt ledsætning → komma på begge sider. Startkomma foran »når«-ledsætningen." },
+      { s: "Jeg tror, han har glemt det.", why: "Ledsætning med udeladt »at« (Jeg tror, at han har glemt det). Startkomma gælder stadig." },
+      { s: "Det begyndte at regne, og vi løb ind.", why: "»at regne« er navneform – intet komma dér. Komma før »og«, fordi »vi løb ind« er en ny hovedsætning." },
+      { s: "Læreren forklarede, hvorfor kommaer er vigtige, og vi øvede os bagefter.", why: "Komma foran »hvorfor«-ledsætningen. Komma før »og«, fordi »vi øvede os bagefter« er en ny hovedsætning." },
+      { s: "Han kom ind og satte sig, men ingen sagde noget.", why: "Intet komma før »og«: der står intet grundled foran »satte«. Komma før »men«, fordi »ingen sagde noget« er en ny hovedsætning med eget grundled." }
+    ]
+  }
+];
+
+const ROUND = 8;          // opgaver pr. runde
+const PTS = 10;           // point pr. rigtigt svar
+const PTS_HINT = 5;       // point hvis reglen blev vist
+const STORE_KEY = "kommajagten-v1";
+
+/* ===================== HJÆLPERE ===================== */
+const $app = document.getElementById("app");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const norm = w => w.replace(/[.,?!»«]/g, "").toLowerCase();
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function starsFor(points) { return points >= 70 ? 3 : points >= 50 ? 2 : points >= 30 ? 1 : 0; }
+function starHtml(n, cls = "stars") { let h = `<span class="${cls}" aria-label="${n} af 3 stjerner">`; for (let i = 0; i < 3; i++) h += `<span class="${i < n ? "on" : ""}">★</span>`; return h + "</span>"; }
+
+/* Komma-sætninger: et ord der ender på komma = komma efter det ord */
+function parseCommas(s) {
+  const raw = s.split(" ");
+  const words = raw.map(t => t.replace(/,$/, ""));
+  const correct = new Set();
+  raw.forEach((t, i) => { if (t.endsWith(",")) correct.add(i); });
+  return { words, correct };
+}
+function answerHtml(words, commaSet) {
+  return words.map((w, i) => esc(w) + (commaSet.has(i) ? '<span class="cma">,</span>' : "")).join(" ");
+}
+function correctSentenceHtml(level, item) {
+  if (level.type === "commas") { const p = parseCommas(item.s); return answerHtml(p.words, p.correct); }
+  if (level.type === "og") {
+    const words = item.s.split(" "); const k = ogIndex(words);
+    return words.map((w, i) => esc(w) + (item.a && i === k - 1 ? '<span class="cma">,</span>' : "")).join(" ");
+  }
+  return esc(item.s).replace(/\[/, '<mark class="clause">').replace(/\]/, "</mark>");
+}
+function ogIndex(words) { return words.findIndex(w => w === "og"); }
+
+/* ===================== GEMT FREMSKRIDT ===================== */
+let save = { best: {} };
+try { const raw = localStorage.getItem(STORE_KEY); if (raw) save = JSON.parse(raw) || save; } catch (e) {}
+if (!save || typeof save.best !== "object" || !save.best) save = { best: {} };
+function persist() { try { localStorage.setItem(STORE_KEY, JSON.stringify(save)); } catch (e) {} }
+function updateTally() {
+  let st = 0, pt = 0;
+  LEVELS.forEach(l => { const b = save.best[l.id]; if (b) { st += b.stars; pt += b.points; } });
+  document.getElementById("starTally").textContent = `${st} / ${LEVELS.length * 3} stjerner`;
+  document.getElementById("pointTally").textContent = `${pt} point`;
+}
+
+/* ===================== TILSTAND ===================== */
+let S = null; // { level, queue, i, points, hint, answered, mistakes, gaps:Set }
+
+/* ===================== SKÆRME ===================== */
+function renderHome() {
+  S = null;
+  updateTally();
+  $app.innerHTML = `
+    <div class="wrap">
+      <section class="hero">
+        <h2>Hvor skal komma<span class="c">et</span> stå?</h2>
+        <p>Seks baner om hovedsætninger, ledsætninger og komma. Hver runde har ${ROUND} opgaver. Du får ${PTS} point for et rigtigt svar – ${PTS_HINT}, hvis du har kigget på reglen.</p>
+      </section>
+      <section class="levels" aria-label="Baner">
+        ${LEVELS.map((l, idx) => {
+          const b = save.best[l.id];
+          return `<button class="level${l.master ? " master" : ""}" data-lvl="${idx}">
+            <span class="num">Bane ${l.nr}</span>
+            <h3>${esc(l.name)}</h3>
+            <p>${esc(l.blurb)}</p>
+            ${starHtml(b ? b.stars : 0)}
+          </button>`;
+        }).join("")}
+      </section>
+      <p class="note">Spillet bruger <b>startkomma</b>: der sættes altid komma foran ledsætninger. Det er det ene af de to kommasystemer, Retskrivningsordbogen tillader, og det skal bruges konsekvent. Dit bedste resultat på hver bane gemmes i denne browser.</p>
+    </div>`;
+  $app.querySelectorAll("[data-lvl]").forEach(b => b.addEventListener("click", () => renderIntro(+b.dataset.lvl)));
+}
+
+function renderIntro(idx) {
+  const l = LEVELS[idx];
+  $app.innerHTML = `
+    <section class="sheet">
+      <div class="sheet-head"><div><span class="lbl">Bane ${l.nr}</span><h2>${esc(l.name)}</h2></div></div>
+      <div class="rule">${l.rule}</div>
+      <div class="row"><button class="btn big" id="go">Start runden</button><button class="btn ghost" id="back">Tilbage til banerne</button></div>
+    </section>`;
+  document.getElementById("go").addEventListener("click", () => startLevel(idx));
+  document.getElementById("back").addEventListener("click", renderHome);
+  document.getElementById("go").focus();
+}
+
+function startLevel(idx) {
+  const l = LEVELS[idx];
+  S = { idx, level: l, queue: shuffle(l.items).slice(0, ROUND), i: 0, points: 0, mistakes: [] };
+  renderItem();
+}
+
+function renderItem() {
+  const l = S.level, item = S.queue[S.i];
+  S.hint = false; S.answered = false; S.gaps = new Set();
+  const pct = (S.i / S.queue.length) * 100;
+  let body = "", controls = "";
+
+  if (l.type === "classify") {
+    const html = esc(item.s).replace(/\[/, '<mark class="clause">').replace(/\]/, "</mark>");
+    body = `<div class="lined"><p class="sentence plain">${html}</p></div>`;
+    controls = `<div class="row"><button class="btn ghost choice" data-c="H">Hovedsætning</button><button class="btn ghost choice" data-c="L">Ledsætning</button></div>`;
+  } else if (l.type === "pick") {
+    const words = item.s.split(" ");
+    body = `<div class="lined"><p class="sentence plain">${words.map((w, i) => `<button class="word-btn" data-w="${i}">${esc(w)}</button>`).join(" ")}</p></div>`;
+  } else if (l.type === "og") {
+    const words = item.s.split(" "), k = ogIndex(words);
+    body = `<div class="lined"><p class="sentence plain">${words.map((w, i) => i === k ? `<mark class="og">og</mark>` : esc(w)).join(" ")}</p></div>`;
+    controls = `<div class="row"><button class="btn ghost choice" data-c="yes">Komma før »og«</button><button class="btn ghost choice" data-c="no">Intet komma</button></div>`;
+  } else if (l.type === "commas") {
+    const { words } = parseCommas(item.s);
+    body = `<div class="lined"><div class="sentence" id="cs">${words.map((w, i) => `<span class="unit"><span class="w">${esc(w)}</span>${i < words.length - 1 ? `<button class="gap" data-g="${i}" aria-label="Komma efter ${esc(w)}" aria-pressed="false"><span class="cm"></span></button>` : ""}</span>${i < words.length - 1 ? '<span class="space"></span>' : ""}`).join("")}</div></div>`;
+    controls = `<div class="row"><button class="btn big" id="check">Tjek kommaerne</button></div>`;
+  }
+
+  $app.innerHTML = `
+    <section class="sheet">
+      <div class="sheet-head">
+        <div><span class="lbl">Bane ${l.nr} · Opgave ${S.i + 1} af ${S.queue.length}</span><h2>${esc(l.name)}</h2></div>
+        <span class="chip">${S.points} point</span>
+      </div>
+      <div class="progress" aria-hidden="true"><i style="width:${pct}%"></i></div>
+      <p class="task">${esc(l.task)}</p>
+      ${body}
+      ${controls}
+      <div class="row"><button class="btn ghost" id="hintBtn">Vis reglen (giver ${PTS_HINT} point i stedet for ${PTS})</button><span class="spacer"></span><button class="btn ghost" id="quit">Afslut runden</button></div>
+      <div id="hintBox" hidden><div class="rule">${l.rule}</div></div>
+      <div id="fb"></div>
+    </section>`;
+
+  document.getElementById("quit").addEventListener("click", renderHome);
+  document.getElementById("hintBtn").addEventListener("click", () => {
+    const box = document.getElementById("hintBox");
+    box.hidden = !box.hidden;
+    if (!S.answered) S.hint = true;
+  });
+
+  if (l.type === "classify" || l.type === "og") {
+    $app.querySelectorAll("[data-c]").forEach(b => b.addEventListener("click", () => {
+      if (S.answered) return;
+      const v = b.dataset.c;
+      const ok = l.type === "classify" ? v === item.a : (v === "yes") === item.a;
+      $app.querySelectorAll("[data-c]").forEach(x => x.disabled = true);
+      b.classList.remove("ghost");
+      finish(ok, ok ? "" : (l.type === "classify"
+        ? `Det er en <b>${item.a === "H" ? "hovedsætning" : "ledsætning"}</b>.`
+        : (item.a ? "Der <b>skal</b> komma før »og«." : "Der skal <b>ikke</b> komma før »og«.")));
+    }));
+  }
+  if (l.type === "pick") {
+    $app.querySelectorAll("[data-w]").forEach(b => b.addEventListener("click", () => {
+      if (S.answered) return;
+      const words = item.s.split(" ");
+      const target = words.findIndex(w => norm(w) === item.a.toLowerCase());
+      const chosen = +b.dataset.w;
+      const ok = chosen === target;
+      $app.querySelectorAll("[data-w]").forEach(x => x.disabled = true);
+      $app.querySelector(`[data-w="${target}"]`).classList.add("ok");
+      if (!ok) b.classList.add("bad");
+      finish(ok, ok ? "" : `Du valgte »${esc(norm(words[chosen]))}«. Indlederen er »${esc(item.a.toLowerCase())}«.`);
+    }));
+  }
+  if (l.type === "commas") {
+    const gaps = $app.querySelectorAll(".gap");
+    gaps.forEach(g => g.addEventListener("click", () => {
+      if (S.answered) return;
+      const i = +g.dataset.g;
+      if (S.gaps.has(i)) { S.gaps.delete(i); g.classList.remove("on"); g.firstChild.textContent = ""; g.setAttribute("aria-pressed", "false"); }
+      else { S.gaps.add(i); g.classList.add("on"); g.firstChild.textContent = ","; g.setAttribute("aria-pressed", "true"); }
+    }));
+    document.getElementById("check").addEventListener("click", () => {
+      if (S.answered) return;
+      const { words, correct } = parseCommas(item.s);
+      const missing = [...correct].filter(i => !S.gaps.has(i));
+      const extra = [...S.gaps].filter(i => !correct.has(i));
+      gaps.forEach(g => {
+        const i = +g.dataset.g; g.classList.add("locked"); g.classList.remove("on");
+        if (correct.has(i) && S.gaps.has(i)) { g.classList.add("ok"); g.firstChild.textContent = ","; }
+        else if (correct.has(i)) { g.classList.add("miss"); g.firstChild.textContent = ","; }
+        else if (S.gaps.has(i)) { g.classList.add("wrong"); g.firstChild.textContent = ","; }
+      });
+      document.getElementById("check").disabled = true;
+      const ok = missing.length === 0 && extra.length === 0;
+      const notes = [];
+      missing.forEach(i => notes.push(`Der mangler komma efter »${esc(words[i])}«.`));
+      extra.forEach(i => notes.push(`Der skal ikke være komma efter »${esc(words[i])}«.`));
+      finish(ok, notes.length ? `<ul>${notes.map(n => `<li>${n}</li>`).join("")}</ul>` : "");
+    });
+  }
+}
+
+function finish(ok, detail) {
+  S.answered = true;
+  const l = S.level, item = S.queue[S.i];
+  const gained = ok ? (S.hint ? PTS_HINT : PTS) : 0;
+  S.points += gained;
+  if (!ok) S.mistakes.push(item);
+  const last = S.i === S.queue.length - 1;
+  const fb = document.getElementById("fb");
+  fb.innerHTML = `
+    <div class="feedback ${ok ? "good" : "bad"}" role="status">
+      <h3>${ok ? `Rigtigt! <span class="points-pop">+${gained} point</span>` : "Ikke helt"}</h3>
+      ${detail ? `<div>${detail}</div>` : ""}
+      <p class="answer">${correctSentenceHtml(l, item)}</p>
+      <p>${esc(item.why)}</p>
+      <div class="row"><button class="btn" id="next">${last ? "Se resultatet" : "Næste opgave"}</button></div>
+    </div>`;
+  const next = document.getElementById("next");
+  next.addEventListener("click", () => { if (last) renderResult(); else { S.i++; renderItem(); } });
+  next.focus();
+}
+
+function renderResult() {
+  const l = S.level, stars = starsFor(S.points);
+  const prev = save.best[l.id];
+  const newBest = !prev || S.points > prev.points;
+  if (newBest) { save.best[l.id] = { points: S.points, stars }; persist(); }
+  updateTally();
+  const msg = stars === 3 ? "Flot! Du har styr på reglen." : stars === 2 ? "Godt gået. Kig på fejlene og prøv igen." : stars === 1 ? "Du er på vej. Læs reglen igen, og tag en runde mere." : "Læs reglen grundigt, og prøv igen.";
+  const nextIdx = S.idx + 1 < LEVELS.length ? S.idx + 1 : null;
+  $app.innerHTML = `
+    <section class="sheet">
+      <div class="sheet-head"><div><span class="lbl">Bane ${l.nr} · Resultat</span><h2>${esc(l.name)}</h2></div></div>
+      <div class="row" style="gap:28px">
+        <div><div class="big-num">${S.points}<span style="font-size:1.2rem;color:var(--muted)"> / ${S.queue.length * PTS}</span></div><p style="color:var(--muted)">point${newBest && prev ? " · ny rekord" : ""}</p></div>
+        ${starHtml(stars, "result-stars")}
+      </div>
+      <p class="task">${msg}</p>
+      ${S.mistakes.length ? `<div class="mist"><h3>Det skal du øve</h3>${S.mistakes.map(m => `<div class="mist-item"><span class="s">${correctSentenceHtml(l, m)}</span><span class="y">${esc(m.why)}</span></div>`).join("")}</div>` : ""}
+      <div class="row">
+        <button class="btn" id="again">Spil banen igen</button>
+        ${nextIdx !== null ? `<button class="btn ghost" id="nextLvl">Videre til bane ${nextIdx + 1}</button>` : ""}
+        <button class="btn ghost" id="home">Alle baner</button>
+      </div>
+    </section>`;
+  document.getElementById("again").addEventListener("click", () => startLevel(S.idx));
+  if (nextIdx !== null) document.getElementById("nextLvl").addEventListener("click", () => renderIntro(nextIdx));
+  document.getElementById("home").addEventListener("click", renderHome);
+}
+
+document.getElementById("homeBtn").addEventListener("click", renderHome);
+renderHome();
 </script>
-</body>
+
 </html>

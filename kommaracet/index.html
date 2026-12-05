@@ -1,0 +1,796 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kommaracet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap">
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="sporgsmaal.js"></script>
+<style>
+/* Layout: menu-kort → lobby → bane (canvas) med spørgsmålskort ovenpå → resultattavle */
+:root {
+  --bg: #eef2f8; --card: #ffffff; --ink: #15213b; --muted: #56657f; --rule: #cdd9ec;
+  --accent: #2442c9; --accent-soft: #e4e9fb; --red: #c8233a; --red-soft: #fbe5e8;
+  --green: #17805a; --green-soft: #def3ea; --gold: #c98a00;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.5;
+  padding: 16px max(16px, env(safe-area-inset-left, 0px)) 32px max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--font-display); margin: 0; line-height: 1.1; text-wrap: balance; }
+p { margin: 0; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:focus-visible, input:focus-visible, .gap:focus-visible, .word-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 16px; }
+.top { display: flex; align-items: center; gap: 10px; }
+.top .glyph { font-family: var(--font-display); font-weight: 800; font-size: 2.8rem; line-height: .6; color: var(--accent); transform: translateY(-6px); }
+.top h1 { font-size: 1.7rem; font-weight: 800; }
+.card { background: var(--card); border: 1px solid var(--rule); border-radius: 16px; padding: 22px clamp(16px, 3vw, 30px); display: grid; gap: 16px; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.lbl { font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.muted { color: var(--muted); }
+.field { display: grid; gap: 6px; }
+.field input[type=text] { border: 2px solid var(--rule); border-radius: 10px; padding: 10px 12px; font-size: 1.15rem; background: var(--card); }
+.field input[type=text]:focus { border-color: var(--accent); outline: none; }
+.code-input { text-transform: uppercase; letter-spacing: .3em; font-family: var(--font-display); font-weight: 800; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.btn { border: 2px solid var(--accent); background: var(--accent); color: #fff; font-weight: 700; padding: 11px 20px; border-radius: 10px; min-height: 48px; }
+.btn:hover { filter: brightness(1.08); }
+.btn.ghost { background: transparent; color: var(--accent); }
+.btn.big { font-size: 1.2rem; padding: 14px 28px; }
+.btn:disabled { opacity: .45; cursor: default; filter: none; }
+.err { color: var(--red); font-weight: 700; }
+.bigcode { font-family: var(--font-display); font-weight: 800; font-size: clamp(3rem, 10vw, 5.5rem); letter-spacing: .15em; color: var(--accent); line-height: 1; }
+.players { display: grid; gap: 8px; list-style: none; padding: 0; margin: 0; }
+.players li { display: flex; align-items: center; gap: 10px; font-size: 1.1rem; }
+.dot { width: 18px; height: 18px; border-radius: 50%; flex: none; border: 2px solid rgba(0,0,0,.25); }
+.checks { display: grid; gap: 6px; }
+.checks label { display: flex; gap: 8px; align-items: center; }
+.checks input { width: 20px; height: 20px; }
+.howto { display: grid; gap: 6px; padding-left: 1.2em; margin: 0; }
+
+/* Bane */
+.stage { position: relative; background: #2f7d3a; border-radius: 16px; overflow: hidden; }
+canvas { display: block; width: 100%; height: auto; }
+.hud { position: absolute; left: 10px; right: 10px; top: 10px; display: flex; gap: 8px; flex-wrap: wrap; pointer-events: none; }
+.pill { background: rgba(13, 20, 40, .82); color: #fff; padding: 6px 12px; border-radius: 999px; font-weight: 700; font-variant-numeric: tabular-nums; font-size: .95rem; }
+.pill .gold { color: #ffcf4a; }
+.center-msg { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
+.center-msg span { font-family: var(--font-display); font-weight: 800; font-size: clamp(3rem, 12vw, 8rem); color: #fff; text-shadow: 0 4px 0 rgba(0,0,0,.35); }
+.qwrap { position: absolute; inset: 0; display: grid; place-items: center; padding: 12px; background: rgba(10, 16, 32, .25); }
+.qcard { background: var(--card); color: var(--ink); border-radius: 14px; padding: 16px 20px; width: min(680px, 100%); display: grid; gap: 12px; box-shadow: 0 12px 30px rgba(0,0,0,.35); border: 3px solid var(--accent); max-height: 100%; overflow: auto; }
+.qcard.bonus { border-color: var(--gold); }
+.qhead { display: flex; justify-content: space-between; gap: 10px; align-items: center; }
+.qtimer { height: 6px; background: var(--accent-soft); border-radius: 99px; overflow: hidden; }
+.qtimer i { display: block; height: 100%; background: var(--accent); }
+.qcard.bonus .qtimer i { background: var(--gold); }
+.qtask { font-weight: 700; }
+.sentence { font-size: clamp(1.1rem, 2.6vw, 1.45rem); line-height: 2.2; }
+.sentence.flow { display: flex; flex-wrap: wrap; align-items: baseline; }
+.unit { display: inline-flex; align-items: baseline; white-space: nowrap; }
+.space { display: inline-block; width: .3em; }
+mark.clause { background: var(--accent-soft); color: var(--ink); border-bottom: 3px solid var(--accent); padding: 0 3px; border-radius: 3px; }
+mark.og { background: none; color: var(--accent); font-weight: 700; border-bottom: 3px solid var(--accent); }
+.gap { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 40px; margin: 0 1px; padding: 0; border: 0; background: transparent; border-radius: 6px; position: relative; top: 4px;
+  font-family: var(--font-display); font-weight: 800; font-size: 1.8rem; color: var(--accent); line-height: 1; }
+.gap::before { content: ""; position: absolute; left: 50%; top: 9px; bottom: 9px; border-left: 2px dotted var(--rule); }
+.gap:hover::before { border-left-color: var(--accent); }
+.gap.on::before { display: none; }
+.gap.on { background: var(--accent-soft); }
+.gap .cm { transform: translateY(-4px); }
+.word-btn { background: transparent; border: 0; padding: 0 3px; border-radius: 6px; font-size: inherit; line-height: 1.4; }
+.word-btn:hover { background: var(--accent-soft); }
+.choice { flex: 1 1 200px; font-size: 1.1rem; }
+.key { display: inline-block; border: 1px solid currentColor; border-radius: 4px; padding: 0 5px; font-size: .8em; margin-right: 6px; opacity: .8; }
+.fb { border-radius: 10px; padding: 12px 14px; display: grid; gap: 6px; border: 2px solid; }
+.fb.good { border-color: var(--green); background: var(--green-soft); }
+.fb.bad { border-color: var(--red); background: var(--red-soft); }
+.fb h3 { font-size: 1.2rem; }
+.fb.good h3 { color: var(--green); } .fb.bad h3 { color: var(--red); }
+.cma { color: var(--green); font-weight: 800; }
+.controls-help { color: var(--muted); font-size: .92rem; }
+
+/* Resultat */
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--rule); }
+th { font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+tr.me td { background: var(--accent-soft); font-weight: 700; }
+.tablewrap { overflow-x: auto; }
+.mist { display: grid; gap: 10px; }
+.mist-item { border-left: 4px solid var(--red); padding: 4px 0 4px 12px; display: grid; gap: 2px; }
+.mist-item .y { color: var(--muted); font-size: .95rem; }
+.medal { font-family: var(--font-display); font-weight: 800; font-size: 3rem; line-height: 1; color: var(--accent); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><span class="glyph" aria-hidden="true">,</span><h1>Kommaracet</h1></header>
+  <main id="app"></main>
+</div>
+
+<script>
+"use strict";
+/* ================= KONSTANTER ================= */
+const WORLD_W = 1000, WORLD_H = 640, TRACK_W = 84;
+const MAX_V = 200, BOOST_V = 320, OFF_V = 80, ACC = 220, BRAKE = 380, DRAG = 90, STEER = 2.9;
+const BOOST_TIME = 2.6, MAX_CHARGES = 3;
+const Q_TIMEOUT = 25;               // sekunder før et ubesvaret spørgsmål tæller som forkert
+const WRONG_SHOW = 6.0;             // sekunder man holder stille ved forkert svar (læs facit) – derefter nyt spørgsmål
+const MAX_TRIES = 3;                // forsøg pr. port før man slippes videre
+const END_GRACE = 60;               // sekunder resten har, når den første er i mål
+const STALE = 8;                    // sekunder uden livstegn før en deltager regnes som afbrudt
+const RIGHT_SHOW = 1.0;
+const BONUS_WRONG_EXTRA = 1.5;
+const GATES = [0.2, 0.47, 0.74];    // spørgsmålsporte (andel af omgangen)
+const BONUS_SPOTS = [0.33, 0.6, 0.88];
+const PREFIX = "kommaracet-v1-";
+const COLORS = ["#e63946", "#2a9df4", "#ffb703", "#8338ec", "#06d6a0", "#ff6fb5", "#fb8500", "#3a86ff"];
+const BOT_NAMES = ["Bot Punktum", "Bot Kolon", "Bot Udråb", "Bot Semikolon", "Bot Bindestreg"];
+const LEVELS = window.LEVELS || [];
+
+/* ================= BANE ================= */
+const CP = [[130,330],[150,170],[290,90],[450,150],[600,95],[790,100],[890,220],[800,330],[890,450],[820,565],[600,560],[470,470],[330,565],[160,520]];
+const TRACK = (() => {
+  const pts = [], n = CP.length, steps = 60;
+  for (let i = 0; i < n; i++) {
+    const p0 = CP[(i - 1 + n) % n], p1 = CP[i], p2 = CP[(i + 1) % n], p3 = CP[(i + 2) % n];
+    for (let s = 0; s < steps; s++) {
+      const t = s / steps, t2 = t * t, t3 = t2 * t;
+      const f = (a, b, c, d) => 0.5 * ((2 * b) + (-a + c) * t + (2 * a - 5 * b + 4 * c - d) * t2 + (-a + 3 * b - 3 * c + d) * t3);
+      pts.push({ x: f(p0[0], p1[0], p2[0], p3[0]), y: f(p0[1], p1[1], p2[1], p3[1]) });
+    }
+  }
+  const N = pts.length;
+  pts.forEach((p, i) => { const q = pts[(i + 1) % N]; const a = Math.atan2(q.y - p.y, q.x - p.x); p.a = a; p.nx = -Math.sin(a); p.ny = Math.cos(a); });
+  return { pts, N };
+})();
+const N = TRACK.N;
+function nearest(x, y, hint) {
+  let best = -1, bd = Infinity;
+  const scan = (i) => { const p = TRACK.pts[i]; const d = (p.x - x) ** 2 + (p.y - y) ** 2; if (d < bd) { bd = d; best = i; } };
+  if (hint == null || hint < 0) { for (let i = 0; i < N; i++) scan(i); }
+  else { for (let k = -50; k <= 50; k++) scan((hint + k + N) % N); }
+  return { idx: best, dist: Math.sqrt(bd) };
+}
+const gateIdx = GATES.map(g => Math.round(g * N));
+const bonusIdx = BONUS_SPOTS.map(g => Math.round(g * N));
+
+/* ================= HJÆLPERE ================= */
+const $app = document.getElementById("app");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const norm = w => w.replace(/[.,?!»«]/g, "").toLowerCase();
+const rand = (a, b) => a + Math.random() * (b - a);
+let now = () => performance.now() / 1000;   // let: kan udskiftes med et testur
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function cleanName(s) { return String(s || "").replace(/[\u0000-\u001f<>]/g, "").trim().slice(0, 14) || "Racer"; }
+function parseCommas(s) { const raw = s.split(" "); const words = raw.map(t => t.replace(/,$/, "")); const correct = new Set(); raw.forEach((t, i) => { if (t.endsWith(",")) correct.add(i); }); return { words, correct }; }
+function ogIndex(words) { return words.findIndex(w => w === "og"); }
+function correctHtml(type, item) {
+  if (type === "commas") { const p = parseCommas(item.s); return p.words.map((w, i) => esc(w) + (p.correct.has(i) ? '<span class="cma">,</span>' : "")).join(" "); }
+  if (type === "og") { const w = item.s.split(" "), k = ogIndex(w); return w.map((x, i) => esc(x) + (item.a && i === k - 1 ? '<span class="cma">,</span>' : "")).join(" "); }
+  if (type === "classify") return esc(item.s).replace(/\[/, '<mark class="clause">').replace(/\]/, "</mark>");
+  return esc(item.s);
+}
+function fmtTime(s) { if (s == null || !isFinite(s)) return "–"; const m = Math.floor(s / 60), r = s - m * 60; return `${m}:${r.toFixed(1).padStart(4, "0")}`; }
+let storedName = ""; try { storedName = localStorage.getItem("kommaracet-name") || ""; } catch (e) {}
+
+/* ================= SPØRGSMÅLSKILDE ================= */
+function makeDeck(levelIds) {
+  const lv = LEVELS.filter(l => levelIds.includes(l.id));
+  const use = lv.length ? lv : LEVELS.filter(l => !l.master);
+  let pool = [];
+  use.forEach(l => l.items.forEach(it => pool.push({ type: l.type, task: l.task, level: l.name, item: it })));
+  let deck = shuffle(pool);
+  return () => { if (!deck.length) deck = shuffle(pool); return deck.pop(); };
+}
+function makeBonusDeck() {
+  const m = LEVELS.find(l => l.master) || LEVELS[LEVELS.length - 1];
+  let pool = m ? m.items.map(it => ({ type: m.type, task: m.task, level: m.name, item: it })) : [];
+  let deck = shuffle(pool);
+  return () => { if (!deck.length) deck = shuffle(pool); return deck.pop(); };
+}
+
+/* ================= TILSTAND ================= */
+const G = {
+  mode: null,           // "solo" | "host" | "client"
+  name: storedName, code: "", peer: null, conns: new Map(), hostConn: null,
+  myId: "me", players: [], settings: { levels: ["hl", "ind", "og", "start", "indsk"], laps: 3, bots: true },
+  cars: new Map(), running: false, raceStart: 0, countdownEnd: 0,
+  q: null, stats: null, deck: null, bonusDeck: null, finishOrder: [], results: null, lastSend: 0, raf: 0,
+  phase: "menu", endAt: 0, endLeft: null, failTimer: 0, bgTimer: 0
+};
+function sanitizeSettings(s) {
+  s = s && typeof s === "object" ? s : {};
+  const laps = Math.min(5, Math.max(2, Math.round(+s.laps) || 3));
+  const levels = (Array.isArray(s.levels) ? s.levels : []).filter(id => LEVELS.some(l => l.id === id));
+  return { laps, levels, bots: !!s.bots };
+}
+const keys = {};
+
+/* ================= MENU ================= */
+function renderMenu(msg) {
+  stopRace(); G.mode = null; G.phase = "menu"; teardownNet();
+  $app.innerHTML = `
+  <section class="card">
+    <h2 style="font-size:clamp(2rem,6vw,3.2rem)">Kør stærkt – sæt kommaet rigtigt</h2>
+    <p class="muted" style="max-width:62ch">Kør rundt på banen mod dine klassekammerater. Ved hver port får du et kommaspørgsmål, og du står stille, indtil du svarer – de andre kører videre imens. Rigtigt svar giver turbo. Forkert svar koster tid.</p>
+    ${msg ? `<p class="err">${esc(msg)}</p>` : ""}
+    <div class="field"><label class="lbl" for="nm">Dit kaldenavn</label><input type="text" id="nm" maxlength="14" value="${esc(G.name)}" placeholder="fx Sofie K" autocomplete="off"></div>
+    <div class="grid2">
+      <div class="card" style="gap:12px">
+        <h3>Opret et løb</h3><p class="muted">Du får en kode på fire bogstaver, som din gruppe skriver ind.</p>
+        <button class="btn big" id="hostBtn">Opret løb</button>
+      </div>
+      <div class="card" style="gap:12px">
+        <h3>Deltag i et løb</h3>
+        <div class="field"><label class="lbl" for="cd">Løbskode</label><input type="text" id="cd" class="code-input" maxlength="4" placeholder="ABCD" autocomplete="off"></div>
+        <button class="btn big" id="joinBtn">Deltag</button>
+      </div>
+    </div>
+    <div class="row"><button class="btn ghost" id="soloBtn">Øv alene mod computerbiler</button></div>
+    <div>
+      <p class="lbl" style="margin-bottom:6px">Sådan styrer du</p>
+      <ul class="howto">
+        <li><b>Piletaster</b> eller <b>W A S D</b>: kør og drej.</li>
+        <li><b>Mellemrum</b>: brug turbo (du har højst 3).</li>
+        <li>Svar med musen eller tasterne <b>1</b> og <b>2</b>. Kommaopgaver: klik mellem ordene og tryk <b>Enter</b>.</li>
+        <li>Kør ind i en <b>gylden kasse</b> for et bonusspørgsmål: rigtigt svar giver 2 turboer.</li>
+      </ul>
+    </div>
+  </section>`;
+  const nm = document.getElementById("nm");
+  const saveName = () => { G.name = cleanName(nm.value); try { localStorage.setItem("kommaracet-name", G.name); } catch (e) {} };
+  const need = () => { if (!nm.value.trim()) { nm.focus(); nm.style.borderColor = "var(--red)"; return false; } saveName(); return true; };
+  document.getElementById("hostBtn").onclick = () => { if (need()) startHost(); };
+  document.getElementById("joinBtn").onclick = () => {
+    const c = document.getElementById("cd").value.toUpperCase().replace(/[^A-Z]/g, "");
+    if (!need()) return; if (c.length !== 4) { document.getElementById("cd").focus(); return; }
+    startClient(c);
+  };
+  document.getElementById("cd").addEventListener("keydown", e => { if (e.key === "Enter") document.getElementById("joinBtn").click(); });
+  document.getElementById("soloBtn").onclick = () => { if (need()) startSolo(); };
+  if (!G.name) nm.focus();
+}
+
+/* ================= NETVÆRK ================= */
+function teardownNet() {
+  clearTimeout(G.failTimer);
+  G.conns.forEach(c => { try { c.close(); } catch (e) {} }); G.conns.clear();
+  if (G.hostConn) { try { G.hostConn.close(); } catch (e) {} G.hostConn = null; }
+  if (G.peer) { try { G.peer.destroy(); } catch (e) {} G.peer = null; }
+}
+function randomCode() { const A = "ABCDEFGHJKLMNPRSTUVXYZ"; let s = ""; for (let i = 0; i < 4; i++) s += A[Math.floor(Math.random() * A.length)]; return s; }
+function netAvailable() { return typeof window.Peer === "function"; }
+
+function startHost(tries = 0) {
+  if (!netAvailable()) return renderMenu("Netværksdelen kunne ikke indlæses. Tjek internetforbindelsen, eller øv alene.");
+  G.mode = "host"; G.code = randomCode();
+  renderWaiting("Opretter løb …");
+  const peer = new Peer(PREFIX + G.code, { debug: 0 });
+  G.peer = peer;
+  peer.on("open", id => {
+    G.myId = id;
+    G.players = [{ id, name: G.name, color: COLORS[0], human: true }];
+    G.phase = "lobby"; renderLobby();
+  });
+  peer.on("connection", conn => {
+    conn.on("data", d => hostReceive(conn, d));
+    conn.on("close", () => hostDrop(conn.peer));
+    conn.on("error", () => hostDrop(conn.peer));
+  });
+  peer.on("error", err => {
+    if (err.type === "unavailable-id" && tries < 4) { try { peer.destroy(); } catch (e) {} return startHost(tries + 1); }
+    if (G.mode === "host" && !G.running) renderMenu("Løbet kunne ikke oprettes (" + err.type + "). Prøv igen, eller øv alene.");
+  });
+}
+function hostReceive(conn, d) {
+  if (!d || typeof d !== "object") return;
+  if (d.t === "hello") {
+    if (G.phase === "race" || G.players.length >= 8) { conn.send({ t: "full", running: G.running }); setTimeout(() => conn.close(), 300); return; }
+    G.conns.set(conn.peer, conn);
+    const used = new Set(G.players.map(p => p.color));
+    const color = COLORS.find(c => !used.has(c)) || COLORS[G.players.length % COLORS.length];
+    G.players.push({ id: conn.peer, name: cleanName(d.name), color, human: true });
+    broadcastLobby(); if (G.phase === "lobby") renderLobby();
+  } else if (d.t === "pos") {
+    const c = G.cars.get(conn.peer); if (!c) return;
+    const n = (v) => (typeof v === "number" && isFinite(v) ? v : 0);
+    c.x = n(d.x); c.y = n(d.y); c.a = n(d.a); c.prog = n(d.p); c.s = String(d.s || "d").slice(0, 1); c.lap = n(d.l); c.lastSeen = now(); c.gone = false;
+  } else if (d.t === "finish") {
+    const c = G.cars.get(conn.peer); if (!c || c.finished) return;
+    if (!(c.lap > G.settings.laps)) return;   // kun gyldigt, hvis sidste position viste at bilen er i mål
+    c.finished = true; c.time = now() - G.raceStart; c.correct = +d.correct || 0; c.answered = +d.answered || 0; c.avg = +d.avg || 0;
+    G.finishOrder.push(conn.peer); checkRaceEnd();
+  }
+}
+function hostDrop(id) {
+  if (!G.conns.has(id) && !G.cars.has(id)) return;
+  const cn = G.conns.get(id); if (cn) { try { cn.close(); } catch (e) {} }
+  G.conns.delete(id);
+  G.players = G.players.filter(p => p.id !== id);
+  G.cars.delete(id);
+  broadcastLobby();
+  if (G.phase === "lobby") renderLobby(); else if (G.running) checkRaceEnd();
+}
+function broadcast(msg) { G.conns.forEach(c => { try { if (c.open) c.send(msg); } catch (e) {} }); }
+function broadcastLobby() { broadcast({ t: "lobby", code: G.code, players: G.players.map(p => ({ id: p.id, name: p.name, color: p.color })), settings: G.settings }); }
+const safeColor = c => /^#[0-9a-fA-F]{3,8}$/.test(String(c)) ? String(c) : "#999999";
+
+function startClient(code) {
+  if (!netAvailable()) return renderMenu("Netværksdelen kunne ikke indlæses. Tjek internetforbindelsen, eller øv alene.");
+  G.mode = "client"; G.code = code;
+  renderWaiting("Forbinder til løb " + code + " …");
+  const peer = new Peer({ debug: 0 });
+  G.peer = peer;
+  let opened = false;
+  const failTimer = G.failTimer = setTimeout(() => { if (!opened && G.mode === "client") renderMenu("Kunne ikke forbinde til løb " + code + ". Tjek koden – eller skolens netværk blokerer forbindelsen."); }, 12000);
+  peer.on("open", id => {
+    G.myId = id;
+    const conn = peer.connect(PREFIX + code, { reliable: true });
+    G.hostConn = conn;
+    conn.on("open", () => { opened = true; clearTimeout(failTimer); conn.send({ t: "hello", name: G.name }); });
+    conn.on("data", clientReceive);
+    conn.on("close", () => { if (G.mode === "client" && !G.results) renderMenu("Forbindelsen til løbets vært blev afbrudt."); });
+  });
+  peer.on("error", err => {
+    clearTimeout(failTimer);
+    if (G.mode !== "client") return;
+    if (err.type === "peer-unavailable") renderMenu("Der findes ikke et åbent løb med koden " + code + ".");
+    else if (!G.running) renderMenu("Kunne ikke forbinde (" + err.type + "). Prøv igen, eller øv alene.");
+  });
+}
+function clientReceive(d) {
+  if (!d || typeof d !== "object") return;
+  if (d.t === "full") { renderMenu(d.running ? "Løbet er allerede i gang. Vent på næste løb." : "Løbet er fuldt (8 spillere)."); return; }
+  if (d.t === "lobby") { G.players = (Array.isArray(d.players) ? d.players : []).slice(0, 8).map(p => ({ id: String(p && p.id), name: cleanName(p && p.name), color: safeColor(p && p.color), human: true })); G.settings = sanitizeSettings(d.settings); if (G.phase === "lobby" || G.phase === "menu") { G.phase = "lobby"; renderLobby(); } }
+  else if (d.t === "start") { beginRace((Array.isArray(d.roster) ? d.roster : []).slice(0, 8), sanitizeSettings(d.settings)); }
+  else if (d.t === "state" && Array.isArray(d.cars)) {
+    d.cars.forEach(o => {
+      if (o.id === G.myId) return;
+      let c = G.cars.get(o.id);
+      if (!c) { c = newCar(String(o.id), cleanName(o.n), safeColor(o.c), !!o.b); G.cars.set(c.id, c); }
+      c.tx = +o.x || 0; c.ty = +o.y || 0; c.ta = +o.a || 0; c.prog = +o.p || 0; c.s = String(o.s || "d").slice(0, 1); c.finished = !!o.f; c.lap = +o.l || 1;
+    });
+    G.finishOrder = Array.isArray(d.o) ? d.o.map(String) : G.finishOrder;
+    G.endLeft = typeof d.e === "number" ? d.e : null;
+  } else if (d.t === "results" && Array.isArray(d.list)) { showResults(d.list.slice(0, 8)); }
+}
+
+/* ================= LOBBY ================= */
+function renderWaiting(text) { $app.innerHTML = `<section class="card"><h2>${esc(text)}</h2><p class="muted">Det tager normalt et par sekunder.</p><div class="row"><button class="btn ghost" id="cancel">Annullér</button></div></section>`; document.getElementById("cancel").onclick = () => renderMenu(); }
+function renderLobby() {
+  const isHost = G.mode === "host";
+  const lv = LEVELS.map(l => `<label><input type="checkbox" data-lv="${l.id}" ${G.settings.levels.includes(l.id) ? "checked" : ""} ${isHost ? "" : "disabled"}> ${esc(l.name)}${l.master ? " (bonus bruger altid Mesterbanen)" : ""}</label>`).join("");
+  $app.innerHTML = `
+  <section class="card">
+    <div class="grid2">
+      <div style="display:grid;gap:10px;align-content:start">
+        <p class="lbl">Løbskode</p>
+        <div class="bigcode">${esc(G.code)}</div>
+        <p class="muted">${isHost ? "Sig koden til din gruppe. De skriver den under »Deltag i et løb«." : "Venter på, at værten starter løbet …"}</p>
+      </div>
+      <div style="display:grid;gap:10px;align-content:start">
+        <p class="lbl">Racere (${G.players.length}/8)</p>
+        <ul class="players">${G.players.map(p => `<li><span class="dot" style="background:${esc(p.color)}"></span>${esc(p.name)}${p.id === G.myId ? " <span class='muted'>(dig)</span>" : ""}</li>`).join("")}</ul>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="checks"><p class="lbl">Spørgsmål ved portene</p>${lv}</div>
+      <div class="checks"><p class="lbl">Løbet</p>
+        <label>Omgange: <select id="laps" ${isHost ? "" : "disabled"}>${[2, 3, 4, 5].map(n => `<option ${G.settings.laps === n ? "selected" : ""}>${+n}</option>`).join("")}</select></label>
+        <label><input type="checkbox" id="bots" ${G.settings.bots ? "checked" : ""} ${isHost ? "" : "disabled"}> Fyld op med computerbiler til 4 biler</label>
+      </div>
+    </div>
+    <div class="row">
+      ${isHost ? `<button class="btn big" id="startBtn">Start løbet</button>` : ""}
+      <button class="btn ghost" id="leave">Forlad</button>
+    </div>
+  </section>`;
+  document.getElementById("leave").onclick = () => renderMenu();
+  if (isHost) {
+    $app.querySelectorAll("[data-lv]").forEach(cb => cb.onchange = () => { G.settings.levels = [...$app.querySelectorAll("[data-lv]:checked")].map(x => x.dataset.lv); broadcastLobby(); });
+    document.getElementById("laps").onchange = e => { G.settings.laps = +e.target.value; broadcastLobby(); };
+    document.getElementById("bots").onchange = e => { G.settings.bots = e.target.checked; broadcastLobby(); };
+    document.getElementById("startBtn").onclick = hostStart;
+  }
+}
+
+function startSolo() {
+  G.mode = "solo"; G.code = ""; G.myId = "me";
+  G.players = [{ id: "me", name: G.name, color: COLORS[0], human: true }];
+  G.settings = { levels: ["hl", "ind", "og", "start", "indsk"], laps: 3, bots: true };
+  const lv = LEVELS.map(l => `<label><input type="checkbox" data-lv="${l.id}" ${G.settings.levels.includes(l.id) ? "checked" : ""}> ${esc(l.name)}</label>`).join("");
+  $app.innerHTML = `<section class="card"><h2>Øv alene</h2><p class="muted">Du kører mod tre computerbiler.</p>
+    <div class="checks"><p class="lbl">Spørgsmål ved portene</p>${lv}</div>
+    <div class="row"><button class="btn big" id="go">Kør</button><button class="btn ghost" id="back">Tilbage</button></div></section>`;
+  document.getElementById("back").onclick = () => renderMenu();
+  document.getElementById("go").onclick = () => { G.settings.levels = [...$app.querySelectorAll("[data-lv]:checked")].map(x => x.dataset.lv); hostStart(); };
+}
+
+/* ================= LØB ================= */
+function newCar(id, name, color, bot) {
+  return { id, name, color, bot, x: 0, y: 0, a: 0, v: 0, tx: 0, ty: 0, ta: 0, idx: -1, lap: 1, half: false, prog: 0, s: "d",
+    charges: 0, boostUntil: 0, holdUntil: 0, finished: false, time: null, gates: new Set(), bonusTaken: new Set(), lane: 0, skill: 1, correct: 0, answered: 0, avg: 0 };
+}
+function hostStart() {
+  const roster = G.players.map(p => ({ id: p.id, name: p.name, color: p.color, bot: false }));
+  if (G.settings.bots || G.mode === "solo") {
+    let b = 0; const used = new Set(roster.map(r => r.color));
+    while (roster.length < 4) { const color = COLORS.find(c => !used.has(c)) || "#999"; used.add(color); roster.push({ id: "bot" + b, name: BOT_NAMES[b], color, bot: true }); b++; }
+  }
+  if (G.mode === "host") broadcast({ t: "start", roster, settings: G.settings });
+  beginRace(roster, G.settings);
+}
+function beginRace(roster, settings) {
+  G.settings = sanitizeSettings(settings); G.cars = new Map(); G.finishOrder = []; G.results = null; G.q = null; G.phase = "race"; G.endAt = 0; G.endLeft = null; G.ending = false;
+  roster.forEach((r, slot) => {
+    const c = newCar(String(r.id), cleanName(r.name), safeColor(r.color), !!r.bot);
+    c.lastSeen = now() + 4;
+    const row = Math.floor(slot / 2), side = slot % 2 ? 1 : -1;
+    const i = (34 - row * 9 + N) % N, p = TRACK.pts[i];
+    c.x = c.tx = p.x + p.nx * side * 18; c.y = c.ty = p.y + p.ny * side * 18; c.a = c.ta = p.a; c.idx = i;
+    if (c.bot) { c.skill = rand(0.86, 0.98); c.lane = rand(-16, 16); c.qAcc = rand(0.6, 0.85); }
+    G.cars.set(c.id, c);
+  });
+  G.deck = makeDeck(settings.levels || []); G.bonusDeck = makeBonusDeck();
+  G.stats = { correct: 0, answered: 0, times: [], mistakes: [] };
+  renderStage();
+  G.countdownEnd = now() + 3.2; G.raceStart = G.countdownEnd; G.running = true;
+  cancelAnimationFrame(G.raf); G.last = now(); G.raf = requestAnimationFrame(loop);
+  clearInterval(G.bgTimer);
+  // Værtens simulering må ikke gå i stå, hvis fanen skjules (requestAnimationFrame pauser da)
+  G.bgTimer = setInterval(() => { if (G.running && now() - (G.lastFrame || 0) > 0.3) step(); }, 250);
+}
+function stopRace() { G.running = false; cancelAnimationFrame(G.raf); clearInterval(G.bgTimer); }
+
+let canvas, ctx, hudEl, msgEl, qEl;
+function renderStage() {
+  $app.innerHTML = `
+  <div class="stage" id="stage">
+    <canvas id="cv" width="${WORLD_W}" height="${WORLD_H}" aria-label="Racerbanen"></canvas>
+    <div class="hud" id="hud"></div>
+    <div class="center-msg"><span id="msg"></span></div>
+    <div id="q"></div>
+  </div>
+  <div class="row"><p class="controls-help">Piletaster/WASD: kør · Mellemrum: turbo · 1/2: svar · Enter: tjek kommaer</p>${G.mode !== "client" ? `<span style="flex:1"></span><button class="btn ghost" id="endNow">Afslut løbet nu</button>` : ""}</div>`;
+  const en = document.getElementById("endNow"); if (en) en.onclick = () => endRace();
+  canvas = document.getElementById("cv"); ctx = canvas.getContext("2d");
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = WORLD_W * dpr; canvas.height = WORLD_H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  hudEl = document.getElementById("hud"); msgEl = document.getElementById("msg"); qEl = document.getElementById("q");
+}
+
+function loop() {
+  if (!G.running) return;
+  G.lastFrame = now(); step();
+  if (G.running) G.raf = requestAnimationFrame(loop);
+}
+function step() {
+  const t = now(); let rest = Math.min(2, Math.max(0, t - G.last)); G.last = t;
+  const me = G.cars.get(G.myId);
+  const go = t >= G.countdownEnd;
+  msgEl.textContent = !go ? String(Math.ceil(G.countdownEnd - t)) : (me && me.finished ? "I MÅL!" : (t - G.countdownEnd < 0.8 ? "KØR!" : ""));
+  let dt = Math.min(0.05, rest);
+  while (go && rest > 0 && G.running) {
+    dt = Math.min(0.05, rest); rest -= dt; const ts = t - rest;
+    if (me && !me.finished) driveLocal(me, dt, ts);
+    if (G.mode !== "client") G.cars.forEach(c => { if (c.bot) driveBot(c, dt, ts); });
+  }
+  if (G.mode !== "client" && G.running) hostChecks(t);
+  if (!G.running) return;
+  G.cars.forEach(c => { if (c.id !== G.myId && !c.bot && G.mode === "client") { c.x += (c.tx - c.x) * Math.min(1, dt * 10); c.y += (c.ty - c.y) * Math.min(1, dt * 10); let da = c.ta - c.a; da = Math.atan2(Math.sin(da), Math.cos(da)); c.a += da * Math.min(1, dt * 10); } });
+  G.cars.forEach(c => { if (c.id !== G.myId && c.bot && G.mode === "client") { c.x += (c.tx - c.x) * Math.min(1, dt * 10); c.y += (c.ty - c.y) * Math.min(1, dt * 10); let da = c.ta - c.a; da = Math.atan2(Math.sin(da), Math.cos(da)); c.a += da * Math.min(1, dt * 10); } });
+  netTick(t);
+  draw(t); drawHud(t);
+  if (G.q) tickQuestion(t);
+}
+
+/* --- lokal bil --- */
+function updateProgress(c) {
+  const prev = c.idx; const n = nearest(c.x, c.y, c.idx); c.idx = n.idx; c.off = n.dist > TRACK_W / 2;
+  if (prev > N * 0.85 && c.idx < N * 0.15 && c.half && c.gates.size === GATES.length) { c.lap++; c.half = false; c.gates.clear(); c.bonusTaken.clear(); }
+  if (c.idx > N * 0.45 && c.idx < N * 0.6) c.half = true;
+  c.prog = (c.lap - 1) + c.idx / N;
+  return prev;
+}
+function crossed(prev, cur, target) { return prev >= 0 && prev < target && cur >= target && cur - prev < N / 4; }
+function driveLocal(c, dt, t) {
+  const held = t < c.holdUntil || G.q;
+  if (held) { c.v = 0; c.s = G.q ? "q" : "p"; }
+  else {
+    const up = keys.ArrowUp || keys.KeyW, down = keys.ArrowDown || keys.KeyS, left = keys.ArrowLeft || keys.KeyA, right = keys.ArrowRight || keys.KeyD;
+    physics(c, dt, t, up, down, (right ? 1 : 0) - (left ? 1 : 0));
+    c.s = t < c.boostUntil ? "b" : "d";
+  }
+  const prev = updateProgress(c);
+  if (c.lap > G.settings.laps) return finishMe(c, t);
+  if (!G.q) {
+    gateIdx.forEach((gi, k) => { const key = c.lap + ":" + k; if (!c.gates.has(key) && crossed(prev, c.idx, gi)) { c.gates.add(key); openQuestion(false); } });
+    bonusIdx.forEach((bi, k) => {
+      if (c.bonusTaken.has(k) || (c.lap + k) % 2) return; // en eller to bonuskasser pr. omgang
+      const p = TRACK.pts[bi], side = k % 2 ? 1 : -1, bx = p.x + p.nx * side * 22, by = p.y + p.ny * side * 22;
+      if ((c.x - bx) ** 2 + (c.y - by) ** 2 < 24 ** 2) { c.bonusTaken.add(k); openQuestion(true); }
+    });
+  }
+}
+function physics(c, dt, t, up, down, steer) {
+  const n = nearest(c.x, c.y, c.idx); const off = n.dist > TRACK_W / 2;
+  const cap = (t < c.boostUntil ? BOOST_V : MAX_V) * (off ? OFF_V / MAX_V : 1);
+  if (up) c.v += ACC * dt * (t < c.boostUntil ? 1.8 : 1);
+  else if (down) c.v -= BRAKE * dt;
+  else c.v -= Math.sign(c.v) * Math.min(Math.abs(c.v), DRAG * dt);
+  if (t < c.boostUntil) c.v = Math.max(c.v, BOOST_V * 0.8);
+  if (c.v > cap) c.v = Math.max(cap, c.v - 420 * dt);
+  c.v = Math.max(-70, c.v);
+  c.a += steer * STEER * dt * Math.max(-1, Math.min(1, c.v / 110));
+  c.x = Math.max(10, Math.min(WORLD_W - 10, c.x + Math.cos(c.a) * c.v * dt));
+  c.y = Math.max(10, Math.min(WORLD_H - 10, c.y + Math.sin(c.a) * c.v * dt));
+}
+function useBoost(c) { if (c && c.charges > 0 && now() >= c.boostUntil && !G.q && now() >= c.holdUntil && G.running && now() >= G.countdownEnd) { c.charges--; c.boostUntil = now() + BOOST_TIME; } }
+
+/* --- computerbiler --- */
+function driveBot(c, dt, t) {
+  if (c.finished) { c.v = 0; return; }
+  if (t < c.holdUntil) { c.v = 0; c.s = c.botQ ? "q" : "p"; return; }
+  if (c.botQ) { // færdig med at "svare"
+    c.botQ = false; c.answered++;
+    if (Math.random() < c.qAcc) { c.correct++; c.charges = Math.min(MAX_CHARGES, c.charges + 1); c.tries = 0; }
+    else {
+      c.charges = Math.max(0, c.charges - 1); c.tries = (c.tries || 0) + 1;
+      if (c.tries < MAX_TRIES) { c.botQ = true; c.holdUntil = t + WRONG_SHOW + rand(2.5, 7); } else { c.tries = 0; c.holdUntil = t + WRONG_SHOW; }
+      c.s = "p"; return;
+    }
+  }
+  const look = TRACK.pts[(c.idx + 16) % N];
+  const tx = look.x + look.nx * c.lane, ty = look.y + look.ny * c.lane;
+  let da = Math.atan2(ty - c.y, tx - c.x) - c.a; da = Math.atan2(Math.sin(da), Math.cos(da));
+  if (c.charges > 0 && t >= c.boostUntil && Math.abs(da) < 0.15 && Math.random() < 0.01) { c.charges--; c.boostUntil = t + BOOST_TIME; }
+  const target = (t < c.boostUntil ? BOOST_V : MAX_V * c.skill) * (Math.abs(da) > 0.5 ? 0.7 : 1);
+  c.v += Math.sign(target - c.v) * Math.min(Math.abs(target - c.v), ACC * dt);
+  c.a += Math.max(-STEER * dt, Math.min(STEER * dt, da * 4 * dt * 10));
+  c.x += Math.cos(c.a) * c.v * dt; c.y += Math.sin(c.a) * c.v * dt;
+  c.s = t < c.boostUntil ? "b" : "d";
+  const prev = updateProgress(c);
+  if (c.lap > G.settings.laps) { c.finished = true; c.time = t - G.raceStart; G.finishOrder.push(c.id); c.avg = 0; checkRaceEnd(); return; }
+  gateIdx.forEach((gi, k) => { const key = c.lap + ":" + k; if (!c.gates.has(key) && crossed(prev, c.idx, gi)) { c.gates.add(key); c.botQ = true; c.holdUntil = t + rand(2.5, 8); } });
+}
+
+/* --- netværkstakt --- */
+function netTick(t) {
+  if (t - G.lastSend < 0.1) return; G.lastSend = t;
+  const me = G.cars.get(G.myId);
+  if (G.mode === "client" && G.hostConn && G.hostConn.open && me) {
+    try { G.hostConn.send({ t: "pos", x: +me.x.toFixed(1), y: +me.y.toFixed(1), a: +me.a.toFixed(3), p: +me.prog.toFixed(4), s: me.s, l: me.lap }); } catch (e) {}
+  }
+  if (G.mode === "host") {
+    const cars = [...G.cars.values()].map(c => ({ id: c.id, n: c.name, c: c.color, b: c.bot, x: +c.x.toFixed(1), y: +c.y.toFixed(1), a: +c.a.toFixed(3), p: +c.prog.toFixed(4), s: c.s, f: c.finished, l: c.lap }));
+    broadcast({ t: "state", cars, o: G.finishOrder, e: G.endAt ? Math.max(0, Math.ceil(G.endAt - t)) : null });
+  }
+}
+
+/* --- placering --- */
+function standings() {
+  const list = [...G.cars.values()];
+  const fo = G.finishOrder;
+  return list.sort((a, b) => {
+    const fa = fo.indexOf(a.id), fb = fo.indexOf(b.id);
+    if (fa >= 0 || fb >= 0) { if (fa < 0) return 1; if (fb < 0) return -1; return fa - fb; }
+    if (a.finished !== b.finished) return a.finished ? -1 : 1;
+    return b.prog - a.prog;
+  });
+}
+
+/* --- mål --- */
+function finishMe(c, t) {
+  if (c.finished) return;
+  c.finished = true; c.time = t - G.raceStart; c.v = 0;
+  const st = G.stats; c.correct = st.correct; c.answered = st.answered; c.avg = st.times.length ? st.times.reduce((a, b) => a + b, 0) / st.times.length : 0;
+  if (G.q) closeQuestion();
+  if (G.mode === "client") { try { G.hostConn.send({ t: "pos", x: c.x, y: c.y, a: c.a, p: c.prog, s: "d", l: c.lap }); G.hostConn.send({ t: "finish", time: c.time, correct: c.correct, answered: c.answered, avg: c.avg }); } catch (e) {} }
+  else { G.finishOrder.push(c.id); checkRaceEnd(); }
+}
+function checkRaceEnd() {
+  if (G.mode === "client" || !G.running) return;
+  const humans = [...G.cars.values()].filter(c => !c.bot && !c.gone);   // "gone" = intet livstegn i 8 s; tæller ikke med, men smides ikke ud
+  if (!humans.length || humans.every(c => c.finished)) { if (!G.ending) { G.ending = true; setTimeout(endRace, 1500); } }
+  else if (!G.endAt && humans.some(c => c.finished) && G.mode === "host") G.endAt = now() + END_GRACE;
+}
+function hostChecks(t) {
+  if (G.endAt && t >= G.endAt) return endRace();
+  if (G.mode !== "host") return;
+  [...G.cars.values()].forEach(c => { if (!c.bot && c.id !== G.myId && !c.finished) { const was = c.gone; c.gone = t - (c.lastSeen || t) > STALE; if (c.gone && !was) checkRaceEnd(); } });
+}
+function endRace() {
+  if (!G.running || G.mode === "client") return;
+  G.ending = false; G.endAt = 0;
+  const list = standings().map((c, i) => ({ place: i + 1, id: c.id, name: c.name, color: c.color, bot: c.bot, finished: c.finished, time: c.finished ? c.time : null, correct: c.correct, answered: c.answered, avg: c.avg }));
+  if (G.mode === "host") broadcast({ t: "results", list });
+  showResults(list);
+}
+
+/* ================= SPØRGSMÅL ================= */
+function openQuestion(bonus) {
+  const q = bonus ? G.bonusDeck() : G.deck();
+  if (!q) return;
+  G.q = { ...q, bonus, start: now(), done: false, gaps: new Set() };
+  renderQuestion();
+}
+function renderQuestion() {
+  const q = G.q, it = q.item; let body = "", ctrl = "";
+  if (q.type === "classify") {
+    body = `<p class="sentence">${correctHtml("classify", it)}</p>`;
+    ctrl = `<div class="row"><button class="btn ghost choice" data-c="H"><span class="key">1</span>Hovedsætning</button><button class="btn ghost choice" data-c="L"><span class="key">2</span>Ledsætning</button></div>`;
+  } else if (q.type === "og") {
+    const w = it.s.split(" "), k = ogIndex(w);
+    body = `<p class="sentence">${w.map((x, i) => i === k ? '<mark class="og">og</mark>' : esc(x)).join(" ")}</p>`;
+    ctrl = `<div class="row"><button class="btn ghost choice" data-c="yes"><span class="key">1</span>Komma før »og«</button><button class="btn ghost choice" data-c="no"><span class="key">2</span>Intet komma</button></div>`;
+  } else if (q.type === "pick") {
+    body = `<p class="sentence">${it.s.split(" ").map((w, i) => `<button class="word-btn" data-w="${i}">${esc(w)}</button>`).join(" ")}</p>`;
+  } else {
+    const { words } = parseCommas(it.s);
+    body = `<div class="sentence flow">${words.map((w, i) => `<span class="unit"><span>${esc(w)}</span>${i < words.length - 1 ? `<button class="gap" data-g="${i}" aria-label="Komma efter ${esc(w)}"><span class="cm"></span></button>` : ""}</span>${i < words.length - 1 ? '<span class="space"></span>' : ""}`).join("")}</div>`;
+    ctrl = `<div class="row"><button class="btn" id="chk"><span class="key">Enter</span>Tjek kommaerne</button></div>`;
+  }
+  qEl.innerHTML = `<div class="qwrap"><div class="qcard${q.bonus ? " bonus" : ""}" role="dialog" aria-label="Spørgsmål">
+    <div class="qhead"><span class="lbl">${q.bonus ? "★ Bonusspørgsmål · 2 turboer" : "Port · " + esc(q.level) + ((q.tries || 1) > 1 ? " · forsøg " + q.tries + " af " + MAX_TRIES : "")}</span><span class="lbl" id="qt"></span></div>
+    <div class="qtimer"><i id="qbar" style="width:100%"></i></div>
+    <p class="qtask">${esc(q.task)}</p>${body}${ctrl}<div id="qfb"></div></div></div>`;
+  qEl.querySelectorAll("[data-c]").forEach(b => b.onclick = () => answerChoice(b.dataset.c));
+  qEl.querySelectorAll("[data-w]").forEach(b => b.onclick = () => answerPick(+b.dataset.w));
+  qEl.querySelectorAll(".gap").forEach(g => g.onclick = () => toggleGap(g));
+  const chk = document.getElementById("chk"); if (chk) chk.onclick = answerCommas;
+}
+function toggleGap(g) { const q = G.q; if (!q || q.done) return; const i = +g.dataset.g; if (q.gaps.has(i)) { q.gaps.delete(i); g.classList.remove("on"); g.firstChild.textContent = ""; } else { q.gaps.add(i); g.classList.add("on"); g.firstChild.textContent = ","; } }
+function answerChoice(v) { const q = G.q; if (!q || q.done) return; const ok = q.type === "classify" ? v === q.item.a : (v === "yes") === q.item.a; resolve(ok); }
+function answerPick(i) { const q = G.q; if (!q || q.done) return; const w = q.item.s.split(" "); const target = w.findIndex(x => norm(x) === q.item.a.toLowerCase()); resolve(i === target); }
+function answerCommas() { const q = G.q; if (!q || q.done) return; const { correct } = parseCommas(q.item.s); const ok = correct.size === q.gaps.size && [...correct].every(i => q.gaps.has(i)); resolve(ok); }
+function resolve(ok, timeout) {
+  const q = G.q; q.done = true; const t = now(); const me = G.cars.get(G.myId);
+  const st = G.stats; st.answered++; st.times.push(t - q.start);
+  let full = false;
+  if (ok) { const before = me.charges; me.charges = Math.min(MAX_CHARGES, me.charges + (q.bonus ? 2 : 1)); full = me.charges - before < (q.bonus ? 2 : 1); st.correct++; }
+  else { st.mistakes.push(q); me.charges = Math.max(0, me.charges - 1); }
+  const tries = (q.tries || 1);
+  q.retry = !ok && !q.bonus && tries < MAX_TRIES;
+  const hold = ok ? RIGHT_SHOW : WRONG_SHOW + (q.bonus ? BONUS_WRONG_EXTRA : 0);
+  q.closeAt = t + hold;
+  qEl.querySelectorAll("button").forEach(b => b.disabled = true);
+  document.getElementById("qfb").innerHTML = ok
+    ? `<div class="fb good"><h3>Rigtigt! ${full ? "Turbo er fuld (højst " + MAX_CHARGES + ")" : "+" + (q.bonus ? 2 : 1) + " turbo"}</h3></div>`
+    : `<div class="fb bad"><h3>${timeout ? "Tiden løb ud" : "Forkert"} – du mister en turbo${q.retry ? " og får et nyt spørgsmål om lidt" : ""}</h3><p class="sentence" style="line-height:1.6">${correctHtml(q.type, q.item)}</p><p>${esc(q.item.why)}</p></div>`;
+}
+function tickQuestion(t) {
+  const q = G.q;
+  if (!q.done) {
+    const left = Q_TIMEOUT - (t - q.start);
+    const bar = document.getElementById("qbar"); if (bar) bar.style.width = Math.max(0, left / Q_TIMEOUT * 100) + "%";
+    const qt = document.getElementById("qt"); if (qt) qt.textContent = Math.ceil(Math.max(0, left)) + " s";
+    if (left <= 0) resolve(false, true);
+  } else if (t >= q.closeAt) { const again = q.retry, n = (q.tries || 1) + 1; closeQuestion(); if (again && G.running) { openQuestion(false); if (G.q) { G.q.tries = n; renderQuestion(); } } }
+}
+function closeQuestion() { G.q = null; qEl.innerHTML = ""; }
+
+/* ================= TEGNING ================= */
+function pathTrack() { ctx.beginPath(); TRACK.pts.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)); ctx.closePath(); }
+function draw(t) {
+  ctx.fillStyle = "#3d8b45"; ctx.fillRect(0, 0, WORLD_W, WORLD_H);
+  ctx.fillStyle = "rgba(255,255,255,.05)"; for (let y = 0; y < WORLD_H; y += 32) ctx.fillRect(0, y, WORLD_W, 16);
+  ctx.lineJoin = "round"; ctx.lineCap = "round";
+  pathTrack(); ctx.strokeStyle = "#e9e9e9"; ctx.lineWidth = TRACK_W + 12; ctx.stroke();
+  pathTrack(); ctx.strokeStyle = "#d12f2f"; ctx.lineWidth = TRACK_W + 12; ctx.setLineDash([14, 14]); ctx.stroke(); ctx.setLineDash([]);
+  pathTrack(); ctx.strokeStyle = "#4a4f5a"; ctx.lineWidth = TRACK_W; ctx.stroke();
+  pathTrack(); ctx.strokeStyle = "rgba(255,255,255,.35)"; ctx.lineWidth = 2; ctx.setLineDash([18, 22]); ctx.stroke(); ctx.setLineDash([]);
+  // målstreg
+  const s0 = TRACK.pts[0];
+  ctx.save(); ctx.translate(s0.x, s0.y); ctx.rotate(s0.a);
+  for (let r = 0; r < 2; r++) for (let k = -6; k < 6; k++) { ctx.fillStyle = (r + k) % 2 ? "#111" : "#fff"; ctx.fillRect(-6 + r * 6, k * 7, 6, 7); }
+  ctx.restore();
+  // porte
+  const me = G.cars.get(G.myId);
+  gateIdx.forEach((gi, k) => {
+    const p = TRACK.pts[gi]; const done = me && me.gates.has(me.lap + ":" + k);
+    ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.a);
+    ctx.fillStyle = done ? "rgba(255,255,255,.25)" : "rgba(36,66,201,.85)"; ctx.fillRect(-5, -TRACK_W / 2, 10, TRACK_W);
+    ctx.fillStyle = "#fff"; ctx.font = "800 20px 'Bricolage Grotesque', sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.rotate(-p.a); ctx.fillText(",", 0, -TRACK_W / 2 - 12); ctx.restore();
+  });
+  // bonuskasser (kun egne)
+  if (me) bonusIdx.forEach((bi, k) => {
+    if (me.bonusTaken.has(k) || (me.lap + k) % 2 || me.finished) return;
+    const p = TRACK.pts[bi], side = k % 2 ? 1 : -1, bx = p.x + p.nx * side * 22, by = p.y + p.ny * side * 22;
+    const pulse = 1 + Math.sin(t * 5) * 0.08;
+    ctx.save(); ctx.translate(bx, by); ctx.rotate(t * 0.8); ctx.scale(pulse, pulse);
+    ctx.fillStyle = "#ffcf4a"; ctx.strokeStyle = "#a86f00"; ctx.lineWidth = 3; ctx.fillRect(-13, -13, 26, 26); ctx.strokeRect(-13, -13, 26, 26);
+    ctx.rotate(-t * 0.8); ctx.fillStyle = "#6b4500"; ctx.font = "800 18px 'Bricolage Grotesque', sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("?", 0, 1);
+    ctx.restore();
+  });
+  // biler (egen bil sidst, øverst)
+  const cars = [...G.cars.values()].sort((a, b) => (a.id === G.myId) - (b.id === G.myId));
+  cars.forEach(c => drawCar(c, t));
+}
+function drawCar(c, t) {
+  ctx.save(); ctx.translate(c.x, c.y);
+  ctx.save(); ctx.rotate(c.a);
+  if (c.s === "b") { ctx.fillStyle = `rgba(255,${120 + Math.random() * 100},0,.85)`; ctx.beginPath(); ctx.moveTo(-14, -5); ctx.lineTo(-30 - Math.random() * 10, 0); ctx.lineTo(-14, 5); ctx.fill(); }
+  ctx.fillStyle = "#1b1b1b"; [[-9, -9], [6, -9], [-9, 7], [6, 7]].forEach(([x, y]) => ctx.fillRect(x, y, 7, 3));
+  ctx.fillStyle = c.color; ctx.strokeStyle = "rgba(0,0,0,.45)"; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.roundRect ? ctx.roundRect(-13, -7, 26, 14, 5) : ctx.rect(-13, -7, 26, 14); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(-1, 0, 5, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = c.color; ctx.beginPath(); ctx.arc(-1, 0, 3, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+  const isMe = c.id === G.myId;
+  ctx.font = `${isMe ? 800 : 700} 13px 'Atkinson Hyperlegible', sans-serif`; ctx.textAlign = "center"; ctx.textBaseline = "bottom";
+  const label = isMe ? "DIG" : c.name; const w = ctx.measureText(label).width + 10;
+  ctx.fillStyle = isMe ? "#fff" : "rgba(13,20,40,.75)"; ctx.fillRect(-w / 2, -32, w, 17);
+  ctx.fillStyle = isMe ? "#15213b" : "#fff"; ctx.fillText(label, 0, -16);
+  if (c.s === "q" || c.s === "p") {
+    ctx.fillStyle = c.s === "q" ? "#2442c9" : "#c8233a"; ctx.beginPath(); ctx.arc(16, -38, 10, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#fff"; ctx.font = "800 14px 'Bricolage Grotesque', sans-serif"; ctx.textBaseline = "middle"; ctx.fillText(c.s === "q" ? "?" : "!", 16, -37);
+  }
+  ctx.restore();
+}
+function endLeft(t) { if (G.mode === "client") return G.endLeft; return G.endAt ? Math.max(0, Math.ceil(G.endAt - t)) : null; }
+function drawHud(t) {
+  const me = G.cars.get(G.myId); if (!me) return;
+  const st = standings(); const pos = st.findIndex(c => c.id === G.myId) + 1;
+  const elapsed = Math.max(0, (me.finished ? me.time : t - G.raceStart));
+  let turbo = ""; for (let i = 0; i < MAX_CHARGES; i++) turbo += i < me.charges ? "⚡" : "·";
+  hudEl.innerHTML = `<span class="pill">Plads ${pos}/${st.length}</span><span class="pill">Omgang ${Math.min(me.lap, G.settings.laps)}/${G.settings.laps}</span><span class="pill">Turbo <span class="gold">${turbo}</span>${me.charges ? " · tryk mellemrum" : ""}</span><span class="pill">${fmtTime(elapsed)}</span><span class="pill">${G.stats.correct}/${G.stats.answered} rigtige</span>${endLeft(t) != null ? `<span class="pill">Slutspurt <span class="gold">${endLeft(t)} s</span></span>` : ""}`;
+}
+
+/* ================= RESULTAT ================= */
+function showResults(list) {
+  stopRace(); G.results = list; G.phase = "results"; if (G.q) closeQuestion();
+  const mine = list.find(r => r.id === G.myId);
+  const st = G.stats || { mistakes: [], correct: 0, answered: 0 };
+  $app.innerHTML = `
+  <section class="card">
+    <div class="row" style="gap:20px">
+      <div class="medal">${mine ? (+mine.place | 0) + "." : "–"}</div>
+      <div><h2>${mine && mine.place === 1 ? "Du vandt løbet!" : "Løbet er slut"}</h2><p class="muted">${st.correct} af ${st.answered} spørgsmål rigtige.</p></div>
+    </div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Plads</th><th>Racer</th><th>Tid</th><th>Rigtige</th><th>Gns. svartid</th></tr></thead>
+      <tbody>${list.map(r => `<tr class="${r.id === G.myId ? "me" : ""}"><td>${+r.place | 0}</td><td><span class="dot" style="display:inline-block;vertical-align:-3px;margin-right:8px;background:${safeColor(r.color)}"></span>${esc(cleanName(r.name))}${r.bot ? " <span class='muted'>(computer)</span>" : ""}</td><td>${r.finished ? fmtTime(r.time) : "ikke i mål"}</td><td>${r.bot ? "–" : `${+r.correct || 0}/${+r.answered || 0}`}</td><td>${r.bot || !r.avg ? "–" : (+r.avg).toFixed(1) + " s"}</td></tr>`).join("")}</tbody>
+    </table></div>
+    ${st.mistakes.length ? `<div class="mist"><h3>Det skal du øve</h3>${st.mistakes.map(m => `<div class="mist-item"><span class="sentence" style="line-height:1.6;font-size:1.1rem">${correctHtml(m.type, m.item)}</span><span class="y">${esc(m.item.why)}</span></div>`).join("")}</div>` : `<p><b>Alle svar rigtige – flot!</b></p>`}
+    <div class="row">
+      ${G.mode === "host" ? `<button class="btn" id="again">Nyt løb med samme gruppe</button>` : ""}
+      ${G.mode === "solo" ? `<button class="btn" id="soloAgain">Kør igen</button>` : ""}
+      <button class="btn ghost" id="menu">Til forsiden</button>
+    </div>
+    ${G.mode === "client" ? `<p class="muted">Bliv på siden – næste løb starter automatisk, når værten trykker start.</p>` : ""}
+  </section>`;
+  document.getElementById("menu").onclick = () => renderMenu();
+  const ag = document.getElementById("again"); if (ag) ag.onclick = () => { G.cars = new Map(); G.phase = "lobby"; G.players = G.players.filter(p => p.id === G.myId || G.conns.has(p.id)); renderLobby(); broadcastLobby(); };
+  const sa = document.getElementById("soloAgain"); if (sa) sa.onclick = () => hostStart();
+}
+
+/* ================= TASTATUR ================= */
+window.addEventListener("keydown", e => {
+  const inField = e.target && (e.target.tagName === "INPUT" || e.target.tagName === "SELECT");
+  if (inField) return;
+  if (G.running && ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Space"].includes(e.code)) e.preventDefault();
+  if (G.q && !G.q.done) {
+    if (e.key === "1" || e.key === "2") { const b = qEl.querySelectorAll("[data-c]")[+e.key - 1]; if (b) b.click(); }
+    if (e.key === "Enter") { const c = document.getElementById("chk"); if (c) { e.preventDefault(); c.click(); } }
+    return;
+  }
+  keys[e.code] = true;
+  if (e.code === "Space") useBoost(G.cars.get(G.myId));
+});
+window.addEventListener("keyup", e => { keys[e.code] = false; });
+window.addEventListener("blur", () => { for (const k in keys) keys[k] = false; });
+
+if (!LEVELS.length) $app.innerHTML = `<section class="card"><p class="err">Spørgsmålsfilen (sporgsmaal.js) mangler. Læg den i samme mappe som index.html.</p></section>`;
+else renderMenu();
+</script>
+</body>
+</html>
