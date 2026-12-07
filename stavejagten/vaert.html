@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stavejagten – værtsskærm</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* Værtsskærm til projektor: stor tekst, få knapper, alt kan læses fra bagerste række */
+:root{color-scheme:light dark;--bg:light-dark(#eef3e6,#11161d);--ink:light-dark(#14202b,#e9eef3);--panel:light-dark(#fff,#1b232d);--edge:light-dark(#cfd8c6,#2c3744);--quiet:light-dark(#566270,#9aa7b4);--ok:light-dark(#1f8a4c,#4cc985);--bad:light-dark(#c8372d,#ff6b5f);--accent:light-dark(#1c5d99,#6fb2ff);--gold:#f2b705}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 Nunito,system-ui,sans-serif}
+.wrap{max-width:1400px;margin:0 auto;padding:20px max(3vw,16px)}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+h1{font:800 clamp(30px,4vw,46px)/1.05 "Baloo 2",sans-serif;margin:0}
+h2{font:800 24px/1.2 "Baloo 2",sans-serif;margin:0 0 10px}
+.sub{color:var(--quiet);font-size:15px;margin:0}
+.card{background:var(--panel);border:1px solid var(--edge);border-radius:16px;padding:20px;margin-bottom:16px}
+label{display:grid;gap:4px;font-weight:800;font-size:15px}
+input,select{font:600 17px Nunito,sans-serif;padding:9px 11px;border:2px solid var(--edge);border-radius:10px;background:var(--bg);color:var(--ink)}
+button{font:800 16px/1 Nunito,sans-serif;border-radius:10px;border:2px solid #14202b;background:var(--panel);color:var(--ink);padding:12px 16px;cursor:pointer;min-height:46px}
+button.main{background:var(--gold);color:#14202b}
+button.big{font-size:22px;padding:16px 26px}
+button.x{min-height:28px;padding:2px 8px;font-size:13px;margin-left:6px;border-width:1px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.err{color:var(--bad);font-weight:700;min-height:1.2em;margin:6px 0 0}
+.code{font:800 clamp(80px,12vw,160px)/1 "Baloo 2",sans-serif;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.link{font:800 clamp(20px,2.4vw,30px)/1.2 Nunito,sans-serif;overflow-wrap:anywhere}
+.grid2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{border:2px solid var(--edge);border-radius:999px;padding:5px 12px;font-weight:800;font-size:20px;display:inline-flex;align-items:center}
+.n{font:800 clamp(48px,6vw,80px)/1 "Baloo 2",sans-serif;font-variant-numeric:tabular-nums}
+.stat{text-align:center}.stat p{margin:6px 0 0;font-weight:800;color:var(--quiet)}
+.fin{color:#e04848}
+ol.hs{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+ol.hs li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:clamp(20px,2.2vw,28px);font-weight:800;border-bottom:1px solid var(--edge);padding-bottom:4px}
+ol.hs li i{font-style:normal;color:var(--quiet)}
+ol.hs li b{font-variant-numeric:tabular-nums}
+.chip{display:inline-block;font-size:13px;font-weight:800;border-radius:999px;padding:1px 8px;background:#7d8a99;color:#fff;margin-left:8px;vertical-align:4px}
+ul.feed{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:18px}
+ul.feed li{border-left:5px solid var(--accent);padding:2px 10px}
+ul.feed li.a{border-color:var(--gold);font-weight:800}
+.note{font-size:14px;color:var(--quiet);margin:8px 0 0}
+.keep{background:#14202b;color:#fff;border-radius:12px;padding:10px 16px;font-weight:800;margin-bottom:16px}
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:end;max-width:900px;margin:20px auto}
+.pod{border:4px solid #14202b;border-radius:16px 16px 0 0;text-align:center;padding:14px 8px;display:grid;gap:4px}
+.pod b{font:800 64px/1 "Baloo 2",sans-serif}.pod span{font-weight:800;font-size:26px;overflow-wrap:anywhere}.pod i{font-style:normal;font-size:20px}
+.pod.p1{background:color-mix(in srgb,var(--gold) 60%,transparent);min-height:280px}.pod.p2{background:color-mix(in srgb,#c0c7cf 60%,transparent);min-height:220px}.pod.p3{background:color-mix(in srgb,#d08a4a 50%,transparent);min-height:170px}
+@media(max-width:900px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><div><h1>Stavejagten · værtsskærm</h1><p class="sub" id="hsub">Fælles spil for hele klassen</p></div><div class="row"><a href="laerer.html" id="back" class="sub">Til lærersiden</a><button id="out" hidden>Log ud</button></div></header>
+
+  <section id="vLogin" class="card" style="max-width:460px" hidden>
+    <h2>Log ind som lærer</h2>
+    <form id="fLogin" style="display:grid;gap:10px">
+      <label>E-mail<input id="em" type="email" autocomplete="email" required></label>
+      <label>Adgangskode<input id="pw" type="password" autocomplete="current-password" minlength="8" required></label>
+      <div class="row"><button class="main">Log ind</button></div>
+      <p class="err" id="lerr"></p>
+    </form>
+    <p class="note">Samme login som på lærersiden.</p>
+  </section>
+
+  <section id="vSetup" class="card" style="max-width:640px" hidden>
+    <h2>Åbn et nyt spil</h2>
+    <form id="fSetup" style="display:grid;gap:14px">
+      <label>Klasse<select id="cls"></select></label>
+      <label>Computerspillere (0-12)<input id="nbots" type="number" min="0" max="12" value="6" style="width:120px"></label>
+      <p class="sub" id="tider"></p>
+      <div class="row"><button class="main big">Åbn lobby</button></div>
+      <p class="err" id="serr"></p>
+    </form>
+    <p class="note">Spiltid og rundelængde ændres på lærersiden. Computerspillerne fylder op, så små hold også får modstand.</p>
+  </section>
+
+  <section id="vLobby" hidden>
+    <div class="keep">Hold denne side åben under hele spillet – den styrer computerspillerne og afgør arenaerne.</div>
+    <div class="grid2">
+      <div class="card"><h2>Gå ind på</h2><p class="link">kolsen14.github.io/laeringsspil/stavejagten</p><h2 style="margin-top:18px">Klassekode</h2><div class="code" id="lcode">––––––</div><p class="sub">Log ind med klassekoden, dit kaldenavn og din kode.</p></div>
+      <div class="card stat"><div class="n" id="lcount">0</div><p id="lcountT">elever er inde</p><p class="sub" id="lbots"></p>
+        <div class="row" style="justify-content:center;margin-top:18px"><button class="main big" id="bStart">Start spil</button><button id="bCancel">Luk lobby</button></div><p class="err" id="lerr2"></p></div>
+    </div>
+    <div class="card"><h2>I lobbyen</h2><div class="chips" id="lnames"><span class="sub">Ingen endnu …</span></div><p class="note">Tryk × for at fjerne et kaldenavn fra spillet.</p></div>
+  </section>
+
+  <section id="vRun" hidden>
+    <div class="keep">Hold denne side åben under hele spillet – den styrer computerspillerne og afgør arenaerne.</div>
+    <div class="grid3">
+      <div class="card stat"><div class="n" id="rRound">1</div><p id="rBane">Runde 1 · Skolegården</p></div>
+      <div class="card stat"><div class="n" id="rClock">5:00</div><p id="rClockT">Arenaen åbner om</p></div>
+      <div class="card stat"><div class="n fin" id="rFin">30:00</div><p>Finale om</p></div>
+    </div>
+    <div class="grid2">
+      <div class="card"><h2>Top 10</h2><ol class="hs" id="rTop"></ol></div>
+      <div><div class="card stat"><div class="n" id="rOnline">0</div><p id="rOnlineT">elever online</p></div>
+        <div class="card"><h2>Hændelser</h2><ul class="feed" id="rFeed"></ul></div>
+        <div class="row" style="justify-content:flex-end"><button id="bEnd">Afslut spil</button></div></div>
+    </div>
+  </section>
+
+  <section id="vEnd" hidden>
+    <div class="card"><h2 style="text-align:center;font-size:40px">Spillet er slut</h2><div class="podium" id="pod"></div><ol class="hs" id="eTop" style="max-width:700px;margin:0 auto"></ol>
+      <div class="row" style="justify-content:center;margin-top:20px"><button class="main big" id="bNew">Åbn et nyt spil</button></div></div>
+  </section>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+{
+const SB_URL = "https://atgbqpsfecvdxnnbkjlr.supabase.co", SB_KEY = "sb_publishable_bL-h6Wm71eNQvtD1PavIlQ_z7U6CakZ";
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rnd = n => Math.floor(Math.random() * n);
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const sb = window.supabase.createClient(SB_URL, SB_KEY);
+const LSG = "stavejagten-vaert-spil";
+
+/* Banerne kopieres automatisk fra spillet af build.py – ret dem i game_template_v4.html */
+/*WORLDS-START*/
+const WORLDS = [
+  {name: "Skolegården", tallName: "højt græs", obst: "oak", ground: ["#8fcf6b", "#86c763"], dot: "#f7f3c6", tall: ["#3f8f3f", "#2f7334", "#58a84f"], wall: ["#14202b", "#24364a"], mini: "#6fae52",
+   spots: [[5,4],[14,3],[23,5],[32,3],[40,5],[8,11],[18,10],[28,12],[38,11],[4,18],[13,17],[22,19],[31,17],[41,18],[7,25],[17,25],[27,25],[37,25]],
+   build(P) { P.tall([1,7,6,3],[10,6,6,3],[33,7,8,2],[20,14,8,3],[1,21,8,3],[34,21,10,3],[12,28,10,1],[42,12,3,4],[24,1,6,2]); P.water([9,20,3,2],[33,14,3,2]);
+     P.obst([2,2],[11,13],[25,9],[35,9],[44,2],[2,13],[19,21],[29,21],[44,26],[3,28],[24,28],[15,1]); }},
+  {name: "Vinterskoven", tallName: "snedriver", obst: "pine", ground: ["#eef4f8", "#e3ecf2"], dot: "#c6d7e5", tall: ["#b7cddd", "#8fb0c7", "#d6e4ee"], wall: ["#22313f", "#3a5068"], mini: "#cfdde8", ice: "#a9dcf2",
+   spots: [[4,3],[12,5],[21,3],[30,5],[41,3],[6,12],[16,13],[25,11],[34,13],[42,10],[3,19],[12,21],[22,20],[31,22],[40,19],[8,27],[20,27],[35,27]],
+   build(P) { P.tall([7,8,5,2],[27,6,6,2],[36,16,6,3],[2,24,6,2],[24,24,8,2],[14,16,4,3]); P.ice([17,7,6,3],[3,14,7,3],[27,16,6,4],[11,24,7,2],[38,24,6,3]);
+     const pines = [[2,2],[3,2],[9,2],[16,2],[17,2],[26,2],[35,2],[36,2],[44,5],[44,6],[10,9],[11,9],[20,11],[31,10],[38,7],[2,10],[45,14],[9,17],[19,17],[24,17],[33,19],[44,20],[5,22],[16,22],[28,25],[39,26],[14,28],[26,28],[43,28],[30,14]]; P.obst(...pines); }},
+  {name: "Biblioteket", tallName: "læsehjørner", obst: "shelf", ground: ["#c9a77f", "#c19d74"], dot: "#d8bb94", tall: ["#9b3b3b", "#7f2c2c", "#b85454"], wall: ["#3b2416", "#5a3a24"], mini: "#b89169",
+   spots: [[6,3],[16,3],[28,3],[39,3],[4,9],[15,9],[27,9],[40,9],[9,15],[22,15],[35,15],[4,21],[16,21],[29,21],[41,21],[10,27],[23,27],[36,27]],
+   build(P) { for (const y of [6, 12, 18, 24]) { for (let x = 3; x <= 42; x++) if (![11, 12, 21, 22, 33, 34].includes(x)) P.obst([x, y]); }
+     P.tall([2,1,4,3],[40,13,4,3],[17,19,4,3],[30,25,5,3],[8,13,3,3],[24,7,4,3]); }},
+  {name: "Stranden", tallName: "klitgræs", obst: "parasol", ground: ["#f3dc9b", "#eed38a"], dot: "#e2c277", tall: ["#9fbf5a", "#7d9e3f", "#c3d97a"], wall: ["#5b4632", "#7a5f45"], mini: "#e9cf86",
+   spots: [[4,3],[13,4],[22,3],[31,4],[41,3],[7,9],[18,10],[29,9],[39,10],[3,15],[12,16],[23,15],[34,16],[43,15],[8,20],[19,20],[30,20],[40,21]],
+   build(P) { P.tall([1,1,8,3],[16,1,5,2],[26,6,7,2],[36,6,8,2],[2,11,5,2],[40,11,5,2]); P.water([1,24,44,5],[8,22,6,2],[30,22,8,2]);
+     P.obst([10,7],[25,12],[36,13],[6,13],[16,18],[27,17],[45,8],[21,8],[33,2],[14,13]); }}
+];
+/*WORLDS-END*/
+const COLS = 46, ROWS = 30, R = .32;
+
+/* ---------- tilstand ---------- */
+const H = {classes: [], cls: null, gid: null, game: null, players: [], off: 0, offSet: false, ch: null, seenEv: new Set(), evInit: false, feed: [], online: new Map(),
+  bots: new Map(), world: -1, sets: null, done: {}, nextSteal: 0, nextPts: 0, lastSend: 0, busy: {}, pollT: null, loopT: null, ended: false};
+const tms = v => v == null ? NaN : typeof v === "number" ? v : Date.parse(v);
+const srvNow = () => Date.now() + H.off;
+function syncClock(now) { const t = tms(now); if (isNaN(t)) return; const o = t - Date.now(); H.off = H.offSet ? H.off * .7 + o * .3 : o; H.offSet = true; }
+function gTime() {
+  const g = H.game, spil = (+g.spil_min || 30) * 60, ru = Math.max(.25, Math.min(+g.runde_min || 5, +g.spil_min || 30)) * 60;
+  const el = g.started_at ? (srvNow() - tms(g.started_at)) / 1000 : 0, nR = Math.max(1, Math.ceil(spil / ru - 1e-6));
+  return {el, spil, ru, nR, r: Math.max(1, Math.min(nR, Math.floor(el / ru) + 1)), end: k => Math.min(k * ru, spil)};
+}
+const fmt = v => { const m = Math.max(0, Math.ceil(v)); return Math.floor(m / 60) + ":" + String(m % 60).padStart(2, "0"); };
+const player = pid => H.players.find(p => p.pid === pid);
+const alias = pid => { const p = player(pid); return p ? p.alias : "En spiller"; };
+const show = v => ["vLogin", "vSetup", "vLobby", "vRun", "vEnd"].forEach(id => $(id).hidden = id !== v);
+const call = (name, args) => sb.rpc(name, Object.assign({p_game: H.gid}, args || {})).then(r => r, e => ({error: {message: String(e && e.message || e)}}));
+const saveDone = () => { try { localStorage.setItem(LSG + "-done-" + H.gid, JSON.stringify(H.done)); } catch (e) {} };
+
+/* ---------- login ---------- */
+async function boot() {
+  const {data} = await sb.auth.getSession();
+  if (!data || !data.session) { show("vLogin"); return; }
+  $("out").hidden = false;
+  const r = await sb.from("classes").select("*").order("created_at");
+  H.classes = r.data || [];
+  $("cls").innerHTML = H.classes.length ? H.classes.map(c => '<option value="' + c.id + '">' + esc(c.name) + "</option>").join("") : "<option value=''>Opret først en klasse på lærersiden</option>";
+  let last = null; try { last = localStorage.getItem("stavejagten-klasse"); } catch (e) {}
+  if (H.classes.some(c => c.id === last)) $("cls").value = last;
+  tider();
+  let gid = null; try { gid = localStorage.getItem(LSG); } catch (e) {}
+  if (gid) {
+    H.gid = gid; const s = await call("host_state");
+    if (!s.error && s.data && s.data.game && (s.data.game.status === "lobby" || s.data.game.status === "running")) { applyState(s.data); return resume(); }
+    try { localStorage.removeItem(LSG); } catch (e) {} H.gid = null;
+  }
+  show("vSetup");
+}
+$("fLogin").onsubmit = async e => {
+  e.preventDefault(); $("lerr").textContent = "Logger ind …";
+  const r = await sb.auth.signInWithPassword({email: $("em").value.trim(), password: $("pw").value});
+  if (r.error) { $("lerr").textContent = "Forkert e-mail eller adgangskode."; return; }
+  $("lerr").textContent = ""; boot();
+};
+$("out").onclick = async () => { await sb.auth.signOut(); location.reload(); };
+function tider() { const c = H.classes.find(c => c.id === $("cls").value); if (!c) { $("tider").textContent = ""; return; } const sp = c.spil_min || 30, ru = c.runde_min || 5; $("tider").textContent = "Spiltid " + sp + " min · runder på " + ru + " min · " + Math.ceil(sp / ru) + " runder og en finale."; }
+$("cls").onchange = tider;
+
+/* ---------- lobby ---------- */
+$("fSetup").onsubmit = async e => {
+  e.preventDefault(); const cid = $("cls").value; if (!cid) return;
+  const nb = Math.max(0, Math.min(12, Math.round(+$("nbots").value || 0)));
+  $("serr").textContent = "Åbner lobbyen …";
+  const r = await sb.rpc("host_create_game", {p_class: cid, p_bots: nb});
+  if (r.error) { $("serr").textContent = r.error.message; return; }
+  $("serr").textContent = "";
+  try { localStorage.setItem("stavejagten-klasse", cid); } catch (e) {}
+  H.seenEv.clear(); H.evInit = false; H.feed = []; H.done = {}; H.bots.clear(); H.world = -1; H.ended = false;
+  applyState(r.data); H.gid = H.game.id; try { localStorage.setItem(LSG, H.gid); } catch (e) {}
+  resume();
+};
+function resume() {
+  H.cls = H.classes.find(c => c.id === (H.game.class_id || $("cls").value)) || H.classes.find(c => c.id === $("cls").value);
+  try { H.done = JSON.parse(localStorage.getItem(LSG + "-done-" + H.gid) || "{}"); } catch (e) { H.done = {}; }
+  $("lcode").textContent = H.cls ? H.cls.join_code : "––––––";
+  $("hsub").textContent = (H.cls ? H.cls.name + " · " : "") + "spiltid " + H.game.spil_min + " min · runder på " + H.game.runde_min + " min";
+  joinChannel(); poll();
+  clearInterval(H.loopT); H.loopT = setInterval(loop, 100);
+  render();
+}
+$("bStart").onclick = async () => {
+  if (!H.players.some(p => !p.bot) && !confirm("Der er ingen elever i lobbyen endnu. Start alligevel?")) return;
+  $("lerr2").textContent = "Starter …";
+  const r = await call("host_start");
+  if (r.error) { $("lerr2").textContent = r.error.message; return; }
+  $("lerr2").textContent = ""; if (r.data && r.data.game) applyState(r.data); else await refresh(); render();
+};
+$("bCancel").onclick = async () => { if (!confirm("Luk lobbyen? Eleverne kommer tilbage til ventesiden.")) return; await call("host_end"); stop(); show("vSetup"); };
+$("bEnd").onclick = async () => { if (!confirm("Afslut spillet nu for hele klassen?")) return; await call("host_end"); await refresh(); finish(); };
+$("bNew").onclick = () => { stop(); show("vSetup"); };
+function stop() { clearInterval(H.loopT); clearTimeout(H.pollT); try { if (H.ch && sb.removeChannel) sb.removeChannel(H.ch); } catch (e) {} H.ch = null; try { localStorage.removeItem(LSG); } catch (e) {} H.gid = null; H.game = null; H.players = []; }
+
+/* ---------- serverens tilstand ---------- */
+function evText(e) {
+  const a = alias(e.actor), t = alias(e.target), n = e.amount || 0;
+  switch (e.kind) {
+    case "steal": case "bot_steal": return a + " stjal " + n + " point fra " + t;
+    case "swap": return a + " byttede point med " + t;
+    case "decline": return t + " fik " + n + " point, fordi " + a + " sagde nej tak";
+    case "duel": return a + " vandt " + n + " point fra " + t + " i en udfordring";
+    case "arena": return a + " vandt arenaen og tog " + n + " point";
+    case "join": return a + " kom ind";
+    default: return a + (e.target ? " → " + t : "") + (n ? " (" + n + " point)" : "");
+  }
+}
+function pushFeed(txt, cls) { H.feed.unshift({txt, cls}); H.feed.length = Math.min(H.feed.length, 8); }
+function applyState(d) {
+  if (!d) return; syncClock(d.now);
+  if (d.game) H.game = Object.assign(H.game || {}, d.game);
+  if (d.players) H.players = d.players;
+  for (const e of d.events || []) { const k = String(e.id); if (H.seenEv.has(k)) continue; H.seenEv.add(k); if (H.evInit) pushFeed(evText(e)); }
+  H.evInit = true;
+  for (const p of H.players) if (p.bot && !H.bots.has(p.pid)) H.bots.set(p.pid, {pid: p.pid, x: 0, y: 0, tx: 0, ty: 0, skill: .55 + Math.random() * .35, placed: -1});
+}
+async function refresh() { if (!H.gid) return; const r = await call("host_state"); if (!r.error) applyState(r.data); }
+async function poll() { clearTimeout(H.pollT); if (!H.gid) return; await refresh(); render(); H.pollT = setTimeout(poll, 2000); }
+
+/* ---------- realtime: elevernes positioner ind, computerspillernes ud ---------- */
+function joinChannel() {
+  if (H.ch || !sb.channel) return;
+  H.ch = sb.channel("stavejagten-" + H.gid, {config: {broadcast: {self: false}}});
+  H.ch.on("broadcast", {event: "pos"}, m => { if (m.payload && m.payload.pid) H.online.set(m.payload.pid, Date.now()); }).subscribe();
+}
+const bcast = (event, payload) => { try { if (H.ch) H.ch.send({type: "broadcast", event, payload}); } catch (e) {} };
+
+/* ---------- banen for computerspillerne ---------- */
+function worldSets(i) {
+  const W = WORLDS[i % WORLDS.length], sets = {grass: new Set(), trees: new Set(), water: new Set(), ice: new Set(), st: new Set(), W};
+  const fill = set => (...rs) => rs.forEach(([x0, y0, w, h]) => { for (let x = x0; x < x0 + w; x++) for (let y = y0; y < y0 + h; y++) set.add(x + "," + y); });
+  W.build({tall: fill(sets.grass), water: fill(sets.water), ice: fill(sets.ice), obst: (...ps) => ps.forEach(([x, y]) => sets.trees.add(x + "," + y))});
+  W.spots.forEach(([x, y]) => { const k = x + "," + y; sets.trees.delete(k); sets.water.delete(k); sets.grass.delete(k); sets.ice.delete(k); sets.st.add(k); });
+  return sets;
+}
+const solid = (x, y) => { const s = H.sets, k = x + "," + y; return x <= 0 || y <= 0 || x >= COLS - 1 || y >= ROWS - 1 || s.trees.has(k) || s.water.has(k) || s.st.has(k); };
+function hits(px, py) { for (let tx = Math.floor(px - R); tx <= Math.floor(px + R); tx++) for (let ty = Math.floor(py - R); ty <= Math.floor(py + R); ty++) if (solid(tx, ty)) return true; return false; }
+function freeSpot() { for (let g = 0; g < 2000; g++) { const x = 1 + rnd(COLS - 2), y = 1 + rnd(ROWS - 2); if (!solid(x, y) && !H.sets.grass.has(x + "," + y)) return {x: x + .5, y: y + .5}; } return {x: 2.5, y: 2.5}; }
+function moveBots(dt, r) {
+  if (H.world !== r - 1) { H.world = r - 1; H.sets = worldSets(r - 1); }
+  for (const b of H.bots.values()) {
+    if (b.placed !== r) { const p = freeSpot(); b.x = b.tx = p.x; b.y = b.ty = p.y; b.placed = r; }
+    const dx = b.tx - b.x, dy = b.ty - b.y, d = Math.hypot(dx, dy);
+    if (d < .2 || Math.random() < dt * .12) { const p = freeSpot(); b.tx = p.x; b.ty = p.y; continue; }
+    const sp = 2.4, nx = b.x + dx / d * sp * dt, ny = b.y + dy / d * sp * dt, ox = b.x, oy = b.y;
+    if (!hits(nx, b.y)) b.x = nx; if (!hits(b.x, ny)) b.y = ny;
+    if (Math.hypot(b.x - ox, b.y - oy) < .0005) { const p = freeSpot(); b.tx = p.x; b.ty = p.y; }
+  }
+}
+
+/* ---------- motoren: point, tyverier, arenaer og finale ---------- */
+let lastT = performance.now();
+async function once(key, fn) { if (H.done[key] || H.busy[key]) return; H.busy[key] = true; try { const ok = await fn(); if (ok !== false) { H.done[key] = 1; saveDone(); } } finally { H.busy[key] = false; } }
+function simCorrect(b, n) { let c = 0; for (let i = 0; i < n; i++) if (Math.random() < b.skill) c++; return c; }
+function loop() {
+  const t = performance.now(), dt = Math.min(.25, (t - lastT) / 1000); lastT = t;
+  if (!H.game || H.game.status !== "running" || !H.game.started_at) return;
+  const g = gTime(), bots = [...H.bots.values()];
+  if (bots.length) {
+    moveBots(dt, g.r);
+    if (t - H.lastSend > 250) { H.lastSend = t; bcast("bots", {r: g.r, list: bots.map(b => ({pid: b.pid, x: +b.x.toFixed(2), y: +b.y.toFixed(2)}))}); }
+  }
+  if (g.el < g.spil && bots.length) {
+    const kids = H.players.filter(p => !p.bot), now = Date.now();
+    if (now > H.nextPts) {
+      H.nextPts = now + 10000;
+      const avg = kids.length ? kids.reduce((a, p) => a + (p.points || 0), 0) / kids.length : 60;
+      for (const b of bots) { const p = player(b.pid) || {}; if (Math.random() < b.skill) { let d = 8 + rnd(18); if ((p.points || 0) < avg * .8) d += 10; call("host_bot_points", {p_pid: b.pid, p_delta: d}); } }
+    }
+    if (!H.nextSteal) H.nextSteal = now + 40000 + rnd(20000);
+    if (now > H.nextSteal) {
+      H.nextSteal = now + 40000 + rnd(20000);
+      const avg = kids.length ? kids.reduce((a, p) => a + (p.points || 0), 0) / kids.length : 0;
+      const rich = kids.filter(p => (p.points || 0) > avg && (p.points || 0) > 0);
+      if (rich.length) call("host_bot_steal", {p_bot: bots[rnd(bots.length)].pid, p_target: rich[rnd(rich.length)].pid, p_pct: 10 + rnd(6)});
+    }
+  }
+  // arenaer efter hver runde (25 %) og finalen (50 %)
+  for (let k = 1; k <= g.nR; k++) {
+    const fin = k === g.nR, endAt = g.end(k), since = g.el - endAt;
+    if (since < 0) break;
+    if (since >= 25 && bots.length) once("bots" + k, async () => { const r = await call("host_arena_bots", {p_round: k, p_pids: bots.map(b => b.pid), p_correct: bots.map(b => simCorrect(b, fin ? 7 : 5))}); return !r.error; });
+    if (since >= (fin ? 90 : 75) && (H.done["bots" + k] || !bots.length || since >= (fin ? 115 : 100))) once("settle" + k, async () => {
+      const r = await call("host_settle_arena", {p_round: k, p_pct: fin ? 50 : 25});
+      if (r.error) return false;
+      (Array.isArray(r.data) ? r.data : []).forEach(gr => { const w = (gr.members || []).find(m => m.pid === gr.winner); if (w) pushFeed((fin ? "Finale: " : "Arena " + k + ": ") + w.alias + " vandt " + (gr.pot || 0) + " point", "a"); });
+      await refresh(); render();
+      if (fin) { await call("host_end"); await refresh(); finish(); }
+      return true;
+    });
+  }
+}
+
+/* ---------- visning ---------- */
+const chip = p => p.bot ? '<span class="chip">computer</span>' : "";
+function topList(n) { return H.players.slice().sort((a, z) => (z.points || 0) - (a.points || 0)).slice(0, n); }
+function render() {
+  if (!H.game || H.ended) return;
+  const st = H.game.status;
+  if (st === "lobby") {
+    show("vLobby");
+    const kids = H.players.filter(p => !p.bot), nb = H.players.length - kids.length;
+    $("lcount").textContent = kids.length; $("lcountT").textContent = kids.length === 1 ? "elev er inde" : "elever er inde";
+    $("lbots").textContent = nb ? "+ " + nb + " computerspillere" : "";
+    $("lnames").innerHTML = kids.length ? kids.map(p => "<span>" + esc(p.alias) + '<button class="x" data-p="' + esc(p.pid) + '" aria-label="Fjern ' + esc(p.alias) + '">×</button></span>').join("") : '<span class="sub">Ingen endnu …</span>';
+    $("lnames").querySelectorAll("button.x").forEach(b => b.onclick = async () => { await call("host_kick", {p_pid: b.dataset.p}); refresh().then(render); });
+    return;
+  }
+  if (st === "ended") return finish();
+  show("vRun");
+  const g = gTime(), fin = g.el >= g.spil, W = WORLDS[(g.r - 1) % WORLDS.length];
+  const arenaK = [...Array(g.nR).keys()].map(i => i + 1).find(k => k < g.nR && g.el >= g.end(k) && g.el < g.end(k) + 75 && !H.done["settle" + k]);
+  $("rRound").textContent = fin ? "Finale" : g.r + "/" + g.nR;
+  $("rBane").textContent = fin ? "Den afsluttende arenakamp" : "Runde " + g.r + " · " + W.name + (arenaK ? " · arena efter runde " + arenaK : "");
+  $("rClock").textContent = fin ? fmt(g.spil + 90 - g.el) : fmt(g.end(g.r) - g.el);
+  $("rClockT").textContent = fin ? "Finalen afgøres om" : g.r === g.nR ? "Finalen begynder om" : "Arenaen åbner om";
+  $("rFin").textContent = fin ? "Nu" : fmt(g.spil - g.el);
+  $("rTop").innerHTML = topList(10).map((p, i) => "<li><i>" + (i + 1) + ".</i><span>" + esc(p.alias) + chip(p) + "</span><b>" + (p.points || 0) + "</b></li>").join("");
+  const now = Date.now(), kids = H.players.filter(p => !p.bot), on = kids.filter(p => now - (H.online.get(p.pid) || 0) < 10000).length;
+  $("rOnline").textContent = on; $("rOnlineT").textContent = "af " + kids.length + " elever online lige nu";
+  $("rFeed").innerHTML = H.feed.length ? H.feed.map(f => '<li class="' + (f.cls || "") + '">' + esc(f.txt) + "</li>").join("") : '<li class="sub">Her kommer tyverier, udfordringer og arenavindere.</li>';
+}
+setInterval(() => { if (H.game && H.game.status === "running" && !H.ended) render(); }, 500);
+function finish() {
+  if (H.ended) return; H.ended = true;
+  clearInterval(H.loopT); clearTimeout(H.pollT);
+  const t = topList(50), pod = [t[1], t[0], t[2]];
+  $("pod").innerHTML = pod.map((p, i) => p ? '<div class="pod p' + [2, 1, 3][i] + '"><span>' + esc(p.alias) + chip(p) + "</span><b>" + [2, 1, 3][i] + "</b><i>" + (p.points || 0) + " point</i></div>" : "<div></div>").join("");
+  $("eTop").innerHTML = t.slice(3, 10).map((p, i) => "<li><i>" + (i + 4) + ".</i><span>" + esc(p.alias) + chip(p) + "</span><b>" + (p.points || 0) + "</b></li>").join("");
+  try { localStorage.removeItem(LSG); } catch (e) {}
+  show("vEnd");
+}
+window.__vaert = H;
+boot();
+}
+</script>
+</body>
+</html>
