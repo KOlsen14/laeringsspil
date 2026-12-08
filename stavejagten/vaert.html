@@ -235,7 +235,7 @@ function evText(e) {
     case "duel": return a + " vandt " + n + " point fra " + t + " i en udfordring";
     case "arena": return a + " vandt arenaen og tog " + n + " point";
     case "join": return a + " kom ind";
-    default: return a + (e.target ? " → " + t : " fik " + n + " point") + (e.target && n ? " (" + n + " point)" : "") + (e.kind && e.kind !== "point" ? " · " + e.kind : "");
+    default: return a + (e.target ? " → " + t + (n ? " (" + n + " point)" : "") : n < 0 ? " mistede " + (-n) + " point" : " fik " + n + " point") + (e.kind && e.kind !== "point" ? " · " + e.kind : "");
   }
 }
 function pushFeed(txt, cls) { H.feed.unshift({txt, cls}); H.feed.length = Math.min(H.feed.length, 8); }
@@ -243,7 +243,7 @@ function applyState(d) {
   if (!d) return; syncClock(d.now);
   if (d.game) H.game = Object.assign(H.game || {}, d.game);
   if (d.players) H.players = d.players;
-  for (const e of d.events || []) { const k = String(e.id); if (H.seenEv.has(k)) continue; H.seenEv.add(k); if (H.evInit) pushFeed(evText(e)); }
+  for (const e of (d.events || []).slice().sort((x, y) => x.id - y.id)) { const k = String(e.id); if (H.seenEv.has(k)) continue; H.seenEv.add(k); if (H.evInit) pushFeed(evText(e)); }
   H.evInit = true;
   for (const p of H.players) if (p.bot && !H.bots.has(p.pid)) H.bots.set(p.pid, {pid: p.pid, x: 0, y: 0, tx: 0, ty: 0, skill: .55 + Math.random() * .35, placed: -1});
 }
@@ -313,7 +313,7 @@ function loop() {
     const fin = k === g.nR, endAt = g.end(k), since = g.el - endAt;
     if (since < 0) break;
     if (since >= 25 && bots.length) once("bots" + k, async () => { const r = await call("host_arena_bots", {p_round: k, p_pids: bots.map(b => b.pid), p_correct: bots.map(b => simCorrect(b, fin ? 7 : 5))}); return !r.error; });
-    if (since >= (fin ? 90 : 75) && (H.done["bots" + k] || !bots.length || since >= (fin ? 115 : 100))) once("settle" + k, async () => {
+    if (since >= (fin ? 120 : 95) && (H.done["bots" + k] || !bots.length || since >= (fin ? 140 : 115))) once("settle" + k, async () => {
       const r = await call("host_settle_arena", {p_round: k, p_pct: fin ? 50 : 25});
       if (r.error) return false;
       (Array.isArray(r.data) ? r.data : []).forEach(gr => { const w = (gr.members || []).find(m => m.pid === gr.winner); if (w) pushFeed((fin ? "Finale: " : "Arena " + k + ": ") + w.alias + " vandt " + (gr.pot || 0) + " point", "a"); });

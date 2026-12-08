@@ -69,7 +69,7 @@ const pts = p => p.evaluate(() => window.__mock.st.players.find(x => x.pid === "
   check(/4\s*elever er klar/.test(t), "lobby viser antal elever (" + t.replace(/\s+/g, " ").slice(0, 90) + ")");
   await p.screenshot({path: SHOTS + "/02_lobby.png"});
   await p.evaluate(() => window.__mock.start());
-  for (let i = 0; i < 20 && await ovOpen(p); i++) await p.waitForTimeout(250);
+  for (let i = 0; i < 40 && await ovOpen(p); i++) await p.waitForTimeout(250);
   check(!(await ovOpen(p)), "spillet starter for alle, når status bliver running");
   check(await p.evaluate(() => window.__sj.M.on && window.__sj.S.round === 1), "runde 1 i fælles tilstand");
   // andre spillere på gulvet: en elev og computerspillere tæt på
@@ -167,7 +167,7 @@ const pts = p => p.evaluate(() => window.__mock.st.players.find(x => x.pid === "
   // tyveri mod mig → toast + hændelse
   await p.evaluate(() => { const st = window.__mock.st; st.events.push({id: 999, kind: "stjal", actor: "Computer-Ræv", target: st.players.find(q => q.pid === "me").alias, amount: 12}); });
   let toastTxt = null;
-  for (let i = 0; i < 30 && !toastTxt; i++) { await p.waitForTimeout(150); toastTxt = await p.evaluate(() => window.__sj.S.banner && window.__sj.S.banner.txt); }
+  for (let i = 0; i < 40 && !/stjal 12/.test(toastTxt || ""); i++) { await p.waitForTimeout(150); toastTxt = await p.evaluate(() => window.__sj.S.banner && window.__sj.S.banner.txt); }
   check(/Computer-Ræv stjal 12 point fra dig/.test(toastTxt || ""), "toast når eleven selv er mål (" + toastTxt + ")");
   const mineFeed = await p.evaluate(() => (window.__sj.M.feed || []).find(f => f.me));
   check(mineFeed && /fra dig/.test(mineFeed.txt), "hændelse med serverens format (kaldenavne, 'stjal') vises som 'fra dig'");
@@ -187,16 +187,24 @@ const pts = p => p.evaluate(() => window.__mock.st.players.find(x => x.pid === "
   await p.click("#ok1"); await p.waitForTimeout(500);
   check(await p.evaluate(() => window.__sj.S.round === 2 && window.__sj.W.name === "Vinterskoven"), "runde 2 på ny bane (Vinterskoven)");
   await p.screenshot({path: SHOTS + "/11_runde2.png"});
-  // finale
+  // finale – eleven bliver for sent færdig: serveren har afgjort uden hende (fremmed gruppe)
+  await p.evaluate(() => { window.__mock.arenaWithoutMe = [{winner: "p2", pot: 30, members: [{pid: "p2", alias: "Stormugle-42", correct: 6, secs: 40, lost: 0}, {pid: "p3", alias: "Gnistlos-31", correct: 2, secs: 50, lost: 10}]}]; });
   await p.evaluate(() => window.__mock.jump(300)); await p.waitForTimeout(3000);
   t = await drive(p, /afsluttende finale/, 60);
   check(/afsluttende finale/.test(t), "finalen starter, når spiltiden er brugt");
   t = await drive(p, /Venter på de andre|Rigtige\s+Tid\s+Point/, 50);
   const fsub = await p.evaluate(() => window.__mock.st.calls.find(c => c[0] === "game_arena_submit" && c[1].p_round === 2));
   check(!!fsub, "finale indsendt som runde 2");
-  t = await waitFor(p, /Rigtige\s+Tid\s+Point/, 10000); await p.click("#ok1"); await p.waitForTimeout(800);
+  t = await waitFor(p, /nåede ikke med/, 10000);
+  check(/nåede ikke med i finalen/.test(t) && !/Stormugle-42 vandt/.test(t), "for sent i finalen: egen besked, ikke en fremmed gruppes resultat");
+  await p.click("#ok1"); await p.waitForTimeout(800);
   t = await mdText(p);
   check(/Spillet er slut/.test(t) && /nummer/.test(t), "slutskærm med podium");
+  // læreren fjerner eleven → klar besked i stedet for at hænge
+  await p.evaluate(() => { window.__mock.st.players = window.__mock.st.players.filter(q => q.pid !== "me"); window.__sj.M.gid = window.__sj.M.gid || "g1"; });
+  await p.evaluate(() => window.__sj.refresh && window.__sj.refresh());
+  t = await waitFor(p, /ikke med i spillet/, 4000);
+  check(/ikke med i spillet/.test(t), "fjernet elev får besked i stedet for at hænge");
   await p.screenshot({path: SHOTS + "/12_podium.png"});
   check(await p.evaluate(() => window.__mock.st.calls.filter(c => c[0] === "record_answer").length > 20), "record_answer logges stadig");
   check(errs.length === 0, "ingen konsolfejl i elevspillet " + (errs.length ? JSON.stringify(errs.slice(0, 5)) : ""));
@@ -243,11 +251,11 @@ const pts = p => p.evaluate(() => window.__mock.st.players.find(x => x.pid === "
   check(vc.includes("host_bot_points"), "host_bot_points kaldes");
   check(vc.includes("host_bot_steal"), "host_bot_steal kaldes (tyveri fra elev over gennemsnit)");
   await v.screenshot({path: SHOTS + "/21_vaert_spil.png"});
-  await v.evaluate(() => window.__mock.jump(300 + 76)); await v.waitForTimeout(2500);
+  await v.evaluate(() => window.__mock.jump(300 + 96)); await v.waitForTimeout(2500);
   const vc2 = await v.evaluate(() => window.__mock.st.calls.filter(c => /host_(arena_bots|settle_arena)/.test(c[0])).map(c => c[0] + ":" + c[1].p_round + ":" + (c[1].p_pct || "")));
   check(vc2.includes("host_arena_bots:1:") && vc2.includes("host_settle_arena:1:25"), "arena runde 1: bots + afgørelse med 25 % (" + vc2.join(",") + ")");
   await v.screenshot({path: SHOTS + "/22_vaert_arena.png"});
-  await v.evaluate(() => window.__mock.jump(300 + 20)); await v.waitForTimeout(2500);
+  await v.evaluate(() => window.__mock.jump(300 + 45)); await v.waitForTimeout(2500);
   const vc3 = await v.evaluate(() => window.__mock.st.calls.filter(c => /host_(settle_arena|end)/.test(c[0])).map(c => c[0] + ":" + (c[1].p_round || "") + ":" + (c[1].p_pct || "")));
   check(vc3.includes("host_settle_arena:2:50") && vc3.includes("host_end::"), "finale afgjort med 50 % og host_end kaldt (" + vc3.join(",") + ")");
   check(await v.$eval("#vEnd", e => !e.hidden), "podium på værtsskærmen");

@@ -198,10 +198,15 @@ async function load() {
   const names = loadNames(cur.id);
   const st = await sb.from("students").select("id,alias,lvl,safe,arena,created_at").eq("class_id", cur.id).order("alias");
   const studs = st.data || [];
-  let q = sb.from("answers").select("student_id,bane,correct,qid,created_at").eq("class_id", cur.id).order("created_at", {ascending: false}).limit(20000);
   const since = days ? new Date(Date.now() - 2 * days * 864e5).toISOString() : null;
-  if (since) q = q.gte("created_at", since);
-  const an = (await q).data || [];
+  /* serveren giver højst 1000 rækker pr. kald – hent i sider */
+  const an = [];
+  for (let from = 0; from < 50000; from += 1000) {
+    let q = sb.from("answers").select("student_id,bane,correct,qid,created_at").eq("class_id", cur.id).order("created_at", {ascending: false}).range(from, from + 999);
+    if (since) q = q.gte("created_at", since);
+    const part = (await q).data || []; an.push(...part);
+    if (part.length < 1000) break;
+  }
   const cut = days ? Date.now() - days * 864e5 : 0;
   const agg = {};
   for (const a of an) {

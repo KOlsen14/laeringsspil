@@ -29,7 +29,7 @@ const SIG = (() => { const d = {
   const SK = {steal: "stjal", bot_steal: "stjal", swap: "byttede", duel: "vandt duel", arena: "vandt arena"};
   const AL = x => { const p = x == null ? null : st.players.find(q => q.pid === x); return p ? p.alias : x; };
   const ev = (kind, actor, target, amount) => { if (kind === "decline") return; st.events.push({id: st.evId++, kind: SK[kind] || kind, actor: AL(actor), target: AL(target), amount}); };
-  const state = () => ({game: st.game && Object.assign({}, st.game), now: new Date(now()).toISOString(), players: st.players.slice().sort((a, z) => z.points - a.points).map(p => Object.assign({}, p)), events: st.events.slice(-30)});
+  const state = () => ({game: st.game && Object.assign({}, st.game), now: new Date(now()).toISOString(), players: st.players.slice().sort((a, z) => z.points - a.points).map(p => Object.assign({}, p)), events: st.events.slice(-12).reverse()}); /* som _state: 12 nyeste, nyeste først */
   const listeners = [];
   const mkGame = status => ({id: "g1", status, spil_min: 10, runde_min: 5, started_at: null, ends_at: null, bots: 2, class_id: "c1"});
   window.__mock = {
@@ -60,35 +60,36 @@ const SIG = (() => { const d = {
       case "record_answer": return ok(null);
       case "save_points": return ok(null);
       case "game_join": st.joinCalls++; return ok({game: st.game && st.game.status !== "ended" ? Object.assign({}, st.game) : null, pid: "me", now: new Date(now()).toISOString()});
-      case "game_state": case "host_state": return ok(state());
-      case "game_points": me.points = Math.max(0, me.points + a.p_delta); return ok(me.points);
-      case "game_steal": { const t = P(a.p_target); const n2 = Math.floor(t.points * a.p_pct / 100); t.points -= n2; me.points += n2; ev("steal", "me", t.pid, n2); return ok(n2); }
-      case "game_swap": { const t = P(a.p_target); if (t.points <= me.points) return err("Du kan kun bytte med en, der har flere point"); const x = t.points; t.points = me.points; me.points = x; ev("swap", "me", t.pid, 0); return ok(true); }
-      case "game_decline": P(a.p_from).points += 5; me.points = Math.max(0, me.points - 5); ev("decline", "me", a.p_from, 5); return ok(true);
+      case "game_state": if (!st.players.some(p => p.pid === "me")) return err("Du er ikke med i dette spil"); return ok(state());
+      case "host_state": return ok(state());
+      case "game_points": { const dd = Math.max(-500, Math.min(500, a.p_delta)); me.points = Math.max(0, me.points + dd); if (Math.abs(a.p_delta) >= 40) st.events.push({id: st.evId++, kind: (a.p_reason || "point").slice(0, 20), actor: me.alias, target: null, amount: a.p_delta}); return ok(me.points); }
+      case "game_steal": { const t = P(a.p_target); const n2 = Math.floor(t.points * Math.max(5, Math.min(50, a.p_pct)) / 100); t.points -= n2; me.points += n2; ev("steal", "me", t.pid, n2); return ok(n2); }
+      case "game_swap": { const t = P(a.p_target); if (t.points <= me.points) return err("Du kan kun bytte med en, der har flere point"); const x = t.points; t.points = me.points; me.points = x; ev("swap", "me", t.pid, x - t.points); return ok(x); }
+      case "game_decline": { const amt = Math.min(5, me.points); P(a.p_from).points += amt; me.points -= amt; return ok(null); }
       case "game_duel_submit": {
         const o = P(a.p_other);
-        const settle = (mc, oc) => { const winner = mc > oc ? "me" : oc > mc ? o.pid : null; let amount = 0; if (winner) { const loser = winner === "me" ? o : me; amount = Math.floor(loser.points * .15); loser.points -= amount; P(winner).points += amount; ev("duel", winner, loser.pid, amount); } return {settled: true, winner, amount}; };
+        const settle = (mc, oc) => { const winner = mc > oc ? "me" : oc > mc ? o.pid : null; let amount = 0; if (winner) { const loser = winner === "me" ? o : me; amount = Math.max(Math.min(5, loser.points), Math.floor(loser.points * .15)); loser.points -= amount; P(winner).points += amount; ev("duel", winner, loser.pid, amount); } return {settled: true, winner, amount}; };
         if (a.p_other_bot_correct != null) return ok(settle(a.p_correct, a.p_other_bot_correct));
         st.duels[a.p_duel] = {mine: a.p_correct, polls: 0, other: o.pid};
         return ok({settled: false});
       }
       case "game_duel_status": { const d = st.duels[a.p_duel]; if (!d) return ok({settled: false}); d.polls++; if (d.polls < window.__mock.duelSettleAfter) return ok({settled: false}); return ok({settled: true, a: "me", b: d.other, a_c: d.mine, b_c: 1}); }
-      case "game_arena_submit": (st.arena[a.p_round] = st.arena[a.p_round] || {}).me = {c: a.p_correct, s: a.p_secs}; return ok(true);
-      case "game_arena_result": { const k = a.p_round; st.resultPolls[k] = (st.resultPolls[k] || 0) + 1; if (st.resultPolls[k] < 2) return ok(null); const pct = k >= 2 ? 50 : 25; st.res = st.res || {}; return ok(st.res[k] || (st.res[k] = [arenaGroup(k, pct)])); }
+      case "game_arena_submit": (st.arena[a.p_round] = st.arena[a.p_round] || {}).me = {c: a.p_correct, s: a.p_secs}; return ok(null);
+      case "game_arena_result": { const k = a.p_round; st.resultPolls[k] = (st.resultPolls[k] || 0) + 1; if (st.resultPolls[k] < 2) return ok(null); const pct = k >= 2 ? 50 : 25; st.res = st.res || {}; if (window.__mock.arenaWithoutMe) return ok(window.__mock.arenaWithoutMe); return ok(st.res[k] || (st.res[k] = [arenaGroup(k, pct)])); }
       // vært
       case "host_create_game": st.game = mkGame("lobby"); return ok(state());
       case "host_start": st.game.status = "running"; st.game.started_at = new Date(now()).toISOString(); return ok(state());
-      case "host_end": st.game.status = "ended"; return ok(state());
-      case "host_kick": st.players = st.players.filter(p => p.pid !== a.p_pid); return ok(state());
-      case "host_bot_points": P(a.p_pid).points += a.p_delta; return ok(P(a.p_pid).points);
-      case "host_bot_steal": { const t = P(a.p_target); const n2 = Math.floor(t.points * a.p_pct / 100); t.points -= n2; P(a.p_bot).points += n2; ev("bot_steal", a.p_bot, t.pid, n2); return ok(n2); }
+      case "host_end": st.game.status = "ended"; return ok(null);
+      case "host_kick": st.players = st.players.filter(p => p.pid !== a.p_pid); return ok(null);
+      case "host_bot_points": P(a.p_pid).points = Math.max(0, P(a.p_pid).points + Math.max(-200, Math.min(200, a.p_delta))); return ok(null);
+      case "host_bot_steal": { const t = P(a.p_target); const n2 = Math.floor(t.points * Math.max(5, Math.min(30, a.p_pct)) / 100); t.points -= n2; P(a.p_bot).points += n2; ev("bot_steal", a.p_bot, t.pid, n2); return ok(n2); }
       case "host_arena_bots": return ok(true);
       case "host_settle_arena": { st.res = st.res || {}; return ok(st.res[a.p_round] || (st.res[a.p_round] = [arenaGroup(a.p_round, a.p_pct)])); }
       default: return err("ukendt rpc " + n);
     }
   };
   const tbl = {classes: [{id: "c1", name: "8.A", join_code: "482913", spil_min: 10, runde_min: 5, created_at: "2026-12-01"}]};
-  const chain = name => { const o = {select() { return o; }, eq() { return o; }, order() { return o; }, limit() { return o; }, single() { return o; }, update() { return o; }, then(r) { return Promise.resolve({data: tbl[name] || []}).then(r); }}; return o; };
+  const chain = name => { const o = {select() { return o; }, eq() { return o; }, order() { return o; }, limit() { return o; }, gte() { return o; }, range(f, t) { o._r = [f, t]; return o; }, single() { return o; }, update() { return o; }, then(r) { const all = tbl[name] || []; return Promise.resolve({data: o._r ? all.slice(o._r[0], o._r[1] + 1) : all}).then(r); }}; return o; };
   window.supabase = {createClient() {
     return {
       rpc: (n, a) => new Promise(res => setTimeout(() => {

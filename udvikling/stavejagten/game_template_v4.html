@@ -367,7 +367,7 @@ function evText(e, me) {
     case "decline": return t + " fik " + n + " point, fordi " + a.replace(/^Du$/, "du") + " sagde nej tak";
     case "duel": return a + " vandt " + n + " point fra " + t + " i en udfordring";
     case "arena": return a + " vandt arenaen og tog " + n + " point";
-    default: return a + (e.target ? " → " + t : " fik " + n + " point") + (e.target && n ? " (" + n + " point)" : "") + (e.kind && e.kind !== "point" ? " · " + e.kind : "");
+    default: return a + (e.target ? " → " + t + (n ? " (" + n + " point)" : "") : n < 0 ? " mistede " + (-n) + " point" : " fik " + n + " point") + (e.kind && e.kind !== "point" ? " · " + e.kind : "");
   }
 }
 function applyState(d) {
@@ -379,7 +379,7 @@ function applyState(d) {
     const me = player(M.pid); if (me && !M.busyRpc) S.gp = me.points || 0;
     M.players.filter(p => p.bot).forEach(p => { const o = M.others.get(p.pid); if (o) o.bot = true; });
   }
-  for (const e of d.events || []) {
+  for (const e of (d.events || []).slice().sort((x, y) => x.id - y.id)) {
     const k = String(e.id); if (M.seenEv.has(k)) continue; M.seenEv.add(k);
     if (!M.evInit) continue;
     const mine = isMe(e.target);
@@ -389,7 +389,15 @@ function applyState(d) {
   M.evInit = true;
   hud();
 }
-async function refresh() { if (!M.gid) return; const r = await rpc("game_state"); if (!r.error) applyState(r.data); }
+async function refresh() { if (!M.gid) return; const r = await rpc("game_state"); if (kicked(r)) return; if (!r.error) applyState(r.data); }
+/* læreren har fjernet eleven fra spillet */
+function kicked(r) {
+  if (!r || !r.error || !/ikke med i dette spil/i.test(errMsg(r))) return false;
+  clearTimeout(M.joinT); clearTimeout(M.pollT); try { if (M.ch && sb.removeChannel) sb.removeChannel(M.ch); } catch (e) {}
+  Object.assign(M, {on: false, gid: null, game: null, ch: null}); S.phase = "lobby"; S.busy = true;
+  info("<h3>Du er ikke med i spillet</h3><p>Din lærer har taget dig ud af det fælles spil. Spørg din lærer, før du går med igen.</p>", "Gå med igen", () => { close(); joinGame(); });
+  return true;
+}
 async function pollState() {
   clearTimeout(M.pollT);
   if (!M.on) return;
@@ -433,6 +441,7 @@ function lobby() {
   const tick = async () => {
     if (S.phase !== "lobby") return;
     const r = await rpc("game_state");
+    if (kicked(r)) return;
     if (!r.error && r.data) {
       applyState(r.data);
       const kids = M.players.filter(p => !p.bot);
@@ -751,13 +760,14 @@ function gotChallenge(p) {
   D.cur = {id: p.duel, other: p.from, b, mine: false, flow};
   M.duelCool[p.from] = now + 60000;
   const expire = setTimeout(() => { if (D.cur && D.cur.id === p.duel && !D.cur.started) { bcast("challenge_reply", {duel: p.duel, from: M.pid, to: p.from, ok: false, busy: true}); D.cur = null; if (flow === S.flow) { close(); toast("Udfordringen fra " + name + " udløb"); } } }, 17000);
-  info(duelIntro(esc(name) + " udfordrer dig!", b, '</p><p class="sub">Siger du nej tak, får ' + esc(name) + " 5 point."), "Tag imod", () => {
+  const declineAmt = Math.min(5, Math.max(0, S.gp || 0));
+  info(duelIntro(esc(name) + " udfordrer dig!", b, '</p><p class="sub">Siger du nej tak, får ' + esc(name) + " " + declineAmt + " point."), "Tag imod", () => {
     clearTimeout(expire); if (!D.cur || D.cur.id !== p.duel) return close();
     bcast("challenge_reply", {duel: p.duel, from: M.pid, to: p.from, ok: true}); playDuel();
-  }, "Nej tak (−5 point)", async () => {
+  }, "Nej tak (−" + declineAmt + " point)", async () => {
     clearTimeout(expire); bcast("challenge_reply", {duel: p.duel, from: M.pid, to: p.from, ok: false}); D.cur = null; close();
     const r = await rpc("game_decline", {p_from: p.from});
-    toast(r.error ? "Nej tak blev ikke gemt" : "Nej tak – " + name + " fik 5 point"); refresh();
+    toast(r.error ? "Nej tak blev ikke gemt" : "Nej tak – " + name + " fik " + declineAmt + " point"); refresh();
   });
 }
 function gotReply(p) {
@@ -822,7 +832,7 @@ function duelBot(o) {
 /* ---------- arena og finale i fælles spil (afgøres af serveren) ---------- */
 function groupOf(res) {
   if (!res) return null;
-  if (Array.isArray(res)) return res.find(g => (g.members || []).some(m => m.pid === M.pid)) || res[0] || null;
+  if (Array.isArray(res)) return res.find(g => (g.members || []).some(m => m.pid === M.pid)) || null; /* aldrig en fremmed gruppe */
   if (res.groups) return groupOf(res.groups);
   return res.members ? res : null;
 }
@@ -846,6 +856,8 @@ async function submitFight(round, n, fin, right, secs, tries) {
     const q = await rpc("game_arena_result", {p_round: round});
     const g = !q.error && groupOf(q.data);
     if (g) return fightResult(g, n, fin);
+    /* afgjort (liste, evt. tom), men jeg er ikke med: for sent ind eller for få spillere */
+    if (!q.error && q.data != null) return info("<h3>Du nåede ikke med i " + (fin ? "finalen" : "arenaen") + "</h3><p>" + (Array.isArray(q.data) && q.data.length ? "Din lærers skærm havde allerede fordelt grupperne, da du blev færdig." : "Der var for få spillere til en arenakamp.") + " Ingen point skiftede hænder for dig.</p>", fin ? "Se stillingen" : "Tilbage til gulvet", fin ? mpEnding : enterRound);
     if (performance.now() - t0 > 150000) return info("<h3>Resultatet er forsinket</h3><p>Din lærers skærm har ikke afgjort " + (fin ? "finalen" : "arenaen") + " endnu.</p>", fin ? "Se stillingen" : "Tilbage til gulvet", fin ? mpEnding : enterRound);
     setTimeout(poll, 2000);
   };
@@ -1250,7 +1262,7 @@ function loginScreen(err) {
 }
 loginScreen();
 requestAnimationFrame(frame);
-window.__sj = {S, M, Q, BANER, stations, quest, QUESTS, freeSpot, dist, get W() { return W; }};
+window.__sj = {S, M, Q, BANER, stations, quest, QUESTS, freeSpot, dist, refresh, get W() { return W; }};
 }
 
 </script>
