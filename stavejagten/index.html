@@ -93,6 +93,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .chip{display:inline-block;font-size:12px;font-weight:800;border-radius:999px;padding:1px 7px;background:#7d8a99;color:#fff;margin-left:4px;vertical-align:1px}
 ul.feed{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:3px;font-size:13px;color:var(--quiet)}
 ul.feed li.me{color:var(--bad);font-weight:800}
+.arenahead{display:flex;justify-content:space-between;align-items:center;gap:10px}#aClock{font:800 26px/1 ui-monospace,monospace;padding:4px 12px;border-radius:10px;background:var(--edge)}#aClock.hot{background:#e04848;color:#fff}
 .lobbyn{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.lobbyn span{border:2px solid var(--edge);border-radius:999px;padding:3px 10px;font-weight:800;font-size:14px}
 .spin{display:inline-block;width:14px;height:14px;border:3px solid var(--edge);border-top-color:var(--accent);border-radius:50%;animation:sp 1s linear infinite;vertical-align:-2px;margin-right:6px}
 @keyframes sp{to{transform:rotate(1turn)}}
@@ -280,11 +281,37 @@ const M = {on: false, gid: null, pid: null, game: null, off: 0, offSet: false, p
 const srvNow = () => Date.now() + M.off;
 const tms = v => v == null ? NaN : typeof v === "number" ? v : Date.parse(v);
 function syncClock(now) { const t = tms(now); if (isNaN(t)) return; const o = t - Date.now(); M.off = M.offSet ? M.off * .7 + o * .3 : o; M.offSet = true; }
+/*TIMELINE-START*/
+/* Fælles tidsplan for elevspil og værtsskærm (kopieres af build.py). Hver runde: bane → arena → resultat.
+   Ingen venter på nogen: arenaen starter og slutter på samme sekund for alle. */
+const ARENA_S = 45, FINALE_S = 60, RESULT_S = 12, SEND_EARLY = 1.5, SETTLE_DELAY = 6, ARENA_Q = 5, FINALE_Q = 7;
+function timeline(spilMin, rundeMin) {
+  /* hele spillet holder lærerens spiltid: antal runder ud fra rundelængden, banetiden justeres, så det går op */
+  const spil = Math.max(1, +spilMin || 30) * 60, wantRu = Math.max(.25, Math.min(+rundeMin || 5, +spilMin || 30)) * 60;
+  const nR = Math.max(1, Math.round(spil / (wantRu + ARENA_S + RESULT_S)));
+  const ru = Math.max(60, (spil - (nR - 1) * (ARENA_S + RESULT_S) - FINALE_S - RESULT_S) / nR);
+  const segs = []; let t = 0;
+  for (let k = 1; k <= nR; k++) {
+    const fin = k === nR, a = fin ? FINALE_S : ARENA_S;
+    segs.push({k, fin, start: t, floorEnd: t + ru, arenaEnd: t + ru + a, end: t + ru + a + RESULT_S, q: fin ? FINALE_Q : ARENA_Q});
+    t += ru + a + RESULT_S;
+  }
+  return {ru, nR, segs, total: t};
+}
+function stageAt(tl, el) {
+  for (const s of tl.segs) {
+    if (el < s.floorEnd) return {seg: s, stage: "floor", left: s.floorEnd - el};
+    if (el < s.arenaEnd) return {seg: s, stage: "arena", left: s.arenaEnd - el};
+    if (el < s.end) return {seg: s, stage: "result", left: s.end - el};
+  }
+  const s = tl.segs[tl.segs.length - 1]; return {seg: s, stage: "done", left: 0};
+}
+/*TIMELINE-END*/
+const mmss = v => { const m = Math.max(0, Math.ceil(v)); return Math.floor(m / 60) + ":" + String(m % 60).padStart(2, "0"); };
 function gTime() {
-  const g = M.game, spil = (+g.spil_min || 30) * 60, ru = Math.max(.25, Math.min(+g.runde_min || 5, +g.spil_min || 30)) * 60;
-  const el = (srvNow() - tms(g.started_at)) / 1000, nR = Math.max(1, Math.ceil(spil / ru - 1e-6));
-  const r = Math.max(1, Math.min(nR, Math.floor(el / ru) + 1));
-  return {el, spil, ru, nR, r, gameLeft: spil - el, roundEnd: rr => Math.min(rr * ru, spil) - el};
+  const g = M.game, tl = timeline(g.spil_min, g.runde_min), el = (srvNow() - tms(g.started_at)) / 1000, st = stageAt(tl, el);
+  const last = tl.segs[tl.nR - 1];
+  return {el, tl, st, spil: tl.total, ru: tl.ru, nR: tl.nR, r: st.seg.k, gameLeft: last.floorEnd - el, roundEnd: rr => tl.segs[Math.min(rr, tl.nR) - 1].floorEnd - el};
 }
 const uuid = () => (crypto.randomUUID ? crypto.randomUUID() : "10000000-1000-4000-8000-100000000000".replace(/[018]/g, c => (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16)));
 const player = pid => M.players.find(p => p.pid === pid);
@@ -410,7 +437,10 @@ async function pollState() {
   clearTimeout(M.pollT);
   if (!M.on) return;
   await refresh();
-  if (M.game && M.game.status === "ended" && S.phase !== "slut" && S.phase !== "finale" && S.phase !== "finalewait") { S.flow++; mpEnding(); }
+  if (M.game && M.game.status === "ended" && S.phase !== "slut") {
+    if (S.phase === "finale" || S.phase === "finalewait") { if (!S.endT) S.endT = setTimeout(() => { if (S.phase !== "slut") { S.flow++; mpEnding(); } }, 20000); }
+    else { S.flow++; mpEnding(); }
+  }
   M.pollT = setTimeout(pollState, 2500);
 }
 
@@ -444,8 +474,8 @@ function joinGame2() { if (M.game.status === "running") startMP(); else lobby();
 function lobby() {
   S.busy = true; S.phase = "lobby"; hud();
   md.innerHTML = '<span class="tag" style="background:#2bb3a3;color:#fff">Lobby</span><h3>Du er inde!</h3><p>Venter på at læreren starter spillet. Du er <b>' + esc(S.name) + '</b>.</p>' +
-    '<p class="big" id="lobN">1</p><p class="sub" id="lobT">spillere er klar</p><div class="lobbyn" id="lobL"></div>';
-  ov.hidden = false;
+    '<p class="big" id="lobN">1</p><p class="sub" id="lobT">spillere er klar</p><div class="lobbyn" id="lobL"></div><div id="mini"></div>';
+  ov.hidden = false; miniGame($("mini"));
   const tick = async () => {
     if (S.phase !== "lobby") return;
     const r = await rpc("game_state");
@@ -468,7 +498,7 @@ function startMP() {
   S.bots = []; S.round = g.r; S.gameLen = g.spil; S.roundLen = g.ru; S.gameLeft = g.gameLeft; S.clock = g.roundEnd(g.r);
   buildWorld(S.round - 1); placeMe();
   S.coins = []; for (let i = 0; i < 7; i++) S.coins.push(freeSpot());
-  S.phase = "floor"; S.started = true; S.ended = false; S.sess = {}; S.dueAt = 0; S.done = {};
+  S.phase = "floor"; S.started = true; S.ended = false; S.sess = {}; S.dueAt = 0; S.done = {}; S.arenaK = 0;
   joinChannel(); pollState(); $("btnArena").hidden = true;
   close(); toast("Runde " + S.round + ": " + W.name); sendPos(true); hud();
 }
@@ -476,14 +506,22 @@ function placeMe() { const p = freeSpot(); S.me.x = p.x; S.me.y = p.y; S.me.vx =
 /* tjekkes hvert billede: runde slut → arena, spiltid slut → finale */
 function mpTick() {
   if (!M.on || !M.game || M.game.status !== "running" || !M.game.started_at) return;
-  const g = gTime();
-  S.gameLeft = Math.max(0, g.gameLeft); S.roundLen = g.ru; S.gameLen = g.spil;
-  if (S.phase !== "floor") return;
-  S.clock = Math.max(0, g.roundEnd(S.round));
-  const due = g.el >= g.spil ? "finale" : g.r > S.round ? "arena" : null;
-  if (!due) { S.dueAt = 0; return; }
-  if (S.busy && !S.dueAt) { S.dueAt = performance.now(); toast("Runden er slut – gør det færdigt, du er i gang med"); }
-  if (!S.busy || performance.now() - S.dueAt > 12000) { S.dueAt = 0; S.flow++; S.busy = false; D.cur = null; if (due === "finale") finaleMP(); else arenaMP(S.round); }
+  const g = gTime(), st = g.st, s = st.seg;
+  S.gameLeft = Math.max(0, g.gameLeft); S.roundLen = g.ru; S.gameLen = g.spil; S.stage = st.stage;
+  S.clock = Math.max(0, st.left);
+  const ac = $("aClock"); if (ac) { ac.textContent = mmss(S.clock); ac.className = S.clock <= 10 ? "hot" : ""; }
+  if (S.phase === "slut") return;
+  if (st.stage === "floor") {
+    if (S.round !== s.k) enterRound();                        // ny runde: alle føres videre samtidig
+    else if (S.clock <= 10 && S.clock > 9.9 && S.phase === "floor") toast("Arenaen starter om 10 sekunder");
+    return;
+  }
+  if (S.arenaSend && (st.stage !== "arena" || st.left <= SEND_EARLY)) S.arenaSend();
+  if (st.stage === "arena") {
+    if (S.arenaK !== s.k) { S.arenaK = s.k; S.round = s.k; S.flow++; S.busy = false; D.cur = null; fightMP(s.k, s.q, s.fin, s.arenaEnd); }
+    return;
+  }
+  if (st.stage === "done" && g.el > s.end + (S.phase === "finalewait" ? 20 : 2)) { S.flow++; mpEnding(); }
 }
 
 /* ---------- opgave-flow ---------- */
@@ -583,7 +621,7 @@ function openChest(c, show, three, i) {
   if (kind === "empty") return show({pts: 0, head: "Tom kiste", txt: "Der var ingenting i den. Bedre held næste gang."});
   if (kind === "dbl") { const n = Math.min(100, Math.max(0, mine)); if (n) addPts(n, "guldjagt dobbelt"); return show({pts: n, head: "Dobbelt op: " + ptsTxt(n), txt: n ? "Dine point blev fordoblet (højst 100)." : "Du havde 0 point at fordoble."}); }
   if (kind === "dragon") { const n = Math.floor(mine * .2); if (n) addPts(-n, "guldjagt drage"); return show({pts: -n, bad: true, head: "En drage! " + ptsTxt(-n), txt: "Dragen åd 20 % af dine point."}); }
-  const back = r => { chestScreen(three, i, r); };
+  const fl = S.flow, back = r => { if (fl === S.flow) chestScreen(three, i, r); };
   if (kind === "steal") {
     if (!rivals().some(p => p.pts > 0)) return show({pts: 0, head: "Stjæl 25 %", txt: "Ingen andre har point endnu, så kisten var tom."});
     return chooseRival("Stjæl 25 %", "Vælg den spiller, du vil stjæle fra.", p => p.pts > 0, async p => {
@@ -741,6 +779,35 @@ function challenge(bot, theyAsked) { S.ctx = "udfordring";
 /* ---------- udfordringer mellem spillere (fælles spil) ---------- */
 const D = {cur: null};
 const duelIntro = (title, b, extra) => '<span class="tag" style="background:#9b5de5;color:#fff">Udfordring</span><h3>' + title + "</h3><p>3 spørgsmål i <b>" + esc(BANER[b][0]) + "</b>, hver på jeres eget niveau. Vinderen tager 15 % af taberens point." + (extra || "") + "</p>";
+/* ---------- minispil: Stavefuglen (kun til ventetid, giver ingen point) ---------- */
+function miniGame(box) {
+  if (!box) return;
+  box.innerHTML = '<p class="sub" style="margin:12px 0 4px">Mens du venter: <b>Stavefuglen</b> – klik eller tryk mellemrum for at flyve. Rekord: <b id="mBest">' + (+(localStorage.getItem("sj_mini") || 0)) + '</b></p><canvas id="mCv" width="440" height="170" style="width:100%;max-width:440px;border-radius:12px;background:#bfe6ff;display:block;cursor:pointer"></canvas>';
+  const c = box.querySelector("#mCv"), x = c.getContext("2d");
+  let y = 80, v = 0, pipes = [], score = 0, alive = false, last = performance.now(), t = 0;
+  const flap = () => { if (!alive) { alive = true; y = 80; v = 0; pipes = []; score = 0; t = 0; } v = -3.6; };
+  c.onclick = flap;
+  const key = e => { if (!document.contains(c)) return removeEventListener("keydown", key, true); if ((e.code === "Space" || e.code === "ArrowUp") && !/INPUT|TEXTAREA/.test(document.activeElement && document.activeElement.tagName)) { e.preventDefault(); e.stopPropagation(); flap(); } };
+  addEventListener("keydown", key, true);
+  const draw = now => {
+    if (!document.contains(c)) return removeEventListener("keydown", key, true);
+    const dt = Math.min(2, (now - last) / 16.7); last = now;
+    if (alive) {
+      t += dt; v += .22 * dt; y += v * dt;
+      if (t > 75) { t = 0; pipes.push({x: 440, gap: 40 + Math.random() * 80, ok: false}); }
+      for (const p of pipes) { p.x -= 2.2 * dt; if (!p.ok && p.x < 60) { p.ok = true; score++; } }
+      pipes = pipes.filter(p => p.x > -40);
+      const hit = y < 0 || y > 170 || pipes.some(p => p.x < 72 && p.x > 30 && (y - 8 < p.gap - 32 || y + 8 > p.gap + 32));
+      if (hit) { alive = false; const best = +(localStorage.getItem("sj_mini") || 0); if (score > best) { try { localStorage.setItem("sj_mini", score); } catch (e) {} const b = box.querySelector("#mBest"); if (b) b.textContent = score; } }
+    }
+    x.fillStyle = "#bfe6ff"; x.fillRect(0, 0, 440, 170);
+    x.fillStyle = "#2f9e44"; for (const p of pipes) { x.fillRect(p.x, 0, 34, p.gap - 32); x.fillRect(p.x, p.gap + 32, 34, 170); }
+    x.fillStyle = "#f2b705"; x.beginPath(); x.arc(60, y, 9, 0, 7); x.fill(); x.fillStyle = "#14202b"; x.fillRect(63, y - 4, 3, 3);
+    x.fillStyle = "#14202b"; x.font = "bold 16px system-ui"; x.fillText(alive ? String(score) : score ? "Du fik " + score + " – klik for at prøve igen" : "Klik for at starte", 10, 22);
+    requestAnimationFrame(draw);
+  };
+  requestAnimationFrame(draw);
+}
 function waitBox(title, txt, btn, cb) {
   md.innerHTML = "<h3>" + title + '</h3><p><span class="spin"></span>' + txt + "</p>" + (btn ? '<div class="row" style="margin-top:14px;justify-content:flex-end"><button id="wb">' + btn + "</button></div>" : "");
   ov.hidden = false; if (btn) $("wb").onclick = cb;
@@ -793,7 +860,9 @@ function playDuel() {
   series(d.b, 3, i => '<p class="sub">Udfordring mod ' + esc(name) + " · spørgsmål " + (i + 1) + " af 3</p>", (ok, s) => { secs += s; return ""; }, async right => {
     d.right = right; d.waiting = true;
     waitBox("Du fik " + right + " af 3 rigtige", "Venter på " + esc(name) + " …", "Gå tilbage til gulvet imens", () => { d.left = true; close(); });
+    const fl = S.flow;
     const r = await rpc("game_duel_submit", {p_duel: d.id, p_other: d.other, p_correct: right, p_secs: +secs.toFixed(1)});
+    if (fl !== S.flow) d.left = true;                              // arenaen er startet: kun en lille besked bagefter
     if (r.error) { D.cur = null; if (!d.left) info("<h3>Udfordringen blev ikke gemt</h3><p>" + esc(errMsg(r)) + "</p>", "Tilbage til gulvet"); return; }
     const v = r.data || {};
     if (v.settled) { bcast("duel_done", {duel: d.id, winner: v.winner, amount: v.amount}); duelResult(d, {winner: v.winner, amount: v.amount}); }
@@ -830,9 +899,11 @@ function duelBot(o) {
       let bc = 0; for (let i = 0; i < 3; i++) if (Math.random() < sk) bc++;
       M.duelCool[o.pid] = performance.now() + 60000;
       waitBox("Du fik " + right + " af 3 rigtige", "Afgør udfordringen …");
+      const fl = S.flow;
       const r = await rpc("game_duel_submit", {p_duel: id, p_other: o.pid, p_correct: right, p_secs: +secs.toFixed(1), p_other_bot_correct: bc});
+      if (fl !== S.flow) return;                                   // arenaen er startet imens
       if (r.error) return info("<h3>Udfordringen blev ikke gemt</h3><p>" + esc(errMsg(r)) + "</p>", "Tilbage til gulvet");
-      duelResult({other: o.pid, right, flow: S.flow}, Object.assign({theirs: bc}, r.data || {}));
+      duelResult({other: o.pid, right, flow: fl}, Object.assign({theirs: bc}, r.data || {}));
     });
   }, "Fortryd", close);
 }
@@ -844,29 +915,39 @@ function groupOf(res) {
   if (res.groups) return groupOf(res.groups);
   return res.members ? res : null;
 }
-function fightMP(round, n, fin) {
+/* arenaen starter automatisk for alle og lukker på uret (ARENA_S / FINALE_S sekunder) */
+function fightMP(round, n, fin, deadlineEl) {
   S.ctx = fin ? "finale" : "arena"; S.busy = true; S.keys.clear(); S.phase = fin ? "finale" : "arena"; hud(); sendPos(true);
-  const b = weakest(), name = fin ? "Finale" : "Arena"; let secs = 0, marks = "";
-  const head = i => '<p class="sub">' + name + " · spørgsmål " + (i + 1) + " af " + n + ' · <span class="dots">' + (marks || "") + "</span></p>";
-  info('<span class="tag" style="background:' + (fin ? "#e04848;color:#fff" : "#f2b705") + '">' + name + "</span><h3>" + (fin ? "Den afsluttende finale" : "Runden er slut. Til arenaen!") + "</h3><p>" + n +
-    " spørgsmål i <b>" + esc(BANER[b][0]) + "</b> på dit eget niveau. Du dyster mod 3 andre fra klassen. Flest rigtige vinder " + (fin ? "halvdelen" : "25 %") + " af de andres point. Ved lige stilling vinder den hurtigste.</p>",
-    fin ? "Start finalen" : "Start", () => series(b, n, head, (ok, s) => { secs += s; marks += ok ? "●" : "○"; return ""; }, right => submitFight(round, n, fin, right, secs, 0)));
+  const b = weakest(), name = fin ? "Finale" : "Arena", flow = S.flow; let secs = 0, marks = "", right = 0, sent = false;
+  const head = i => '<div class="arenahead"><span class="tag" style="background:' + (fin ? "#e04848;color:#fff" : "#f2b705") + '">' + name + '</span><span id="aClock">' + mmss(S.clock) + "</span></div>" +
+    '<p class="sub">' + (i === 0 ? (fin ? "Den afsluttende finale! " : "Runden er slut – alle er i arenaen. ") + "Flest rigtige før uret løber ud vinder " + (fin ? "halvdelen" : "25 %") + " af de andres point. " : "") +
+    "Spørgsmål " + (i + 1) + " af " + n + ' · <span class="dots">' + (marks || "") + "</span></p>";
+  const send = () => { if (sent) return; sent = true; clearTimeout(T); S.arenaSend = null; S.arenaT = null;
+    if (S.phase === "slut" || !M.game || M.game.status !== "running") return;   /* læreren har afsluttet spillet */
+    if (S.flow === flow) S.flow++; submitFight(round, n, fin, right, secs, 0); };
+  const ms = deadlineEl != null ? Math.max(1000, (deadlineEl - SEND_EARLY - gTime().el) * 1000) : (fin ? FINALE_S : ARENA_S) * 1000;
+  const T = setTimeout(() => { if (!sent) toast("Tiden er gået"); send(); }, ms);
+  S.arenaSend = () => { if (!sent) toast("Tiden er gået"); send(); }; S.arenaT = T;
+  series(b, n, head, (ok, s) => { secs += s; if (ok) right++; marks += ok ? "●" : "○"; return ""; }, () => send(), null, () => sent || S.flow !== flow);
 }
 async function submitFight(round, n, fin, right, secs, tries) {
   const flow = S.flow;
   S.phase = fin ? "finalewait" : "arenawait"; hud();
-  waitBox(right + " af " + n + " rigtige", "Venter på de andre i " + (fin ? "finalen" : "arenaen") + " …");
+  waitBox(right + " af " + n + " rigtige", "Venter på, at uret løber ud, og " + (fin ? "finalen" : "arenaen") + " bliver afgjort …");
+  md.insertAdjacentHTML("beforeend", '<div id="mini"></div>'); miniGame($("mini"));
   const r = await rpc("game_arena_submit", {p_round: round, p_correct: right, p_secs: +secs.toFixed(1)});
   if (r.error && tries < 2) return setTimeout(() => submitFight(round, n, fin, right, secs, tries + 1), 1500);
   const t0 = performance.now();
   const poll = async () => {
     if (flow !== S.flow) return;
     const q = await rpc("game_arena_result", {p_round: round});
+    if (flow !== S.flow) return;                                   // næste runde er startet imens
     const g = !q.error && groupOf(q.data);
     if (g) return fightResult(g, n, fin);
     /* afgjort (liste, evt. tom), men jeg er ikke med: for sent ind eller for få spillere */
-    if (!q.error && q.data != null) return info("<h3>Du nåede ikke med i " + (fin ? "finalen" : "arenaen") + "</h3><p>" + (Array.isArray(q.data) && q.data.length ? "Din lærers skærm havde allerede fordelt grupperne, da du blev færdig." : "Der var for få spillere til en arenakamp.") + " Ingen point skiftede hænder for dig.</p>", fin ? "Se stillingen" : "Tilbage til gulvet", fin ? mpEnding : enterRound);
-    if (performance.now() - t0 > 150000) return info("<h3>Resultatet er forsinket</h3><p>Din lærers skærm har ikke afgjort " + (fin ? "finalen" : "arenaen") + " endnu.</p>", fin ? "Se stillingen" : "Tilbage til gulvet", fin ? mpEnding : enterRound);
+    if (!q.error && q.data != null && fin) { clearTimeout(S.endT); S.endT = setTimeout(() => { if (flow === S.flow && S.phase !== "slut") mpEnding(); }, RESULT_S * 1000); }
+    if (!q.error && q.data != null) return info("<h3>Du nåede ikke med i " + (fin ? "finalen" : "arenaen") + "</h3><p>" + (Array.isArray(q.data) && q.data.length ? "Din lærers skærm havde allerede fordelt grupperne, da du blev færdig." : "Der var for få spillere til en arenakamp.") + " Ingen point skiftede hænder for dig.</p>", fin ? "Se stillingen" : "OK", fin ? mpEnding : close);
+    if (performance.now() - t0 > 45000) return info("<h3>Resultatet er forsinket</h3><p>Din lærers skærm har ikke afgjort " + (fin ? "finalen" : "arenaen") + " endnu.</p>", fin ? "Se stillingen" : "Tilbage til gulvet", fin ? mpEnding : enterRound);
     setTimeout(poll, 2000);
   };
   poll();
@@ -878,20 +959,20 @@ function fightResult(g, n, fin) {
   const rows = ms.map((m, i) => '<tr class="' + (m.pid === M.pid ? "me" : "") + '"><td>' + (i + 1) + ".</td><td>" + esc(m.alias || alias(m.pid)) + (m.bot ? '<span class="chip">computer</span>' : "") + '</td><td class="n">' + (m.correct || 0) + "/" + n + '</td><td class="n">' + (+m.secs || 0).toFixed(1) + ' s</td><td class="n">' +
     (m.pid === g.winner ? "+" + (g.pot || 0) : m.lost ? "−" + m.lost : "0") + "</td></tr>").join("");
   refresh();
+  if (fin) { const fl = S.flow; clearTimeout(S.endT); S.endT = setTimeout(() => { if (fl === S.flow && S.phase !== "slut") mpEnding(); }, RESULT_S * 1000); }
   info('<span class="tag" style="background:' + (fin ? "#e04848;color:#fff" : "#f2b705") + '">' + (fin ? "Finale" : "Arena") + "</span><h3>" + (iWon ? "Du vandt " + (fin ? "finalen" : "arenaen") + "!" : esc(wName) + " vandt") + "</h3><p>" +
     (iWon ? "Du tager " + (g.pot || 0) + " point fra de andre." : me && me.lost ? "Du mistede " + me.lost + " point." : "Du mistede ingen point.") + '</p><div class="scroll"><table><tr><th></th><th>Spiller</th><th class="n">Rigtige</th><th class="n">Tid</th><th class="n">Point</th></tr>' + rows + "</table></div>" +
-    (fin ? "" : '<p class="sub">Næste runde foregår på en ny bane.</p>'), fin ? "Se podiet" : "Næste runde", fin ? mpEnding : enterRound);
+    (fin ? '<p class="sub">Podiet kommer om lidt.</p>' : '<p class="sub">Næste runde starter automatisk på en ny bane.</p>'), fin ? "Se podiet" : "Til gulvet", fin ? mpEnding : close);
 }
 function enterRound() {
   const g = gTime();
-  S.phase = "floor"; S.round = g.r; S.dueAt = 0;
+  S.flow++; D.cur = null; S.phase = "floor"; S.round = g.r; S.dueAt = 0;
   buildWorld(S.round - 1); placeMe();
   S.coins = []; for (let i = 0; i < 7; i++) S.coins.push(freeSpot());
   close(); toast("Runde " + S.round + ": " + W.name); sendPos(true);
 }
-const arenaMP = round => fightMP(round, 5, false);
-const finaleMP = () => fightMP(gTime().nR, 7, true);
 async function mpEnding() {
+  if (S.arenaT) clearTimeout(S.arenaT); S.arenaSend = null; S.arenaT = null; clearTimeout(S.endT);
   S.ended = true; S.busy = true; S.phase = "slut"; hud();
   await refresh();
   const list = M.players.slice().sort((a, z) => (z.points || 0) - (a.points || 0));
@@ -1021,7 +1102,8 @@ function hudMP(fmt, rounds) {
   const ph = {floor: "Runde " + S.round + " af " + rounds + " · " + W.name, arena: "Arena efter runde " + S.round, arenawait: "Arena · venter på resultat", finale: "Finale", finalewait: "Finale · venter på resultat", slut: "Spillet er slut", lobby: "Lobby"};
   $("phase").textContent = ph[S.phase] || "";
   $("phaseSub").textContent = S.phase === "floor" ? "Arenaen åbner om" : S.phase === "lobby" ? "Venter på læreren" : S.phase === "slut" ? "Tak for spillet" : "Hele klassen dyster";
-  $("clock").textContent = S.phase === "floor" ? fmt(S.clock) : S.phase === "slut" || S.phase === "lobby" ? "–" : "0:00";
+  $("phaseSub").textContent = S.phase === "lobby" ? "Venter på læreren" : S.phase === "slut" ? "Tak for spillet" : S.stage === "floor" ? (S.round >= rounds ? "Finalen starter om" : "Arenaen starter om") : S.stage === "arena" ? "Arenaen lukker om" : "Næste runde om";
+  $("clock").textContent = S.phase === "slut" || S.phase === "lobby" ? "–" : fmt(S.clock);
   $("fin").textContent = S.phase === "slut" || S.phase === "lobby" ? "" : S.gameLeft > 0 ? "Finale om " + fmt(S.gameLeft) : "Finale nu";
   let top = list.slice(0, 10); if (place > 10) top = top.concat([list[place - 1]]);
   $("hs").innerHTML = top.map(p => { const i = list.indexOf(p); return '<li class="' + (p.pid === M.pid ? "me" : "") + '"><i>' + (i + 1) + "</i><span>" + esc(p.alias) + (p.bot ? '<span class="chip">computer</span>' : "") + "</span><b>" + (p.points || 0) + "</b></li>"; }).join("");

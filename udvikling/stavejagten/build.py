@@ -15,6 +15,7 @@ TEMPLATE = os.path.join(HERE, "game_template_v4.html")
 SITE = os.path.normpath(os.path.join(HERE, "..", "..", "stavejagten"))
 OUT = os.path.join(SITE, "index.html")      # skrives direkte til den udgivne mappe
 VAERT = os.path.join(SITE, "vaert.html")
+LAERER = os.path.join(SITE, "laerer.html")
 
 
 def bank():
@@ -47,16 +48,21 @@ def main():
     open(OUT, "w", encoding="utf-8").write(page)
     print("index.html: %d opgaver, %d tegn" % (len(q), len(page)))
 
-    m = re.search(r"/\*WORLDS-START\*/.*?/\*WORLDS-END\*/", tpl, re.S)
-    if m and os.path.exists(VAERT):
-        v = open(VAERT, encoding="utf-8").read()
-        v2, n = re.subn(r"/\*WORLDS-START\*/.*?/\*WORLDS-END\*/", lambda _: m.group(0), v, flags=re.S)
-        if n:
-            if v2 != v:
-                open(VAERT, "w", encoding="utf-8").write(v2)
-            print("vaert.html: baner synkroniseret")
-        else:
-            print("Advarsel: vaert.html mangler WORLDS-markører")
+    for blok in ("WORLDS", "TIMELINE"):
+        pat = r"/\*%s-START\*/.*?/\*%s-END\*/" % (blok, blok)
+        m = re.search(pat, tpl, re.S)
+        for side in ((VAERT,) if blok == "WORLDS" else (VAERT, LAERER)):
+            if not (m and os.path.exists(side)):
+                continue
+            v = open(side, encoding="utf-8").read()
+            v2, n = re.subn(pat, lambda _: m.group(0), v, flags=re.S)
+            navn = os.path.basename(side)
+            if n:
+                if v2 != v:
+                    open(side, "w", encoding="utf-8").write(v2)
+                print("%s: %s synkroniseret" % (navn, blok))
+            else:
+                print("Advarsel: %s mangler %s-markører" % (navn, blok))
 
 
 if __name__ == "__main__":

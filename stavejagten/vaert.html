@@ -148,10 +148,35 @@ const H = {classes: [], cls: null, gid: null, game: null, players: [], off: 0, o
 const tms = v => v == null ? NaN : typeof v === "number" ? v : Date.parse(v);
 const srvNow = () => Date.now() + H.off;
 function syncClock(now) { const t = tms(now); if (isNaN(t)) return; const o = t - Date.now(); H.off = H.offSet ? H.off * .7 + o * .3 : o; H.offSet = true; }
+/*TIMELINE-START*/
+/* Fælles tidsplan for elevspil og værtsskærm (kopieres af build.py). Hver runde: bane → arena → resultat.
+   Ingen venter på nogen: arenaen starter og slutter på samme sekund for alle. */
+const ARENA_S = 45, FINALE_S = 60, RESULT_S = 12, SEND_EARLY = 1.5, SETTLE_DELAY = 6, ARENA_Q = 5, FINALE_Q = 7;
+function timeline(spilMin, rundeMin) {
+  /* hele spillet holder lærerens spiltid: antal runder ud fra rundelængden, banetiden justeres, så det går op */
+  const spil = Math.max(1, +spilMin || 30) * 60, wantRu = Math.max(.25, Math.min(+rundeMin || 5, +spilMin || 30)) * 60;
+  const nR = Math.max(1, Math.round(spil / (wantRu + ARENA_S + RESULT_S)));
+  const ru = Math.max(60, (spil - (nR - 1) * (ARENA_S + RESULT_S) - FINALE_S - RESULT_S) / nR);
+  const segs = []; let t = 0;
+  for (let k = 1; k <= nR; k++) {
+    const fin = k === nR, a = fin ? FINALE_S : ARENA_S;
+    segs.push({k, fin, start: t, floorEnd: t + ru, arenaEnd: t + ru + a, end: t + ru + a + RESULT_S, q: fin ? FINALE_Q : ARENA_Q});
+    t += ru + a + RESULT_S;
+  }
+  return {ru, nR, segs, total: t};
+}
+function stageAt(tl, el) {
+  for (const s of tl.segs) {
+    if (el < s.floorEnd) return {seg: s, stage: "floor", left: s.floorEnd - el};
+    if (el < s.arenaEnd) return {seg: s, stage: "arena", left: s.arenaEnd - el};
+    if (el < s.end) return {seg: s, stage: "result", left: s.end - el};
+  }
+  const s = tl.segs[tl.segs.length - 1]; return {seg: s, stage: "done", left: 0};
+}
+/*TIMELINE-END*/
 function gTime() {
-  const g = H.game, spil = (+g.spil_min || 30) * 60, ru = Math.max(.25, Math.min(+g.runde_min || 5, +g.spil_min || 30)) * 60;
-  const el = g.started_at ? (srvNow() - tms(g.started_at)) / 1000 : 0, nR = Math.max(1, Math.ceil(spil / ru - 1e-6));
-  return {el, spil, ru, nR, r: Math.max(1, Math.min(nR, Math.floor(el / ru) + 1)), end: k => Math.min(k * ru, spil)};
+  const g = H.game, tl = timeline(g.spil_min, g.runde_min), el = g.started_at ? (srvNow() - tms(g.started_at)) / 1000 : 0, st = stageAt(tl, el);
+  return {el, tl, st, spil: tl.total, ru: tl.ru, nR: tl.nR, r: st.seg.k};
 }
 const fmt = v => { const m = Math.max(0, Math.ceil(v)); return Math.floor(m / 60) + ":" + String(m % 60).padStart(2, "0"); };
 const player = pid => H.players.find(p => p.pid === pid);
@@ -209,6 +234,7 @@ function resume() {
   $("hsub").textContent = (H.cls ? H.cls.name + " · " : "") + "spiltid " + H.game.spil_min + " min · runder på " + H.game.runde_min + " min";
   joinChannel(); poll();
   clearInterval(H.loopT); H.loopT = setInterval(loop, 100);
+  startTicker();
   render();
 }
 $("bStart").onclick = async () => {
@@ -221,7 +247,7 @@ $("bStart").onclick = async () => {
 $("bCancel").onclick = async () => { if (!confirm("Luk lobbyen? Eleverne kommer tilbage til ventesiden.")) return; await call("host_end"); stop(); show("vSetup"); };
 $("bEnd").onclick = async () => { if (!confirm("Afslut spillet nu for hele klassen?")) return; await call("host_end"); await refresh(); finish(); };
 $("bNew").onclick = () => { stop(); show("vSetup"); };
-function stop() { clearInterval(H.loopT); clearTimeout(H.pollT); try { if (H.ch && sb.removeChannel) sb.removeChannel(H.ch); } catch (e) {} H.ch = null; try { localStorage.removeItem(LSG); } catch (e) {} H.gid = null; H.game = null; H.players = []; }
+function stop() { stopTicker(); clearInterval(H.loopT); clearTimeout(H.pollT); try { if (H.ch && sb.removeChannel) sb.removeChannel(H.ch); } catch (e) {} H.ch = null; try { localStorage.removeItem(LSG); } catch (e) {} H.gid = null; H.game = null; H.players = []; }
 
 /* ---------- serverens tilstand ---------- */
 const EVK = {"stjal": "steal", "byttede": "swap", "vandt duel": "duel", "vandt arena": "arena"}; /* serverens hændelsesnavne */
@@ -281,6 +307,19 @@ function moveBots(dt, r) {
   }
 }
 
+/* Baggrundsur: browseren bremser almindelige timere i skjulte faner, men ikke i en worker.
+   Så afgøres arenaerne til tiden, selv hvis læreren skifter fane. */
+let ticker = null;
+function startTicker() {
+  if (ticker || typeof Worker === "undefined") return;
+  try {
+    ticker = new Worker(URL.createObjectURL(new Blob(["setInterval(() => postMessage(0), 500);"], {type: "text/javascript"})));
+    ticker.onmessage = () => { if (document.hidden) { loop(); if (Date.now() - (H.lastPollW || 0) > 2500) { H.lastPollW = Date.now(); refresh(); } } };
+  } catch (e) { ticker = null; }
+}
+function stopTicker() { if (ticker) { ticker.terminate(); ticker = null; } }
+const baseTitle = document.title;
+document.addEventListener("visibilitychange", () => { document.title = document.hidden && H.game && H.game.status === "running" ? "⚠ Spillet kører – luk ikke fanen" : baseTitle; if (!document.hidden && H.game) refresh().then(render); });
 /* ---------- motoren: point, tyverier, arenaer og finale ---------- */
 let lastT = performance.now();
 async function once(key, fn) { if (H.done[key] || H.busy[key]) return; H.busy[key] = true; try { const ok = await fn(); if (ok !== false) { H.done[key] = 1; saveDone(); } } finally { H.busy[key] = false; } }
@@ -309,16 +348,17 @@ function loop() {
     }
   }
   // arenaer efter hver runde (25 %) og finalen (50 %)
-  for (let k = 1; k <= g.nR; k++) {
-    const fin = k === g.nR, endAt = g.end(k), since = g.el - endAt;
-    if (since < 0) break;
-    if (since >= 25 && bots.length) once("bots" + k, async () => { const r = await call("host_arena_bots", {p_round: k, p_pids: bots.map(b => b.pid), p_correct: bots.map(b => simCorrect(b, fin ? 7 : 5))}); return !r.error; });
-    if (since >= (fin ? 120 : 95) && (H.done["bots" + k] || !bots.length || since >= (fin ? 140 : 115))) once("settle" + k, async () => {
+  // fast ur: computerne svarer lige før arenaen lukker, og arenaen afgøres SETTLE_DELAY sek. efter
+  for (const s of g.tl.segs) {
+    const k = s.k, fin = s.fin;
+    if (g.el < s.floorEnd) break;
+    if (g.el >= s.arenaEnd - 8 && bots.length) once("bots" + k, async () => { const r = await call("host_arena_bots", {p_round: k, p_pids: bots.map(b => b.pid), p_correct: bots.map(b => simCorrect(b, s.q))}); return !r.error; });
+    if (fin && g.el >= s.end + 2 && H.done["settle" + k]) once("end", async () => { await call("host_end"); await refresh(); finish(); return true; });
+    if (g.el >= s.arenaEnd + SETTLE_DELAY && (H.done["bots" + k] || !bots.length || g.el >= s.arenaEnd + 15)) once("settle" + k, async () => {
       const r = await call("host_settle_arena", {p_round: k, p_pct: fin ? 50 : 25});
       if (r.error) return false;
       (Array.isArray(r.data) ? r.data : []).forEach(gr => { const w = (gr.members || []).find(m => m.pid === gr.winner); if (w) pushFeed((fin ? "Finale: " : "Arena " + k + ": ") + w.alias + " vandt " + (gr.pot || 0) + " point", "a"); });
       await refresh(); render();
-      if (fin) { await call("host_end"); await refresh(); finish(); }
       return true;
     });
   }
@@ -341,13 +381,13 @@ function render() {
   }
   if (st === "ended") return finish();
   show("vRun");
-  const g = gTime(), fin = g.el >= g.spil, W = WORLDS[(g.r - 1) % WORLDS.length];
-  const arenaK = [...Array(g.nR).keys()].map(i => i + 1).find(k => k < g.nR && g.el >= g.end(k) && g.el < g.end(k) + 75 && !H.done["settle" + k]);
+  const g = gTime(), sg = g.st, s = sg.seg, fin = s.fin && sg.stage !== "floor", W = WORLDS[(g.r - 1) % WORLDS.length];
+  const last = g.tl.segs[g.nR - 1];
   $("rRound").textContent = fin ? "Finale" : g.r + "/" + g.nR;
-  $("rBane").textContent = fin ? "Den afsluttende arenakamp" : "Runde " + g.r + " · " + W.name + (arenaK ? " · arena efter runde " + arenaK : "");
-  $("rClock").textContent = fin ? fmt(g.spil + 90 - g.el) : fmt(g.end(g.r) - g.el);
-  $("rClockT").textContent = fin ? "Finalen afgøres om" : g.r === g.nR ? "Finalen begynder om" : "Arenaen åbner om";
-  $("rFin").textContent = fin ? "Nu" : fmt(g.spil - g.el);
+  $("rBane").textContent = fin ? "Den afsluttende arenakamp" : "Runde " + g.r + " · " + W.name + (sg.stage === "arena" ? " · ARENA" : sg.stage === "result" ? " · resultater" : "");
+  $("rClock").textContent = fmt(sg.left);
+  $("rClockT").textContent = sg.stage === "floor" ? (s.fin ? "Finalen begynder om" : "Arenaen åbner om") : sg.stage === "arena" ? (s.fin ? "Finalen lukker om" : "Arenaen lukker om") : sg.stage === "result" ? (s.fin ? "Podiet om" : "Næste runde om") : "Slut";
+  $("rFin").textContent = fin ? "Nu" : fmt(last.floorEnd - g.el);
   $("rTop").innerHTML = topList(10).map((p, i) => "<li><i>" + (i + 1) + ".</i><span>" + esc(p.alias) + chip(p) + "</span><b>" + (p.points || 0) + "</b></li>").join("");
   const now = Date.now(), kids = H.players.filter(p => !p.bot), on = kids.filter(p => now - (H.online.get(p.pid) || 0) < 10000).length;
   $("rOnline").textContent = on; $("rOnlineT").textContent = "af " + kids.length + " elever online lige nu";
@@ -356,7 +396,7 @@ function render() {
 setInterval(() => { if (H.game && H.game.status === "running" && !H.ended) render(); }, 500);
 function finish() {
   if (H.ended) return; H.ended = true;
-  clearInterval(H.loopT); clearTimeout(H.pollT);
+  stopTicker(); clearInterval(H.loopT); clearTimeout(H.pollT);
   const t = topList(50), pod = [t[1], t[0], t[2]];
   $("pod").innerHTML = pod.map((p, i) => p ? '<div class="pod p' + [2, 1, 3][i] + '"><span>' + esc(p.alias) + chip(p) + "</span><b>" + [2, 1, 3][i] + "</b><i>" + (p.points || 0) + " point</i></div>" : "<div></div>").join("");
   $("eTop").innerHTML = t.slice(3, 10).map((p, i) => "<li><i>" + (i + 4) + ".</i><span>" + esc(p.alias) + chip(p) + "</span><b>" + (p.points || 0) + "</b></li>").join("");

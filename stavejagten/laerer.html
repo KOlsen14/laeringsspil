@@ -37,6 +37,13 @@ td.c small{display:block;font-weight:600;font-size:11px;opacity:.75}
 .tabs button[aria-pressed=true]{background:#14202b;color:#fff}
 .note{font-size:13px;color:var(--quiet);margin:8px 0 0}
 @media(max-width:800px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.rep h3{margin:18px 0 8px}.focus{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.fc{border:2px solid var(--edge);border-radius:12px;padding:12px}.fc.w{border-color:#e0a39a;background:light-dark(#fff6f4,#2a1d1b)}.fc b.big{font-size:28px;display:block}
+.fc .gt{margin-top:6px;font-size:13px;background:light-dark(#eef4ff,#1c2633);border-radius:8px;padding:6px 8px}
+.bar{height:10px;border-radius:6px;background:var(--edge);overflow:hidden;min-width:120px}.bar i{display:block;height:100%}
+.hold{border:1px solid var(--edge);border-radius:10px;padding:10px;margin-bottom:8px}.pros{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.pro{border:1px solid var(--edge);border-radius:10px;padding:10px;font-size:14px;break-inside:avoid}.pro p{margin:4px 0}
+@media print{header,#vLogin,.noprint,#vClass .card:not(#repCard),#vClass .grid2{display:none!important}body{background:#fff;color:#000}.card{border:0;padding:0}.fc,.pro,.hold{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -78,6 +85,12 @@ td.c small{display:block;font-weight:600;font-size:11px;opacity:.75}
         <div class="row" style="margin-top:12px"><button class="main" id="saveGen">Gem eleverne på serveren</button><button id="dlGen">Download liste (CSV)</button><button id="prGen">Print</button></div>
         <p class="err" id="gerr"></p>
       </div>
+      <div class="card rep" id="repCard">
+        <div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">Opsamling: hvad skal vi arbejde videre med?</h2>
+          <div class="row noprint"><button id="bPrint">Udskriv rapport</button><button id="bCsv">Download tal (CSV)</button></div></div>
+        <p class="sub" id="repSub"></p>
+        <div id="rep"></div>
+      </div>
       <div class="card">
         <div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">Udvikling pr. fejltype</h2>
           <div class="tabs" id="per"><button data-d="7" aria-pressed="false">7 dage</button><button data-d="30" aria-pressed="true">30 dage</button><button data-d="0" aria-pressed="false">Hele perioden</button></div></div>
@@ -101,6 +114,10 @@ const DELREGEL = {"F2-01": "Kort vokal + vokal efter", "F2-02": "Kort vokal + vo
 const GRADES = {7: ["F1","F2","F3","F4","F5","F9","F10","F11","F12","F13","F14","F15","ORD","STB","SAM","SPR","FOR"], 8: ["F1","F2","F3","F4","F5","F6","F9","F10","F11","F12","F13","F14","F15","NUD","STB","SAM","SPR","FOR"], 9: ["F1","F2","F3","F4","F5","F6","F7","F8","F9","F10","F11","F12","F13","F14","F15","STAM","DEL","STB","SAM","SPR","FOR"]};
 let BANER = GRADES[8];
 const NAVN = {F2:"Konsonantfordobling",F3:"Konsonantforveksling",F4:"c/s",F1:"Vokaler",F5:"Stumme bogstaver",F6:"Særlige bortfald",F12:"Bortfald af r",F9:"Tillægsords endelser",F10:"Flertals-r",F11:"Nutids-r",F13:"-ene/-ende",F14:"-sion/-tion",NUD:"Nutid/datid",F15:"Forstavelser",SAM:"Sammensatte ord",STB:"Store bogstaver",FOR:"Forkortelser",SPR:"Sprogrigtighed",F7:"Navneords endelser",F8:"Udsagnsords endelser",ORD:"Ordklasser",DEL:"Orddeling",FRM:"Fremmedord",STAM:"Stamme og endelse"};
+/* Hvad læreren søger efter i Grammatip for hver fejltype (Grammatip har ingen åben adgang udefra – emnet tildeles i Grammatip) */
+const GT = {F1:"vokaler (e/æ, y/ø, u/o)",F2:"dobbeltkonsonant",F3:"konsonanter (b/p, d/t, g/k)",F4:"c eller s",F5:"stumme bogstaver",F6:"stumme bogstaver (g, t, v)",F7:"navneord – bøjning og endelser",F8:"udsagnsord – bøjning og datid",
+  F9:"tillægsord – bøjning (-t, -e)",F10:"flertal",F11:"nutids-r",F12:"r-problemer",F13:"-ene eller -ende",F14:"-tion / -sion",F15:"forstavelser",NUD:"nutid og datid",SAM:"sammensatte ord / et eller to ord",STB:"store og små bogstaver",
+  FOR:"forkortelser",SPR:"forvekslingsord (ligge/lægge, af/ad, nogen/nogle)",ORD:"ordklasser",DEL:"orddeling",FRM:"fremmedord",STAM:"stamme og endelse (morfemer)"};
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const sb = window.supabase.createClient(SB_URL, SB_KEY);
@@ -146,7 +163,33 @@ function pick(c) {
   $("vClass").hidden = false; $("jcode").textContent = c.join_code; $("trin").value = c.klassetrin || 8; BANER = GRADES[c.klassetrin || 8]; $("spil").value = c.spil_min || 30; $("runde").value = c.runde_min || 5; tidInfo(); $("vGen").hidden = true; load();
 }
 
-function tidInfo() { const sp = +$("spil").value || 30, ru = +$("runde").value || 5; $("tidInfo").textContent = "Eleverne spiller " + Math.ceil(sp / ru) + " runder på skiftende baner og slutter med en finale efter " + sp + " minutter. I et fælles spil (Start et spil) starter tiden for alle på én gang."; }
+/*TIMELINE-START*/
+/* Fælles tidsplan for elevspil og værtsskærm (kopieres af build.py). Hver runde: bane → arena → resultat.
+   Ingen venter på nogen: arenaen starter og slutter på samme sekund for alle. */
+const ARENA_S = 45, FINALE_S = 60, RESULT_S = 12, SEND_EARLY = 1.5, SETTLE_DELAY = 6, ARENA_Q = 5, FINALE_Q = 7;
+function timeline(spilMin, rundeMin) {
+  /* hele spillet holder lærerens spiltid: antal runder ud fra rundelængden, banetiden justeres, så det går op */
+  const spil = Math.max(1, +spilMin || 30) * 60, wantRu = Math.max(.25, Math.min(+rundeMin || 5, +spilMin || 30)) * 60;
+  const nR = Math.max(1, Math.round(spil / (wantRu + ARENA_S + RESULT_S)));
+  const ru = Math.max(60, (spil - (nR - 1) * (ARENA_S + RESULT_S) - FINALE_S - RESULT_S) / nR);
+  const segs = []; let t = 0;
+  for (let k = 1; k <= nR; k++) {
+    const fin = k === nR, a = fin ? FINALE_S : ARENA_S;
+    segs.push({k, fin, start: t, floorEnd: t + ru, arenaEnd: t + ru + a, end: t + ru + a + RESULT_S, q: fin ? FINALE_Q : ARENA_Q});
+    t += ru + a + RESULT_S;
+  }
+  return {ru, nR, segs, total: t};
+}
+function stageAt(tl, el) {
+  for (const s of tl.segs) {
+    if (el < s.floorEnd) return {seg: s, stage: "floor", left: s.floorEnd - el};
+    if (el < s.arenaEnd) return {seg: s, stage: "arena", left: s.arenaEnd - el};
+    if (el < s.end) return {seg: s, stage: "result", left: s.end - el};
+  }
+  const s = tl.segs[tl.segs.length - 1]; return {seg: s, stage: "done", left: 0};
+}
+/*TIMELINE-END*/
+function tidInfo() { const sp = +$("spil").value || 30, ru = +$("runde").value || 5, tl = timeline(sp, ru), tot = Math.round(tl.total / 60); $("tidInfo").textContent = "Eleverne spiller " + tl.nR + (tl.nR === 1 ? " runde" : " runder") + ": " + ru + " min på banen, så " + ARENA_S + " sek. i arenaen for alle på én gang. Sidste runde slutter med finalen (" + FINALE_S + " sek.). Samlet ca. " + tot + " min. I et fælles spil starter uret, når du trykker Start på værtsskærmen."; }
 $("spil").oninput = $("runde").oninput = tidInfo;
 $("fTid").onsubmit = async e => {
   e.preventDefault();
@@ -230,6 +273,7 @@ async function load() {
       }).join("");
       return "<tr><td><b>" + esc(names[s.alias] || s.alias) + "</b>" + (names[s.alias] ? '<br><span class="sub">' + esc(s.alias) + "</span>" : "") + "</td>" + cells + "<td>" + esc(worst || "–") + "</td></tr>";
     }).join("") : '<tr><td colspan="20" class="sub">Ingen elever endnu. Brug "Tilføj elever" ovenfor.</td></tr>');
+  report(studs, agg, names);
   const tot = {}; for (const a of an) tot[a.student_id] = (tot[a.student_id] || 0) + 1;
   $("tStu").innerHTML = "<tr><th>Navn</th><th>Kaldenavn</th><th>Svar i perioden</th><th>Point</th><th></th></tr>" + studs.map(s =>
     '<tr><td><input data-a="' + esc(s.alias) + '" value="' + esc(names[s.alias] || "") + '" placeholder="Skriv navn"></td><td>' + esc(s.alias) + "</td><td>" + (tot[s.id] || 0) + "</td><td>" + (s.safe + s.arena) + '</td><td><button class="small" data-id="' + s.id + '">Ny kode</button></td></tr>').join("");
@@ -240,6 +284,61 @@ async function load() {
     b.textContent = r.error ? "Fejl" : "Ny kode: " + pin; b.disabled = true;
   });
 }
+/* ---------- opsamling: klassens fokusområder, hold og elevprofiler ---------- */
+let lastCsv = "";
+function report(studs, agg, names) {
+  const MIN_S = 6, MIN_C = 20, pc = (c, n) => n ? Math.round(c / n * 100) : null, nm = s => names[s.alias] || s.alias;
+  const colr = p => p >= 80 ? "#3fa66b" : p >= 60 ? "#e0b13a" : "#d9574b";
+  const cls = BANER.map(b => {
+    const o = {b, n: 0, c: 0, pn: 0, pc: 0, miss: {}, weak: [], strong: [], tried: 0};
+    for (const s of studs) {
+      const a = agg[s.id + "|" + b]; if (!a) continue;
+      o.n += a.n; o.c += a.c; o.pn += a.pn; o.pc += a.pc;
+      for (const [d, k] of Object.entries(a.miss)) o.miss[d] = (o.miss[d] || 0) + k;
+      if (a.n >= MIN_S) { o.tried++; const p = pc(a.c, a.n); if (p < 60) o.weak.push({s, p, n: a.n}); else if (p >= 80) o.strong.push(s); }
+    }
+    o.p = pc(o.c, o.n); o.pp = o.pn >= MIN_C ? pc(o.pc, o.pn) : null;
+    o.trend = o.pp == null || o.p == null ? "" : o.p - o.pp >= 5 ? "↑ " + (o.p - o.pp) + " pt." : o.pp - o.p >= 5 ? "↓ " + (o.pp - o.p) + " pt." : "→ stabil";
+    o.top = Object.entries(o.miss).sort((x, y) => y[1] - x[1]).slice(0, 2);
+    o.weak.sort((x, y) => x.p - y.p); return o;
+  });
+  const enough = cls.filter(o => o.n >= MIN_C && o.tried >= Math.min(3, studs.length)).sort((x, y) => x.p - y.p || y.weak.length - x.weak.length);
+  const total = cls.reduce((a, o) => a + o.n, 0);
+  $("repSub").textContent = total ? total + " svar i perioden fra " + studs.length + " elever. En fejltype tælles med, når klassen har mindst " + MIN_C + " svar fra mindst 3 elever; en elev, når eleven har mindst " + MIN_S + " svar i fejltypen. Procenten dækker alle niveauer: en elev, der rykker et niveau op, får sværere opgaver og kan derfor falde lidt." : "";
+  if (!enough.length) { $("rep").innerHTML = '<p class="sub">Der er ikke nok svar endnu. Lad klassen spille en runde, så kommer opsamlingen her.</p>'; lastCsv = ""; return; }
+  const focus = enough.filter(o => o.p < 80).slice(0, 3), strong = enough.slice().reverse().filter(o => o.p >= 75 && !focus.includes(o)).slice(0, 3);
+  const card = (o, w) => '<div class="fc' + (w ? " w" : "") + '"><span class="sub">' + esc(o.b) + '</span><h4 style="margin:2px 0">' + esc(NAVN[o.b] || o.b) + '</h4><b class="big" style="color:' + colr(o.p) + '">' + o.p + ' %</b><span class="sub">rigtige · ' + o.n + " svar " + esc(o.trend) + "</span>" +
+    (w ? "<p>" + o.weak.length + " af " + o.tried + " elever under 60 % · gns. niveau " + (studs.reduce((t, s) => t + ((s.lvl || {})[o.b] || 1), 0) / Math.max(1, studs.length)).toFixed(1) + "</p>" + (o.top.length ? "<p>Flest fejl i: " + o.top.map(([d, k]) => "<b>" + esc(d) + "</b> (" + k + ")").join(", ") + "</p>" : "") + '<div class="gt">Grammatip: søg efter <b>' + esc(GT[o.b] || NAVN[o.b]) + "</b></div>" : "") + "</div>";
+  let h = "<h3>Arbejd videre med</h3>" + (focus.length ? '<div class="focus">' + focus.map(o => card(o, true)).join("") + "</div>" : '<p>Klassen ligger på 80 % eller mere i alle fejltyper med nok svar. Flot!</p>');
+  if (strong.length) h += "<h3>Klassens styrker</h3><div class=\"focus\">" + strong.map(o => card(o, false)).join("") + "</div>";
+  h += '<h3>Alle fejltyper</h3><div class="scroll"><table><tr><th>Fejltype</th><th>Rigtige</th><th></th><th class="n">Svar</th><th>Udvikling</th><th class="n">Elever under 60 %</th><th>Flest fejl i</th></tr>' +
+    cls.filter(o => o.n).sort((x, y) => (x.n >= MIN_C ? x.p : 999) - (y.n >= MIN_C ? y.p : 999)).map(o => "<tr><td>" + esc(NAVN[o.b] || o.b) + "</td><td>" + (o.n ? o.p + " %" : "–") + '</td><td><div class="bar"><i style="width:' + (o.p || 0) + "%;background:" + colr(o.p || 0) + '"></i></div></td><td class="n">' + o.n + "</td><td>" + esc(o.n >= MIN_C ? o.trend : "for få svar") + '</td><td class="n">' + (o.tried ? o.weak.length + " / " + o.tried : "–") + "</td><td>" + esc(o.top.map(([d]) => d).join(", ")) + "</td></tr>").join("") + "</table></div>" + (cls.some(o => !o.n) ? '<p class="sub">Ikke øvet endnu: ' + cls.filter(o => !o.n).map(o => esc(NAVN[o.b] || o.b)).join(", ") + ".</p>" : "");
+  const holds = enough.filter(o => o.weak.length).slice(0, 5);
+  if (holds.length) h += '<h3>Hold til Grammatip</h3><p class="sub">Elever under 60 % i fejltypen. Tildel emnet til holdet i Grammatip.</p>' + holds.map((o, i) =>
+    '<div class="hold"><b>' + esc(NAVN[o.b]) + "</b> – Grammatip: <i>" + esc(GT[o.b] || "") + "</i><br>" + o.weak.map(w => esc(nm(w.s)) + ' <span class="sub">(' + w.p + " %)</span>").join(", ") +
+    ' <button class="small noprint" data-copy="' + i + '">Kopiér holdet</button></div>').join("");
+  const prof = studs.map(s => {
+    const rows = BANER.map(b => { const a = agg[s.id + "|" + b]; return a && a.n >= MIN_S ? {b, p: pc(a.c, a.n), n: a.n} : null; }).filter(Boolean);
+    const n = BANER.reduce((t, b) => t + ((agg[s.id + "|" + b] || {}).n || 0), 0), c = BANER.reduce((t, b) => t + ((agg[s.id + "|" + b] || {}).c || 0), 0);
+    rows.sort((x, y) => y.p - x.p);
+    const best = rows.filter(r => r.p >= 75).slice(0, 2), worst = rows.slice().reverse().filter(r => r.p < 75).slice(0, 3);
+    return {s, n, p: pc(c, n), best, worst, rows};
+  });
+  h += '<h3>Elevprofiler</h3><div class="pros">' + prof.map(x => '<div class="pro"><b>' + esc(nm(x.s)) + "</b>" + (names[x.s.alias] ? ' <span class="sub">' + esc(x.s.alias) + "</span>" : "") +
+    '<p class="sub">' + x.n + " svar" + (x.n ? " · " + x.p + " % rigtige i alt" : "") + "</p>" +
+    (x.rows.length < 2 ? '<p class="sub">For få svar til en profil endnu.</p>' :
+    (x.best.length ? "<p>💪 " + x.best.map(r => esc(NAVN[r.b]) + " " + r.p + " %").join(", ") + "</p>" : "") +
+    (x.worst.length ? "<p>🎯 " + x.worst.map(r => esc(NAVN[r.b]) + " " + r.p + " %").join(", ") + "</p><p class=\"sub\">Grammatip: " + x.worst.map(r => esc(GT[r.b] || "")).join(" · ") + "</p>" : "<p>Ingen fejltyper under 75 %.</p>")) + "</div>").join("") + "</div>";
+  $("rep").innerHTML = h;
+  $("rep").querySelectorAll("button[data-copy]").forEach(btn => btn.onclick = async () => {
+    const o = holds[+btn.dataset.copy], txt = "Grammatip – " + (GT[o.b] || NAVN[o.b]) + " (" + NAVN[o.b] + "): " + o.weak.map(w => nm(w.s)).join(", ");
+    try { await navigator.clipboard.writeText(txt); btn.textContent = "Kopieret ✓"; } catch (e) { prompt("Kopiér teksten:", txt); }
+  });
+  const q = v => '"' + String(v).replace(/"/g, '""') + '"';
+  lastCsv = [["Elev", "Kaldenavn"].concat(BANER.map(b => NAVN[b] || b)).map(q).join(";")].concat(studs.map(s => [names[s.alias] || "", s.alias].concat(BANER.map(b => { const a = agg[s.id + "|" + b]; return a && a.n ? pc(a.c, a.n) + "% (" + a.n + ")" : ""; })).map(q).join(";"))).join("\n");
+}
+$("bPrint").onclick = () => window.print();
+$("bCsv").onclick = () => { if (!lastCsv) return; const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["﻿" + lastCsv], {type: "text/csv;charset=utf-8"})); a.download = "stavejagten-opsamling-" + (cur ? cur.name : "klasse") + ".csv"; a.click(); };
 boot();
 }
 </script>

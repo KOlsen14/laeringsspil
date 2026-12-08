@@ -36,6 +36,7 @@ const SIG = (() => { const d = {
     st,
     open() { st.game = mkGame("lobby"); },
     start() { st.game.status = "running"; st.game.started_at = new Date(now()).toISOString(); },
+    at(sec) { st.game.started_at = new Date(now() - sec * 1000).toISOString(); },
     jump(sec) { st.game.started_at = new Date(Date.parse(st.game.started_at) - sec * 1000).toISOString(); },
     emit(event, payload) { listeners.filter(l => l.event === event).forEach(l => l.cb({payload})); },
     duelSettleAfter: 2
@@ -89,6 +90,14 @@ const SIG = (() => { const d = {
     }
   };
   const tbl = {classes: [{id: "c1", name: "8.A", join_code: "482913", spil_min: 10, runde_min: 5, created_at: "2026-12-01"}]};
+  /* testdata til lærersidens opsamling: 6 elever, svar i 6 fejltyper med forskellig sværhed */
+  (() => {
+    let seed = 7; const r = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const hard = {F11: .45, F5: .55, SPR: .62, F2: .78, STB: .9, F10: .7}, d = Date.now();
+    tbl.students = ["Lynræv-17", "Stormugle-42", "Gnistlos-31", "Frostsæl-77", "Tordenørn-77", "Sneravn-13"].map((a, i) => ({id: "s" + i, alias: a, lvl: {F11: 1, F2: 2}, safe: 10 * i, arena: 5, created_at: "2026-12-01"}));
+    tbl.answers = [];
+    tbl.students.forEach((st, i) => Object.entries(hard).forEach(([b, p]) => { for (let k = 0; k < 8; k++) tbl.answers.push({student_id: st.id, bane: b, correct: r() < p + (i - 2.5) * .06, qid: b + "-0" + (1 + k % 9), created_at: new Date(d - r() * 20 * 864e5).toISOString()}); }));
+  })();
   const chain = name => { const o = {select() { return o; }, eq() { return o; }, order() { return o; }, limit() { return o; }, gte() { return o; }, range(f, t) { o._r = [f, t]; return o; }, single() { return o; }, update() { return o; }, then(r) { const all = tbl[name] || []; return Promise.resolve({data: o._r ? all.slice(o._r[0], o._r[1] + 1) : all}).then(r); }}; return o; };
   window.supabase = {createClient() {
     return {
