@@ -1,0 +1,178 @@
+[
+ {
+  "bane": "F7",
+  "delregel": "Flertal: -e, -er eller ingen endelse",
+  "regel": "Navneord får -e, -er eller ingen endelse i flertal. Nogle skifter også vokal (tand – tænder).",
+  "huskeregel": "Sig: en ___ – flere ___. Hører du en endelse? Ellers skal der ingen på.",
+  "eksempler": "digte, sprog, bøger, tæer, gæs, våben, gymnasier",
+  "typiske_fejl": "Flertals-r sat på ord uden r (digter for digte). Endelse på ord uden endelse (sproger, gåser).",
+  "undervisningserfaring": "Lister med ord med nul-flertal og vokalskifte, der øves mundtligt i sætninger, virker bedre end regler alene (vurdering, ikke kildebelagt).",
+  "kilder": "Dansk Sprognævn: Substantiver (https://test.dsn.dk/wp-content/uploads/2021/01/Substantiver.pdf); Lex: Bøjningsforhold i dansk (https://lex.dk/b%C3%B8jningsforhold_i_dansk); Retskrivningsordbogen, opslag (https://dsn.dk/ordboeger/retskrivningsordbogen/)",
+  "sikkerhed": "Høj"
+ },
+ {
+  "bane": "F7",
+  "delregel": "Bestemt form ental: -en, -et, -n, -t",
+  "regel": "En-ord får -en, et-ord får -et. Ender ordet på tryksvagt e, kommer kun -n eller -t på. Mange ord på -um mister -um (museet), men ikke alle (albummet).",
+  "huskeregel": "Tjek køn: en eller et? Ender ordet på e? Så kun -n/-t.",
+  "eksempler": "nøglen, projektet, temaet, museet, universitetet",
+  "typiske_fejl": "Dobbelt e (nøgleen), forkert køn (projekten), -um beholdt (museumet).",
+  "undervisningserfaring": "Bøjningsrækken en ___ – ___-en/-et skrevet ud på tavlen hjælper eleverne til at tjekke køn (vurdering).",
+  "kilder": "Lex: Bøjningsforhold i dansk (https://lex.dk/b%C3%B8jningsforhold_i_dansk); Retskrivningsordbogen, opslag (https://dsn.dk/ordboeger/retskrivningsordbogen/)",
+  "sikkerhed": "Høj"
+ },
+ {
+  "bane": "F7",
+  "delregel": "Bestemt form flertal: -ene, -erne, -ne",
+  "regel": "Bestemt flertal laves af flertalsformen + -ne: skabe – skabene, billeder – billederne. Uden flertalsendelse kommer -ene på: sprogene.",
+  "huskeregel": "Find flertal først: skabe – skabene, billeder – billederne.",
+  "eksempler": "togene, billederne, tænderne, skeerne, strandene",
+  "typiske_fejl": "-ene og -erne byttes om (billedene for billederne, togerne for togene).",
+  "undervisningserfaring": "Først at sige flertal højt og derefter sætte -ne på giver eleverne en fast fremgangsmåde (vurdering).",
+  "kilder": "Dansk Sprognævn: Substantiver (https://test.dsn.dk/wp-content/uploads/2021/01/Substantiver.pdf); Lex: Bøjningsforhold i dansk (https://lex.dk/b%C3%B8jningsforhold_i_dansk); Retskrivningsordbogen, opslag (https://dsn.dk/ordboeger/retskrivningsordbogen/)",
+  "sikkerhed": "Høj"
+ },
+ {
+  "bane": "F7",
+  "delregel": "Ejefald -s",
+  "regel": "Ejefald laves med -s uden apostrof. Ender ordet på s, x eller z, skrives kun en apostrof.",
+  "huskeregel": "Sæt bare -s på – også på bestemt form: klassens, elevernes.",
+  "eksempler": "klassens, elevernes, landets, Mars'",
+  "typiske_fejl": "Apostrof før s (landet's), dobbelt s.",
+  "undervisningserfaring": "Apostroffejlen kommer ofte fra engelsk. En kontrast med engelsk (the country's – landets) gør det tydeligt (vurdering).",
+  "kilder": "Dansk Sprognævn: Genitiv (https://dsn.dk/retskrivning/sproghjaelp-1/Genitiv.pdf); Dansk Sprognævn: Substantiver (https://test.dsn.dk/wp-content/uploads/2021/01/Substantiver.pdf)",
+  "sikkerhed": "Høj"
+ },
+ {
+  "bane": "F7",
+  "delregel": "Ord på tryksvagt -e, -el, -en, -er",
+  "regel": "Mange ord på -el mister e'et foran en endelse: cykel – cyklen – cykler. Nogle ord på -er gør det kun i flertal: vinter – vinteren – vintre.",
+  "huskeregel": "Tryksvagt e falder ud: cyk(e)l-en = cyklen.",
+  "eksempler": "cyklen, muskler, artiklen, titlen, kartoflerne, englen, vintre",
+  "typiske_fejl": "e'et beholdes (cykelen, artikelen, kapiteler).",
+  "undervisningserfaring": "Slå ordet op i Retskrivningsordbogen og se bøjningen. Det er den sikreste vej, fordi ikke alle ord følger mønstret (vurdering).",
+  "kilder": "Lex: Bøjningsforhold i dansk (https://lex.dk/b%C3%B8jningsforhold_i_dansk); Retskrivningsordbogen, opslag (https://dsn.dk/ordboeger/retskrivningsordbogen/)",
+  "sikkerhed": "Middel"
+ },
+ {
+  "bane": "F8",
+  "delregel": "Datid: -ede eller -te",
+  "regel": "Svage udsagnsord får -ede eller -te i datid. De fleste får -ede.",
+  "huskeregel": "Find tillægsformen: har snakket → snakkede, har købt → købte.",
+  "eksempler": "købte, lånte, hilste, snakkede, ventede",
+  "typiske_fejl": "Forkert endelse (købede, hilsede, snakte).",
+  "undervisningserfaring": "Testen med har + tillægsform er en kendt skolestrategi. Den gælder som regel, ikke for uregelmæssige ord (vurdering; reglen er udledt af RO-bøjninger).",
+  "kilder": "Lex: Bøjningsforhold i dansk (https://lex.dk/b%C3%B8jningsforhold_i_dansk); Dansk Sprognævn: Verber (https://test.dsn.dk/wp-content/uploads/2021/01/verber-1.pdf); Retskrivningsordbogen, opslag (https://dsn.dk/ordboeger/retskrivningsordbogen/)",
+  "sikkerhed": "Middel"
+ },
+ {
+  "bane": "F8",
+  "delregel": "Uregelmæssige udsagnsord",
+  "regel": "Nogle udsagnsord skifter vokal i stedet for at få endelse: drikke – drak – drukket.",
+  "huskeregel": "Lær de tre former udenad: nutid – datid – har ___.",
+  "eksempler": "drak, sunget, fortrudt, steget, sneg",
+  "typiske_fejl": "Svag endelse på stærkt ord (drikkede, sniggede, synget).",
+  "undervisningserfaring": "Sang- og remseagtig træning af rækkerne (synger – sang – sunget) virker for de hyppige ord (vurdering).",
+  "kilder": "Lex: Bøjningsforhold i dansk (https://lex.dk/b%C3%B8jningsforhold_i_dansk); Retskrivningsordbogen, opslag (https://dsn.dk/ordboeger/retskrivningsordbogen/)",
+  "sikkerhed": "Høj"
+ },
+ {
+  "bane": "F8",
+  "delregel": "Kort tillægsform: -et eller -t",
+  "regel": "Efter har/er bruges tillægsformen. Den laves af stammen + -t eller -et.",
+  "huskeregel": "Sæt har foran: har spist, har lyttet. Datid (spiste) passer ikke efter har.",
+  "eksempler": "spist, læst, sendt, kendt, drømt, mødt, lyttet, opført",
+  "typiske_fejl": "Datid efter har (har opførte), -et/-t forvekslet (spiset), d glemt (har sent, har kent).",
+  "undervisningserfaring": "Hold stammen fast: send + t = sendt, kend + t = kendt. Så falder d ikke ud (vurdering).",
+  "kilder": "Dansk Sprognævn: Verber (https://test.dsn.dk/wp-content/uploads/2021/01/verber-1.pdf); Lex: Bøjningsforhold i dansk (https://lex.dk/b%C3%B8jningsforhold_i_dansk); Retskrivningsordbogen, opslag (https://dsn.dk/ordboeger/retskrivningsordbogen/)",
+  "sikkerhed": "Høj"
+ },
+ {
+  "bane": "F8",
+  "delregel": "Lang tillægsform foran navneord",
+  "regel": "Tillægsformen bøjes som et tillægsord. Foran et navneord i bestemt form eller flertal får den -e: den bestilte pizza.",
+  "huskeregel": "den/det/de + tillægsform → -e på: det smadrede vindue.",
+  "eksempler": "bestilte, smadrede, renoverede, reserverede",
+  "typiske_fejl": "Tillægsformen bøjes ikke (det smadret vindue) eller får forkert endelse (bestillede).",
+  "undervisningserfaring": "Når tillægsformen står efter er/blev, kan både -t og -e være rigtige. Øv kun på formen foran navneordet (DSN, t eller ed).",
+  "kilder": "Dansk Sprognævn: Verber (https://test.dsn.dk/wp-content/uploads/2021/01/verber-1.pdf); Dansk Sprognævn: t eller ed (https://test.dsn.dk/wp-content/uploads/2021/01/t-eller-ed.pdf); Retskrivningsordbogen, opslag (https://dsn.dk/ordboeger/retskrivningsordbogen/)",
+  "sikkerhed": "Middel"
+ },
+ {
+  "bane": "F8",
+  "delregel": "Bydeform",
+  "regel": "Bydeform er udsagnsordets stamme uden endelse: spis!, lav!, overvej!",
+  "huskeregel": "Fjern -e fra navneformen, og skriv kun én konsonant til sidst: slukke – sluk!",
+  "eksempler": "lav, sluk, glem, overvej",
+  "typiske_fejl": "Navneform brugt som bydeform (Slukke lyset!), dobbelt konsonant sidst (Glemm).",
+  "undervisningserfaring": "Eleverne kan finde stammen ved at sige bydeformen højt. Den samme stamme bruges i STAM-banen (vurdering).",
+  "kilder": "Lex: Imperativ (https://lex.dk/imperativ); Dansk Sprognævn: Verber (https://test.dsn.dk/wp-content/uploads/2021/01/verber-1.pdf); Retskrivningsordbogen, opslag (https://dsn.dk/ordboeger/retskrivningsordbogen/)",
+  "sikkerhed": "Høj"
+ },
+ {
+  "bane": "F8",
+  "delregel": "Passiv -s",
+  "regel": "Passiv laves med -s på navneformen (gemmes) eller på datid (byggedes).",
+  "huskeregel": "Kan du omskrive med bliver/blev? Så skal der -s på: gemmes = bliver gemt.",
+  "eksempler": "kåres, gemmes, behandles, byggedes",
+  "typiske_fejl": "s sat på stammen (gems, behandls) eller blandet med nutids-r.",
+  "undervisningserfaring": "Omskrivning med bliver/blev viser eleverne, at det er passiv (vurdering).",
+  "kilder": "Dansk Sprognævn: Verber (https://test.dsn.dk/wp-content/uploads/2021/01/verber-1.pdf); Lex: Bøjningsforhold i dansk (https://lex.dk/b%C3%B8jningsforhold_i_dansk)",
+  "sikkerhed": "Høj"
+ },
+ {
+  "bane": "STAM",
+  "delregel": "Stamme i udsagnsord",
+  "regel": "Stammen er ordet uden bøjningsendelser. I udsagnsord er stammen den samme som bydeformen: hør, hent, udvikl. Udsagnsord på -ere har to tilladte bydeforme (informer/informér), så de bruges ikke som stammeopgave.",
+  "huskeregel": "Sig bydeformen: hent! Det er stammen.",
+  "eksempler": "hør, hent, tænd, bo, lær, forbered, udvikl",
+  "typiske_fejl": "Navneformen med -e tages for stammen (hente).",
+  "undervisningserfaring": "Morfemstrategien (del ordet og stav del for del) er anbefalet i EMU's materiale om morfologisk stavning.",
+  "kilder": "Lex: Stamme (https://lex.dk/stamme_-_sprogvidenskabeligt_begreb); Lex: Imperativ (https://lex.dk/imperativ); Lex: Bøjningsforhold i dansk (https://lex.dk/b%C3%B8jningsforhold_i_dansk); EMU: Morfologisk inspirerede strategier (https://emu.dk/sites/default/files/2024-05/gsk_ordblindhed_gul%20gruppe_inspirationskatalog_Morfologisk%20inspirerede%20strategier.pdf)",
+  "sikkerhed": "Høj"
+ },
+ {
+  "bane": "STAM",
+  "delregel": "Endelser på udsagnsord",
+  "regel": "Udsagnsord får endelser efter stammen: -er, -ede/-te, -et/-t, -s.",
+  "huskeregel": "Stamme + endelse: drøm + te, send + t, mal + et.",
+  "eksempler": "drømte, sendt, malet, informeret",
+  "typiske_fejl": "Konsonant fordoblet eller fjernet ved overgangen (drømmte, sent).",
+  "undervisningserfaring": "Når eleverne skriver stammen først og endelsen bagefter, bevarer de stammens bogstaver (vurdering).",
+  "kilder": "Lex: Bøjningsforhold i dansk (https://lex.dk/b%C3%B8jningsforhold_i_dansk); Dansk Sprognævn: Verber (https://test.dsn.dk/wp-content/uploads/2021/01/verber-1.pdf)",
+  "sikkerhed": "Høj"
+ },
+ {
+  "bane": "STAM",
+  "delregel": "Endelser på navneord",
+  "regel": "Navneord får endelser for flertal, bestemt form og ejefald, ofte flere i træk: by + er + ne + s.",
+  "huskeregel": "Stamme + flertal + bestemt + ejefald. Ender stammen på e, falder et e væk: pige-rne.",
+  "eksempler": "bilerne, husene, pigerne, æblerne, byernes, kommunens, værdierne",
+  "typiske_fejl": "For mange eller for få e'er ved stammer på e eller vokal (pigeerne, værdirne).",
+  "undervisningserfaring": "Ord kan bygges op trin for trin på tavlen (bil – biler – bilerne – bilernes). Det gør endelsernes rækkefølge synlig (vurdering).",
+  "kilder": "Dansk Sprognævn: Substantiver (https://test.dsn.dk/wp-content/uploads/2021/01/Substantiver.pdf); Lex: Bøjningsforhold i dansk (https://lex.dk/b%C3%B8jningsforhold_i_dansk); Lex: Stamme (https://lex.dk/stamme_-_sprogvidenskabeligt_begreb)",
+  "sikkerhed": "Middel"
+ },
+ {
+  "bane": "STAM",
+  "delregel": "Stamme i navneord",
+  "regel": "Stammen i et navneord er ubestemt ental: skole i skolens.",
+  "huskeregel": "Find formen, der passer efter en/et.",
+  "eksempler": "skole",
+  "typiske_fejl": "Bestemt form tages for stammen (skolen).",
+  "undervisningserfaring": "Spørg: Hvordan hedder ordet efter en/et? (vurdering).",
+  "kilder": "Lex: Stamme (https://lex.dk/stamme_-_sprogvidenskabeligt_begreb); Lex: Bøjningsforhold i dansk (https://lex.dk/b%C3%B8jningsforhold_i_dansk)",
+  "sikkerhed": "Middel"
+ },
+ {
+  "bane": "STAM",
+  "delregel": "Endelser på tillægsord",
+  "regel": "Tillægsord får -t, -e, -ere og -(e)ste efter stammen: sjov-t, billig-ste.",
+  "huskeregel": "Stammen er formen efter en: en billig cykel → billig.",
+  "eksempler": "sjovt, hurtigere, billigste, interessante, tydeligst",
+  "typiske_fejl": "Stammens sidste bogstav fordobles eller fjernes (interessantte).",
+  "undervisningserfaring": "Lav bøjningsrækker: billig – billigere – billigst (vurdering).",
+  "kilder": "Lex: Stamme (https://lex.dk/stamme_-_sprogvidenskabeligt_begreb); Lex: Bøjningsforhold i dansk (https://lex.dk/b%C3%B8jningsforhold_i_dansk)",
+  "sikkerhed": "Høj"
+ }
+]
