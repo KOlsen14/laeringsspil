@@ -291,7 +291,8 @@ const player = pid => M.players.find(p => p.pid === pid);
 const alias = pid => { const p = player(pid); return p ? p.alias : pid === M.pid ? S.name : "En spiller"; };
 const rpcVal = r => r && !r.error ? (r.data && typeof r.data === "object" && !Array.isArray(r.data) && "points" in r.data ? r.data.points : r.data) : null;
 const errMsg = r => (r && r.error && r.error.message || "Ukendt fejl").replace(/^.*?: /, "");
-function rpc(name, args) { if (!sb) return Promise.resolve({error: {message: "Ingen forbindelse"}}); return sb.rpc(name, Object.assign({p_token: S.token, p_game: M.gid}, args || {})).then(r => r, e => ({error: {message: String(e && e.message || e)}})); }
+function rpc(name, args) { if (!sb) return Promise.resolve({error: {message: "Ingen forbindelse"}}); /* game_join kender ikke p_game – serveren afviser kald med ukendte felter */
+  return sb.rpc(name, Object.assign(name === "game_join" ? {p_token: S.token} : {p_token: S.token, p_game: M.gid}, args || {})).then(r => r, e => ({error: {message: String(e && e.message || e)}})); }
 
 /* point: i fælles spil ligger de på serveren, som gæst lokalt (sikre + arena) */
 const myPts = () => M.on ? (S.gp || 0) : S.safe + S.arena;
@@ -363,15 +364,18 @@ function colOf(pid) { let h = 0; for (const c of String(pid)) h = (h * 31 + c.ch
 function skillOf(pid) { let h = 7; for (const c of String(pid)) h = (h * 17 + c.charCodeAt(0)) | 0; return .55 + (Math.abs(h) % 35) / 100; }
 
 /* serverens tilstand: highscore og hændelser */
+const EVK = {"stjal": "steal", "byttede": "swap", "vandt duel": "duel", "vandt arena": "arena"}; /* serverens hændelsesnavne */
+const isMe = x => x != null && (x === M.pid || x === S.name);
+const evName = x => { const p = player(x); return p ? p.alias : /^[0-9a-f]{8}-/.test(String(x)) ? "En spiller" : String(x); };
 function evText(e, me) {
-  const a = e.actor === M.pid ? "Du" : alias(e.actor), t = e.target === M.pid ? (me ? "dig" : "dig") : alias(e.target), n = e.amount || 0;
-  switch (e.kind) {
+  const a = isMe(e.actor) ? "Du" : evName(e.actor), t = isMe(e.target) ? "dig" : evName(e.target), n = e.amount || 0;
+  switch (EVK[e.kind] || e.kind) {
     case "steal": case "bot_steal": return a + " stjal " + n + " point fra " + t;
     case "swap": return a + " byttede point med " + t;
     case "decline": return t + " fik " + n + " point, fordi " + a.replace(/^Du$/, "du") + " sagde nej tak";
     case "duel": return a + " vandt " + n + " point fra " + t + " i en udfordring";
     case "arena": return a + " vandt arenaen og tog " + n + " point";
-    default: return a + (e.target ? " → " + t : "") + (n ? " (" + n + " point)" : "");
+    default: return a + (e.target ? " → " + t : " fik " + n + " point") + (e.target && n ? " (" + n + " point)" : "") + (e.kind && e.kind !== "point" ? " · " + e.kind : "");
   }
 }
 function applyState(d) {
@@ -386,7 +390,7 @@ function applyState(d) {
   for (const e of d.events || []) {
     const k = String(e.id); if (M.seenEv.has(k)) continue; M.seenEv.add(k);
     if (!M.evInit) continue;
-    const mine = e.target === M.pid;
+    const mine = isMe(e.target);
     M.feed.unshift({txt: evText(e), me: mine}); M.feed.length = Math.min(M.feed.length, 5);
     if (mine && e.kind !== "decline") toast(evText(e, true) + "!");
   }

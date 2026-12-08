@@ -1,5 +1,16 @@
 /* Mock af window.supabase til test af Stavejagten (elevspil + værtsskærm) uden server.
    Styres fra testen via window.__mock: open(), start(), jump(sek), emit(event, payload). */
+/* Rigtige signaturer fra databasen (req = påkrævet, all = tilladte) */
+const SIG = (() => { const d = {
+  student_login: "p_code p_alias p_pin|", record_answer: "p_token p_qid p_bane p_niveau p_correct p_secs p_context|", save_points: "p_token p_safe p_arena|",
+  game_join: "p_token|", game_state: "p_token p_game|", game_points: "p_token p_game p_delta p_reason|", game_steal: "p_token p_game p_target p_pct|",
+  game_swap: "p_token p_game p_target|", game_decline: "p_token p_game p_from|", game_duel_submit: "p_token p_game p_duel p_other p_correct p_secs|p_other_bot_correct",
+  game_duel_status: "p_token p_game p_duel|", game_arena_submit: "p_token p_game p_round p_correct p_secs|", game_arena_result: "p_token p_game p_round|",
+  create_class: "p_name|", teacher_add_students: "p_class p_aliases p_pins|", teacher_reset_pin: "p_student p_pin|",
+  host_create_game: "p_class p_bots|", host_state: "p_game|", host_start: "p_game|", host_end: "p_game|", host_kick: "p_game p_pid|",
+  host_bot_points: "p_game p_pid p_delta|", host_bot_steal: "p_game p_bot p_target p_pct|", host_arena_bots: "p_game p_round p_pids p_correct|",
+  host_settle_arena: "p_game p_round p_pct|"};
+  const o = {}; for (const k in d) { const [r, opt] = d[k].split("|"); const req = r.split(" ").filter(Boolean); o[k] = {req, all: req.concat(opt.split(" ").filter(Boolean))}; } return o; })();
 (function () {
   const now = () => Date.now();
   const st = {
@@ -14,7 +25,10 @@
     ]
   };
   const P = pid => st.players.find(p => p.pid === pid);
-  const ev = (kind, actor, target, amount) => st.events.push({id: st.evId++, kind, actor, target, amount});
+  /* som serveren: danske hændelsesnavne og kaldenavne (ikke pid); nej tak logges ikke */
+  const SK = {steal: "stjal", bot_steal: "stjal", swap: "byttede", duel: "vandt duel", arena: "vandt arena"};
+  const AL = x => { const p = x == null ? null : st.players.find(q => q.pid === x); return p ? p.alias : x; };
+  const ev = (kind, actor, target, amount) => { if (kind === "decline") return; st.events.push({id: st.evId++, kind: SK[kind] || kind, actor: AL(actor), target: AL(target), amount}); };
   const state = () => ({game: st.game && Object.assign({}, st.game), now: new Date(now()).toISOString(), players: st.players.slice().sort((a, z) => z.points - a.points).map(p => Object.assign({}, p)), events: st.events.slice(-30)});
   const listeners = [];
   const mkGame = status => ({id: "g1", status, spil_min: 10, runde_min: 5, started_at: null, ends_at: null, bots: 2, class_id: "c1"});
@@ -77,7 +91,16 @@
   const chain = name => { const o = {select() { return o; }, eq() { return o; }, order() { return o; }, limit() { return o; }, single() { return o; }, update() { return o; }, then(r) { return Promise.resolve({data: tbl[name] || []}).then(r); }}; return o; };
   window.supabase = {createClient() {
     return {
-      rpc: (n, a) => new Promise(res => setTimeout(() => rpc(n, a).then(res), 30)),
+      rpc: (n, a) => new Promise(res => setTimeout(() => {
+        /* som PostgREST: ukendte eller manglende parametre giver fejl */
+        const sig = SIG[n];
+        if (sig) {
+          const keys = Object.keys(a || {}).filter(k => a[k] !== undefined);
+          const bad = keys.filter(k => !sig.all.includes(k)), miss = sig.req.filter(k => !keys.includes(k));
+          if (bad.length || miss.length) { window.__mock.sigErr = (window.__mock.sigErr || []).concat(n + ": " + bad.concat(miss.map(m => "mangler " + m)).join(",")); return res({data: null, error: {message: "PGRST202 " + n}}); }
+        }
+        rpc(n, a).then(res);
+      }, 30)),
       from: chain,
       auth: {getSession: async () => ({data: {session: {user: {id: "t"}}}}), signOut: async () => ({}), signInWithPassword: async () => ({data: {}})},
       channel(name) {

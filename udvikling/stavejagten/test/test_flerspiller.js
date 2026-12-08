@@ -165,10 +165,12 @@ const pts = p => p.evaluate(() => window.__mock.st.players.find(x => x.pid === "
   check(!!bc && /Du vandt|Du tabte|Uafgjort/.test(t), "computer-duel afgjort med det samme (p_other_bot_correct=" + (bc && bc[1].p_other_bot_correct) + ")");
   await p.click("#ok1"); await p.waitForTimeout(200);
   // tyveri mod mig → toast + hændelse
-  await p.evaluate(() => { const st = window.__mock.st; st.events.push({id: 999, kind: "bot_steal", actor: "b2", target: "me", amount: 12}); });
-  await p.waitForTimeout(3000);
-  const toastTxt = await p.evaluate(() => window.__sj.S.banner && window.__sj.S.banner.txt);
+  await p.evaluate(() => { const st = window.__mock.st; st.events.push({id: 999, kind: "stjal", actor: "Computer-Ræv", target: st.players.find(q => q.pid === "me").alias, amount: 12}); });
+  let toastTxt = null;
+  for (let i = 0; i < 30 && !toastTxt; i++) { await p.waitForTimeout(150); toastTxt = await p.evaluate(() => window.__sj.S.banner && window.__sj.S.banner.txt); }
   check(/Computer-Ræv stjal 12 point fra dig/.test(toastTxt || ""), "toast når eleven selv er mål (" + toastTxt + ")");
+  const mineFeed = await p.evaluate(() => (window.__sj.M.feed || []).find(f => f.me));
+  check(mineFeed && /fra dig/.test(mineFeed.txt), "hændelse med serverens format (kaldenavne, 'stjal') vises som 'fra dig'");
   await p.screenshot({path: SHOTS + "/08_toast.png"});
 
   // arena efter runde 1
@@ -258,6 +260,10 @@ const pts = p => p.evaluate(() => window.__mock.st.players.find(x => x.pid === "
   await l.goto("file://" + DIR + "/_t_laerer.html"); await l.waitForTimeout(800);
   check(await l.$eval("#playLink", e => !e.hidden && e.getAttribute("href") === "vaert.html"), "lærersiden har knappen Start et spil → vaert.html");
 
+  for (const [navn, pg] of [["elevspil", p], ["værtsskærm", v], ["lærerside", l]]) {
+    const se = await pg.evaluate(() => (window.__mock && window.__mock.sigErr) || []).catch(() => []);
+    check(!se.length, navn + ": alle serverkald har de rigtige felter " + se.join(" | "));
+  }
   await b.close();
   for (const f of ["_t_index.html", "_t_vaert.html", "_t_laerer.html"]) fs.unlinkSync(DIR + "/" + f);
   log(fails ? "\n" + fails + " FEJL" : "\nALLE TJEK OK");

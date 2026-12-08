@@ -224,16 +224,18 @@ $("bNew").onclick = () => { stop(); show("vSetup"); };
 function stop() { clearInterval(H.loopT); clearTimeout(H.pollT); try { if (H.ch && sb.removeChannel) sb.removeChannel(H.ch); } catch (e) {} H.ch = null; try { localStorage.removeItem(LSG); } catch (e) {} H.gid = null; H.game = null; H.players = []; }
 
 /* ---------- serverens tilstand ---------- */
+const EVK = {"stjal": "steal", "byttede": "swap", "vandt duel": "duel", "vandt arena": "arena"}; /* serverens hændelsesnavne */
+const evName = x => { const p = (H.players || []).find(q => q.pid === x); return p ? p.alias : x == null ? "" : /^[0-9a-f]{8}-/.test(String(x)) ? alias(x) : String(x); };
 function evText(e) {
-  const a = alias(e.actor), t = alias(e.target), n = e.amount || 0;
-  switch (e.kind) {
+  const a = evName(e.actor), t = evName(e.target), n = e.amount || 0;
+  switch (EVK[e.kind] || e.kind) {
     case "steal": case "bot_steal": return a + " stjal " + n + " point fra " + t;
     case "swap": return a + " byttede point med " + t;
     case "decline": return t + " fik " + n + " point, fordi " + a + " sagde nej tak";
     case "duel": return a + " vandt " + n + " point fra " + t + " i en udfordring";
     case "arena": return a + " vandt arenaen og tog " + n + " point";
     case "join": return a + " kom ind";
-    default: return a + (e.target ? " → " + t : "") + (n ? " (" + n + " point)" : "");
+    default: return a + (e.target ? " → " + t : " fik " + n + " point") + (e.target && n ? " (" + n + " point)" : "") + (e.kind && e.kind !== "point" ? " · " + e.kind : "");
   }
 }
 function pushFeed(txt, cls) { H.feed.unshift({txt, cls}); H.feed.length = Math.min(H.feed.length, 8); }
