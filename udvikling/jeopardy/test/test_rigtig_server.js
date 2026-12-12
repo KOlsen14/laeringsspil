@@ -8,7 +8,7 @@ const srv = http.createServer((q, r) => { let f = path.join(ROOT, decodeURICompo
 const vent = (p, fn, a) => p.waitForFunction(fn, a, { timeout: 20000 });
 (async () => {
   const br = await chromium.launch(); const errs = [];
-  const aaben = async sti => { const c = await br.newContext(); const p = await c.newPage(); p.on("pageerror", e => errs.push(e.message)); await p.route(/fonts\./, r => r.abort()); await p.goto("http://localhost:8769/jeopardy/" + sti); await p.waitForFunction(() => window.supabase, null, { timeout: 20000 }); return p; };
+  const aaben = async sti => { const c = await br.newContext(); const p = await c.newPage(); p.on("pageerror", e => errs.push(e.message)); await p.route(/fonts\./, r => r.abort()); await p.goto("" + (process.env.LIVE ? "https://kolsen14.github.io/laeringsspil/jeopardy/" : "http://localhost:8769/jeopardy/") + "" + sti); await p.waitForFunction(() => window.supabase, null, { timeout: 20000 }); return p; };
   const h = await aaben("tavle.html?test=1");
   await h.click("#bOpret"); await h.waitForSelector("#lobby:not([hidden])"); const kode = (await h.textContent("#kode")).trim();
   const a = await aaben("?test=1"), b = await aaben("?test=1");
