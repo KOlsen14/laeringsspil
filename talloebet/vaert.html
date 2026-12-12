@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Talløbet – lærerskærm</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;800;900&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d2b53;--yel:#ffd84d;--ok:#2fae66;--bad:#e2504c;--muted:#55627f;--bg:#e9f0fa}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.4 Nunito,system-ui,sans-serif;min-height:100vh}
+main{max-width:1200px;margin:0 auto;padding:24px}
+h1{font:400 clamp(40px,5vw,60px)/1 "Patrick Hand",cursive;margin:0}
+h1 span{background:linear-gradient(transparent 55%,var(--yel) 55%);padding:0 6px}
+h2{font:400 34px/1.1 "Patrick Hand",cursive;margin:0 0 10px}
+.card{background:#fff;border:4px solid var(--ink);border-radius:20px;box-shadow:7px 7px 0 var(--ink);padding:20px 24px}
+.muted{color:var(--muted)}
+button,select{font:inherit;font-weight:900;cursor:pointer;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:12px;box-shadow:3px 3px 0 var(--ink);padding:10px 18px}
+button:hover,button:focus-visible{background:var(--yel);outline:none}
+button.big{font-size:24px;padding:14px 26px}
+.row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.grid2{display:grid;grid-template-columns:1fr 1.3fr;gap:24px;margin-top:20px}
+@media (max-width:900px){.grid2{grid-template-columns:1fr}}
+.code{font:900 clamp(80px,12vw,150px)/1 Nunito,system-ui;letter-spacing:.12em;background:var(--yel);border:5px solid var(--ink);border-radius:22px;text-align:center;padding:10px 0;margin:10px 0}
+.url{font-weight:900;font-size:clamp(18px,2vw,26px);word-break:break-all}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{background:#fff;border:3px solid var(--ink);border-radius:999px;padding:4px 14px;font-weight:900;animation:pop .3s}
+@keyframes pop{from{transform:scale(.5);opacity:0}}
+#count{font-size:44px;font-weight:900}
+.clock{font:900 clamp(60px,8vw,110px)/1 Nunito;text-align:center}
+.board .r{display:grid;grid-template-columns:52px 1fr 3fr 70px;gap:10px;align-items:center;padding:5px 0;font-size:clamp(18px,1.8vw,24px);font-weight:900}
+.bar{height:22px;background:#e3e8f2;border-radius:11px;overflow:hidden}.bar i{display:block;height:100%;background:var(--yel);border-right:3px solid var(--ink);transition:width .6s}
+.stat{font-size:clamp(22px,2.4vw,30px);font-weight:900}
+.podium{display:flex;justify-content:center;align-items:flex-end;gap:16px;margin:16px 0}
+.podium div{background:var(--yel);border:4px solid var(--ink);border-radius:14px 14px 0 0;width:180px;text-align:center;font-weight:900;padding:10px}
+.podium b{display:block;font-size:24px}
+table{border-collapse:collapse;width:100%}td,th{padding:5px 8px;border-bottom:2px solid #dfe5f0;text-align:left}td.n{text-align:right}
+.focus{background:var(--yel);border:3px solid var(--ink);border-radius:14px;padding:10px 14px;font-weight:900;margin:10px 0}
+.err{color:var(--bad);font-weight:900}
+@media print{button,select{display:none}body{background:#fff}.card{box-shadow:none}}
+</style>
+</head>
+<body>
+<main>
+  <div class="row" style="justify-content:space-between"><h1><span>Talløbet</span> · klassespil</h1><span class="muted" id="state">Lærerskærm – vis den på tavlen</span></div>
+
+  <!-- 1: opret -->
+  <section id="s1" class="card" style="margin-top:20px">
+    <h2>Start et løb for hele klassen</h2>
+    <p class="muted">Du får en kode, som eleverne skriver under »Deltag« i spillet. Hver elev løber på sit eget niveau, men alle dyster om point på samme tavle. Point gives kun for rigtige svar.</p>
+    <button class="big" id="bNew">Opret klassespil</button> <span class="err" id="err1"></span>
+  </section>
+
+  <!-- 2: lobby -->
+  <section id="s2" hidden>
+    <div class="grid2">
+      <div class="card">
+        <h2>Skriv koden</h2>
+        <div class="code" id="code">----</div>
+        <div class="muted">Gå ind på</div>
+        <div class="url" id="url"></div>
+        <div class="muted" style="margin-top:6px">Skriv et kaldenavn, vælg niveau og tryk »Deltag«.</div>
+      </div>
+      <div class="card">
+        <div class="row" style="justify-content:space-between"><h2 style="margin:0">Med i løbet</h2><span id="count">0</span></div>
+        <div class="chips" id="chips"><span class="muted">Venter på elever …</span></div>
+        <div class="row" style="margin-top:20px">
+          <label style="font-weight:900">Spiltid <select id="dur"><option value="3">3 min</option><option value="5" selected>5 min</option><option value="8">8 min</option><option value="10">10 min</option></select></label>
+          <button class="big" id="bStart" disabled>Start løbet</button>
+        </div>
+        <p class="muted" style="font-size:15px">Elever, der kommer for sent, kan stadig nå at komme med, mens løbet kører.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3: løbet kører -->
+  <section id="s3" hidden>
+    <div class="grid2">
+      <div class="card">
+        <div class="clock" id="clock">5:00</div>
+        <p class="stat" style="text-align:center;margin:10px 0 0" id="classStat">0 rigtige svar</p>
+        <p class="muted" style="text-align:center" id="classPct"></p>
+        <div class="row" style="justify-content:center;margin-top:10px"><span style="font-size:26px;font-weight:900">Kode: <b id="code2" style="background:var(--yel);padding:0 8px;border-radius:8px"></b></span><button id="bStop">Afslut nu</button></div>
+      </div>
+      <div class="card board"><h2>Stilling</h2><div id="board"></div></div>
+    </div>
+  </section>
+
+  <!-- 4: resultat -->
+  <section id="s4" hidden class="card" style="margin-top:20px">
+    <h2>Løbet er slut</h2>
+    <div class="podium" id="podium"></div>
+    <div class="grid2" style="margin-top:0">
+      <div><h2>Hele stillingen</h2><table id="all"></table></div>
+      <div><h2>Klassens opsamling</h2><div id="focus"></div><table id="cats"></table><p class="muted" style="font-size:15px">Tallene bygger på alle porte og quest-opgaver, eleverne nåede. Emner med under 10 svar vises nedtonet.</p></div>
+    </div>
+    <div class="row" style="margin-top:16px"><button id="bAgain" class="big">Nyt løb med samme kode</button><button onclick="print()">Udskriv</button><button id="bCsv">Hent CSV</button></div>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+"use strict";
+const SB_URL = "https://atgbqpsfecvdxnnbkjlr.supabase.co", SB_KEY = "sb_publishable_bL-h6Wm71eNQvtD1PavIlQ_z7U6CakZ";
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const CODECH = "ABCDEFGHJKLMNPRSTUVXYZ";
+let sb = null; try { sb = supabase.createClient(SB_URL, SB_KEY, {auth: {persistSession: false}}); } catch (e) {}
+// H = værtens tilstand. players: id → {id, name, score, r, n, stats, fin}
+const H = {code: "", ch: null, inCh: null, players: new Map(), started: false, seed: 0, endAt: 0, ended: false};
+const TEST = /[?&]test=1/.test(location.search);
+let clockOff = 0; const now = () => Date.now() + clockOff;   // testen kan spole uret frem
+
+// ur i en Web Worker, så det ikke går i stå, hvis fanen kommer i baggrunden
+let worker = null;
+try { worker = new Worker(URL.createObjectURL(new Blob(["setInterval(() => postMessage(0), 500)"], {type: "text/javascript"}))); worker.onmessage = tick; } catch (e) { setInterval(tick, 500); }
+
+function connect(code) {
+  H.code = code;
+  H.ch = sb.channel("talloebet-" + code, {config: {broadcast: {self: false}}});
+  H.inCh = sb.channel("talloebet-" + code + "-ind", {config: {broadcast: {self: false}}});
+  H.inCh.on("broadcast", {event: "hello"}, m => hello(m.payload))
+    .on("broadcast", {event: "sc"}, m => score(m.payload, false))
+    .on("broadcast", {event: "fin"}, m => score(m.payload, true));
+  let ok = 0; const done = st => { if (st === "SUBSCRIBED" && ++ok === 2) { $("s1").hidden = true; $("s2").hidden = false; } if (st === "CHANNEL_ERROR" || st === "TIMED_OUT") $("err1").textContent = "Kunne ikke forbinde til serveren. Prøv igen, eller tjek netværket."; };
+  H.ch.subscribe(done); H.inCh.subscribe(done);
+  $("code").textContent = code; $("code2").textContent = code;
+  $("url").textContent = location.href.replace(/vaert\.html.*$/, "").replace(/^https?:\/\//, "");
+}
+const send = (event, payload) => H.ch.send({type: "broadcast", event, payload});
+function roster() { return [...H.players.values()].map(p => ({id: p.id, name: p.name})); }
+function sendRoster() { send("roster", {mode: "klasse", players: roster(), started: H.started && !H.ended, seed: H.seed, left: H.started ? Math.max(0, H.endAt - now()) : 0}); }
+let rosterT = null;
+function hello(p) {
+  if (!p || !p.id) return;
+  if (!H.players.has(p.id)) H.players.set(p.id, {id: p.id, name: String(p.name || "?").slice(0, 12), score: 0, r: 0, n: 0, stats: {}, fin: false});
+  clearTimeout(rosterT); rosterT = setTimeout(sendRoster, 250);   // samler flere hej i én besked
+  renderLobby();
+}
+function score(p, fin) {
+  if (!p || !p.id) return;
+  let pl = H.players.get(p.id); if (!pl) { pl = {id: p.id, name: String(p.name || "?").slice(0, 12), score: 0, r: 0, n: 0, stats: {}, fin: false}; H.players.set(p.id, pl); }
+  if (pl.fin && !fin) return;   // en forsinket sc må ikke overskrive slutstatistikken
+  if (p.seq && pl.seq && p.seq < pl.seq) return;   // REST-beskeder kan komme i forkert rækkefølge
+  if (p.seq) pl.seq = p.seq;
+  pl.score = Math.max(pl.score, +p.score || 0); pl.r = +p.r || pl.r; pl.n = +p.n || pl.n;
+  if (fin) { pl.fin = true; if (p.stats) pl.stats = p.stats; pl.lv = p.lv; if (H.ended) showResult(); }
+}
+function renderLobby() {
+  const l = roster(); $("count").textContent = l.length;
+  $("chips").innerHTML = l.length ? l.map(p => `<span class="chip">${esc(p.name)}</span>`).join("") : `<span class="muted">Venter på elever …</span>`;
+  $("bStart").disabled = !l.length;
+}
+function ranking() { return [...H.players.values()].sort((a, b) => b.score - a.score || b.r - a.r); }
+function start() {
+  H.started = true; H.ended = false; H.seed = Math.floor(Math.random() * 1e9);
+  const durMs = +$("dur").value * 60000; H.endAt = now() + 3000 + durMs; H.lastBoard = 0;
+  H.players.forEach(p => Object.assign(p, {score: 0, r: 0, n: 0, stats: {}, fin: false, seq: 0}));
+  send("start", {seed: H.seed, durMs});
+  $("s2").hidden = true; $("s3").hidden = false; $("s4").hidden = true; $("state").textContent = "Løbet kører";
+}
+function tick() {
+  if (!H.started || H.ended) return;
+  const left = Math.max(0, H.endAt - now()), s = Math.ceil(left / 1000);
+  $("clock").textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+  const l = ranking(), top = Math.max(10, ...l.map(p => p.score));
+  $("board").innerHTML = l.slice(0, 12).map((p, i) => `<div class="r"><span>${["🥇", "🥈", "🥉"][i] || i + 1 + "."}</span><span>${esc(p.name)}</span><div class="bar"><i style="width:${100 * p.score / top}%"></i></div><span style="text-align:right">${p.score}</span></div>`).join("") + (l.length > 12 ? `<p class="muted">+ ${l.length - 12} flere</p>` : "");
+  const r = l.reduce((a, p) => a + p.r, 0), n = l.reduce((a, p) => a + p.n, 0);
+  $("classStat").textContent = `${r} rigtige svar`; $("classPct").textContent = n ? `Klassen har ${Math.round(100 * r / n)} % rigtige af ${n} svar` : "";
+  if (now() - (H.lastBoard || 0) >= 2000) { H.lastBoard = now(); send("board", {list: l.map(p => [p.id, p.name, p.score])}); }
+  if (left <= 0 && now() - H.endAt > 2000) finish();
+}
+function finish() {
+  if (H.ended) return; H.ended = true;
+  send("end", {list: ranking().map(p => [p.id, p.name, p.score])});
+  $("state").textContent = "Løbet er slut";
+  $("s3").hidden = true; $("s4").hidden = false; showResult();
+  // eleverne sender fin som svar på end – send en opdateret slutstilling lidt efter
+  setTimeout(() => { if (H.ended) send("end", {list: ranking().map(p => [p.id, p.name, p.score])}); }, 2200);
+}
+function showResult() {
+  const l = ranking();
+  const pod = [l[1], l[0], l[2]].map((p, i) => p ? `<div style="height:${[175, 215, 155][i]}px"><span style="font-size:40px">${["🥈", "🥇", "🥉"][i]}</span><b>${esc(p.name)}</b>${p.score} point</div>` : "").join("");
+  $("podium").innerHTML = pod;
+  $("all").innerHTML = `<tr><th></th><th>Kaldenavn</th><th class="n">Point</th><th class="n">Rigtige</th></tr>` + l.map((p, i) => `<tr><td>${i + 1}.</td><td>${esc(p.name)}</td><td class="n"><b>${p.score}</b></td><td class="n">${p.n ? `${p.r}/${p.n}` : "–"}</td></tr>`).join("");
+  const cats = {};
+  l.forEach(p => Object.entries(p.stats || {}).forEach(([c, s]) => { const t = cats[c] = cats[c] || {r: 0, n: 0, el: 0}; t.r += s.r; t.n += s.n; t.el++; }));
+  const arr = Object.entries(cats).sort((a, b) => a[1].r / a[1].n - b[1].r / b[1].n);
+  const focus = arr.filter(([, s]) => s.n >= 10 && s.el >= 3 && s.r / s.n < 0.75).slice(0, 2);
+  const strong = arr.filter(([, s]) => s.n >= 10 && s.r / s.n >= 0.85).slice(-2);
+  $("focus").innerHTML = (focus.length ? `<div class="focus">Arbejd videre med: ${focus.map(([c, s]) => `${esc(c)} (${Math.round(100 * s.r / s.n)} %)`).join(" og ")}</div>` : "") + (strong.length ? `<p><b>Klassens styrker:</b> ${strong.map(([c]) => esc(c)).join(", ")}</p>` : "") + (!arr.length ? `<p class="muted">Venter på elevernes tal …</p>` : "");
+  $("cats").innerHTML = arr.length ? `<tr><th>Emne</th><th class="n">Rigtige</th><th class="n">%</th><th class="n">Elever</th></tr>` + arr.map(([c, s]) => `<tr style="${s.n < 10 ? "opacity:.5" : ""}"><td>${esc(c)}</td><td class="n">${s.r}/${s.n}</td><td class="n"><b>${Math.round(100 * s.r / s.n)}</b></td><td class="n">${s.el}</td></tr>`).join("") : "";
+}
+function csv() {
+  const l = ranking(), cats = [...new Set(l.flatMap(p => Object.keys(p.stats || {})))];
+  const rows = [["Placering", "Kaldenavn", "Point", "Rigtige", "Svar", "Slutniveau", ...cats.map(c => c + " (rigtige/svar)")]];
+  l.forEach((p, i) => rows.push([i + 1, p.name, p.score, p.r, p.n, p.lv || "", ...cats.map(c => p.stats && p.stats[c] ? `${p.stats[c].r}/${p.stats[c].n}` : "")]));
+  const blob = new Blob(["﻿" + rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(";")).join("\n")], {type: "text/csv"});
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `talloebet-${H.code}.csv`; a.click();
+}
+$("bNew").onclick = () => { if (!sb) { $("err1").textContent = "Kunne ikke hente forbindelsen (internet?)."; return; } let c = ""; for (let i = 0; i < 4; i++) c += CODECH[Math.floor(Math.random() * CODECH.length)]; connect(c); };
+$("bStart").onclick = start;
+$("bStop").onclick = () => { H.endAt = now() - 2001; tick(); };
+$("bAgain").onclick = () => { H.started = false; H.ended = false; $("s4").hidden = true; $("s2").hidden = false; $("state").textContent = "Lærerskærm – vis den på tavlen"; sendRoster(); renderLobby(); };
+$("bCsv").onclick = csv;
+window.__H = {H, tick, finish, skip: ms => { clockOff += ms; }};
+</script>
+</body>
+</html>

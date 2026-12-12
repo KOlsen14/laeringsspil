@@ -23,18 +23,26 @@
   /* ---------- FACIT: én opgave med ét talsvar ---------- */
   // Hver generator: () => {q, a, cat, op, wrong?:[tal, ...]}  (wrong = gode fejlsvar)
   const F = {
+    add10: () => { const a = ri(1, 8), b = ri(1, 10 - a); return {q: `${a} + ${b}`, a: a + b, cat: "Plus og minus", op: "+"}; },
+    sub10: () => { const a = ri(4, 10), b = ri(1, a - 1); return {q: `${a} − ${b}`, a: a - b, cat: "Plus og minus", op: "−"}; },
+    tenFriend: () => { const b = ri(1, 9); return {q: `□ + ${b} = 10`, a: 10 - b, cat: "Tiervenner", op: "+", wrong: [b, 11 - b, 9 - b].filter(x => x >= 0)}; },
+    addTens: () => { const a = 10 * ri(1, 7), b = 10 * ri(1, 9 - a / 10); return {q: `${a} + ${b}`, a: a + b, cat: "Hele tiere", op: "+", wrong: [a + b + 10, a + b - 10]}; },
+    subTens: () => { const a = 10 * ri(3, 10), b = 10 * ri(1, a / 10 - 1); return {q: `${a} − ${b}`, a: a - b, cat: "Hele tiere", op: "−", wrong: [a - b + 10, a - b - 10]}; },
+    addSmall: () => { const t = ri(1, 8), e = ri(0, 7), b = ri(1, 9 - e); return {q: `${10 * t + e} + ${b}`, a: 10 * t + e + b, cat: "Plus og minus", op: "+", wrong: [10 * t + e + b + 10, 10 * t + e + b - 1]}; },
+    subSmall: () => { const t = ri(1, 9), e = ri(2, 9), b = ri(1, e); return {q: `${10 * t + e} − ${b}`, a: 10 * t + e - b, cat: "Plus og minus", op: "−", wrong: [10 * t + e - b - 10, 10 * t + e - b + 1]}; },
+    add2d: () => { const a1 = ri(1, 6), a2 = ri(0, 8), b1 = ri(1, 8 - a1), b2 = ri(0, 9 - a2); const a = 10 * a1 + a2, b = 10 * b1 + b2; return {q: `${a} + ${b}`, a: a + b, cat: "Plus og minus", op: "+", wrong: [a + b + 10, a + b - 10, a + b + 1]}; },
+    sub2d: () => { const a1 = ri(3, 9), a2 = ri(1, 9), b1 = ri(1, a1 - 1), b2 = ri(0, a2); const a = 10 * a1 + a2, b = 10 * b1 + b2; return {q: `${a} − ${b}`, a: a - b, cat: "Plus og minus", op: "−", wrong: [a - b + 10, a - b - 10, a - b + 1]}; },
+    hundreds: () => { const a = 100 * ri(1, 8), b = 100 * ri(1, 9 - a / 100); return pick([
+      {q: `${a} + ${b}`, a: a + b, cat: "Hele hundreder", op: "+", wrong: [a + b + 100, a + b - 100]},
+      {q: `${a + b} − ${b}`, a: a, cat: "Hele hundreder", op: "−", wrong: [a + 100, a - 100 || a + 200]}]); },
+    mulSmall: () => { const a = pick([11, 12, 13, 15, 20, 21, 25, 30]), b = ri(2, 4); return {q: `${a} × ${b}`, a: a * b, cat: "Gange med større tal", op: "×", wrong: [a * b + 10, a * b - b, a + b]}; },
+    decHalf: () => { const a = ri(1, 6) + 0.5, b = ri(1, 4) + pick([0, 0.5]); return {q: `${fmt(a)} + ${fmt(b)}`, a: r3(a + b), cat: "Decimaltal", op: "+", wrong: [r3(a + b + 1), r3(a + b - 0.5), r3(a + b + 0.5)]}; },
     add20: () => { const a = ri(2, 10), b = ri(2, 10); return {q: `${a} + ${b}`, a: a + b, cat: "Plus og minus", op: "+"}; },
     sub20: () => { const a = ri(8, 20), b = ri(2, a - 2); return {q: `${a} − ${b}`, a: a - b, cat: "Plus og minus", op: "−"}; },
-    add100: () => { const a = ri(12, 65), b = ri(7, 34); return {q: `${a} + ${b}`, a: a + b, cat: "Plus og minus", op: "+", wrong: [a + b - 10, a + b + 10]}; },
-    sub100: () => { const a = ri(35, 99), b = ri(8, a - 12); return {q: `${a} − ${b}`, a: a - b, cat: "Plus og minus", op: "−", wrong: [a - b + 10, a - b - 10]}; },
-    add1000: () => { const a = 10 * ri(15, 75), b = 10 * ri(3, 19); return {q: `${a} + ${b}`, a: a + b, cat: "Plus og minus", op: "+", wrong: [a + b - 100, a + b + 10]}; },
-    sub1000: () => { const a = 10 * ri(30, 95), b = 10 * ri(3, 25); return {q: `${a} − ${b}`, a: a - b, cat: "Plus og minus", op: "−", wrong: [a - b + 100, a - b - 10]}; },
     tab: list => () => { const m = pick(list), k = ri(2, 10); return {q: `${m} × ${k}`, a: m * k, cat: "Gangetabeller", op: "×", wrong: [m * (k + 1), m * (k - 1), m * k + 1]}; },
     div: list => () => { const m = pick(list), k = ri(2, 10); return {q: `${m * k} : ${m}`, a: k, cat: "Division", op: ":", wrong: [k + 1, k - 1, m]}; },
-    dbl: () => { const n = ri(13, 49); return {q: `Det dobbelte af ${n}`, a: 2 * n, cat: "Fordobling og halvering", op: "×", wrong: [2 * n + 10, n + 2]}; },
-    half: () => { const n = 2 * ri(12, 49); return {q: `Halvdelen af ${n}`, a: n / 2, cat: "Fordobling og halvering", op: ":", wrong: [n / 2 + 10, n / 2 - 1]}; },
-    mul2x1: () => { const a = ri(12, 49), b = ri(3, 9); return {q: `${a} × ${b}`, a: a * b, cat: "Gange med større tal", op: "×", wrong: [a * b + 10, a * b - b, (a % 10) * b + Math.floor(a / 10) * 10]}; },
-    div2: () => { const b = ri(3, 9), k = ri(11, 30); return {q: `${b * k} : ${b}`, a: k, cat: "Division", op: ":", wrong: [k + 1, k - 1, k + 10]}; },
+    dbl: () => { const n = ri(6, 25); return {q: `Det dobbelte af ${n}`, a: 2 * n, cat: "Fordobling og halvering", op: "×", wrong: [2 * n + 10, n + 2]}; },
+    half: () => { const n = 2 * ri(4, 20); return {q: `Halvdelen af ${n}`, a: n / 2, cat: "Fordobling og halvering", op: ":", wrong: [n / 2 + 10, n / 2 - 1]}; },
     boxAdd: () => { const b = ri(12, 48), s = b + ri(11, 49); return {q: `□ + ${b} = ${s}`, a: s - b, cat: "Ligninger", op: "−", wrong: [s + b, s - b + 1, s - b - 10]}; },
     boxMul: () => { const m = ri(3, 9), k = ri(3, 12); return {q: `${m} × □ = ${m * k}`, a: k, cat: "Ligninger", op: ":", wrong: [k + 1, m * k - m, k - 1]}; },
     fracOf: hard => () => {
@@ -42,11 +50,9 @@
       const n = fr[1] * ri(2, 12);
       return {q: `${fr[0]}/${fr[1]} af ${n}`, a: n / fr[1] * fr[0], cat: "Brøker", op: ":", wrong: [n / fr[1], n - n / fr[1] * fr[0], n / fr[1] * fr[0] + fr[0]].filter(x => x > 0)};
     },
-    decAdd: () => { const a = ri(11, 89) / 10, b = ri(11, 59) / 10; return {q: `${fmt(a)} + ${fmt(b)}`, a: r3(a + b), cat: "Decimaltal", op: "+", wrong: [r3(a + b + 1), r3(a + b - 0.1), r3(a + b + 0.1)]}; },
-    decSub: () => { const a = ri(40, 99) / 10, b = ri(11, 39) / 10; return {q: `${fmt(a)} − ${fmt(b)}`, a: r3(a - b), cat: "Decimaltal", op: "−", wrong: [r3(a - b + 1), r3(a - b - 0.1), r3(a - b + 0.1)]}; },
     decMul: () => { const a = pick([0.5, 2.5, 1.5, 0.2]), b = a === 0.2 ? 5 * ri(2, 9) : 2 * ri(3, 12); return {q: `${fmt(a)} × ${b}`, a: r3(a * b), cat: "Decimaltal", op: "×", wrong: [r3(a * b * 10), r3(a * b + 1), r3(a * b - 0.5)].filter(x => x > 0)}; },
-    pct: () => { const p = pick([10, 25, 50]); const n = p === 10 ? 10 * ri(2, 30) : p === 25 ? 4 * ri(3, 25) : 2 * ri(6, 60); return {q: `${p} % af ${n}`, a: n * p / 100, cat: "Procent", op: "×", wrong: [n * p / 100 + (p === 10 ? 1 : 2), n / 10 === n * p / 100 ? n / 4 : n / 10, n - n * p / 100].filter(x => x > 0)}; },
-    pct2: () => { const p = pick([20, 5, 75]); const n = p === 75 ? 4 * ri(3, 25) : 20 * ri(2, 15); return {q: `${p} % af ${n}`, a: n * p / 100, cat: "Procent", op: "×", wrong: [n * p / 100 + 5, n / 10, n - n * p / 100].filter(x => x > 0)}; },
+    pct: () => { const p = pick([10, 50]); const n = p === 10 ? 10 * ri(2, 20) : 10 * ri(2, 20); return {q: `${p} % af ${n}`, a: n * p / 100, cat: "Procent", op: "×", wrong: [n * p / 100 + (p === 10 ? 1 : 2), n / 10 === n * p / 100 ? n / 4 : n / 10, n - n * p / 100].filter(x => x > 0)}; },
+    pct2: () => { const p = pick([25, 75, 20]); const n = p === 20 ? 10 * ri(2, 10) : 4 * ri(2, 10); return {q: `${p} % af ${n}`, a: n * p / 100, cat: "Procent", op: "×", wrong: [n * p / 100 + 5, n / 10, n - n * p / 100].filter(x => x > 0)}; },
     negAdd: () => { const a = ri(2, 9), b = ri(a + 1, 15); return pick([
       {q: `−${a} + ${b}`, a: b - a, cat: "Negative tal", op: "+", wrong: [-(b - a), a + b]},
       {q: `${a} − ${b}`, a: a - b, cat: "Negative tal", op: "−", wrong: [b - a, a + b]}]); },
@@ -102,13 +108,13 @@
 
   const R = {
     even: () => ({cat: "Lige og ulige", prompt: "Løb gennem det LIGE tal", sign: "lige tal",
-      make: () => { const y = 2 * ri(2, 25); return {yes: y, no: two(y, () => ri(3, 51), n => n % 2 === 1)}; },
+      make: () => { const y = 2 * ri(1, 10); return {yes: y, no: two(y, () => ri(1, 21), n => n % 2 === 1)}; },
       why: n => n % 2 === 0 ? `${n} er lige (ender på 0, 2, 4, 6 eller 8)` : `${n} er ulige`}),
     odd: () => ({cat: "Lige og ulige", prompt: "Løb gennem det ULIGE tal", sign: "ulige tal",
-      make: () => { const y = 2 * ri(2, 25) + 1; return {yes: y, no: two(y, () => ri(4, 50), n => n % 2 === 0)}; },
+      make: () => { const y = 2 * ri(1, 9) + 1; return {yes: y, no: two(y, () => ri(2, 20), n => n % 2 === 0)}; },
       why: n => n % 2 === 1 ? `${n} er ulige (ender på 1, 3, 5, 7 eller 9)` : `${n} er lige`}),
-    greater: () => { const X = pick([10, 12, 15, 20]); return {cat: "Talforståelse", prompt: `Løb gennem tallet, der er STØRRE end ${X}`, sign: `større end ${X}`,
-      make: () => { const y = ri(X + 1, X + 9); return {yes: y, no: two(y, () => ri(X - 8, X), n => n <= X)}; },
+    greater: () => { const X = pick([5, 8, 10]); return {cat: "Talforståelse", prompt: `Løb gennem tallet, der er STØRRE end ${X}`, sign: `større end ${X}`,
+      make: () => { const y = ri(X + 1, X + 6); return {yes: y, no: two(y, () => ri(Math.max(1, X - 5), X), n => n <= X)}; },
       why: n => n > X ? `${n} er større end ${X}` : n === X ? `${n} er lig med ${X} – ikke større` : `${n} er mindre end ${X}`}; },
     table: m => ({cat: "Gangetabeller", prompt: m <= 10 ? `Løb gennem tallet i ${m}-tabellen` : `Løb gennem tallet, der kan deles med ${m}`,
       sign: m <= 10 ? `${m}-tabellen` : `kan deles med ${m}`,
@@ -118,7 +124,7 @@
       make: () => { const y = ri(T - 5, T + 4); return {yes: y, no: two(y, () => pick([ri(T - 9, T - 6), ri(T + 5, T + 8)]), n => Math.round(n / 10) * 10 !== T)}; },
       why: n => `${n} runder til ${Math.round(n / 10) * 10}`}; },
     prime: () => ({cat: "Primtal", prompt: "Løb gennem PRIMTALLET", sign: "primtal",
-      make: () => { const y = pick([2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59]); const c = shuffle([9, 15, 21, 25, 27, 33, 35, 39, 45, 49, 51, 55, 57]); return {yes: y, no: c.slice(0, 2)}; },
+      make: () => { const y = pick([2, 3, 5, 7, 11, 13, 17, 19, 23, 29]); const c = shuffle([4, 6, 8, 9, 10, 12, 14, 15, 21, 25, 27]); return {yes: y, no: c.slice(0, 2)}; },
       why: n => { for (let f = 2; f * f <= n; f++) if (n % f === 0) return `${n} = ${f} × ${n / f}, så det er ikke et primtal`; return `${n} kan kun deles med 1 og sig selv – et primtal`; }}),
     square: () => ({cat: "Potenser", prompt: "Løb gennem KVADRATTALLET", sign: "kvadrattal",
       make: () => { const k = ri(3, 12), y = k * k; return {yes: y, no: two(y, () => y + pick([-3, -2, -1, 1, 2, 3, k]), n => Math.round(Math.sqrt(n)) ** 2 !== n)}; },
@@ -129,7 +135,7 @@
         const y = Math.max(...arr); return {yes: y, no: arr.filter(n => n !== y)}; },
       why: n => `${n}`}),
     bigDec: () => ({cat: "Decimaltal", prompt: "Løb gennem det STØRSTE tal", sign: "største tal",
-      make: () => { let v; do { const d = ri(2, 8); v = shuffle([d / 10, r3((d * 10 + pick([-1, 1]) * ri(1, 9)) / 100), r3((d * 100 - ri(1, 60)) / 1000)]); } while (new Set(v).size < 3);
+      make: () => { let v; do { const d = ri(2, 8); v = shuffle([d / 10, r3((d * 10 + pick([-1, 1]) * ri(1, 9)) / 100), r3((d + pick([-1, 1])) / 10)]); } while (new Set(v).size < 3);
         const y = Math.max(...v); return {yes: y, no: v.filter(n => n !== y)}; },
       why: n => `${fmt(n)} = ${fmt(n).padEnd(5, "0")}`}),
     bigFrac: () => { const sets = [[[1, 2], [1, 3], [1, 4]], [[2, 3], [1, 2], [3, 5]], [[3, 4], [2, 3], [4, 5]], [[1, 5], [1, 10], [1, 4]], [[3, 8], [1, 2], [2, 5]]];
@@ -146,20 +152,22 @@
   const T = (navn, kind, gen) => ({navn, kind, gen});
   const FT = (navn, g) => T(navn, "facit", facitGate(g));
   const RT = (navn, r) => T(navn, "regel", ruleGate(r));
+  /* Kalibreret til HOVEDREGNING på ca. 5 sek. mens man løber – et trin under det, eleverne kan regne skriftligt.
+     Kilde: Fælles Mål matematik (uvm.dk) – tocifret plus/minus efter 2. kl., begyndende division efter 3. kl., alle fire regningsarter efter 6. kl. */
   const LEVELS = {
-    1: () => [FT("Plus til 20", F.add20), FT("Minus til 20", F.sub20), RT("Lige tal", R.even()), RT("Ulige tal", R.odd()), RT("Større end", R.greater()), RT("Største tal", R.big2())],
-    2: () => [FT("Plus til 100", F.add100), FT("Minus til 100", F.sub100), FT("2-, 5- og 10-tabellen", F.tab([2, 5, 10])), RT("Tabellen", R.table(pick([2, 5, 10]))), RT("Lige tal", R.even())],
-    3: () => [FT("Gangetabeller", F.tab([2, 3, 4, 5, 10])), FT("Plus med store tal", F.add1000), FT("Minus med store tal", F.sub1000), FT("Dobbelt og halvt", pick([F.dbl, F.half])), RT("Tabellen", R.table(pick([3, 4])))],
-    4: () => [FT("Alle gangetabeller", F.tab([3, 4, 6, 7, 8, 9])), FT("Division", F.div([2, 3, 4, 5, 6, 7, 8, 9])), RT("Tabellen", R.table(pick([6, 7, 8, 9]))), RT("Afrunding", R.round())],
-    5: () => [FT("Gange med store tal", F.mul2x1), FT("Division", F.div2), FT("Find tallet i kassen", F.boxAdd), FT("Brøkdele", F.fracOf(false)), RT("Kan deles med", R.table(pick([12, 15, 25]))), RT("Decimaltal", R.bigDec())],
-    6: () => [FT("Decimaltal plus", F.decAdd), FT("Decimaltal minus", F.decSub), FT("Procent", F.pct), FT("Negative tal", F.negAdd), FT("Brøkdele", F.fracOf(true)), RT("Primtal", R.prime()), RT("Brøker", R.bigFrac()), RT("Under nul", R.smallNeg())],
-    7: () => [FT("Negative tal", F.negMul), FT("Ligninger", F.boxMul), FT("Kvadrattal", F.square), FT("Procent", F.pct2), FT("Decimaltal gange", F.decMul), RT("Kvadrattal", R.square()), RT("Primtal", R.prime())],
+    1: () => [FT("Plus til 10", F.add10), FT("Minus fra 10", F.sub10), RT("Lige tal", R.even()), RT("Ulige tal", R.odd()), RT("Større end", R.greater())],
+    2: () => [FT("Plus til 20", F.add20), FT("Minus til 20", F.sub20), FT("Tiervenner", F.tenFriend), FT("2- og 10-tabellen", F.tab([2, 10])), RT("Største tal", R.big2()), RT("Lige tal", R.even())],
+    3: () => [FT("Hele tiere", pick([F.addTens, F.subTens])), FT("Plus og minus", pick([F.addSmall, F.subSmall])), FT("2-, 5- og 10-tabellen", F.tab([2, 5, 10])), FT("Dobbelt og halvt", pick([F.dbl, F.half])), RT("5-tabellen", R.table(5))],
+    4: () => [FT("Gangetabeller", F.tab([2, 3, 4, 5, 10])), FT("Division", F.div([2, 5, 10])), FT("Tocifrede tal", pick([F.add2d, F.sub2d])), RT("Tabellen", R.table(pick([3, 4]))), RT("Afrunding", R.round())],
+    5: () => [FT("Store gangetabeller", F.tab([6, 7, 8, 9])), FT("Division", F.div([3, 4, 6, 7, 8, 9])), FT("Hele hundreder", F.hundreds), FT("Brøkdele", F.fracOf(false)), RT("Tabellen", R.table(pick([6, 7, 8, 9])))],
+    6: () => [FT("Gange med større tal", F.mulSmall), FT("Procent", F.pct), FT("Decimaltal", F.decHalf), FT("Find tallet i kassen", F.boxAdd), RT("Decimaltal", R.bigDec()), RT("Primtal", R.prime()), RT("Under nul", R.smallNeg())],
+    7: () => [FT("Negative tal", pick([F.negAdd, F.negMul])), FT("Ligninger", F.boxMul), FT("Kvadrattal", F.square), FT("Procent", F.pct2), FT("Brøkdele", F.fracOf(true)), FT("Decimaltal gange", F.decMul), RT("Kvadrattal", R.square()), RT("Brøker", R.bigFrac())],
   };
-  // Questens opgaver: facit-generatorer pr. niveau
+  // Questens opgaver: facit-generatorer pr. niveau (skrives som svar, så samme sværhed som portene)
   const QUEST = {
-    1: [F.add20, F.sub20], 2: [F.add100, F.sub100, F.tab([2, 5, 10])], 3: [F.tab([2, 3, 4, 5, 10]), F.add1000, F.sub1000, F.dbl, F.half],
-    4: [F.tab([3, 4, 6, 7, 8, 9]), F.div([2, 3, 4, 5, 6, 7, 8, 9]), F.add1000, F.sub1000], 5: [F.mul2x1, F.div2, F.boxAdd, F.fracOf(false), F.tab([6, 7, 8, 9])],
-    6: [F.decAdd, F.decSub, F.pct, F.negAdd, F.fracOf(true), F.mul2x1], 7: [F.negMul, F.boxMul, F.square, F.pct2, F.decMul, F.negAdd],
+    1: [F.add10, F.sub10], 2: [F.add20, F.sub20, F.tenFriend, F.tab([2, 10])], 3: [F.addTens, F.subTens, F.addSmall, F.subSmall, F.tab([2, 5, 10]), F.dbl, F.half],
+    4: [F.tab([2, 3, 4, 5, 10]), F.div([2, 5, 10]), F.add2d, F.sub2d], 5: [F.tab([6, 7, 8, 9]), F.div([3, 4, 6, 7, 8, 9]), F.hundreds, F.fracOf(false)],
+    6: [F.mulSmall, F.pct, F.decHalf, F.boxAdd, F.tab([3, 4, 6, 7, 8, 9])], 7: [F.negAdd, F.negMul, F.boxMul, F.square, F.pct2, F.fracOf(true), F.decMul],
   };
   const clampL = n => Math.max(1, Math.min(7, n | 0));
   function themes(lv) { return LEVELS[clampL(lv)](); }

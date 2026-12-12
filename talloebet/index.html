@@ -102,6 +102,7 @@ td.n{text-align:right;font-weight:900}
     <div class="lv" id="lvBtns"></div>
     <div class="row"><button class="big" id="bSolo">▶ Spil alene</button></div>
     <div class="row"><button id="bHost">Opret spil med kode</button><input type="text" id="jc" maxlength="4" placeholder="KODE" style="text-transform:uppercase;text-align:center"><button id="bJoin">Deltag</button></div>
+    <p class="muted" style="margin:8px 0 0">Hele klassen? Læreren åbner <a href="vaert.html" style="color:var(--ink);font-weight:900">lærerskærmen</a> og viser koden på tavlen – I skriver den under »Deltag«.</p>
     <p class="err" id="mErr"></p>
     <p class="keys"><kbd>←</kbd> <kbd>→</kbd> skift spor · <kbd>↑</kbd> eller <kbd>mellemrum</kbd> hop · <kbd>Esc</kbd> pause</p>
   </div>
@@ -160,11 +161,11 @@ const WORLDS = [
 
 /* ---------------- tilstand ---------------- */
 const S = {
-  flow: "menu", name: "", startLv: 4, lv: 4, recent: [], pts: 0, hearts: 3, syms: 0, symOps: {},
+  flow: "menu", name: "", startLv: 3, lv: 3, recent: [], pts: 0, hearts: 3, syms: 0, symOps: {},
   dist: 0, v: 9, laneI: 1, x: 0, y: 0, vy: 0, inv: 0, slow: 0, stun: 0, t: 0,
   seed: 1, seg: 0, gates: [], obs: [], symbols: [], theme: null, themeLeft: 0, worldI: 0, themeCount: 0,
   stats: {}, gatesRight: 0, gatesTotal: 0, questBest: 0, questTotal: 0, lvMax: 4,
-  mp: null, endAt: 0, runStart: 0,
+  mp: null, endAt: 0, runStart: 0, runId: 0, lastWhy: "",
 };
 try { const s = JSON.parse(localStorage.getItem("talloebet") || "{}"); if (s.name) S.name = s.name; if (s.lv) S.startLv = s.lv; } catch (e) {}
 function saveLocal(extra) { try { const s = JSON.parse(localStorage.getItem("talloebet") || "{}"); Object.assign(s, {name: S.name, lv: S.startLv}, extra || {}); localStorage.setItem("talloebet", JSON.stringify(s)); } catch (e) {} }
@@ -337,8 +338,7 @@ function hud() {
   else $("prompt").querySelector(".card").hidden = true;
   if (S.mp) {
     const left = Math.max(0, Math.ceil((S.endAt - now()) / 1000)); $("clock").hidden = false; $("clock").textContent = `⏱ ${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}`;
-    const list = [...S.mp.others.values(), {id: S.mp.id, name: S.name, score: S.pts}].sort((a, b) => b.score - a.score);
-    $("board").hidden = false; $("board").innerHTML = list.map((p, i) => `<div class="${p.id === S.mp.id ? "me" : ""}"><span>${i + 1}. ${esc(p.name)}</span><b>${p.score}</b></div>`).join("");
+    $("board").hidden = false; $("board").innerHTML = boardHtml(5);
   } else { $("clock").hidden = true; $("board").hidden = true; }
 }
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
@@ -364,7 +364,7 @@ function hitObstacle(o) {
   o.hit = true; S.hearts--; S.inv = 1.6; S.slow = 1; shake = 0.35;
   if (S.hearts <= 0) {
     if (S.mp) { S.stun = 2.5; toast("Av! Du kommer i gang igen om lidt …", "info", 2400); }
-    else { S.flow = "dying"; setTimeout(() => endRun("Du løb tør for hjerter"), 900); }
+    else { S.flow = "dying"; const run = S.runId; setTimeout(() => { if (run === S.runId && S.flow === "dying") endRun("Du løb tør for hjerter"); }, 900); }
   }
 }
 let shake = 0, phase = 0;
@@ -374,7 +374,7 @@ function step(dt) {
   if (S.mp && now() >= S.endAt) { endRun("Tiden er gået"); return; }
   if (S.stun > 0) { S.stun -= dt; if (S.stun <= 0) { S.hearts = 3; S.inv = 1.5; } }
   S.inv = Math.max(0, S.inv - dt); S.slow = Math.max(0, S.slow - dt * 0.9);
-  const base = 8.5 + Math.min(S.dist / 260, 7);
+  const base = 7.4 + S.lv * 0.25 + Math.min(S.dist / 300, 5);
   S.v = S.stun > 0 ? 0 : base * (1 - S.slow * 0.55);
   const prev = S.dist; S.dist += S.v * dt;
   S.x += (LANES[S.laneI] - S.x) * Math.min(1, dt * 14);
@@ -427,7 +427,7 @@ function place() {
   const sx = shake > 0 ? (Math.random() - .5) * shake : 0;
   camera.position.set(S.x * 0.55 + sx, 4.3 + S.y * 0.35, z + 7.4);
   camera.lookAt(S.x * 0.75, 1.5 + S.y * 0.3, z - 9);
-  if (S.mp) S.mp.others.forEach(o => { if (!o.mesh) return; o.cd += (o.dist - o.cd) * 0.2; o.cx += (LANES[o.lane] - o.cx) * 0.2; o.mesh.position.set(o.cx, 0, -o.cd); animRunner(o.mesh, S.t * 12, false); });
+  if (S.mp) S.mp.others.forEach(o => { if (!o.mesh) return; const pred = o.dist + (o.v || 0) * Math.min(3, S.t - (o.at || S.t)); o.cd += (pred - o.cd) * 0.15; o.cx += (LANES[o.lane] - o.cx) * 0.2; o.mesh.position.set(o.cx, 0, -o.cd); animRunner(o.mesh, S.t * 12, false); });
 }
 function jump() { if (S.flow === "run" && S.y === 0 && S.stun <= 0) S.vy = 9.2; }
 function move(d) { if (S.flow === "run" && S.stun <= 0) S.laneI = Math.max(0, Math.min(2, S.laneI + d)); }
@@ -442,6 +442,8 @@ function startQuest() {
 }
 function nextQ() { Q.cur = OPG.quest(S.lv, S.symOps); $("qQ").textContent = Q.cur.q.includes("□") ? Q.cur.q : Q.cur.q + " = ?"; $("qIn").value = ""; Q.lock = false; }
 function questTick() {
+  if (S.flow !== "quest") { clearInterval(Q.timer); return; }
+  if (S.mp && now() >= S.endAt) { endRun("Tiden er gået"); return; }
   const left = Math.max(0, Q.end - now());
   $("qLeft").textContent = Math.ceil(left / 1000) + " sek."; $("qBar").firstElementChild.style.width = (left / (QUEST_SEK * 10)) + "%";
   if (left <= 0) finishQuest();
@@ -463,8 +465,11 @@ function finishQuest() {
   toast(`⭐ Quest klaret: ${Q.n} rigtige = +${Q.n * 10} point${extra ? " · +1 ❤️" : ""}`, "info", 2600);
   countdown(() => { S.flow = "run"; });
 }
+let cdToken = 0;
+// nedtælling: hvis løbet er slut eller startet forfra imens, kaldes done() ikke
 function countdown(done) {
-  let n = 3; const tick = () => { if (n === 0) { showWorld("Løb!"); done(); return; } showWorld(String(n)); n--; setTimeout(tick, TEST ? 10 : 700); }; tick();
+  const my = ++cdToken; let n = 3;
+  const tick = () => { if (my !== cdToken || S.flow !== "countdown") return; if (S.mp && S.mp.started && now() >= S.endAt) { endRun("Tiden er gået"); return; } if (n === 0) { showWorld("Løb!"); done(); return; } showWorld(String(n)); n--; setTimeout(tick, TEST ? 10 : 700); }; tick();
 }
 
 /* ---------------- start og slut ---------------- */
@@ -476,17 +481,19 @@ function resetRun(seed) {
   while (FIRST_GATE + S.seg * GATE_GAP < 150) spawnSegment(S.seg++);
 }
 function beginRun(seed, durMin) {
+  S.runId++; clearInterval(Q.timer); $("quest").hidden = true;
   ["menu", "lobby", "result", "pause"].forEach(id => $(id).hidden = true);
   resetRun(seed);
   $("top").hidden = false; $("prompt").hidden = false; $("touch").hidden = false;
-  if (S.mp) { S.endAt = now() + 3000 + durMin * 60000; S.mp.others.forEach(o => { if (!o.mesh) { o.mesh = makeRunner(0xff8a3d, true); o.mesh.add(nameSprite(o.name)); scene.add(o.mesh); o.cd = 0; o.cx = 0; } }); }
+  if (S.mp) { S.endAt = now() + 3000 + durMin * 60000; if (S.mp.mode === "gruppe") S.mp.others.forEach(o => { if (!o.mesh) addGhost(o); }); }
   S.flow = "countdown"; hud(); countdown(() => { S.flow = "run"; });
 }
 function endRun(why) {
-  if (S.flow === "result") return;
-  S.flow = "result"; clearInterval(Q.timer); $("quest").hidden = true;
+  if (S.flow === "result" || S.flow === "menu") return;
+  S.flow = "result"; S.lastWhy = why; clearInterval(Q.timer); $("quest").hidden = true;
   if (S.mp) sendFinal();
-  setTimeout(() => showResult(why), S.mp ? 1500 : 0);
+  const run = S.runId;
+  setTimeout(() => { if (run === S.runId && S.flow === "result") showResult(why); }, S.mp ? (S.mp.mode === "klasse" ? 3500 : 1500) : 0);
 }
 function showResult(why) {
   $("top").hidden = true; $("prompt").hidden = true; $("touch").hidden = true; $("toast").className = "";
@@ -496,8 +503,9 @@ function showResult(why) {
   const weak = cats.find(([, s]) => s.n >= 3 && s.r / s.n < 0.8);
   let mp = "";
   if (S.mp) {
-    const list = [...S.mp.others.values(), {id: S.mp.id, name: S.name, score: S.pts}].sort((a, b) => b.score - a.score);
-    mp = `<h2 style="margin-top:14px">Stilling</h2><table>${list.map((p, i) => `<tr${p.id === S.mp.id ? ' style="font-weight:900"' : ""}><td>${["🥇", "🥈", "🥉"][i] || i + 1 + "."}</td><td>${esc(p.name)}</td><td class="n">${p.score}</td></tr>`).join("")}</table>`;
+    const list = ranking(), me = list.findIndex(p => p.id === S.mp.id);
+    const rows = list.map((p, i) => [i, p]).filter(([i]) => i < 10 || i === me);
+    mp = `<h2 style="margin-top:14px">Stilling${S.mp.mode === "klasse" ? ` – du blev nr. ${me + 1} af ${list.length}` : ""}</h2><table>${rows.map(([i, p]) => `<tr${p.id === S.mp.id ? ' style="font-weight:900"' : ""}><td>${["🥇", "🥈", "🥉"][i] || i + 1 + "."}</td><td>${esc(p.name)}</td><td class="n">${p.score}</td></tr>`).join("")}</table>`;
   }
   $("resBox").innerHTML = `<h2>${esc(why)}</h2>
     <p style="font-size:22px;margin:0"><b>${S.pts} point</b>${newRec ? " · ny rekord! 🎉" : rec ? ` · din rekord: ${rec}` : ""}</p>
@@ -514,44 +522,126 @@ function nameSprite(name) {
   const t = cardTex(name, {w: 512, h: 128, fs: 80, bg: "#fff"}); const sp = new THREE.Sprite(new THREE.SpriteMaterial({map: t, transparent: true, depthTest: false})); sp.scale.set(1.8, 0.45, 1); sp.position.y = 2.6; return sp;
 }
 
-/* ---------------- flerspiller (Supabase Realtime, kun broadcast – ingen database) ---------------- */
+/* ---------------- flerspiller (Supabase Realtime broadcast – ingen database) ----------------
+   Kanaler: "talloebet-KODE" (værten sender roster/start/board/end; i gruppe også alles pos)
+            "talloebet-KODE-ind" (kun værten lytter; eleverne sender hello/sc/fin via REST uden at abonnere)
+   gruppe = elev er vært og løber selv (2-8, spøgelsesløbere). klasse = lærerskærmen vaert.html er vært (hele klassen). */
 const SB_URL = "https://atgbqpsfecvdxnnbkjlr.supabase.co", SB_KEY = "sb_publishable_bL-h6Wm71eNQvtD1PavIlQ_z7U6CakZ";
 let sb = null; try { sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, {auth: {persistSession: false}}) : null; } catch (e) { sb = null; }
-const CODECH = "ABCDEFGHJKLMNPRSTUVXYZ";
+const CODECH = "ABCDEFGHJKLMNPRSTUVXYZ", GROUP_MAX = 6;
 function joinMp(code, host) {
   if (!sb) { $("mErr").textContent = "Flerspiller kræver internet (kunne ikke hente forbindelsen)."; return; }
   leaveMp();
-  const id = Math.random().toString(36).slice(2, 10);
-  const mp = S.mp = {code, host, id, others: new Map(), ch: null, lastSend: 0, started: false};
-  const ch = mp.ch = sb.channel("talloebet-" + code, {config: {broadcast: {self: false}, presence: {key: id}}});
-  ch.on("presence", {event: "sync"}, () => {
-    const st = ch.presenceState(); const seen = new Set();
-    Object.entries(st).forEach(([k, arr]) => { if (k === id) return; seen.add(k); const p = arr[0] || {}; if (!mp.others.has(k)) mp.others.set(k, {id: k, name: p.name || "?", score: 0, dist: 0, lane: 1, host: !!p.host}); });
-    if (!mp.started) mp.others.forEach((o, k) => { if (!seen.has(k)) mp.others.delete(k); });
-    if (!host && !mp.started && ![...mp.others.values()].some(o => o.host)) $("lInfo").textContent = "Leder efter værten … tjek koden.";
-    renderLobby();
-  })
-  .on("broadcast", {event: "start"}, m => { if (mp.started) return; mp.started = true; beginRun(m.payload.seed, m.payload.dur); })
-  .on("broadcast", {event: "pos"}, m => { const p = m.payload; let o = mp.others.get(p.id); if (!o) { o = {id: p.id, name: p.name, score: 0, dist: 0, lane: 1}; mp.others.set(p.id, o); } Object.assign(o, {name: p.name, score: p.score, dist: p.dist, lane: p.lane}); if (mp.started && !o.mesh && S.flow !== "result") { o.mesh = makeRunner(0xff8a3d, true); o.mesh.add(nameSprite(o.name)); o.cd = o.dist; o.cx = 0; scene.add(o.mesh); } })
-  .subscribe(st => {
-    if (st === "SUBSCRIBED") { ch.track({name: S.name, host}); $("lInfo").textContent = host ? "Sig koden til dem, du vil løbe med. Tryk Start, når alle er med." : "Du er med! Venter på, at værten starter …"; }
-    if (st === "CHANNEL_ERROR" || st === "TIMED_OUT") $("lInfo").innerHTML = `<span class="err">Kunne ikke forbinde. Skolens netværk blokerer måske forbindelsen.</span>`;
-  });
+  let id = null; try { id = sessionStorage.getItem("talloebet-id-" + code); } catch (e) {}
+  if (!id) { id = Math.random().toString(36).slice(2, 10); try { sessionStorage.setItem("talloebet-id-" + code, id); } catch (e) {} }
+  const mp = S.mp = {code, host, id, mode: host ? "gruppe" : null, seq: 0, others: new Map(), roster: [], board: null, started: false, lastSend: 0, scTimer: null, helloTimer: null, ch: null, inCh: null};
+  const ch = mp.ch = sb.channel("talloebet-" + code, {config: {broadcast: {self: false}}});
+  mp.inCh = sb.channel("talloebet-" + code + "-ind", {config: {broadcast: {self: false}}});
+  const live = f => m => { if (S.mp === mp) f(m.payload || {}); };
+  ch.on("broadcast", {event: "roster"}, live(onRoster))
+    .on("broadcast", {event: "start"}, live(onStart))
+    .on("broadcast", {event: "pos"}, live(gotPos))
+    .on("broadcast", {event: "board"}, live(p => { mp.board = p.list; }))
+    .on("broadcast", {event: "end"}, live(onEnd))
+    .subscribe(st => {
+      if (S.mp !== mp) return;
+      if (st === "SUBSCRIBED") {
+        if (host) { if (!mp.roster.length) mp.roster = [{id, name: S.name}]; $("lInfo").textContent = "Sig koden til dem, du vil løbe med (højst 6). Tryk Start, når alle er med."; renderLobby(); }
+        else { sendHello(); mp.helloTimer = setTimeout(() => { if (!mp.mode) { sendHello(); mp.helloTimer = setTimeout(() => { if (!mp.mode) $("lInfo").innerHTML = `<span class="err">Fandt intet spil med koden ${code}. Tjek koden.</span>`; }, 4000); } }, 3500); }
+      }
+      if (st === "CHANNEL_ERROR" || st === "TIMED_OUT") $("lInfo").innerHTML = `<span class="err">Kunne ikke forbinde. Skolens netværk blokerer måske forbindelsen.</span>`;
+    });
+  if (host) mp.inCh.on("broadcast", {event: "hello"}, live(hostHello)).subscribe();
   $("menu").hidden = true; $("lobby").hidden = false; $("lCode").textContent = code; $("lHost").hidden = !host; $("lInfo").textContent = "Forbinder …";
   renderLobby();
 }
+function onEnd(p) {
+  const mp = S.mp;
+  if (p.list) mp.board = p.list;
+  if (p.bye && !mp.started) { leaveMp(); $("lobby").hidden = true; $("menu").hidden = false; $("mErr").textContent = "Værten har lukket spillet."; return; }
+  if (mp.started && !["result", "menu"].includes(S.flow)) endRun(p.bye ? "Værten har forladt spillet" : "Læreren har afsluttet løbet");
+  else if (S.flow === "result" && !$("result").hidden) showResult(S.lastWhy);   // senere, mere præcis slutstilling
+}
+async function sendIn(event, payload, tries = 1) {
+  const mp = S.mp; if (!mp) return;
+  for (let i = 0; i < tries; i++) { try { const r = await mp.inCh.send({type: "broadcast", event, payload}); if (r === "ok") return; } catch (e) {} await new Promise(r => setTimeout(r, 600 * (i + 1))); }
+}
+function sendHello() { sendIn("hello", {id: S.mp.id, name: S.name}); }
+// værten (gruppe): nye spillere og sene deltagere
+function hostHello(p) {
+  const mp = S.mp; if (!mp || !p || !p.id) return;
+  const known = mp.roster.find(r => r.id === p.id);
+  if (known) known.name = String(p.name).slice(0, 12); else { if (mp.roster.length >= GROUP_MAX) return; mp.roster.push({id: p.id, name: String(p.name).slice(0, 12)}); }
+  if (!mp.others.has(p.id)) mp.others.set(p.id, {id: p.id, name: String(p.name).slice(0, 12), score: 0, dist: 0, lane: 1});
+  sendRoster(); renderLobby();
+}
+function sendRoster() { const mp = S.mp; mp.ch.send({type: "broadcast", event: "roster", payload: {mode: "gruppe", players: mp.roster, started: mp.started, seed: mp.seed, left: mp.started ? Math.max(0, S.endAt - now()) : 0}}); }
+function onRoster(p) {
+  const mp = S.mp; if (!mp || mp.host) return;
+  const me = p.players && p.players.some(r => r.id === mp.id);
+  if (!me && p.mode === "gruppe") { if (p.players.length >= GROUP_MAX && !mp.mode) $("lInfo").innerHTML = `<span class="err">Spillet er fuldt (${GROUP_MAX}). Bed læreren om et klassespil.</span>`; return; }
+  clearTimeout(mp.helloTimer);
+  mp.mode = p.mode; mp.roster = p.players || [];
+  if (p.mode === "gruppe") p.players.forEach(r => { if (r.id !== mp.id && !mp.others.has(r.id)) mp.others.set(r.id, {id: r.id, name: r.name, score: 0, dist: 0, lane: 1}); });
+  $("lInfo").textContent = p.mode === "klasse" ? "Du er med i klassens løb! Kig op på tavlen – læreren starter." : "Du er med! Venter på, at værten starter …";
+  renderLobby();
+  const behind = !mp.started || (mp.mode === "klasse" && S.flow === "result" && p.seed !== mp.seed);
+  if (p.started && behind && p.left > 5000) onStart({seed: p.seed, durMs: p.left - 3000});
+}
+function onStart(p) {
+  const mp = S.mp; if (!mp || !mp.mode) return;
+  if (mp.started && !(mp.mode === "klasse" && S.flow === "result")) return;   // klassen: lærerens »nyt løb« starter igen
+  mp.started = true; mp.board = null; clearTimeout(mp.scTimer); mp.scTimer = null; mp.lastSend = 0; mp.seed = p.seed;
+  beginRun(p.seed, p.durMs != null ? p.durMs / 60000 : p.dur);
+}
+function gotPos(p) {
+  const mp = S.mp; if (!mp || mp.mode !== "gruppe" || p.id === mp.id) return;
+  let o = mp.others.get(p.id); if (!o) { o = {id: p.id, name: p.name, score: 0, dist: 0, lane: 1}; mp.others.set(p.id, o); }
+  Object.assign(o, {name: p.name, score: p.score, dist: p.dist, lane: p.lane, v: p.v || 0, at: S.t});
+  if (mp.started && !o.mesh && S.flow !== "result") addGhost(o);
+}
+function addGhost(o) { o.mesh = makeRunner(0xff8a3d, true); o.mesh.add(nameSprite(o.name)); o.cd = o.dist; o.cx = 0; scene.add(o.mesh); }
 function renderLobby() {
-  if (!S.mp || $("lobby").hidden) return;
-  const list = [{name: S.name, host: S.mp.host, me: true}, ...S.mp.others.values()];
-  $("lList").innerHTML = list.map(p => `<tr><td>${p.host ? "👑" : "🏃"}</td><td><b>${esc(p.name)}</b>${p.me ? " (dig)" : ""}</td></tr>`).join("");
+  const mp = S.mp; if (!mp || $("lobby").hidden) return;
+  if (mp.mode === "klasse") { $("lList").innerHTML = `<tr><td>🏫</td><td><b>${esc(S.name)}</b> (dig) · ${mp.roster.length} elever er med</td></tr>`; return; }
+  const list = mp.roster.length ? mp.roster : [{id: mp.id, name: S.name}];
+  $("lList").innerHTML = list.map((p, i) => `<tr><td>${i === 0 ? "👑" : "🏃"}</td><td><b>${esc(p.name)}</b>${p.id === mp.id ? " (dig)" : ""}</td></tr>`).join("");
 }
+// point og position: gruppe = alle ser alle (4 gange i sek.); klasse = kun til læreren, når pointene ændrer sig
 function sendPos(force) {
-  if (!S.mp || !S.mp.ch || !S.mp.started) return;
-  const t = now(); if (!force && t - S.mp.lastSend < 220) return; S.mp.lastSend = t;
-  S.mp.ch.send({type: "broadcast", event: "pos", payload: {id: S.mp.id, name: S.name, score: S.pts, dist: Math.round(S.dist * 10) / 10, lane: S.laneI}});
+  const mp = S.mp; if (!mp || !mp.started) return;
+  const t = now();
+  if (mp.mode === "gruppe") {
+    // kvote: én besked tæller for afsender + hver modtager → højst hvert 1,5 sek. (svar: højst hvert 0,5 sek.)
+    const key = S.laneI + ":" + S.pts + ":" + (S.v > 0);
+    if (force && t - mp.lastSend < 500) { if (!mp.scTimer) mp.scTimer = setTimeout(() => { mp.scTimer = null; sendPos(true); }, 520 - (t - mp.lastSend)); return; }
+    if (!force && (t - mp.lastSend < 1500 || (key === mp.lastKey && t - mp.lastSend < 4000))) return;
+    mp.lastSend = t; mp.lastKey = key;
+    mp.ch.send({type: "broadcast", event: "pos", payload: {id: mp.id, name: S.name, score: S.pts, dist: Math.round(S.dist * 10) / 10, v: Math.round(S.v * 10) / 10, lane: S.laneI}});
+  } else {
+    const due = force || t - mp.lastSend > 10000; if (!due) return;
+    const wait = 1500 - (t - mp.lastSend);
+    if (wait > 0) { if (!mp.scTimer) mp.scTimer = setTimeout(() => { mp.scTimer = null; sendPos(true); }, wait); return; }
+    mp.lastSend = t; sendIn("sc", {id: mp.id, name: S.name, score: S.pts, r: rightCount(), n: answerCount(), seq: ++mp.seq});
+  }
 }
-function sendFinal() { sendPos(true); }
-function leaveMp() { if (S.mp) { S.mp.others.forEach(o => o.mesh && scene.remove(o.mesh)); try { S.mp.ch && sb.removeChannel(S.mp.ch); } catch (e) {} S.mp = null; } }
+const rightCount = () => Object.values(S.stats).reduce((a, s) => a + s.r, 0), answerCount = () => Object.values(S.stats).reduce((a, s) => a + s.n, 0);
+function sendFinal() {
+  const mp = S.mp; if (!mp) return;
+  if (mp.mode === "klasse") { clearTimeout(mp.scTimer); mp.scTimer = null; sendIn("fin", {seq: ++mp.seq, id: mp.id, name: S.name, score: S.pts, r: rightCount(), n: answerCount(), stats: S.stats, lv: S.lv}, 3); }
+  else { mp.lastSend = 0; sendPos(true); }
+}
+function ranking() {
+  const mp = S.mp; if (!mp) return [];
+  if (mp.mode === "klasse") { const l = (mp.board || []).map(([id, name, score]) => ({id, name, score: id === mp.id ? Math.max(score, S.pts) : score})); if (!l.some(p => p.id === mp.id)) l.push({id: mp.id, name: S.name, score: S.pts}); return l.sort((a, b) => b.score - a.score); }
+  return [...mp.others.values(), {id: mp.id, name: S.name, score: S.pts}].sort((a, b) => b.score - a.score);
+}
+function boardHtml(max) {
+  const l = ranking(), me = l.findIndex(p => p.id === S.mp.id);
+  const rows = l.slice(0, max).map((p, i) => [i, p]); if (me >= max) rows.push([me, l[me]]);
+  return rows.map(([i, p]) => `<div class="${p.id === S.mp.id ? "me" : ""}"><span>${i + 1}. ${esc(p.name)}</span><b>${p.score}</b></div>`).join("") + (S.mp.mode === "klasse" ? `<div style="color:var(--muted)"><span>${l.length} løbere</span></div>` : "");
+}
+function leaveMp() { const mp = S.mp; if (mp) { if (mp.host) try { mp.ch.send({type: "broadcast", event: "end", payload: {bye: true}}); } catch (e) {} clearTimeout(mp.scTimer); clearTimeout(mp.helloTimer); mp.others.forEach(o => o.mesh && scene.remove(o.mesh)); try { sb.removeChannel(mp.ch); if (mp.host) sb.removeChannel(mp.inCh); } catch (e) {} S.mp = null; } }
 
 /* ---------------- menu og knapper ---------------- */
 function renderLv() { $("lvBtns").innerHTML = [1, 2, 3, 4, 5, 6, 7].map(n => `<button data-lv="${n}" class="${n === S.startLv ? "sel" : ""}">${n}<small>${OPG.GRADE[n]}</small></button>`).join(""); $("lvBtns").querySelectorAll("button").forEach(b => b.onclick = () => { S.startLv = +b.dataset.lv; renderLv(); }); }
@@ -560,7 +650,7 @@ function readName() { const n = $("nm").value.trim().slice(0, 12); if (!n) { $("
 $("bSolo").onclick = () => { if (readName()) { leaveMp(); beginRun(Math.floor(Math.random() * 1e9), 0); } };
 $("bHost").onclick = () => { if (!readName()) return; let c = ""; for (let i = 0; i < 4; i++) c += CODECH[Math.floor(Math.random() * CODECH.length)]; joinMp(c, true); };
 $("bJoin").onclick = () => { if (!readName()) return; const c = $("jc").value.trim().toUpperCase(); if (!/^[A-Z]{4}$/.test(c)) { $("mErr").textContent = "Koden har fire bogstaver."; return; } joinMp(c, false); };
-$("lStart").onclick = () => { if (!S.mp) return; const payload = {seed: Math.floor(Math.random() * 1e9), dur: +$("lDur").value}; S.mp.started = true; S.mp.ch.send({type: "broadcast", event: "start", payload}); beginRun(payload.seed, payload.dur); };
+$("lStart").onclick = () => { const mp = S.mp; if (!mp || mp.started) return; const payload = {seed: Math.floor(Math.random() * 1e9), dur: +$("lDur").value}; mp.started = true; mp.seed = payload.seed; mp.ch.send({type: "broadcast", event: "start", payload}); beginRun(payload.seed, payload.dur); };
 $("lBack").onclick = () => { leaveMp(); $("lobby").hidden = true; $("menu").hidden = false; };
 $("qIn").addEventListener("keydown", e => { if (e.key === "Enter") questAnswer(); e.stopPropagation(); });
 $("pGo").onclick = () => { $("pause").hidden = true; S.flow = "run"; };

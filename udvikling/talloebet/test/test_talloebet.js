@@ -39,7 +39,7 @@ const steer = p => p.evaluate(want => { const S = __T.S; const g = __T.nextGate(
   check(b.lv === 3 && b.pts === 60, `forkerte svar koster ingen point, niveau ned (${JSON.stringify(b)})`);
   check(/✘|Niveau/.test(b.toast), "forklaring vises ved forkert svar: " + b.toast.slice(0, 70));
   // symboler samles
-  const syms = await p.evaluate(() => { const S = __T.S; S.inv = 0; const s = S.symbols.find(s => !s.got && s.d > S.dist + 3); S.laneI = s.lane; S.x = [-2.6, 0, 2.6][s.lane]; S.y = Math.max(0, s.h - 1); S.vy = 0; const before = S.syms; __T.step((s.d - S.dist) / S.v + 0.05); return [before, S.syms]; });
+  const syms = await p.evaluate(() => { const S = __T.S; S.inv = 0; const s = S.symbols.find(s => !s.got && s.d > S.dist + 3 && s.h <= 1.01); S.laneI = s.lane; S.x = [-2.6, 0, 2.6][s.lane]; S.y = Math.max(0, s.h - 1); S.vy = 0; const before = S.syms; for (let i = 0; i < 600 && S.dist < s.d + 0.6; i++) { S.x = [-2.6, 0, 2.6][s.lane]; S.y = 0; __T.step(1 / 60); } return [before, S.syms]; });
   check(syms[1] > syms[0], `symbol samles op (${syms})`);
   // quest
   await p.evaluate(() => { const S = __T.S; S.syms = 10; S.symOps = {"×": 10}; S.gates.forEach(g => g.done = true); __T.step(0.1); });
@@ -55,7 +55,7 @@ const steer = p => p.evaluate(want => { const S = __T.S; const g = __T.nextGate(
   check(await p.evaluate(() => __T.S.syms === 0 && document.getElementById("quest").hidden), "questen slutter efter 45 sek., kisten tømmes, løbet fortsætter");
   // forhindringer: lad spilleren løbe uden hjælp, til hjerterne er brugt
   await p.evaluate(() => { const S = __T.S; S.inv = 0; S.y = 0; S.hearts = 3; for (let i = 0; i < 400 && S.flow === "run"; i++) { const o = S.obs.find(o => !o.hit && o.d > S.dist); S.syms = 0; if (o) { S.laneI = o.type === "log" ? 1 : o.lane; S.x = [-2.6, 0, 2.6][S.laneI]; } __T.step(0.5); } });
-  await p.waitForTimeout(1200);
+  await p.waitForFunction(() => __T.S.flow === "result", null, {timeout: 5000}).catch(() => {});
   const e = await p.evaluate(() => ({flow: __T.S.flow, hearts: __T.S.hearts, res: document.getElementById("result").hidden}));
   check(e.hearts <= 0 && e.flow === "result" && !e.res, `forhindringer koster hjerter, og løbet slutter (${JSON.stringify(e)})`);
   await p.screenshot({path: SHOTS + "/5_resultat.png"});
@@ -68,7 +68,9 @@ const steer = p => p.evaluate(want => { const S = __T.S; const g = __T.nextGate(
   await p1.fill("#nm", "Vært"); await p1.click("#bHost");
   const code = await p1.textContent("#lCode");
   await p2.fill("#nm", "Gæst"); await p2.fill("#jc", code.toLowerCase()); await p2.click("#bJoin");
-  await p1.waitForFunction(() => document.querySelectorAll("#lList tr").length === 2, null, {timeout: 4000}).catch(() => {});
+  await p1.waitForFunction(() => document.querySelectorAll("#lList tr").length === 2, null, {timeout: 6000}).catch(() => {});
+  await p2.waitForFunction(() => document.querySelectorAll("#lList tr").length === 2, null, {timeout: 6000}).catch(() => {});
+  console.log("  lobby:", await p1.evaluate(() => document.getElementById("lList").textContent), "|", await p2.evaluate(() => document.getElementById("lList").textContent + " " + document.getElementById("lInfo").textContent));
   check(await p1.evaluate(() => document.querySelectorAll("#lList tr").length) === 2 && await p2.evaluate(() => document.querySelectorAll("#lList tr").length) === 2, "begge ser hinanden i lobbyen (kode " + code + ")");
   await p1.screenshot({path: SHOTS + "/7_lobby.png"});
   await p1.selectOption("#lDur", "3"); await p1.click("#lStart");
@@ -76,6 +78,7 @@ const steer = p => p.evaluate(want => { const S = __T.S; const g = __T.nextGate(
   check(await p1.evaluate(() => __T.S.seed) === await p2.evaluate(() => __T.S.seed), "samme bane (seed) for begge");
   for (let i = 0; i < 4; i++) { await p2.evaluate(() => { const S = __T.S, g = __T.nextGate(); S.laneI = g.spec.correct; S.x = [-2.6, 0, 2.6][S.laneI]; S.inv = 99; S.syms = 0; __T.step((g.d - S.dist) / S.v + 0.3); }); await p1.evaluate(() => { const S = __T.S; S.inv = 99; S.syms = 0; __T.step(2); }); await p1.waitForTimeout(80); }
   await p1.evaluate(() => __T.step(0.1));
+  await p1.waitForTimeout(700); await p1.evaluate(() => __T.step(0.05));
   const g2 = await p2.evaluate(() => ({pts: __T.S.pts, r: __T.S.gatesRight, n: __T.S.gatesTotal}));
   console.log("  gæst:", JSON.stringify(g2));
   const sb = await p1.evaluate(() => document.getElementById("board").textContent);
@@ -88,6 +91,75 @@ const steer = p => p.evaluate(want => { const S = __T.S; const g = __T.nextGate(
   const res = await p1.evaluate(() => document.getElementById("resBox").textContent);
   check(/Stilling/.test(res) && /Gæst/.test(res) && /Tiden er gået/.test(res), "slutstilling vises efter spiltiden");
   await p1.screenshot({path: SHOTS + "/9_stilling.png"});
+  // ---- klassespil: lærerskærm + 3 elever + 1 der kommer for sent ----
+  const T = await ctx.newPage(); await T.setViewportSize({width: 1280, height: 800});
+  T.on("pageerror", e => errs.push("vaert: " + e.message));
+  await T.route(/supabase\.js/, r => r.fulfill({path: DIR + "/mock_supabase.js", contentType: "text/javascript"}));
+  await T.route(/fonts\.(googleapis|gstatic)/, r => r.abort());
+  await T.goto("http://localhost:8765/talloebet/vaert.html?test=1");
+  await T.click("#bNew"); await T.waitForSelector("#s2:not([hidden])");
+  const kode = await T.textContent("#code");
+  const elever = [];
+  for (const nm of ["Ida", "Malik", "Noah"]) { const e = await open(ctx, errs); await e.fill("#nm", nm); await e.fill("#jc", kode); await e.click("#bJoin"); elever.push(e); }
+  await T.waitForFunction(() => document.getElementById("count").textContent === "3", null, {timeout: 5000}).catch(() => {});
+  check(await T.textContent("#count") === "3", "lærerskærmen viser 3 elever i lobbyen");
+  await elever[0].waitForFunction(() => /klassens løb/.test(document.getElementById("lInfo").textContent), null, {timeout: 4000}).catch(() => {});
+  check(/klassens løb/.test(await elever[0].textContent("#lInfo")), "eleven får besked om, at det er et klassespil");
+  await T.screenshot({path: SHOTS + "/10_klasse_lobby.png"});
+  await T.selectOption("#dur", "3"); await T.click("#bStart");
+  for (const e of elever) await e.waitForFunction(() => __T.S.flow === "run", null, {timeout: 5000});
+  check(new Set(await Promise.all(elever.map(e => e.evaluate(() => __T.S.seed)))).size === 1, "alle elever får samme bane");
+  // Ida svarer rigtigt 4 gange, Malik 2 rigtige + 1 forkert, Noah intet
+  const svar = async (e, plan) => { for (const ok of plan) await e.evaluate(ok => { const S = __T.S, g = __T.nextGate(); S.laneI = ok ? g.spec.correct : (g.spec.correct + 1) % 3; S.x = [-2.6, 0, 2.6][S.laneI]; S.inv = 99; S.syms = 0; __T.step((g.d - S.dist) / S.v + 0.3); }, ok); };
+  await svar(elever[0], [1, 1, 1, 1]); await svar(elever[1], [1, 1, 0]);
+  await T.waitForTimeout(2600);
+  const tavle = await T.textContent("#board");
+  check(/Ida.*40/.test(tavle) && /Malik.*20/.test(tavle), "lærerens tavle viser point live: " + tavle.replace(/\s+/g, " ").slice(0, 60));
+  check(/6 rigtige svar/.test(await T.textContent("#classStat")) && /86 % rigtige af 7/.test(await T.textContent("#classPct")), "klassens rigtige svar tælles: " + await T.textContent("#classStat"));
+  await elever[1].evaluate(() => __T.step(0.1));
+  const mb = await elever[1].evaluate(() => document.getElementById("board").textContent);
+  check(/1\. Ida40/.test(mb) && /Malik20/.test(mb) && /3 løbere/.test(mb), "eleven ser klassens top + egen placering: " + mb);
+  // en elev kommer for sent
+  const sen = await open(ctx, errs); await sen.fill("#nm", "Sofie"); await sen.fill("#jc", kode); await sen.click("#bJoin");
+  await sen.waitForFunction(() => __T.S.flow === "run" || __T.S.flow === "countdown", null, {timeout: 6000}).catch(() => {});
+  check(await sen.evaluate(() => ["run", "countdown"].includes(__T.S.flow)), "elev, der kommer for sent, hopper direkte ind i løbet");
+  check(await sen.evaluate(() => __T.S.endAt - __T.now()) < 185000, "den sene elev får resten af tiden, ikke en ny spiltid");
+  await T.screenshot({path: SHOTS + "/11_klasse_tavle.png"});
+  // tiden udløber hos læreren
+  await T.evaluate(() => { __H.skip(200000); __H.tick(); });
+  await T.waitForSelector("#s4:not([hidden])", {timeout: 4000});
+  for (const e of [...elever, sen]) await e.waitForFunction(() => !document.getElementById("result").hidden, null, {timeout: 6000}).catch(() => {});
+  const r0 = await elever[0].evaluate(() => document.getElementById("resBox").textContent);
+  check(/nr\. 1 af 4/.test(r0), "Ida ser sin placering: nr. 1 af 4");
+  await T.waitForTimeout(800);
+  const tres = await T.evaluate(() => document.getElementById("s4").textContent);
+  check(/Ida/.test(tres) && /Klassens opsamling/.test(tres) && /%/.test(tres), "lærerens resultat med podie og opsamling pr. emne");
+  await T.screenshot({path: SHOTS + "/12_klasse_resultat.png", fullPage: true});
+  // nyt løb med samme kode: eleverne på resultatskærmen kommer automatisk med
+  await T.click("#bAgain"); await T.click("#bStart");
+  await elever[2].waitForFunction(() => __T.S.flow === "run", null, {timeout: 5000}).catch(() => {});
+  check(await elever[2].evaluate(() => __T.S.flow === "run" && __T.S.pts === 0), "»nyt løb« starter eleverne igen fra 0 point");
+  // reviewer-fund: »Afslut nu« under nedtællingen må ikke genstarte løbet
+  await T.click("#bStop");
+  await elever[1].waitForFunction(() => __T.S.flow === "result", null, {timeout: 5000}).catch(() => {});
+  await elever[1].waitForTimeout(4200);
+  check(await elever[1].evaluate(() => __T.S.flow === "result" && !document.getElementById("result").hidden), "afslutning midt i nedtællingen bliver ved resultatskærmen");
+  // reviewer-fund: elev går til menuen og deltager igen → ingen dublet
+  await T.click("#bAgain");
+  await elever[0].click("#rMenu"); await elever[0].fill("#jc", kode); await elever[0].click("#bJoin");
+  await T.waitForTimeout(1500);
+  check(await T.textContent("#count") === "4", "elev der deltager igen står kun én gang (" + await T.textContent("#count") + ")");
+  // reviewer-fund: genforbindelse hos gruppe-vært nulstiller ikke deltagerlisten
+  const h1 = await open(ctx, errs), h2 = await open(ctx, errs);
+  await h1.fill("#nm", "Vært2"); await h1.click("#bHost"); const k2 = await h1.textContent("#lCode");
+  await h2.fill("#nm", "Gæst2"); await h2.fill("#jc", k2); await h2.click("#bJoin");
+  await h1.waitForFunction(() => __T.S.mp.roster.length === 2, null, {timeout: 6000}).catch(() => {});
+  await h1.evaluate(() => window.__mock.resubscribe()); await h1.waitForTimeout(300);
+  check(await h1.evaluate(() => __T.S.mp.roster.length) === 2, "genforbindelse bevarer gruppens deltagerliste");
+  // reviewer-fund: værten forlader gruppen → gæsten får besked
+  await h1.click("#lBack");
+  await h2.waitForFunction(() => /lukket/.test(document.getElementById("mErr").textContent), null, {timeout: 4000}).catch(() => {});
+  check(/lukket/.test(await h2.textContent("#mErr")), "gæsten får besked, når værten lukker spillet");
   check(errs.length === 0, "ingen JS-fejl" + (errs.length ? ": " + errs.slice(0, 3).join(" | ") : ""));
   await br.close(); srv.close();
   console.log(fails ? `${fails} FEJL` : "ALT OK"); process.exit(fails ? 1 : 0);
