@@ -1,0 +1,1565 @@
+{
+ "domaene": "dansk",
+ "alder": "7-12",
+ "kategorier": [
+  {
+   "navn": "Ordklasser",
+   "spor": [
+    {
+     "niveau": 1,
+     "ledetraad": "Denne ordklasse er navne på ting, dyr og personer, fx hund og bord.",
+     "svar": [
+      "navneord",
+      "substantiv",
+      "substantiver",
+      "et navneord",
+      "navneordet",
+      "substantivet"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Navneord (substantiver) er navne på ting, dyr, personer og steder.",
+     "kilde": "https://lex.dk/ordklasser_i_dansk"
+    },
+    {
+     "niveau": 1,
+     "ledetraad": "Denne ordklasse fortæller, hvad nogen gør, fx løbe og spise.",
+     "svar": [
+      "udsagnsord",
+      "verbum",
+      "verber",
+      "et udsagnsord",
+      "udsagnsordet"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Udsagnsord (verber) fortæller, hvad nogen gør eller er.",
+     "kilde": "https://lex.dk/ordklasser_i_dansk"
+    },
+    {
+     "niveau": 2,
+     "ledetraad": "Denne ordklasse beskriver, hvordan noget er, fx stor, rød og sjov.",
+     "svar": [
+      "tillægsord",
+      "adjektiv",
+      "adjektiver",
+      "et tillægsord",
+      "tillægsordet"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Tillægsord (adjektiver) beskriver navneord.",
+     "kilde": "https://lex.dk/ordklasser_i_dansk"
+    },
+    {
+     "niveau": 2,
+     "ledetraad": "Ordene jeg, du, han og hun hører til denne ordklasse.",
+     "svar": [
+      "stedord",
+      "pronomen",
+      "pronominer",
+      "personlige stedord",
+      "et stedord"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Stedord (pronominer) kan stå i stedet for et navneord.",
+     "kilde": "https://lex.dk/ordklasser_i_dansk"
+    },
+    {
+     "niveau": 3,
+     "ledetraad": "De små ord en og et, som i en hund og et hus, hører til denne ordklasse.",
+     "svar": [
+      "kendeord",
+      "artikel",
+      "artikler",
+      "ubestemt kendeord",
+      "ubestemte kendeord"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "En og et er ubestemte kendeord (artikler).",
+     "kilde": "https://lex.dk/ordklasser_i_dansk"
+    },
+    {
+     "niveau": 3,
+     "ledetraad": "Denne ordklasse bruger man til at tælle, fx to, ti og første.",
+     "svar": [
+      "talord",
+      "numeralier",
+      "numerale",
+      "et talord"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Talord fortæller antal (to) eller rækkefølge (første).",
+     "kilde": "https://lex.dk/ordklasser_i_dansk"
+    },
+    {
+     "niveau": 4,
+     "ledetraad": "Ord som og, men og eller, der sætter ord og sætninger sammen, hører til denne ordklasse.",
+     "svar": [
+      "bindeord",
+      "konjunktion",
+      "konjunktioner",
+      "et bindeord"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Bindeord (konjunktioner) binder ord og sætninger sammen.",
+     "kilde": "https://lex.dk/ordklasser_i_dansk"
+    },
+    {
+     "niveau": 4,
+     "ledetraad": "Ordene på, under og ved fortæller, hvor noget er, fx bolden under bordet.",
+     "svar": [
+      "forholdsord",
+      "præposition",
+      "præpositioner",
+      "et forholdsord"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Forholdsord (præpositioner) viser forholdet mellem ting, fx sted.",
+     "kilde": "https://lex.dk/ordklasser_i_dansk"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Denne ordklasse fortæller fx hvor, hvornår eller hvordan, som ordene her, snart og ofte.",
+     "svar": [
+      "biord",
+      "adverbium",
+      "adverbier",
+      "et biord"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Biord (adverbier) fortæller fx om sted, tid og måde.",
+     "kilde": "https://lex.dk/ordklasser_i_dansk"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Ord som aha, hov og hurra hører til denne ordklasse.",
+     "svar": [
+      "udråbsord",
+      "interjektion",
+      "interjektioner",
+      "et udråbsord"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Udråbsord (interjektioner) udtrykker fx følelser, som i aha og hurra.",
+     "kilde": "https://lex.dk/ordklasser_i_dansk"
+    }
+   ]
+  },
+  {
+   "navn": "Stavning",
+   "spor": [
+    {
+     "niveau": 1,
+     "ledetraad": "Den farve, som himlen har på en solskinsdag.",
+     "svar": [
+      "blå"
+     ],
+     "form": "Hvad er",
+     "eksakt": true,
+     "forklaring": "Blå staves med å.",
+     "kilde": "https://dsn.dk/ordboeger/retskrivningsordbogen/"
+    },
+    {
+     "niveau": 1,
+     "ledetraad": "Det tal, der kommer lige efter ni. Skriv det med bogstaver.",
+     "svar": [
+      "ti"
+     ],
+     "form": "Hvad er",
+     "eksakt": true,
+     "forklaring": "Ti staves med kun to bogstaver: t og i.",
+     "kilde": "https://dsn.dk/ordboeger/retskrivningsordbogen/"
+    },
+    {
+     "niveau": 2,
+     "ledetraad": "Det tal, der kommer lige efter nitten. Skriv det med bogstaver.",
+     "svar": [
+      "tyve"
+     ],
+     "form": "Hvad er",
+     "eksakt": true,
+     "forklaring": "Tyve staves med y og v.",
+     "kilde": "https://dsn.dk/ordboeger/retskrivningsordbogen/"
+    },
+    {
+     "niveau": 2,
+     "ledetraad": "Den ugedag, der kommer lige efter mandag.",
+     "svar": [
+      "tirsdag"
+     ],
+     "form": "Hvad er",
+     "eksakt": true,
+     "forklaring": "Ugedage skrives med lille begyndelsesbogstav.",
+     "kilde": "https://dsn.dk/ordboeger/retskrivningsordbogen/"
+    },
+    {
+     "niveau": 3,
+     "ledetraad": "Det organ inde i hovedet, som du tænker med.",
+     "svar": [
+      "hjerne"
+     ],
+     "form": "Hvad er",
+     "eksakt": true,
+     "forklaring": "Hjerne staves med stumt h.",
+     "kilde": "https://dsn.dk/ordboeger/retskrivningsordbogen/"
+    },
+    {
+     "niveau": 3,
+     "ledetraad": "Den røde væske, der løber ud, når du slår hul på huden.",
+     "svar": [
+      "blod"
+     ],
+     "form": "Hvad er",
+     "eksakt": true,
+     "forklaring": "Blod staves med stumt d til sidst.",
+     "kilde": "https://dsn.dk/ordboeger/retskrivningsordbogen/"
+    },
+    {
+     "niveau": 4,
+     "ledetraad": "Den farvede bue på himlen, når solen skinner i regnvejr.",
+     "svar": [
+      "regnbue"
+     ],
+     "form": "Hvad er",
+     "eksakt": true,
+     "forklaring": "Regnbue staves med g, selvom man næsten ikke hører det.",
+     "kilde": "https://dsn.dk/ordboeger/retskrivningsordbogen/"
+    },
+    {
+     "niveau": 4,
+     "ledetraad": "Årstiden efter sommer, hvor bladene falder af træerne.",
+     "svar": [
+      "efterår"
+     ],
+     "form": "Hvad er",
+     "eksakt": true,
+     "forklaring": "Efterår er sammensat af efter og år.",
+     "kilde": "https://dsn.dk/ordboeger/retskrivningsordbogen/"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Den voksne på skolen, som underviser eleverne.",
+     "svar": [
+      "lærer"
+     ],
+     "form": "Hvad er",
+     "eksakt": true,
+     "forklaring": "En lærer (person) staves med -er; at lære er udsagnsordet.",
+     "kilde": "https://dsn.dk/ordboeger/retskrivningsordbogen/"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Stedet, hvor du kan låne bøger gratis.",
+     "svar": [
+      "bibliotek"
+     ],
+     "form": "Hvad er",
+     "eksakt": true,
+     "forklaring": "Bibliotek staves med i-i-o-e.",
+     "kilde": "https://dsn.dk/ordboeger/retskrivningsordbogen/"
+    }
+   ]
+  },
+  {
+   "navn": "Modsætninger",
+   "spor": [
+    {
+     "niveau": 1,
+     "ledetraad": "Det modsatte af varm.",
+     "svar": [
+      "kold",
+      "kølig"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Varm og kold er modsætninger.",
+     "kilde": "https://dsn.dk/ordboeger/retskrivningsordbogen/"
+    },
+    {
+     "niveau": 1,
+     "ledetraad": "Det modsatte af op.",
+     "svar": [
+      "ned",
+      "nedad"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Op og ned er modsætninger.",
+     "kilde": "https://dsn.dk/ordboeger/retskrivningsordbogen/"
+    },
+    {
+     "niveau": 2,
+     "ledetraad": "Det modsatte af hurtig.",
+     "svar": [
+      "langsom"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Hurtig og langsom er modsætninger.",
+     "kilde": "https://dsn.dk/ordboeger/retskrivningsordbogen/"
+    },
+    {
+     "niveau": 2,
+     "ledetraad": "Det modsatte af våd.",
+     "svar": [
+      "tør"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Våd og tør er modsætninger.",
+     "kilde": "https://dsn.dk/ordboeger/retskrivningsordbogen/"
+    },
+    {
+     "niveau": 3,
+     "ledetraad": "Det modsatte af fattig.",
+     "svar": [
+      "rig",
+      "velhavende"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Fattig og rig er modsætninger.",
+     "kilde": "https://dsn.dk/ordboeger/retskrivningsordbogen/"
+    },
+    {
+     "niveau": 3,
+     "ledetraad": "Det modsatte af gammel, når vi taler om en cykel.",
+     "svar": [
+      "ny",
+      "splinterny"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Om ting er ny det modsatte af gammel; om personer er det ung.",
+     "kilde": "https://dsn.dk/ordboeger/retskrivningsordbogen/"
+    },
+    {
+     "niveau": 4,
+     "ledetraad": "Det modsatte af aldrig.",
+     "svar": [
+      "altid"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Aldrig og altid er modsætninger.",
+     "kilde": "https://dsn.dk/ordboeger/retskrivningsordbogen/"
+    },
+    {
+     "niveau": 4,
+     "ledetraad": "Det modsatte af foran.",
+     "svar": [
+      "bagved",
+      "bag",
+      "bagud",
+      "bagefter"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Foran og bagved er modsætninger.",
+     "kilde": "https://dsn.dk/ordboeger/retskrivningsordbogen/"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Det modsatte af maksimum, altså det mindst mulige.",
+     "svar": [
+      "minimum"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Minimum er det mindste, maksimum det største.",
+     "kilde": "https://dsn.dk/ordboeger/retskrivningsordbogen/"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Det modsatte af positiv.",
+     "svar": [
+      "negativ"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Positiv og negativ er modsætninger.",
+     "kilde": "https://dsn.dk/ordboeger/retskrivningsordbogen/"
+    }
+   ]
+  },
+  {
+   "navn": "Ord der betyder det samme",
+   "spor": [
+    {
+     "niveau": 1,
+     "ledetraad": "Et andet ord for begynde. Det har seks bogstaver, og det første er s.",
+     "svar": [
+      "starte",
+      "at starte",
+      "start"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Begynde og starte betyder det samme.",
+     "kilde": "https://dsn.dk/ordboeger/retskrivningsordbogen/"
+    },
+    {
+     "niveau": 1,
+     "ledetraad": "Et andet ord for vred. Det har tre bogstaver og starter med s.",
+     "svar": [
+      "sur"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Vred og sur betyder næsten det samme.",
+     "kilde": "https://dsn.dk/ordboeger/retskrivningsordbogen/"
+    },
+    {
+     "niveau": 2,
+     "ledetraad": "Et andet ord for snakke. Det har fire bogstaver og starter med t.",
+     "svar": [
+      "tale",
+      "at tale"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Snakke og tale betyder det samme.",
+     "kilde": "https://dsn.dk/ordboeger/retskrivningsordbogen/"
+    },
+    {
+     "niveau": 2,
+     "ledetraad": "Et andet ord for sjov. Det starter med m.",
+     "svar": [
+      "morsom"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Sjov og morsom betyder det samme.",
+     "kilde": "https://dsn.dk/ordboeger/retskrivningsordbogen/"
+    },
+    {
+     "niveau": 3,
+     "ledetraad": "Et andet ord for dreng. Det starter med k.",
+     "svar": [
+      "knægt",
+      "en knægt"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "En knægt er et lidt gammeldags ord for en dreng.",
+     "kilde": "https://dsn.dk/ordboeger/retskrivningsordbogen/"
+    },
+    {
+     "niveau": 3,
+     "ledetraad": "Et andet ord for smuk. Det har tre bogstaver og starter med k.",
+     "svar": [
+      "køn"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Køn betyder smuk eller pæn.",
+     "kilde": "https://dsn.dk/ordboeger/retskrivningsordbogen/"
+    },
+    {
+     "niveau": 4,
+     "ledetraad": "Et andet ord for modig. Det starter med t.",
+     "svar": [
+      "tapper"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Tapper betyder modig.",
+     "kilde": "https://dsn.dk/ordboeger/retskrivningsordbogen/"
+    },
+    {
+     "niveau": 4,
+     "ledetraad": "Et andet ord for et hjem, man bor i. Det starter med b og ender med g.",
+     "svar": [
+      "bolig",
+      "en bolig",
+      "boliger"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "En bolig er et sted, man bor, fx et hus eller en lejlighed.",
+     "kilde": "https://dsn.dk/ordboeger/retskrivningsordbogen/"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Et andet ord for en kæmpe i myter og sagn. Det starter med j.",
+     "svar": [
+      "jætte",
+      "en jætte",
+      "jætter"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Jætter er kæmper i nordisk mytologi.",
+     "kilde": "https://lex.dk/jætte"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Fagordet for to ord, der betyder det samme, fx kigge og se.",
+     "svar": [
+      "synonym",
+      "synonymer",
+      "et synonym"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Synonymer er ord med samme betydning.",
+     "kilde": "https://lex.dk/synonym"
+    }
+   ]
+  },
+  {
+   "navn": "Rim og lyde",
+   "spor": [
+    {
+     "niveau": 1,
+     "ledetraad": "Dette lille, grå dyr rimer på hus.",
+     "svar": [
+      "mus",
+      "en mus"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Hus og mus rimer.",
+     "kilde": "https://dsn.dk/ordboeger/retskrivningsordbogen/"
+    },
+    {
+     "niveau": 1,
+     "ledetraad": "Dette dyr siger miav og rimer på hat.",
+     "svar": [
+      "kat",
+      "en kat"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Hat og kat rimer.",
+     "kilde": "https://dsn.dk/ordboeger/retskrivningsordbogen/"
+    },
+    {
+     "niveau": 2,
+     "ledetraad": "Denne farve rimer på brød.",
+     "svar": [
+      "rød"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Brød og rød rimer.",
+     "kilde": "https://dsn.dk/ordboeger/retskrivningsordbogen/"
+    },
+    {
+     "niveau": 2,
+     "ledetraad": "Det, du sover i om natten, rimer på eng.",
+     "svar": [
+      "seng",
+      "en seng"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Eng og seng rimer.",
+     "kilde": "https://dsn.dk/ordboeger/retskrivningsordbogen/"
+    },
+    {
+     "niveau": 3,
+     "ledetraad": "Fællesnavnet for bogstaverne a, e, i, o, u, y, æ, ø og å.",
+     "svar": [
+      "vokaler",
+      "vokal",
+      "selvlyd",
+      "selvlydene",
+      "vokalerne"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Dansk har ni vokaler (selvlyd).",
+     "kilde": "https://lex.dk/vokal_-_selvlyd"
+    },
+    {
+     "niveau": 3,
+     "ledetraad": "Fællesnavnet for bogstaver som b, d, k og s.",
+     "svar": [
+      "konsonanter",
+      "konsonant",
+      "medlyd",
+      "konsonanterne"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Konsonanter (medlyd) er alle bogstaver, der ikke er vokaler.",
+     "kilde": "https://lex.dk/konsonant_-_fonetisk_begreb"
+    },
+    {
+     "niveau": 4,
+     "ledetraad": "Når to linjer i et digt slutter med ord, der lyder ens, fx sol og stol.",
+     "svar": [
+      "enderim",
+      "enderimet"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Enderim står til sidst i linjerne og er det mest almindelige rim i børnevers.",
+     "kilde": "https://lex.dk/rim_-_mellem_lyde"
+    },
+    {
+     "niveau": 4,
+     "ledetraad": "Når flere ord starter med samme lyd, fx store sorte sten.",
+     "svar": [
+      "bogstavrim",
+      "allitteration",
+      "konsonantrim",
+      "stavrim"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Bogstavrim (allitteration) gentager første lyd.",
+     "kilde": "https://lex.dk/rim_-_mellem_lyde"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Ord som bang, bum og kykliky, der efterligner det, man hører.",
+     "svar": [
+      "lydord",
+      "lydmalende ord",
+      "lydefterlignende ord",
+      "onomatopoietikon",
+      "et lydord"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Lydord (onomatopoietika) efterligner lyde og er en ordklasse for sig.",
+     "kilde": "https://lex.dk/ordklasser_i_dansk"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Det bogstav, man skriver, men ikke kan høre, først i hjem og hvad.",
+     "svar": [
+      "stumt h",
+      "h",
+      "et stumt h",
+      "stumme h"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "I hj- og hv-ord er h'et stumt.",
+     "kilde": "https://dsn.dk/ordboeger/retskrivningsordbogen/"
+    }
+   ]
+  },
+  {
+   "navn": "Eventyr",
+   "spor": [
+    {
+     "niveau": 1,
+     "ledetraad": "Denne pige med rød hætte møder en ulv på vej til sin bedstemor.",
+     "svar": [
+      "Rødhætte",
+      "Den lille Rødhætte"
+     ],
+     "form": "Hvem er",
+     "eksakt": false,
+     "forklaring": "Rødhætte findes hos både Perrault og brødrene Grimm.",
+     "kilde": "https://lex.dk/Rødhætte"
+    },
+    {
+     "niveau": 1,
+     "ledetraad": "Denne prinsesse bor hos syv dværge i skoven.",
+     "svar": [
+      "Snehvide"
+     ],
+     "form": "Hvem er",
+     "eksakt": false,
+     "forklaring": "Snehvide kendes mest fra brødrene Grimms eventyr og Disneys film.",
+     "kilde": "https://lex.dk/Snehvide"
+    },
+    {
+     "niveau": 2,
+     "ledetraad": "I dette eventyr finder to søskende et hus af kage hos en heks i skoven.",
+     "svar": [
+      "Hans og Grete"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Hans og Grete er et af brødrene Grimms eventyr.",
+     "kilde": "https://lex.dk/Grimms_eventyr"
+    },
+    {
+     "niveau": 2,
+     "ledetraad": "En ægte prinsesse kan mærke denne lille ting under 20 madrasser og 20 dyner.",
+     "svar": [
+      "ærten",
+      "en ært",
+      "ært",
+      "ærter"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "I Prinsessen på ærten beviser ærten, at hun er en rigtig prinsesse.",
+     "kilde": "https://andersen.sdu.dk/vaerk/hersholt/ThePrincessOnThePea_e.html"
+    },
+    {
+     "niveau": 3,
+     "ledetraad": "Hun bor under vandet og giver sin stemme til en heks for at få ben.",
+     "svar": [
+      "Den lille havfrue",
+      "havfruen",
+      "lille havfrue"
+     ],
+     "form": "Hvem er",
+     "eksakt": false,
+     "forklaring": "H.C. Andersen skrev Den lille havfrue i 1837.",
+     "kilde": "https://lex.dk/H.C._Andersen"
+    },
+    {
+     "niveau": 3,
+     "ledetraad": "I Den grimme ælling viser det sig, at ællingen i virkeligheden er denne fugl.",
+     "svar": [
+      "svane",
+      "en svane",
+      "svanen",
+      "svaner"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Ællingen vokser op og bliver en smuk svane.",
+     "kilde": "https://andersen.sdu.dk/vaerk/hersholt/TheUglyDuckling_e.html"
+    },
+    {
+     "niveau": 4,
+     "ledetraad": "I Kejserens nye klæder er det denne person, der siger, at kejseren ikke har noget på.",
+     "svar": [
+      "et barn",
+      "barn",
+      "barnet",
+      "et lille barn",
+      "lille barn"
+     ],
+     "form": "Hvem er",
+     "eksakt": false,
+     "forklaring": "Et lille barn tør sige sandheden, som de voksne ikke siger.",
+     "kilde": "https://andersen.sdu.dk/vaerk/hersholt/TheEmperorsNewClothes_e.html"
+    },
+    {
+     "niveau": 4,
+     "ledetraad": "I Fyrtøjet sidder disse dyr med kæmpestore øjne på kisterne med penge.",
+     "svar": [
+      "hunde",
+      "hund",
+      "hundene",
+      "tre hunde"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Soldaten møder tre hunde med øjne så store som tekopper, som møllehjul og som Rundetårn.",
+     "kilde": "https://andersen.sdu.dk/vaerk/hersholt/TheTinderBox_e.html"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "I Snedronningen rejser denne pige langt for at redde sin ven Kay.",
+     "svar": [
+      "Gerda"
+     ],
+     "form": "Hvem er",
+     "eksakt": false,
+     "forklaring": "Gerda redder Kay fra Snedronningens slot.",
+     "kilde": "https://andersen.sdu.dk/vaerk/hersholt/TheSnowQueen_e.html"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Den standhaftige tinsoldat mangler denne ting, fordi der ikke var tin nok.",
+     "svar": [
+      "et ben",
+      "ben",
+      "benet",
+      "det ene ben"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Tinsoldaten står lige så fast på ét ben som de andre på to.",
+     "kilde": "https://andersen.sdu.dk/vaerk/hersholt/TheSteadfastTinSoldier_e.html"
+    }
+   ]
+  },
+  {
+   "navn": "Danske børnebøger",
+   "spor": [
+    {
+     "niveau": 1,
+     "ledetraad": "Denne lille bjørn med prikkede bukser sejler med Pelle, Pingo og Skæg.",
+     "svar": [
+      "Rasmus Klump",
+      "Klump"
+     ],
+     "form": "Hvem er",
+     "eksakt": false,
+     "forklaring": "Rasmus Klump blev skabt af Carla og Vilhelm Hansen.",
+     "kilde": "https://lex.dk/Rasmus_Klump"
+    },
+    {
+     "niveau": 1,
+     "ledetraad": "I Anders Matthesens historie får drengen Aske en levende legetøjsfigur, der kan kæmpe.",
+     "svar": [
+      "Ternet Ninja",
+      "Den ternede ninja",
+      "Ternede Ninja"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Ternet Ninja er også blevet til tre tegnefilm (2018, 2021 og 2025).",
+     "kilde": "https://lex.dk/Anders_Matthesen"
+    },
+    {
+     "niveau": 2,
+     "ledetraad": "Denne lille alf har rød, prikket kjole og musevennerne Frederik og Ingolf.",
+     "svar": [
+      "Cirkeline"
+     ],
+     "form": "Hvem er",
+     "eksakt": false,
+     "forklaring": "Cirkeline er skabt af Hanne Hastrup.",
+     "kilde": "https://lex.dk/Hanne_Hastrup"
+    },
+    {
+     "niveau": 2,
+     "ledetraad": "Kim Fupz Aakeson har skrevet en lang række billedbøger om denne dreng.",
+     "svar": [
+      "Vitello"
+     ],
+     "form": "Hvem er",
+     "eksakt": false,
+     "forklaring": "Bøgerne om Vitello er udkommet siden 2008.",
+     "kilde": "https://lex.dk/Kim_Fupz_Aakeson"
+    },
+    {
+     "niveau": 3,
+     "ledetraad": "Ole Lund Kirkegaards drillede dreng får hjælp af en heks og har dette øgenavn.",
+     "svar": [
+      "Gummi-Tarzan",
+      "Gummi Tarzan",
+      "Gummitarzan"
+     ],
+     "form": "Hvem er",
+     "eksakt": false,
+     "forklaring": "Gummi-Tarzan (1975) handler om mobning og om at føle sig lille.",
+     "kilde": "https://lex.dk/Ole_Lund_Kirkegaard"
+    },
+    {
+     "niveau": 3,
+     "ledetraad": "Bjarne Reuter skrev tre bøger om denne dreng. Den første udkom i 1979.",
+     "svar": [
+      "Buster",
+      "Buster Oregon Mortensen"
+     ],
+     "form": "Hvem er",
+     "eksakt": false,
+     "forklaring": "Den første bog hedder Busters verden, og Buster kaldes en livsduelig taber.",
+     "kilde": "https://lex.dk/Bjarne_Reuter"
+    },
+    {
+     "niveau": 4,
+     "ledetraad": "Hos Ole Lund Kirkegaard bliver en tegning levende og bliver til dette store dyr.",
+     "svar": [
+      "næsehorn",
+      "et næsehorn",
+      "næsehornet"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Bogen hedder Otto er et næsehorn (1973).",
+     "kilde": "https://lex.dk/Ole_Lund_Kirkegaard"
+    },
+    {
+     "niveau": 4,
+     "ledetraad": "Hos Ole Lund Kirkegaard flyver denne dreng fra Pjort på et flyvende tæppe.",
+     "svar": [
+      "Hodja"
+     ],
+     "form": "Hvem er",
+     "eksakt": false,
+     "forklaring": "Hodja fra Pjort (1970) er inspireret af Tusind og én nat.",
+     "kilde": "https://lex.dk/Ole_Lund_Kirkegaard"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Lene Kaaberbøls første fantasybog om en pige, der kan se ind i andre mennesker.",
+     "svar": [
+      "Skammerens datter"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Skammerens datter (2000) er første bog i Skammerserien.",
+     "kilde": "https://lex.dk/Lene_Kaaberbøl"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Han skrev en berømt rim-ABC for børn, som Ib Spang Olsen tegnede.",
+     "svar": [
+      "Halfdan Rasmussen",
+      "Halfdan",
+      "Rasmussen"
+     ],
+     "form": "Hvem er",
+     "eksakt": false,
+     "forklaring": "Halfdans abc (1967) er optaget i den danske kulturkanon.",
+     "kilde": "https://lex.dk/Halfdan_Rasmussen"
+    }
+   ]
+  },
+  {
+   "navn": "Sammensatte ord",
+   "spor": [
+    {
+     "niveau": 1,
+     "ledetraad": "Sæt fod og bold sammen til ét ord.",
+     "svar": [
+      "fodbold"
+     ],
+     "form": "Hvad er",
+     "eksakt": true,
+     "forklaring": "Fod + bold = fodbold, skrevet i ét ord.",
+     "kilde": "https://dsn.dk/ordboeger/retskrivningsordbogen/"
+    },
+    {
+     "niveau": 1,
+     "ledetraad": "Sæt sne og mand sammen til ét ord.",
+     "svar": [
+      "snemand"
+     ],
+     "form": "Hvad er",
+     "eksakt": true,
+     "forklaring": "Sne + mand = snemand.",
+     "kilde": "https://dsn.dk/ordboeger/retskrivningsordbogen/"
+    },
+    {
+     "niveau": 2,
+     "ledetraad": "Sæt skole og taske sammen til ét ord.",
+     "svar": [
+      "skoletaske"
+     ],
+     "form": "Hvad er",
+     "eksakt": true,
+     "forklaring": "Sammensatte ord skrives i ét ord på dansk.",
+     "kilde": "https://dsn.dk/ordboeger/retskrivningsordbogen/"
+    },
+    {
+     "niveau": 2,
+     "ledetraad": "Sæt is og bjørn sammen til ét ord.",
+     "svar": [
+      "isbjørn"
+     ],
+     "form": "Hvad er",
+     "eksakt": true,
+     "forklaring": "Is + bjørn = isbjørn.",
+     "kilde": "https://dsn.dk/ordboeger/retskrivningsordbogen/"
+    },
+    {
+     "niveau": 3,
+     "ledetraad": "Sæt dag og bog sammen til ét ord.",
+     "svar": [
+      "dagbog"
+     ],
+     "form": "Hvad er",
+     "eksakt": true,
+     "forklaring": "Dag + bog = dagbog.",
+     "kilde": "https://dsn.dk/ordboeger/retskrivningsordbogen/"
+    },
+    {
+     "niveau": 3,
+     "ledetraad": "Sæt jul og træ sammen til ét ord. Husk det lille bindebogstav.",
+     "svar": [
+      "juletræ"
+     ],
+     "form": "Hvad er",
+     "eksakt": true,
+     "forklaring": "Jul + e + træ: e'et kaldes et fugeelement.",
+     "kilde": "https://dsn.dk/ordboeger/retskrivningsordbogen/"
+    },
+    {
+     "niveau": 4,
+     "ledetraad": "Sæt barn og vogn sammen til ét ord. Husk bindebogstavet.",
+     "svar": [
+      "barnevogn"
+     ],
+     "form": "Hvad er",
+     "eksakt": true,
+     "forklaring": "Barn + e + vogn = barnevogn.",
+     "kilde": "https://dsn.dk/ordboeger/retskrivningsordbogen/"
+    },
+    {
+     "niveau": 4,
+     "ledetraad": "Sæt fødsel og dag sammen til ét ord. Husk bindebogstavet.",
+     "svar": [
+      "fødselsdag"
+     ],
+     "form": "Hvad er",
+     "eksakt": true,
+     "forklaring": "Fødsel + s + dag: s'et binder ordene sammen.",
+     "kilde": "https://dsn.dk/ordboeger/retskrivningsordbogen/"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Sæt arbejde og dag sammen til ét ord.",
+     "svar": [
+      "arbejdsdag"
+     ],
+     "form": "Hvad er",
+     "eksakt": true,
+     "forklaring": "Arbejde mister e'et og får et s: arbejdsdag.",
+     "kilde": "https://dsn.dk/ordboeger/retskrivningsordbogen/"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Sæt land og hold sammen til ét ord. Husk bindebogstavet.",
+     "svar": [
+      "landshold"
+     ],
+     "form": "Hvad er",
+     "eksakt": true,
+     "forklaring": "Land + s + hold = landshold, fx fodboldlandsholdet.",
+     "kilde": "https://dsn.dk/ordboeger/retskrivningsordbogen/"
+    }
+   ]
+  },
+  {
+   "navn": "Ental og flertal",
+   "spor": [
+    {
+     "niveau": 1,
+     "ledetraad": "Skriv flertal af en bil.",
+     "svar": [
+      "biler"
+     ],
+     "form": "Hvad er",
+     "eksakt": true,
+     "forklaring": "En bil – flere biler.",
+     "kilde": "https://dsn.dk/ordboeger/retskrivningsordbogen/"
+    },
+    {
+     "niveau": 1,
+     "ledetraad": "Skriv flertal af et hus.",
+     "svar": [
+      "huse"
+     ],
+     "form": "Hvad er",
+     "eksakt": true,
+     "forklaring": "Et hus – flere huse.",
+     "kilde": "https://dsn.dk/ordboeger/retskrivningsordbogen/"
+    },
+    {
+     "niveau": 2,
+     "ledetraad": "Skriv flertal af en dreng.",
+     "svar": [
+      "drenge"
+     ],
+     "form": "Hvad er",
+     "eksakt": true,
+     "forklaring": "En dreng – flere drenge.",
+     "kilde": "https://dsn.dk/ordboeger/retskrivningsordbogen/"
+    },
+    {
+     "niveau": 2,
+     "ledetraad": "Skriv flertal af en pige.",
+     "svar": [
+      "piger"
+     ],
+     "form": "Hvad er",
+     "eksakt": true,
+     "forklaring": "En pige – flere piger.",
+     "kilde": "https://dsn.dk/ordboeger/retskrivningsordbogen/"
+    },
+    {
+     "niveau": 3,
+     "ledetraad": "Skriv flertal af et barn.",
+     "svar": [
+      "børn"
+     ],
+     "form": "Hvad er",
+     "eksakt": true,
+     "forklaring": "Barn ændrer vokal i flertal: børn.",
+     "kilde": "https://dsn.dk/ordboeger/retskrivningsordbogen/"
+    },
+    {
+     "niveau": 3,
+     "ledetraad": "Skriv flertal af en mand.",
+     "svar": [
+      "mænd"
+     ],
+     "form": "Hvad er",
+     "eksakt": true,
+     "forklaring": "Mand ændrer vokal i flertal: mænd.",
+     "kilde": "https://dsn.dk/ordboeger/retskrivningsordbogen/"
+    },
+    {
+     "niveau": 4,
+     "ledetraad": "Skriv flertal af en fod.",
+     "svar": [
+      "fødder"
+     ],
+     "form": "Hvad er",
+     "eksakt": true,
+     "forklaring": "En fod – flere fødder, med ø og dobbelt d.",
+     "kilde": "https://dsn.dk/ordboeger/retskrivningsordbogen/"
+    },
+    {
+     "niveau": 4,
+     "ledetraad": "Skriv flertal af en bog.",
+     "svar": [
+      "bøger"
+     ],
+     "form": "Hvad er",
+     "eksakt": true,
+     "forklaring": "En bog – flere bøger.",
+     "kilde": "https://dsn.dk/ordboeger/retskrivningsordbogen/"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Skriv flertal af et øje.",
+     "svar": [
+      "øjne"
+     ],
+     "form": "Hvad er",
+     "eksakt": true,
+     "forklaring": "Et øje – to øjne.",
+     "kilde": "https://dsn.dk/ordboeger/retskrivningsordbogen/"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Skriv ental af gæs.",
+     "svar": [
+      "gås",
+      "en gås"
+     ],
+     "form": "Hvad er",
+     "eksakt": true,
+     "forklaring": "En gås – flere gæs.",
+     "kilde": "https://dsn.dk/ordboeger/retskrivningsordbogen/"
+    }
+   ]
+  },
+  {
+   "navn": "Store bogstaver og tegn",
+   "spor": [
+    {
+     "niveau": 1,
+     "ledetraad": "Dette tegn sætter man til sidst i en sætning, der fortæller noget.",
+     "svar": [
+      "punktum",
+      "et punktum"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Punktum afslutter en fortællende sætning.",
+     "kilde": "https://dsn.dk/retskrivning/retskrivningsregler/"
+    },
+    {
+     "niveau": 1,
+     "ledetraad": "Dette tegn sætter man til sidst, når man spørger om noget.",
+     "svar": [
+      "spørgsmålstegn",
+      "et spørgsmålstegn"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Spørgsmålstegn afslutter et spørgsmål.",
+     "kilde": "https://dsn.dk/retskrivning/retskrivningsregler/"
+    },
+    {
+     "niveau": 2,
+     "ledetraad": "Dette tegn sætter man efter et ord, man siger højt og vredt, fx Stop eller Av.",
+     "svar": [
+      "udråbstegn",
+      "et udråbstegn"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Udråbstegn viser råb, ordrer og stærke følelser.",
+     "kilde": "https://dsn.dk/retskrivning/retskrivningsregler/"
+    },
+    {
+     "niveau": 2,
+     "ledetraad": "Sådan skal det første bogstav i en ny sætning være.",
+     "svar": [
+      "stort",
+      "stort bogstav",
+      "et stort bogstav",
+      "versal"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "En sætning begynder med stort bogstav.",
+     "kilde": "https://dsn.dk/retskrivning/retskrivningsregler/"
+    },
+    {
+     "niveau": 3,
+     "ledetraad": "Dette tegn sætter man mellem ordene i en opremsning, fx æbler, pærer og bananer.",
+     "svar": [
+      "komma",
+      "et komma"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "I opremsninger bruges komma, men normalt ikke før og.",
+     "kilde": "https://dsn.dk/retskrivning/retskrivningsregler/"
+    },
+    {
+     "niveau": 3,
+     "ledetraad": "Disse tegn sætter man om det, en person siger i en historie.",
+     "svar": [
+      "anførselstegn",
+      "citationstegn",
+      "gåseøjne",
+      "anførselstegnene"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Anførselstegn viser, at nogen taler.",
+     "kilde": "https://dsn.dk/retskrivning/retskrivningsregler/"
+    },
+    {
+     "niveau": 4,
+     "ledetraad": "På dansk skriver man ugedage og måneder med denne slags begyndelsesbogstav.",
+     "svar": [
+      "lille",
+      "lille bogstav",
+      "små bogstaver",
+      "et lille bogstav"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Mandag og januar skrives med lille på dansk.",
+     "kilde": "https://dsn.dk/retskrivning/retskrivningsregler/"
+    },
+    {
+     "niveau": 4,
+     "ledetraad": "Dette tegn ser ud som to prikker over hinanden og står fx før en opremsning.",
+     "svar": [
+      "kolon",
+      "et kolon"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Kolon varsler det, der kommer bagefter.",
+     "kilde": "https://dsn.dk/retskrivning/retskrivningsregler/"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "I Lars cykel mangler dette lille tegn efter Lars, fordi navnet ender på s.",
+     "svar": [
+      "apostrof",
+      "en apostrof"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Ender et navn på s, sættes apostrof i stedet for et ekstra s: Lars' cykel.",
+     "kilde": "https://dsn.dk/retskrivning/retskrivningsregler/"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Dette tegn står i ord som tv-serie og cd-afspiller.",
+     "svar": [
+      "bindestreg",
+      "en bindestreg"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Bindestreg bruges bl.a. ved forkortelser i sammensætninger.",
+     "kilde": "https://dsn.dk/retskrivning/retskrivningsregler/"
+    }
+   ]
+  },
+  {
+   "navn": "Alfabetet",
+   "spor": [
+    {
+     "niveau": 1,
+     "ledetraad": "Det første bogstav i alfabetet.",
+     "svar": [
+      "a"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Alfabetet begynder med a.",
+     "kilde": "https://lex.dk/alfabet"
+    },
+    {
+     "niveau": 1,
+     "ledetraad": "Det bogstav, der kommer lige efter m.",
+     "svar": [
+      "n"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Rækkefølgen er ... l, m, n, o ...",
+     "kilde": "https://lex.dk/alfabet"
+    },
+    {
+     "niveau": 2,
+     "ledetraad": "Det bogstav, der kommer lige efter z i det danske alfabet.",
+     "svar": [
+      "æ"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Efter z kommer de tre danske bogstaver æ, ø og å.",
+     "kilde": "https://lex.dk/alfabet"
+    },
+    {
+     "niveau": 2,
+     "ledetraad": "Så mange bogstaver er der i det danske alfabet.",
+     "svar": [
+      "29",
+      "niogtyve"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Det danske alfabet har 29 bogstaver.",
+     "kilde": "https://lex.dk/alfabet"
+    },
+    {
+     "niveau": 3,
+     "ledetraad": "Sådan står ordene i en ordbog: først a-ordene, så b-ordene og så videre.",
+     "svar": [
+      "alfabetisk orden",
+      "alfabetisk rækkefølge",
+      "alfabetisk"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "I ordbøger står ordene i alfabetisk orden.",
+     "kilde": "https://lex.dk/alfabet"
+    },
+    {
+     "niveau": 3,
+     "ledetraad": "Så mange vokaler er der i det danske alfabet.",
+     "svar": [
+      "9",
+      "ni"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Vokalerne er a, e, i, o, u, y, æ, ø og å.",
+     "kilde": "https://lex.dk/vokal_-_selvlyd"
+    },
+    {
+     "niveau": 4,
+     "ledetraad": "Dette bogstav står præcis i midten af det danske alfabet.",
+     "svar": [
+      "o"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "O er nummer 15 af 29, så der er 14 bogstaver på hver side.",
+     "kilde": "https://lex.dk/alfabet"
+    },
+    {
+     "niveau": 4,
+     "ledetraad": "Dette bogstav står som nummer 10 i alfabetet.",
+     "svar": [
+      "j"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "A-b-c-d-e-f-g-h-i-j: j er nummer 10.",
+     "kilde": "https://lex.dk/alfabet"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Det bogstav, der står tre pladser efter v i alfabetet.",
+     "svar": [
+      "y"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Efter v kommer w, x og y.",
+     "kilde": "https://lex.dk/alfabet"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Ordet alfabet kommer af alfa og dette ord, de to første græske bogstaver.",
+     "svar": [
+      "beta"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Alfa og beta er de første bogstaver i det græske alfabet.",
+     "kilde": "https://lex.dk/alfabet"
+    }
+   ]
+  },
+  {
+   "navn": "Talemåder for begyndere",
+   "spor": [
+    {
+     "niveau": 1,
+     "ledetraad": "Sover man meget tungt, sover man som en ...",
+     "svar": [
+      "sten"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "At sove som en sten betyder at sove dybt.",
+     "kilde": "https://lex.dk/sten_-_symbolik"
+    },
+    {
+     "niveau": 1,
+     "ledetraad": "Ligner to ting hinanden meget, ligner de hinanden som to dråber ...",
+     "svar": [
+      "vand"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Som to dråber vand betyder helt ens.",
+     "kilde": "https://lex.dk/koreanske_ordsprog_og_talemåder"
+    },
+    {
+     "niveau": 2,
+     "ledetraad": "Når det øser ned, siger man: Det regner ...",
+     "svar": [
+      "skomagerdrenge"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "At det regner skomagerdrenge betyder, at det styrter ned.",
+     "kilde": "https://dsn.dk/ordboeger/retskrivningsordbogen/"
+    },
+    {
+     "niveau": 2,
+     "ledetraad": "Er man nervøs før noget spændende, har man sommerfugle i ...",
+     "svar": [
+      "maven",
+      "mave"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Sommerfugle i maven er en kildrende nervøsitet.",
+     "kilde": "https://lex.dk/følelser"
+    },
+    {
+     "niveau": 3,
+     "ledetraad": "Løber man sin vej i en fart, tager man benene på ...",
+     "svar": [
+      "nakken",
+      "nakke"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "At tage benene på nakken betyder at løbe hurtigt væk.",
+     "kilde": "https://lex.dk/benet"
+    },
+    {
+     "niveau": 3,
+     "ledetraad": "Vil man i smug se og høre alt, vil man gerne være en flue på ...",
+     "svar": [
+      "væggen",
+      "væg"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "En flue på væggen ser det hele uden selv at blive set.",
+     "kilde": "https://lex.dk/fluer_-_som_symbol"
+    },
+    {
+     "niveau": 4,
+     "ledetraad": "Klarer man to ting på én gang, slår man to fluer med ét ...",
+     "svar": [
+      "smæk"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "To fluer med ét smæk betyder to ting på én gang.",
+     "kilde": "https://lex.dk/fluer_-_som_symbol"
+    },
+    {
+     "niveau": 4,
+     "ledetraad": "Er man rolig og fornuftig, har man begge ben på ...",
+     "svar": [
+      "jorden",
+      "jord"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "At have begge ben på jorden betyder at være nøgtern og stå fast.",
+     "kilde": "https://lex.dk/benet"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Køber man noget uden at se det først, køber man katten i ...",
+     "svar": [
+      "sækken",
+      "sæk"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "At købe katten i sækken er at købe uden at tjekke.",
+     "kilde": "https://lex.dk/ordsprog"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Tøver man og taler udenom, går man som katten om den varme ...",
+     "svar": [
+      "grød"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Som katten om den varme grød betyder at undgå det vigtige.",
+     "kilde": "https://tidsskrift.dk/muds/article/download/160164/201940/355357"
+    }
+   ]
+  }
+ ],
+ "finale": [
+  {
+   "kategori": "Eventyr",
+   "ledetraad": "I dette år blev H.C. Andersen født i Odense.",
+   "svar": [
+    "1805"
+   ],
+   "form": "Hvornår er",
+   "eksakt": false,
+   "forklaring": "H.C. Andersen blev født 2. april 1805 og døde i 1875.",
+   "kilde": "https://lex.dk/H.C._Andersen"
+  },
+  {
+   "kategori": "Modsætninger",
+   "ledetraad": "Fagordet for to ord, der betyder det modsatte af hinanden, fx lys og mørk.",
+   "svar": [
+    "antonym",
+    "antonymer",
+    "et antonym",
+    "modsætningsord"
+   ],
+   "form": "Hvad er",
+   "eksakt": false,
+   "forklaring": "Antonymer er modsætningsord; synonymer betyder det samme.",
+   "kilde": "https://lex.dk/antonym"
+  },
+  {
+   "kategori": "Eventyr",
+   "ledetraad": "Edvard Eriksens berømte bronzestatue af en eventyrfigur står siden 1913 på Langelinie i denne by.",
+   "svar": [
+    "København",
+    "Kbh"
+   ],
+   "form": "Hvor er",
+   "eksakt": false,
+   "forklaring": "Den Lille Havfrue på Langelinie er et nationalsymbol.",
+   "kilde": "https://lex.dk/Den_Lille_Havfrue"
+  },
+  {
+   "kategori": "Ental og flertal",
+   "ledetraad": "Skriv flertal af en tå.",
+   "svar": [
+    "tæer"
+   ],
+   "form": "Hvad er",
+   "eksakt": true,
+   "forklaring": "En tå – flere tæer.",
+   "kilde": "https://dsn.dk/ordboeger/retskrivningsordbogen/"
+  }
+ ]
+}

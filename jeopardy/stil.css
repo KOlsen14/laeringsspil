@@ -1,0 +1,99 @@
+/* Jeopardy – fælles stil (tavle, spiller, solo, editor) */
+:root{
+  --bl1:#0a1bd6;--bl2:#060ce9;--bl3:#03087a;--nat:#000433;--guld:#ffcc00;--guld2:#e8a900;
+  --hvid:#fff;--groen:#2bd27a;--roed:#ff4d4d;--graa:#8b93c7;--papir:#fffaf0;--ink:#0b1150;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--nat)}
+body{margin:0;min-height:100vh;color:#fff;font:17px/1.45 "Nunito",system-ui,sans-serif;
+  background:radial-gradient(ellipse at 50% 0%,#1428c9 0%,#06108a 35%,var(--nat) 85%) fixed}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.08;
+  background:repeating-linear-gradient(90deg,#fff 0 1px,transparent 1px 90px),repeating-linear-gradient(0deg,#fff 0 1px,transparent 1px 90px)}
+button{font:inherit;cursor:pointer}
+a{color:inherit}
+.logo{font:400 clamp(44px,8vw,96px)/1 "Bebas Neue","Oswald",Impact,sans-serif;letter-spacing:2px;color:#fff;
+  text-shadow:0 0 1px #fff,3px 3px 0 #000,6px 6px 0 #0006;transform:skew(-6deg);margin:0}
+.logo span{color:var(--guld)}
+.tilbage{position:fixed;top:12px;left:14px;color:#b9c3ff;text-decoration:none;font-weight:800;font-size:14px;z-index:5}
+.knap{border:3px solid #000;background:var(--guld);color:#0b1150;border-radius:12px;padding:10px 18px;font-weight:900;
+  box-shadow:4px 4px 0 #000;transition:transform .08s,box-shadow .08s,filter .15s;letter-spacing:.3px}
+.knap:hover:not(:disabled){filter:brightness(1.08)}
+.knap:active:not(:disabled){transform:translate(3px,3px);box-shadow:1px 1px 0 #000}
+.knap:disabled{opacity:.45;cursor:not-allowed}
+.knap.hvid{background:#fff}
+.knap.blaa{background:var(--bl1);color:#fff}
+.knap.lille{padding:6px 11px;font-size:14px;border-width:2px;box-shadow:3px 3px 0 #000;border-radius:9px}
+.kort{background:var(--papir);color:var(--ink);border:3px solid #000;border-radius:16px;box-shadow:6px 6px 0 #0008;padding:18px}
+.kort h2{font:400 34px/1 "Bebas Neue","Oswald",sans-serif;letter-spacing:1px;margin:0 0 8px}
+.kort p{margin:0 0 10px;color:#3d466f}
+input[type=text],input[type=number],textarea,select{font:inherit;font-weight:800;border:2px solid #0b1150;border-radius:10px;padding:9px 11px;background:#fff;color:#0b1150;width:100%}
+textarea{font-weight:600;resize:vertical}
+label.chk{display:flex;align-items:center;gap:8px;font-weight:800}
+label.chk input{width:18px;height:18px;accent-color:var(--bl1)}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1;min-width:70px;border:2px solid #0b1150;border-radius:10px;background:#fff;color:#0b1150;font-weight:900;padding:8px 6px}
+.seg button[aria-pressed=true]{background:var(--guld)}
+
+/* ---------- tavlen ---------- */
+.tavle{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(4px,.7vw,10px);background:#000;padding:clamp(4px,.7vw,10px);border-radius:10px;box-shadow:0 20px 60px #000a}
+.tavle .kat,.tavle .felt{background:linear-gradient(180deg,var(--bl1),var(--bl2) 60%,#0509c2);display:flex;align-items:center;justify-content:center;text-align:center;
+  box-shadow:inset 0 0 0 2px #ffffff18,inset 0 -6px 12px #0004;border-radius:3px;user-select:none}
+.tavle .kat{font:400 clamp(15px,1.9vw,30px)/1.05 "Bebas Neue","Oswald",sans-serif;letter-spacing:.8px;text-transform:uppercase;color:#fff;
+  text-shadow:2px 2px 0 #000;padding:8px 6px;min-height:clamp(56px,9vh,110px);hyphens:auto;overflow-wrap:anywhere}
+.tavle .felt{font:400 clamp(26px,4.4vw,72px)/1 "Bebas Neue","Oswald",sans-serif;color:var(--guld);text-shadow:3px 3px 0 #000;min-height:clamp(50px,11vh,130px);cursor:pointer;transition:filter .15s,transform .15s}
+.tavle .felt:hover{filter:brightness(1.25)}
+.tavle .felt.brugt{color:transparent;text-shadow:none;cursor:default;filter:brightness(.55)}
+.tavle .felt.brugt:hover{filter:brightness(.55)}
+.tavle .felt.laast{cursor:default}
+.tavle .felt.tom{background:#050a6a}
+.tavle.lille .kat{font-size:clamp(11px,3vw,15px);min-height:44px;padding:4px 2px}
+.tavle.lille .felt{font-size:clamp(18px,5vw,28px);min-height:44px}
+.tavle .felt.ny{animation:fladIn .5s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes fladIn{from{transform:rotateX(90deg);opacity:0}to{transform:none;opacity:1}}
+
+/* ---------- spor (stor tekst) ---------- */
+.spor{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4vh 6vw;text-align:center;
+  background:linear-gradient(180deg,var(--bl1),var(--bl2) 55%,#0408b8);animation:zoom .45s cubic-bezier(.2,1.1,.4,1) both}
+@keyframes zoom{from{transform:scale(.15);opacity:.2}to{transform:none;opacity:1}}
+.spor .tekst{font:700 clamp(26px,4.6vw,76px)/1.18 "Libre Baskerville",Georgia,serif;text-transform:uppercase;text-shadow:4px 4px 0 #000;max-width:1500px}
+.spor .hoved{position:absolute;top:3vh;left:0;right:0;font:400 clamp(18px,2.2vw,34px)/1 "Bebas Neue","Oswald",sans-serif;letter-spacing:1px;color:#c9d0ff}
+.spor .hoved b{color:var(--guld);font-weight:400}
+.spor .facit{margin-top:4vh;font:400 clamp(28px,4vw,64px)/1.1 "Bebas Neue","Oswald",sans-serif;letter-spacing:1px;color:var(--guld);text-shadow:3px 3px 0 #000}
+.spor .forkl{margin-top:1.5vh;font-size:clamp(16px,1.6vw,24px);color:#dfe3ff;max-width:1100px}
+.spor .status{margin-top:3vh;font-weight:900;font-size:clamp(18px,2vw,30px)}
+.ur{position:absolute;bottom:0;left:0;height:12px;background:var(--guld);box-shadow:0 0 12px var(--guld);transition:width .25s linear}
+.urlys{display:flex;gap:6px;justify-content:center;margin-top:2vh}
+.urlys i{width:clamp(18px,2.4vw,36px);height:12px;border-radius:3px;background:#ff3b3b;box-shadow:0 0 10px #ff3b3b;transition:opacity .2s}
+.urlys i.slukket{opacity:.12;box-shadow:none}
+
+/* Daily Double */
+.dd{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:radial-gradient(circle,#c0122b,#5a0010 70%,#200006);animation:zoom .5s both}
+.dd .ord{font:400 clamp(60px,14vw,220px)/.9 "Bebas Neue","Oswald",sans-serif;color:var(--guld);text-align:center;text-shadow:6px 6px 0 #000;animation:snur 1.1s cubic-bezier(.2,1.2,.4,1) both;letter-spacing:4px}
+@keyframes snur{from{transform:rotate(-720deg) scale(.05)}to{transform:none}}
+
+/* podier */
+.podier{display:flex;gap:clamp(6px,1vw,16px);justify-content:center;flex-wrap:wrap}
+.podie{min-width:clamp(120px,13vw,210px);background:linear-gradient(180deg,#2a2f6b,#12163f);border:3px solid #000;border-radius:10px;overflow:hidden;box-shadow:0 8px 20px #0008;text-align:center;position:relative}
+.podie .pt{font:400 clamp(26px,3vw,48px)/1.2 "Bebas Neue","Oswald",sans-serif;background:linear-gradient(180deg,var(--bl1),var(--bl2));color:#fff;text-shadow:2px 2px 0 #000;padding:2px 8px}
+.podie .pt.minus{color:var(--roed)}
+.podie .nv{font:400 clamp(18px,1.8vw,28px)/1.2 "Caveat","Patrick Hand",cursive;padding:6px 8px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.podie .lys{height:8px;background:#000}
+.podie.buzz .lys{background:#fff;box-shadow:0 0 18px #fff}
+.podie.buzz{outline:4px solid #fff}
+.podie.vaelger::after{content:"VÆLGER";position:absolute;top:-2px;right:-2px;font:900 10px Nunito;background:var(--guld);color:#000;padding:2px 6px;border-radius:0 0 0 8px}
+.podie.ude{opacity:.45}
+.podie.off .nv::after{content:" ⚠";color:#ffb347}
+
+/* buzzer (spiller) */
+.buzzer{width:min(62vw,280px);aspect-ratio:1;border-radius:50%;border:8px solid #000;background:radial-gradient(circle at 35% 30%,#ff8a8a,#e01b1b 45%,#8a0000);color:#fff;
+  font:400 clamp(40px,9vw,64px)/1 "Bebas Neue","Oswald",sans-serif;letter-spacing:2px;text-shadow:3px 3px 0 #000;box-shadow:0 14px 0 #000,0 20px 30px #000a;transition:transform .06s,box-shadow .06s,filter .2s}
+.buzzer:active:not(:disabled){transform:translateY(10px);box-shadow:0 4px 0 #000,0 8px 14px #000a}
+.buzzer:disabled{filter:grayscale(1) brightness(.6);cursor:not-allowed}
+.buzzer.klar{animation:puls 1s ease-in-out infinite}
+@keyframes puls{50%{box-shadow:0 14px 0 #000,0 0 50px #ff5a5a}}
+
+#toast{visibility:hidden;position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(120px);background:#000;color:#fff;font-weight:800;padding:10px 18px;border-radius:12px;border:2px solid var(--guld);z-index:90;transition:transform .3s cubic-bezier(.2,1.4,.4,1);max-width:92vw;text-align:center}
+#toast.vis{visibility:visible;transform:translateX(-50%) translateY(0)}
+.skjul-mus{cursor:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jeopardy – egne kategorier</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="stil.css">
+<style>
+main{max-width:1100px;margin:0 auto;padding:clamp(24px,5vh,56px) 16px 60px;display:flex;flex-direction:column;gap:18px}
+.saetListe{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.saetListe .kort{cursor:pointer;padding:14px}
+.saetListe .kort h2{font-size:26px}
+.kat{background:var(--papir);color:var(--ink);border:3px solid #000;border-radius:14px;box-shadow:5px 5px 0 #0008;padding:14px}
+.kat .hoved{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.kat .hoved input{font:400 26px "Bebas Neue",sans-serif;letter-spacing:1px}
+.sporRk{display:grid;grid-template-columns:60px 2fr 1.2fr 1fr auto;gap:8px;align-items:start;padding:8px 0;border-top:1px dashed #0b115033}
+.sporRk .v{font:400 28px "Bebas Neue",sans-serif;color:var(--bl1);text-align:center;padding-top:4px}
+.sporRk textarea{min-height:46px}
+.sporRk small{display:block;font-size:11px;color:#5a6390;font-weight:800;margin-top:2px}
+.sporRk label.chk{font-size:12px;margin-top:6px}
+.vaerktoej{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.vaerktoej .navn{flex:1;min-width:220px}
+.vaerktoej .navn input{font:400 30px "Bebas Neue",sans-serif;letter-spacing:1px}
+.hjaelp{color:#c9d0ff;font-size:15px;margin:0}
+@media (max-width:760px){.sporRk{grid-template-columns:1fr}.sporRk .v{text-align:left}}
+.dlgSlor{position:fixed;inset:0;z-index:80;background:#000a;display:grid;place-items:center;padding:16px}
+.dlgSlor .kort{max-width:520px;width:100%}
+.dlgSlor .bund{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:12px}
+</style>
+</head>
+<body>
+<a class="tilbage" href="./">← Jeopardy</a>
+<main>
+  <h1 class="logo">EGNE <span>K</span>ATEGORIER</h1>
+  <p class="hjaelp">Lav jeres egen tavle til et forløb. Ledetråden er et udsagn – svaret er det, eleverne skal skrive (»Hvad er …?«). Skriv flere rigtige svar adskilt med komma, fx <i>H.C. Andersen, Andersen</i>. Tavlesættene gemmes i denne browser og kan deles som link eller fil.</p>
+
+  <section id="oversigt">
+    <div class="vaerktoej"><button class="knap" id="bNyt">+ Nyt tavlesæt</button><label class="knap hvid" style="cursor:pointer">Importér fil<input type="file" id="fil" accept=".json,application/json" hidden></label></div>
+    <div class="saetListe" id="saetListe" style="margin-top:14px"></div>
+  </section>
+
+  <section id="redigering" hidden>
+    <div class="vaerktoej">
+      <div class="navn"><input type="text" id="saetNavn" maxlength="60" placeholder="Navn på tavlesættet"></div>
+      <button class="knap" id="bGem">Gem</button>
+      <button class="knap hvid" id="bDel">Del som link</button>
+      <button class="knap hvid" id="bHent">Download fil</button>
+      <button class="knap hvid" id="bLuk">Luk</button>
+    </div>
+    <div id="kategorier" style="display:grid;gap:16px;margin-top:6px"></div>
+    <div class="vaerktoej"><button class="knap hvid" id="bKat">+ Tilføj kategori</button><span class="hjaelp" id="katTal"></span></div>
+    <div class="kat" id="finaleKort">
+      <div class="hoved"><span style="font:400 26px 'Bebas Neue'">FINAL JEOPARDY – kategori:</span><input type="text" id="fKat" maxlength="40"></div>
+      <div class="sporRk" style="grid-template-columns:2fr 1.2fr 1fr"><div><textarea id="fLed" maxlength="300" placeholder="Ledetråd"></textarea></div><div><input type="text" id="fSvar" maxlength="200" placeholder="Svar (komma mellem varianter)"></div><div><input type="text" id="fForkl" maxlength="300" placeholder="Forklaring (valgfri)"></div></div>
+    </div>
+  </section>
+</main>
+<div id="dlg"></div>
+<div id="toast"></div>
+<script src="motor.js"></script>
+<script>
+"use strict";
+const J = window.Jeopardy, $ = id => document.getElementById(id);
+const esc = t => String(t == null ? "" : t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+let toastT; function toast(t, ms) { const e = $("toast"); e.textContent = t; e.classList.add("vis"); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove("vis"), ms || 2600); }
+function dialog(html, cb) { $("dlg").innerHTML = `<div class="dlgSlor"><div class="kort">${html}</div></div>`; $("dlg").querySelectorAll("[data-a]").forEach(b => b.onclick = () => { const a = b.dataset.a; $("dlg").innerHTML = ""; cb && cb(a); }); }
+const hent = () => { try { return JSON.parse(localStorage.getItem("jeopardy-saet") || "[]"); } catch (e) { return []; } };
+const gemAlle = l => localStorage.setItem("jeopardy-saet", JSON.stringify(l));
+let aktivIdx = -1;
+
+function tegnOversigt() {
+  const l = hent();
+  $("saetListe").innerHTML = l.length ? l.map((s, i) => `<div class="kort" data-i="${i}"><h2>${esc(s.navn)}</h2><p>${s.kategorier.length} kategorier · ${s.kategorier.reduce((a, k) => a + k.spor.length, 0)} ledetråde${s.finale && s.finale.length ? " · finale" : ""}</p></div>`).join("") : `<p class="hjaelp">Ingen tavlesæt endnu. Tryk »Nyt tavlesæt«. Brug 6 kategorier til én hel tavle – eller færre, så fylder spillet op med kategorier fra banken.</p>`;
+}
+$("saetListe").onclick = e => { const k = e.target.closest(".kort"); if (k) aaben(+k.dataset.i); };
+$("bNyt").onclick = () => { const l = hent(); l.push({ navn: "Mit tavlesæt", kategorier: [tomKat()], finale: [] }); gemAlle(l); aaben(l.length - 1); };
+function tomKat() { return { navn: "", spor: [1, 2, 3, 4, 5].map(n => ({ niveau: n, ledetraad: "", svar: [], eksakt: false, forklaring: "" })) }; }
+
+function aaben(i) {
+  aktivIdx = i; const s = hent()[i]; if (!s) return;
+  $("oversigt").hidden = true; $("redigering").hidden = false;
+  $("saetNavn").value = s.navn;
+  $("kategorier").innerHTML = "";
+  (s.kategorier.length ? s.kategorier : [tomKat()]).forEach(tilfoejKat);
+  const f = (s.finale && s.finale[0]) || {};
+  $("fKat").value = f.kategori || ""; $("fLed").value = f.ledetraad || ""; $("fSvar").value = (f.svar || []).join(", "); $("fForkl").value = f.forklaring || "";
+  opdTal();
+}
+function tilfoejKat(k) {
+  const el = document.createElement("div"); el.className = "kat";
+  const spor = [1, 2, 3, 4, 5].map(n => k.spor.find(x => x.niveau === n) || { niveau: n });
+  el.innerHTML = `<div class="hoved"><input type="text" class="kNavn" maxlength="40" placeholder="Kategoriens navn" value="${esc(k.navn)}"><button class="knap lille hvid kSlet" title="Slet kategori">Slet</button></div>` +
+    spor.map(s => `<div class="sporRk" data-n="${s.niveau}"><div class="v">${s.niveau * 100}</div><div><textarea maxlength="300" class="sLed" placeholder="Ledetråd (udsagn)">${esc(s.ledetraad || "")}</textarea></div><div><input type="text" maxlength="200" class="sSvar" placeholder="Svar, svar2, …" value="${esc((s.svar || []).join(", "))}"><label class="chk"><input type="checkbox" class="sEks" ${s.eksakt ? "checked" : ""}> stavningen skal være præcis</label></div><div><input type="text" maxlength="300" class="sForkl" placeholder="Forklaring (valgfri)" value="${esc(s.forklaring || "")}"></div><div></div></div>`).join("");
+  el.querySelector(".kSlet").onclick = () => { el.remove(); opdTal(); };
+  $("kategorier").appendChild(el);
+}
+function opdTal() { const n = $("kategorier").children.length; $("katTal").textContent = `${n} kategori${n === 1 ? "" : "er"}${n < 6 ? " – spillet fylder op fra banken" : ""}`; $("bKat").disabled = n >= 12; }
+$("bKat").onclick = () => { tilfoejKat(tomKat()); opdTal(); };
+function læs() {
+  const kategorier = [...$("kategorier").children].map(el => ({
+    navn: el.querySelector(".kNavn").value.trim(),
+    spor: [...el.querySelectorAll(".sporRk")].map(sp => ({ niveau: +sp.dataset.n, ledetraad: sp.querySelector(".sLed").value.trim(), svar: sp.querySelector(".sSvar").value.split(",").map(x => x.trim()).filter(Boolean), eksakt: sp.querySelector(".sEks").checked, forklaring: sp.querySelector(".sForkl").value.trim(), form: "Hvad er" })).filter(s => s.ledetraad && s.svar.length)
+  })).filter(k => k.navn && k.spor.length);
+  const f = { kategori: $("fKat").value.trim(), ledetraad: $("fLed").value.trim(), svar: $("fSvar").value.split(",").map(x => x.trim()).filter(Boolean), forklaring: $("fForkl").value.trim(), form: "Hvad er" };
+  return J.rensSaet({ navn: $("saetNavn").value.trim() || "Mit tavlesæt", kategorier, finale: f.ledetraad && f.svar.length ? [f] : [] });
+}
+$("bGem").onclick = () => { const l = hent(); l[aktivIdx] = læs(); gemAlle(l); const n = l[aktivIdx].kategorier.length; toast(`Gemt: ${n} kategori${n === 1 ? "" : "er"}. Udfyldte felter uden svar gemmes ikke.`); };
+$("bLuk").onclick = () => { $("bGem").click(); $("redigering").hidden = true; $("oversigt").hidden = false; tegnOversigt(); };
+$("bDel").onclick = async () => {
+  $("bGem").click();
+  const url = location.origin + location.pathname + "#saet=" + await J.pak(hent()[aktivIdx]);
+  dialog(`<h2>Del tavlesættet</h2><p>Send linket til en kollega eller til eleverne (til at øve alene). Når linket åbnes, kan tavlesættet gemmes i deres browser.</p><input type="text" readonly value="${esc(url)}" id="delUrl"><div class="bund"><button class="knap lille" data-a="kopi">Kopiér link</button></div>`, a => { if (a === "kopi") navigator.clipboard.writeText(url).then(() => toast("Linket er kopieret"), () => toast("Kopiér linket manuelt")); });
+  setTimeout(() => $("delUrl") && $("delUrl").select(), 50);
+};
+$("bHent").onclick = () => { $("bGem").click(); const s = hent()[aktivIdx]; const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(s, null, 2)], { type: "application/json" })); a.download = (s.navn.replace(/[^\wæøåÆØÅ -]/g, "").trim() || "tavlesaet") + ".json"; a.click(); };
+$("fil").onchange = async e => { const f = e.target.files[0]; if (!f) return; try { importer(J.rensSaet(JSON.parse(await f.text()))); } catch (x) { toast("Filen kunne ikke læses."); } e.target.value = ""; };
+function importer(s) {
+  if (!s.kategorier.length) { toast("Tavlesættet har ingen kategorier."); return; }
+  dialog(`<h2>Gem tavlesættet?</h2><p><b>${esc(s.navn)}</b> – ${s.kategorier.length} kategorier: ${s.kategorier.map(k => esc(k.navn)).join(", ")}.</p><div class="bund"><button class="knap lille hvid" data-a="nej">Nej</button><button class="knap lille" data-a="ja">Gem</button></div>`, a => { if (a === "ja") { const l = hent(); l.push(s); gemAlle(l); tegnOversigt(); toast("Tavlesættet er gemt"); } history.replaceState(null, "", location.pathname); });
+}
+tegnOversigt();
+if (location.hash.startsWith("#saet=")) J.udpak(location.hash.slice(6)).then(o => importer(J.rensSaet(o))).catch(() => toast("Linket kunne ikke læses."));
+</script>
+</body>
+</html>

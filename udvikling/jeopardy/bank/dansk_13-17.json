@@ -1,0 +1,1639 @@
+{
+ "domaene": "dansk",
+ "alder": "13-17",
+ "kategorier": [
+  {
+   "navn": "Ordklasser og sætningsled",
+   "spor": [
+    {
+     "niveau": 1,
+     "ledetraad": "Denne ordklasse betegner ting, personer og begreber og kan få kendeord, fx 'bil', 'pige' og 'glæde'.",
+     "svar": [
+      "navneord",
+      "substantiv",
+      "substantiver",
+      "navneordene",
+      "et navneord"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Navneord (substantiver) kan bøjes i tal og bestemthed: en bil – bilen – biler.",
+     "kilde": "https://lex.dk/substantiv"
+    },
+    {
+     "niveau": 1,
+     "ledetraad": "Dette sætningsled er den eller det, der gør noget i sætningen – i 'Mia løber' er det 'Mia'.",
+     "svar": [
+      "grundled",
+      "subjekt",
+      "subjektet",
+      "grundleddet"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Grundleddet (subjektet) findes ved at spørge 'hvem/hvad' + udsagnsleddet.",
+     "kilde": "https://lex.dk/subjekt_-_grammatisk_begreb"
+    },
+    {
+     "niveau": 2,
+     "ledetraad": "Denne ordklasse beskriver navneord nærmere og kan gradbøjes, fx 'stor – større – størst'.",
+     "svar": [
+      "tillægsord",
+      "adjektiv",
+      "adjektiver",
+      "et tillægsord"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Tillægsord (adjektiver) kan gradbøjes i positiv, komparativ og superlativ.",
+     "kilde": "https://lex.dk/adjektiv"
+    },
+    {
+     "niveau": 2,
+     "ledetraad": "Dette sætningsled består af sætningens handlingsord – i 'Hun har spist' er det 'har spist'.",
+     "svar": [
+      "udsagnsled",
+      "verballed",
+      "verbal",
+      "udsagnsleddet",
+      "verballeddet"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Udsagnsleddet (verballeddet) er sætningens kerne og findes i alle helsætninger.",
+     "kilde": "https://lex.dk/verballed"
+    },
+    {
+     "niveau": 3,
+     "ledetraad": "Denne ordklasse står i stedet for et navneord, fx 'han', 'hun', 'den' og 'mig'.",
+     "svar": [
+      "stedord",
+      "pronomen",
+      "pronominer",
+      "pronomener",
+      "et stedord"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Stedord (pronominer) henviser til noget, der er nævnt eller kendt, fx personlige stedord som 'jeg' og 'dig'.",
+     "kilde": "https://lex.dk/pronomen"
+    },
+    {
+     "niveau": 3,
+     "ledetraad": "Dette sætningsled bliver direkte ramt af handlingen – i 'Ali sparker bolden' er det 'bolden'.",
+     "svar": [
+      "genstandsled",
+      "direkte objekt",
+      "objekt",
+      "genstandsleddet",
+      "objektet"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Genstandsleddet (det direkte objekt) findes ved at spørge 'hvem/hvad' + udsagnsled + grundled.",
+     "kilde": "https://lex.dk/akkusativobjekt"
+    },
+    {
+     "niveau": 4,
+     "ledetraad": "Denne ordklasse binder ord eller sætninger sammen, fx 'og', 'men', 'at' og 'fordi'.",
+     "svar": [
+      "bindeord",
+      "konjunktion",
+      "konjunktioner",
+      "et bindeord"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Bindeord (konjunktioner) deles i sideordnende (og, men) og underordnende (at, fordi).",
+     "kilde": "https://lex.dk/konjunktion_-_bindeord"
+    },
+    {
+     "niveau": 4,
+     "ledetraad": "Dette sætningsled fortæller om tid, sted, måde eller grund, fx 'i går', 'derhjemme' eller 'hurtigt'.",
+     "svar": [
+      "biled",
+      "adverbial",
+      "adverbialled",
+      "biledet",
+      "adverbialet"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Biled (adverbialer) giver ekstra oplysninger om hvornår, hvor, hvordan eller hvorfor.",
+     "kilde": "https://lex.dk/adverbial"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Dette sætningsled er den, der får eller modtager noget – i 'Hun gav sin bror en gave' er det 'sin bror'.",
+     "svar": [
+      "hensynsled",
+      "indirekte objekt",
+      "dativobjekt",
+      "hensynsleddet",
+      "indirekte genstandsled"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Hensynsleddet (det indirekte objekt) er modtageren og står typisk foran genstandsleddet.",
+     "kilde": "https://lex.dk/dativobjekt"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Denne ordklasse dækker små udbrud og lydord, der kan stå alene som en hel ytring, fx 'av', 'hov' og 'nå'.",
+     "svar": [
+      "udråbsord",
+      "interjektion",
+      "interjektioner",
+      "et udråbsord"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Udråbsord (interjektioner) svarer til en hel sætning og udtrykker ofte følelser.",
+     "kilde": "https://lex.dk/interjektion"
+    }
+   ]
+  },
+  {
+   "navn": "Svære stavninger",
+   "spor": [
+    {
+     "niveau": 1,
+     "ledetraad": "Skriv tillægsordet for noget, man ikke kan undvære – det, der absolut skal være der.",
+     "svar": [
+      "nødvendig"
+     ],
+     "form": "Hvad er",
+     "eksakt": true,
+     "forklaring": "Nødvendig staves med -dig til sidst, selvom d'et ikke høres tydeligt.",
+     "kilde": "https://search.dsn.dk/api/?source=ro&size=1&from=0&search=n%C3%B8dvendig"
+    },
+    {
+     "niveau": 1,
+     "ledetraad": "Skriv navneordet for en dyst, hvor man prøver at slå de andre, fx i sport eller en quiz.",
+     "svar": [
+      "konkurrence"
+     ],
+     "form": "Hvad er",
+     "eksakt": true,
+     "forklaring": "Konkurrence har dobbelt-r og ender på -ence.",
+     "kilde": "https://search.dsn.dk/api/?source=ro&size=1&from=0&search=konkurrence"
+    },
+    {
+     "niveau": 2,
+     "ledetraad": "Skriv tillægsordet for noget, der fanger din opmærksomhed, så du gerne vil vide mere.",
+     "svar": [
+      "interessant"
+     ],
+     "form": "Hvad er",
+     "eksakt": true,
+     "forklaring": "Interessant har ét r og dobbelt-s: in-te-res-sant.",
+     "kilde": "https://search.dsn.dk/api/?source=ro&size=1&from=0&search=interessant"
+    },
+    {
+     "niveau": 2,
+     "ledetraad": "Skriv navneordet for den faste takt og gentagelse i musik, dans eller digte.",
+     "svar": [
+      "rytme"
+     ],
+     "form": "Hvad er",
+     "eksakt": true,
+     "forklaring": "Rytme staves med y, fordi ordet kommer af græsk 'rhythmos'.",
+     "kilde": "https://search.dsn.dk/api/?source=ro&size=1&from=0&search=rytme"
+    },
+    {
+     "niveau": 3,
+     "ledetraad": "Skriv tillægsordet, der er det modsatte af almindelig – noget, man næsten aldrig ser.",
+     "svar": [
+      "sjælden"
+     ],
+     "form": "Hvad er",
+     "eksakt": true,
+     "forklaring": "Sjælden staves med sj- og stumt d: sjæl-den.",
+     "kilde": "https://search.dsn.dk/api/?source=ro&size=1&from=0&search=sj%C3%A6lden"
+    },
+    {
+     "niveau": 3,
+     "ledetraad": "Skriv navneordet for et svært valg mellem to muligheder, hvor begge har ulemper.",
+     "svar": [
+      "dilemma"
+     ],
+     "form": "Hvad er",
+     "eksakt": true,
+     "forklaring": "Dilemma har ét l og dobbelt-m.",
+     "kilde": "https://search.dsn.dk/api/?source=ro&size=1&from=0&search=dilemma"
+    },
+    {
+     "niveau": 4,
+     "ledetraad": "Skriv navneordet for videnskaben om menneskets sind, tanker og adfærd.",
+     "svar": [
+      "psykologi"
+     ],
+     "form": "Hvad er",
+     "eksakt": true,
+     "forklaring": "Psykologi starter med ps- fra græsk 'psyche' (sjæl).",
+     "kilde": "https://search.dsn.dk/api/?source=ro&size=1&from=0&search=psykologi"
+    },
+    {
+     "niveau": 4,
+     "ledetraad": "Skriv navneordet for tung administration med mange regler, skemaer og ventetid.",
+     "svar": [
+      "bureaukrati"
+     ],
+     "form": "Hvad er",
+     "eksakt": true,
+     "forklaring": "Bureaukrati kommer af fransk 'bureau' og staves med -eau-.",
+     "kilde": "https://search.dsn.dk/api/?source=ro&size=1&from=0&search=bureaukrati"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Skriv navneordet for en person eller et firma, der udfører bygge- og anlægsarbejde.",
+     "svar": [
+      "entreprenør"
+     ],
+     "form": "Hvad er",
+     "eksakt": true,
+     "forklaring": "Entreprenør er et fransk låneord: en-tre-pre-nør.",
+     "kilde": "https://search.dsn.dk/api/?source=ro&size=1&from=0&search=entrepren%C3%B8r"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Skriv tillægsordet for to linjer, der har samme afstand hele vejen og derfor aldrig mødes.",
+     "svar": [
+      "parallel",
+      "parallelle"
+     ],
+     "form": "Hvad er",
+     "eksakt": true,
+     "forklaring": "Parallel har dobbelt-l i midten og enkelt-l til sidst.",
+     "kilde": "https://search.dsn.dk/api/?source=ro&size=1&from=0&search=parallel"
+    }
+   ]
+  },
+  {
+   "navn": "Komma og tegnsætning",
+   "spor": [
+    {
+     "niveau": 1,
+     "ledetraad": "Dette tegn sætter man efter et direkte spørgsmål, fx 'Hvad hedder du'.",
+     "svar": [
+      "spørgsmålstegn",
+      "et spørgsmålstegn"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Spørgsmålstegnet bruges kun ved direkte spørgsmål, ikke ved indirekte.",
+     "kilde": "https://lex.dk/sp%C3%B8rgsm%C3%A5lstegn"
+    },
+    {
+     "niveau": 1,
+     "ledetraad": "Dette tegn afslutter en almindelig fortællende sætning og bruges også i forkortelser som 'bl.a.'.",
+     "svar": [
+      "punktum",
+      "et punktum"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Efter punktum begynder næste sætning med stort bogstav.",
+     "kilde": "https://lex.dk/punktum"
+    },
+    {
+     "niveau": 2,
+     "ledetraad": "Dette tegn sættes efter en ordre eller et følelsesudbrud, fx 'Se lige ud' eller 'Hvor er du smuk'.",
+     "svar": [
+      "udråbstegn",
+      "et udråbstegn"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Udråbstegnet markerer udbrud, ordrer, ønsker og tiltale.",
+     "kilde": "https://lex.dk/udr%C3%A5bstegn"
+    },
+    {
+     "niveau": 2,
+     "ledetraad": "Disse tegn står foran og efter et citat eller en replik, fx »…« eller „…“.",
+     "svar": [
+      "anførselstegn",
+      "citationstegn",
+      "gåseøjne",
+      "anførselstegnene"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "På dansk bruges både vinkler »…« og dobbeltkommaer „…“ som anførselstegn.",
+     "kilde": "https://lex.dk/anf%C3%B8rselstegn"
+    },
+    {
+     "niveau": 3,
+     "ledetraad": "Dette tegn med to prikker over hinanden peger fremad, fx foran en opremsning eller en forklaring.",
+     "svar": [
+      "kolon",
+      "et kolon"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Efter kolon skrives stort bogstav, hvis det, der følger, er en hel sætning.",
+     "kilde": "https://lex.dk/kolon"
+    },
+    {
+     "niveau": 3,
+     "ledetraad": "Dette lange vandrette tegn kan bruges i stedet for komma, når man vil give en tydelig pause.",
+     "svar": [
+      "tankestreg",
+      "en tankestreg"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Tankestreg og parentes kan bruges som alternativ til komma.",
+     "kilde": "https://lex.dk/tegns%C3%A6tning"
+    },
+    {
+     "niveau": 4,
+     "ledetraad": "Når denne sætningstype står først, fx 'Da det regnede, …', skal der komma efter den.",
+     "svar": [
+      "ledsætning",
+      "bisætning",
+      "ledsætningen",
+      "en ledsætning"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "En ledsætning kan ikke stå alene; komma efter en forudstillet ledsætning er obligatorisk.",
+     "kilde": "https://lex.dk/leds%C3%A6tning"
+    },
+    {
+     "niveau": 4,
+     "ledetraad": "Dette komma foran en ledsætning må man selv vælge, men man skal være konsekvent i hele teksten.",
+     "svar": [
+      "startkomma",
+      "startkommaet"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Startkomma er valgfrit efter Retskrivningsordbogens § 49, men man skal følge samme praksis i hele teksten.",
+     "kilde": "https://lex.dk/startkomma"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Dette tegn, der ligner et komma under et punktum, adskiller to selvstændige, men tæt forbundne udsagn.",
+     "svar": [
+      "semikolon",
+      "et semikolon"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Semikolon giver en kortere pause end punktum, fx 'chefen kom for sent; toget var forsinket'.",
+     "kilde": "https://lex.dk/semikolon"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Dette tegn bruges fx i 'tv'et' og 'EU's' til at markere grænsen mellem ord og endelse.",
+     "svar": [
+      "apostrof",
+      "en apostrof"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Apostrof bruges især ved forkortelser, tal og ord, hvor endelsen ellers ville være uklar.",
+     "kilde": "https://lex.dk/apostrof"
+    }
+   ]
+  },
+  {
+   "navn": "Talemåder og faste udtryk",
+   "spor": [
+    {
+     "niveau": 1,
+     "ledetraad": "Den, der kommer først til ___, får først malet.",
+     "svar": [
+      "mølle",
+      "møllen"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Talemåden betyder, at de første får først – fx de første tilmeldte.",
+     "kilde": "https://lex.dk/m%C3%B8lle_-_symbolik"
+    },
+    {
+     "niveau": 1,
+     "ledetraad": "Man skal ikke kaste med ___, når man selv bor i et glashus.",
+     "svar": [
+      "sten",
+      "stenene"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Betyder: Kritisér ikke andre for noget, du selv gør.",
+     "kilde": "https://lex.dk/sten_-_symbolik"
+    },
+    {
+     "niveau": 2,
+     "ledetraad": "Man skal ikke skue hunden på ___ – altså ikke dømme nogen på udseendet.",
+     "svar": [
+      "hårene",
+      "hår",
+      "håret"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "At 'skue' betyder at se på; man skal ikke vurdere ud fra det ydre.",
+     "kilde": "https://lex.dk/hunde_-_kulturhistorie"
+    },
+    {
+     "niveau": 2,
+     "ledetraad": "Den, der er snu og har skjulte hensigter, har en ___ bag øret.",
+     "svar": [
+      "ræv",
+      "ræven",
+      "en ræv"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Ræven er i folketraditionen symbol på list og snuhed.",
+     "kilde": "https://lex.dk/r%C3%A6ve_-_symbolik"
+    },
+    {
+     "niveau": 3,
+     "ledetraad": "At købe katten i ___ betyder at købe noget uden at have set det ordentligt først.",
+     "svar": [
+      "sækken",
+      "sæk"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Udtrykket er en ordsproglig talemåde om at blive snydt ved en handel.",
+     "kilde": "https://lex.dk/ordsprog"
+    },
+    {
+     "niveau": 3,
+     "ledetraad": "At bryde ___ betyder at få en stiv eller akavet stemning til at løsne op.",
+     "svar": [
+      "isen",
+      "is"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Is bruges i billedsprog om kulde og afstand mellem mennesker.",
+     "kilde": "https://lex.dk/is_og_sne_-_symbolik"
+    },
+    {
+     "niveau": 4,
+     "ledetraad": "At feje for sin egen ___ betyder at rette sine egne fejl, før man blander sig i andres.",
+     "svar": [
+      "dør",
+      "døren"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Talemåden opfordrer til selvkritik frem for at kritisere andre.",
+     "kilde": "https://lex.dk/d%C3%B8r_eller_port_-_symbolik"
+    },
+    {
+     "niveau": 4,
+     "ledetraad": "At tage noget med et gran ___ betyder at være skeptisk over for det.",
+     "svar": [
+      "salt",
+      "saltet"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Et 'gran' er en lille smule; man tror ikke fuldt på det, man hører.",
+     "kilde": "https://lex.dk/salt_-_symbolik"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "At skyde ___ med kanoner betyder at bruge alt for store midler på en lille sag.",
+     "svar": [
+      "gråspurve",
+      "spurve",
+      "gråspurv",
+      "spurv"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Spurven er symbol på det lille og uanselige.",
+     "kilde": "https://lex.dk/spurve_-_symbolik"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Når man vil hjælpe, men i virkeligheden gør skade, gør man nogen en ___.",
+     "svar": [
+      "bjørnetjeneste",
+      "en bjørnetjeneste"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Udtrykket kommer fra en fabel, hvor en bjørn vil jage en flue væk og slår sin ven ihjel.",
+     "kilde": "https://lex.dk/bj%C3%B8rne_-_symbolik"
+    }
+   ]
+  },
+  {
+   "navn": "Fremmedord",
+   "spor": [
+    {
+     "niveau": 1,
+     "ledetraad": "Fremmedord for en hurtig, løs tegning eller et udkast, før man laver den færdige version.",
+     "svar": [
+      "skitse",
+      "en skitse"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Skitse er et udkast eller forstudie, fx til et kunstværk eller en plan.",
+     "kilde": "https://lex.dk/skitse"
+    },
+    {
+     "niveau": 1,
+     "ledetraad": "Fremmedord for evnen til at acceptere, at andre mener og lever anderledes end en selv.",
+     "svar": [
+      "tolerance",
+      "tolerant"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Tolerance kommer af latin 'tolerare' (at tåle).",
+     "kilde": "https://lex.dk/tolerance"
+    },
+    {
+     "niveau": 2,
+     "ledetraad": "Fransk fremmedord for et kort sammendrag af det vigtigste i en tekst eller film.",
+     "svar": [
+      "resumé",
+      "resume",
+      "et resumé"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Resumé kommer af fransk 'résumé' og betyder sammendrag.",
+     "kilde": "https://lex.dk/resum%C3%A9"
+    },
+    {
+     "niveau": 2,
+     "ledetraad": "Fremmedord for at være saglig og neutral, uden at lade sine egne følelser bestemme – modsat subjektiv.",
+     "svar": [
+      "objektiv",
+      "objektivt"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "At være objektiv er vigtigt i fx nyhedsjournalistik og analyser.",
+     "kilde": "https://search.dsn.dk/api/?source=ro&size=1&from=0&search=objektiv"
+    },
+    {
+     "niveau": 3,
+     "ledetraad": "Fremmedord for det at udskyde opgaver, man burde gøre nu, fx lektierne.",
+     "svar": [
+      "prokrastination",
+      "prokrastinere",
+      "at prokrastinere",
+      "prokrastinering"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Prokrastination kommer af latin 'cras' (i morgen).",
+     "kilde": "https://lex.dk/prokrastination"
+    },
+    {
+     "niveau": 3,
+     "ledetraad": "Fremmedord for en tidsfejl – fx en mobiltelefon i en film om vikingetiden.",
+     "svar": [
+      "anakronisme",
+      "en anakronisme"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Anakronismer kan være fejl, men også bruges bevidst som virkemiddel.",
+     "kilde": "https://lex.dk/anakronisme"
+    },
+    {
+     "niveau": 4,
+     "ledetraad": "Fremmedord for at have blandede og modsatte følelser over for den samme person eller ting.",
+     "svar": [
+      "ambivalens",
+      "ambivalent"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Ambivalens betyder, at to modsatte følelser er til stede på samme tid.",
+     "kilde": "https://lex.dk/ambivalens"
+    },
+    {
+     "niveau": 4,
+     "ledetraad": "Fremmedord for angst for at være i små, lukkede rum, fx en elevator.",
+     "svar": [
+      "klaustrofobi",
+      "klaustrofobisk"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Klaustrofobi kommer af latin 'claustrum' (lukket rum) og græsk 'phobos' (frygt).",
+     "kilde": "https://lex.dk/klaustrofobi"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Fremmedord for en overflødig gentagelse af samme betydning, fx 'manden han kom' eller 'gratis og uden betaling'.",
+     "svar": [
+      "pleonasme",
+      "en pleonasme",
+      "pleonasmer",
+      "redundans"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Pleonasmer er almindelige i hverdagssprog; i dag kaldes fænomenet også redundans eller dobbeltkonfekt.",
+     "kilde": "https://lex.dk/pleonasme"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Latinsk udtryk for at angribe personen bag et argument i stedet for selve sagen.",
+     "svar": [
+      "ad hominem",
+      "argumentum ad hominem",
+      "ad hominem-argument",
+      "ad hominem argument"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Et ad hominem-argument er et personangreb og en klassisk argumentationsfejl.",
+     "kilde": "https://lex.dk/argumentum_ad_hominem"
+    }
+   ]
+  },
+  {
+   "navn": "Litteraturhistorie",
+   "spor": [
+    {
+     "niveau": 1,
+     "ledetraad": "Denne periode fra omkring 1800 dyrkede natur, følelser, fantasi og fortiden – Adam Oehlenschläger var en hovedfigur.",
+     "svar": [
+      "romantikken",
+      "romantik",
+      "den romantiske periode"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Romantikken var en reaktion mod oplysningstidens tro på fornuften.",
+     "kilde": "https://lex.dk/romantik"
+    },
+    {
+     "niveau": 1,
+     "ledetraad": "Denne periode fra ca. 1050 til 1500 kom før renæssancen; mange folkeviser menes at være opstået her.",
+     "svar": [
+      "middelalderen",
+      "middelalder"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Folkeviserne blev overleveret mundtligt og først skrevet ned i 1500-1600-tallet.",
+     "kilde": "https://lex.dk/folkevise"
+    },
+    {
+     "niveau": 2,
+     "ledetraad": "Denne periode efter middelalderen genopdagede antikkens kunst og tanker – navnet betyder 'genfødsel'.",
+     "svar": [
+      "renæssancen",
+      "renæssance"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Renæssancen begyndte i Italien og satte mennesket i centrum.",
+     "kilde": "https://lex.dk/ren%C3%A6ssancen"
+    },
+    {
+     "niveau": 2,
+     "ledetraad": "Denne periode i 1700-tallet satte fornuften i centrum; Voltaire og Rousseau var nogle af dens store tænkere.",
+     "svar": [
+      "oplysningstiden",
+      "oplysningstid",
+      "oplysningen"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Oplysningstiden troede på, at mennesket kan forbedre verden gennem fornuft og viden.",
+     "kilde": "https://lex.dk/oplysningstiden"
+    },
+    {
+     "niveau": 3,
+     "ledetraad": "Denne retning fra 1890'erne vendte sig mod naturalismen og dyrkede stemninger, drømme og det skjulte.",
+     "svar": [
+      "symbolismen",
+      "symbolisme"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "I Danmark var Sophus Claussen og Johannes Jørgensen centrale symbolister.",
+     "kilde": "https://lex.dk/symbolisme"
+    },
+    {
+     "niveau": 3,
+     "ledetraad": "Denne retning bryder med traditionelle former; omkring 1960 slog den igennem i Danmark med bl.a. Klaus Rifbjerg.",
+     "svar": [
+      "modernismen",
+      "modernisme",
+      "konfrontationsmodernismen",
+      "konfrontationsmodernisme"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Modernismen eksperimenterer med sprog og form for at skildre det moderne liv.",
+     "kilde": "https://lex.dk/modernisme_-_str%C3%B8mning"
+    },
+    {
+     "niveau": 4,
+     "ledetraad": "Denne bevægelse fra 1870'erne, med Georg Brandes i spidsen, ville sætte religion, kønsroller og politik til debat.",
+     "svar": [
+      "Det Moderne Gennembrud",
+      "det moderne gennembrud",
+      "moderne gennembrud"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Brandes krævede, at litteraturen skulle 'sætte problemer under debat'.",
+     "kilde": "https://lex.dk/det_moderne_gennembrud"
+    },
+    {
+     "niveau": 4,
+     "ledetraad": "Denne litterære strømning fik stor udbredelse i 1970'erne, hvor forfattere som Suzanne Brøgger skrev om deres eget liv.",
+     "svar": [
+      "bekendelseslitteratur",
+      "bekendelseslitteraturen"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Bekendelseslitteraturen blander privatliv og fiktion.",
+     "kilde": "https://lex.dk/bekendelseslitteratur"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Denne stilperiode i 1600-tallet var pompøs og følelsesladet; salmedigteren Thomas Kingo var dens store danske navn.",
+     "svar": [
+      "barokken",
+      "barok"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Barokken hænger sammen med enevælden og prægede både kunst, arkitektur og litteratur.",
+     "kilde": "https://lex.dk/barok_-_litteratur"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Denne første fase af dansk romantik så natur, ånd og hele verden som én stor sammenhængende helhed.",
+     "svar": [
+      "universalromantikken",
+      "universalromantik"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Universalromantikken var inspireret af tysk filosofi og blev formidlet i Danmark af Henrik Steffens.",
+     "kilde": "https://dansklitteraturshistorie.lex.dk/Det_totale_kunstv%C3%A6rk_-_universalromantik"
+    }
+   ]
+  },
+  {
+   "navn": "Danske forfattere",
+   "spor": [
+    {
+     "niveau": 1,
+     "ledetraad": "Han skrev eventyr som 'Den grimme Ælling', 'Kejserens nye Klæder' og 'Den lille Pige med Svovlstikkerne'.",
+     "svar": [
+      "H.C. Andersen",
+      "HC Andersen",
+      "Hans Christian Andersen",
+      "Andersen",
+      "H.C Andersen"
+     ],
+     "form": "Hvem er",
+     "eksakt": false,
+     "forklaring": "H.C. Andersen (1805-1875) er Danmarks mest oversatte forfatter.",
+     "kilde": "https://lex.dk/H.C._Andersen"
+    },
+    {
+     "niveau": 1,
+     "ledetraad": "Han skrev 'Zappa' (1977) om drengen Bjørns opvækst og bøgerne om Buster, der begynder med 'Busters verden'.",
+     "svar": [
+      "Bjarne Reuter",
+      "Reuter"
+     ],
+     "form": "Hvem er",
+     "eksakt": false,
+     "forklaring": "Bjarne Reuter er en af Danmarks mest læste børne- og ungdomsforfattere; han skrev også Bertram-serien.",
+     "kilde": "https://lex.dk/Bjarne_Reuter"
+    },
+    {
+     "niveau": 2,
+     "ledetraad": "Hun skrev den store serie om den frie dreng Silas, der begynder med 'Silas og den sorte hoppe'.",
+     "svar": [
+      "Cecil Bødker",
+      "Bødker"
+     ],
+     "form": "Hvem er",
+     "eksakt": false,
+     "forklaring": "Første bind af Silas-serien er optaget i Kulturkanonen.",
+     "kilde": "https://lex.dk/Cecil_B%C3%B8dker"
+    },
+    {
+     "niveau": 2,
+     "ledetraad": "Han regnes som Danmarks største komediedigter og skrev bl.a. 'Jeppe paa Bierget'.",
+     "svar": [
+      "Ludvig Holberg",
+      "Holberg"
+     ],
+     "form": "Hvem er",
+     "eksakt": false,
+     "forklaring": "Holberg (1684-1754) var også historiker og essayist i oplysningstiden.",
+     "kilde": "https://lex.dk/Ludvig_Holberg"
+    },
+    {
+     "niveau": 3,
+     "ledetraad": "Hun skrev 'Den afrikanske Farm' og udgav også bøger på engelsk under navnet Isak Dinesen.",
+     "svar": [
+      "Karen Blixen",
+      "Blixen",
+      "Tania Blixen"
+     ],
+     "form": "Hvem er",
+     "eksakt": false,
+     "forklaring": "Karen Blixen blev verdenskendt med 'Seven Gothic Tales' i 1934.",
+     "kilde": "https://lex.dk/Karen_Blixen"
+    },
+    {
+     "niveau": 3,
+     "ledetraad": "Præst, digter og salmedigter, hvis tanker blev grundlaget for højskolebevægelsen i Danmark.",
+     "svar": [
+      "N.F.S. Grundtvig",
+      "Grundtvig",
+      "NFS Grundtvig",
+      "Nikolaj Frederik Severin Grundtvig",
+      "Nicolai Frederik Severin Grundtvig"
+     ],
+     "form": "Hvem er",
+     "eksakt": false,
+     "forklaring": "Grundtvig (1783-1872) skrev mange af de salmer, der stadig synges i dag.",
+     "kilde": "https://lex.dk/N.F.S._Grundtvig"
+    },
+    {
+     "niveau": 4,
+     "ledetraad": "Han skrev arbejderromanerne 'Pelle Erobreren' og 'Ditte Menneskebarn' og voksede op på Bornholm.",
+     "svar": [
+      "Martin Andersen Nexø",
+      "Andersen Nexø",
+      "Nexø"
+     ],
+     "form": "Hvem er",
+     "eksakt": false,
+     "forklaring": "Nexø skrev om de fattiges vilkår og blev to gange indstillet til Nobelprisen.",
+     "kilde": "https://lex.dk/Martin_Andersen_Nex%C3%B8"
+    },
+    {
+     "niveau": 4,
+     "ledetraad": "Hun skrev digtsamlingerne 'det' (1969) og 'alfabet' (1981), der er bygget op efter matematiske systemer.",
+     "svar": [
+      "Inger Christensen",
+      "Christensen"
+     ],
+     "form": "Hvem er",
+     "eksakt": false,
+     "forklaring": "'alfabet' følger Fibonacci-talrækken og bogstaverne fra a til n.",
+     "kilde": "https://lex.dk/Inger_Christensen"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Han fik Nobelprisen i litteratur i 1944, og hans roman 'Kongens Fald' er kåret som århundredets danske roman.",
+     "svar": [
+      "Johannes V. Jensen",
+      "Johannes V Jensen",
+      "Johannes Vilhelm Jensen",
+      "Jensen"
+     ],
+     "form": "Hvem er",
+     "eksakt": false,
+     "forklaring": "Johannes V. Jensen fik sit gennembrud med 'Himmerlandshistorier'.",
+     "kilde": "https://lex.dk/Johannes_V._Jensen"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Han skrev romanen 'Niels Lyhne' (1880), studerede naturhistorie og var optaget af Darwin.",
+     "svar": [
+      "J.P. Jacobsen",
+      "JP Jacobsen",
+      "Jens Peter Jacobsen",
+      "Jacobsen"
+     ],
+     "form": "Hvem er",
+     "eksakt": false,
+     "forklaring": "J.P. Jacobsen var en central forfatter i Det Moderne Gennembrud.",
+     "kilde": "https://lex.dk/J.P._Jacobsen_-_forfatter"
+    }
+   ]
+  },
+  {
+   "navn": "Genrer",
+   "spor": [
+    {
+     "niveau": 1,
+     "ledetraad": "Kort fortælling, hvor dyr taler og handler som mennesker, og som ofte ender med en morale.",
+     "svar": [
+      "fabel",
+      "en fabel",
+      "fabler"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Kendte fabler er fx Æsops om ræven og ravnen.",
+     "kilde": "https://lex.dk/fabel"
+    },
+    {
+     "niveau": 1,
+     "ledetraad": "Opdigtet fortælling i et magisk univers, der ofte begynder med 'Der var engang'.",
+     "svar": [
+      "eventyr",
+      "et eventyr",
+      "folkeeventyr"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Eventyr har ofte overnaturlige væsner og en lykkelig slutning.",
+     "kilde": "https://lex.dk/eventyr"
+    },
+    {
+     "niveau": 2,
+     "ledetraad": "Kort, fiktiv prosatekst med få personer, kort tid og ofte et afgørende vendepunkt.",
+     "svar": [
+      "novelle",
+      "en novelle",
+      "noveller"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Novellens handling er typisk koncentreret om én bestemt begivenhed.",
+     "kilde": "https://lex.dk/novelle"
+    },
+    {
+     "niveau": 2,
+     "ledetraad": "Samtale, hvor en journalist stiller spørgsmål til en person og bringer svarene i en avis, på nettet eller i radio.",
+     "svar": [
+      "interview",
+      "et interview"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Et interview kan fx være et portræt-, ekspert- eller nyhedsinterview.",
+     "kilde": "https://lex.dk/interview"
+    },
+    {
+     "niveau": 3,
+     "ledetraad": "Fortælling om et skræmmende fremtidssamfund, hvor alt er gået galt – det modsatte af en utopi.",
+     "svar": [
+      "dystopi",
+      "en dystopi",
+      "dystopier"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Dystopier som 'The Hunger Games' advarer mod udviklinger i vores egen tid.",
+     "kilde": "https://lex.dk/dystopi"
+    },
+    {
+     "niveau": 3,
+     "ledetraad": "Japansk digtform på 17 stavelser fordelt på tre linjer med 5, 7 og 5 stavelser.",
+     "svar": [
+      "haiku",
+      "en haiku",
+      "haikudigt"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Haiku handler ofte om naturen og et bestemt øjeblik.",
+     "kilde": "https://lex.dk/haiku"
+    },
+    {
+     "niveau": 4,
+     "ledetraad": "Større avisartikel, oftest skrevet af en udefrakommende fagperson, der giver sit syn på et emne.",
+     "svar": [
+      "kronik",
+      "en kronik",
+      "kronikken"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Kronik kommer af græsk 'chronos' (tid), ligesom krønike.",
+     "kilde": "https://lex.dk/kronik"
+    },
+    {
+     "niveau": 4,
+     "ledetraad": "Fast digtform på 14 linjer, ofte delt i to strofer à fire og to à tre linjer.",
+     "svar": [
+      "sonet",
+      "en sonet",
+      "sonetten"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Sonetten stammer fra Italien; Inger Christensens 'Sommerfugledalen' er en sonetkrans.",
+     "kilde": "https://lex.dk/sonet"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Nutidig historie, der fortælles som sand om 'en vens ven', fx om edderkopper i en yuccapalme.",
+     "svar": [
+      "vandrehistorie",
+      "en vandrehistorie",
+      "moderne sagn"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Vandrehistorien er den moderne fortælleform, der minder mest om de gamle sagn.",
+     "kilde": "https://lex.dk/sagn"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Folkelig fortælling knyttet til et bestemt sted, fx en gravhøj, som fortælleren påstår er sand.",
+     "svar": [
+      "sagn",
+      "et sagn",
+      "folkesagn"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Modsat eventyret begynder sagnet ikke med 'Der var engang', men nævner virkelige steder og personer.",
+     "kilde": "https://lex.dk/sagn"
+    }
+   ]
+  },
+  {
+   "navn": "Virkemidler og billedsprog",
+   "spor": [
+    {
+     "niveau": 1,
+     "ledetraad": "Billedsprog, hvor to ting kobles med 'som' eller 'ligesom', fx 'stærk som en bjørn'.",
+     "svar": [
+      "sammenligning",
+      "en sammenligning",
+      "sammenligninger"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Sammenligningen viser lighed med et lille ord som 'som'.",
+     "kilde": "https://lex.dk/billedsprog"
+    },
+    {
+     "niveau": 1,
+     "ledetraad": "Når ord lyder ens til sidst, fx 'hus' og 'mus' i slutningen af to verselinjer.",
+     "svar": [
+      "rim",
+      "enderim",
+      "rimord"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Enderim står i slutningen af verselinjer; bogstavrim står i begyndelsen af ord.",
+     "kilde": "https://lex.dk/rim_-_mellem_lyde"
+    },
+    {
+     "niveau": 2,
+     "ledetraad": "Billedsprog, hvor ting, dyr eller natur får menneskelige egenskaber, fx 'vinden hvisker'.",
+     "svar": [
+      "besjæling",
+      "personifikation",
+      "personificering"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Besjæling gør døde ting levende og menneskelige.",
+     "kilde": "https://lex.dk/besj%C3%A6ling"
+    },
+    {
+     "niveau": 2,
+     "ledetraad": "Når flere ord tæt på hinanden begynder med samme lyd, fx 'store stygge Søren'.",
+     "svar": [
+      "bogstavrim",
+      "allitteration",
+      "konsonantrim"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Bogstavrim bruges i reklamer, overskrifter og navne som 'Anders And'.",
+     "kilde": "https://lex.dk/allitteration"
+    },
+    {
+     "niveau": 3,
+     "ledetraad": "Billedsprog uden 'som', hvor man siger, at noget ER noget andet, fx 'hun er en stjerne'.",
+     "svar": [
+      "metafor",
+      "en metafor",
+      "metaforer"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Metaforen overfører betydning fra et område til et andet.",
+     "kilde": "https://lex.dk/metafor"
+    },
+    {
+     "niveau": 3,
+     "ledetraad": "Retorisk figur, hvor noget gøres meget større end virkeligheden, fx 'jeg har sagt det tusind gange'.",
+     "svar": [
+      "hyperbel",
+      "overdrivelse",
+      "hyperbol",
+      "en hyperbel"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Hyperbler er almindelige i dagligsprog og reklamer.",
+     "kilde": "https://lex.dk/hyperbel_-_talefigur"
+    },
+    {
+     "niveau": 4,
+     "ledetraad": "Når man med vilje siger det modsatte af det, man mener, fx 'flot klaret' efter en fejl.",
+     "svar": [
+      "ironi",
+      "ironisk"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Ironi kræver, at modtageren forstår, at det skal læses omvendt.",
+     "kilde": "https://lex.dk/ironi"
+    },
+    {
+     "niveau": 4,
+     "ledetraad": "Gentagelsesfigur, hvor flere sætninger eller verselinjer begynder med det samme ord.",
+     "svar": [
+      "anafor",
+      "en anafor",
+      "anaforer"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Anaforen skaber rytme og eftertryk, fx i taler.",
+     "kilde": "https://lex.dk/anafor_-_talefigur"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Billedsprog, hvor man bruger noget nærliggende i stedet for selve tingen, fx 'at læse Goethe' om hans bøger.",
+     "svar": [
+      "metonymi",
+      "en metonymi"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Metonymi bygger på sammenhæng, fx 'Christiansborg' for Folketinget.",
+     "kilde": "https://lex.dk/metonymi"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Talefigur, der sætter to modsatte begreber sammen, fx 'larmende stilhed' eller 'bittersød'.",
+     "svar": [
+      "oxymoron",
+      "et oxymoron",
+      "oxymora"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Oxymoron kommer af græsk og betyder ca. 'skarpsindigt dumt'.",
+     "kilde": "https://lex.dk/oxymoron"
+    }
+   ]
+  },
+  {
+   "navn": "Argumentation og appelformer",
+   "spor": [
+    {
+     "niveau": 1,
+     "ledetraad": "Appelform, hvor afsenderen overbeviser med fakta, tal, statistik og logiske argumenter.",
+     "svar": [
+      "logos",
+      "logosappel",
+      "logos-appel"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Logos er fornuftsappellen fra Aristoteles' retorik.",
+     "kilde": "https://lex.dk/logos_-_i_retorikken"
+    },
+    {
+     "niveau": 1,
+     "ledetraad": "Appelform, hvor afsenderen forsøger at påvirke modtagerens følelser, fx med en rørende historie.",
+     "svar": [
+      "patos",
+      "pathos",
+      "patosappel"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Patos taler til følelser som medlidenhed, vrede eller glæde.",
+     "kilde": "https://lex.dk/patos"
+    },
+    {
+     "niveau": 2,
+     "ledetraad": "Appelform, hvor afsenderen overbeviser ved at fremstå troværdig, fx som ekspert eller kendt person.",
+     "svar": [
+      "etos",
+      "ethos",
+      "etosappel"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Etos handler om afsenderens troværdighed og karakter.",
+     "kilde": "https://lex.dk/etos"
+    },
+    {
+     "niveau": 2,
+     "ledetraad": "I Toulmins model er dette det synspunkt, afsenderen vil have modtageren til at acceptere, fx 'Skoledagen er for lang'.",
+     "svar": [
+      "påstand",
+      "påstanden",
+      "en påstand"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Alle argumenter i Toulmins model bygger op om én central påstand.",
+     "kilde": "https://studypedia.au.dk/fileadmin/user_upload/Argumentation.pdf"
+    },
+    {
+     "niveau": 3,
+     "ledetraad": "I Toulmins model er dette de fakta eller grunde, der støtter påstanden.",
+     "svar": [
+      "belæg",
+      "belægget",
+      "et belæg"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Belæg svarer på spørgsmålet 'Hvorfor mener du det?'.",
+     "kilde": "https://studypedia.au.dk/fileadmin/user_upload/Argumentation.pdf"
+    },
+    {
+     "niveau": 3,
+     "ledetraad": "Spørgsmål, som taleren stiller uden at forvente svar, fx 'Hvem vil ikke gerne have fri?'.",
+     "svar": [
+      "retorisk spørgsmål",
+      "retoriske spørgsmål",
+      "et retorisk spørgsmål"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Retoriske spørgsmål bruges til at få modtageren til at tænke og give taleren ret.",
+     "kilde": "https://lex.dk/retorisk_sp%C3%B8rgsm%C3%A5l"
+    },
+    {
+     "niveau": 4,
+     "ledetraad": "I Toulmins model er dette den ofte usagte regel eller holdning, der forbinder belæg og påstand.",
+     "svar": [
+      "hjemmel",
+      "hjemlen"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Hjemlen er ofte underforstået og bygger på værdier eller generelle regler.",
+     "kilde": "https://studypedia.au.dk/fileadmin/user_upload/Argumentation.pdf"
+    },
+    {
+     "niveau": 4,
+     "ledetraad": "Ord som 'måske', 'sandsynligvis' og 'helt sikkert', der viser, hvor sikker afsenderen er på påstanden.",
+     "svar": [
+      "styrkemarkør",
+      "styrkemarkører",
+      "styrkemarkøren"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Styrkemarkøren afslører, hvor stærkt afsenderen tør udtale sig.",
+     "kilde": "https://studypedia.au.dk/fileadmin/user_upload/Argumentation.pdf"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "I Toulmins model er dette den ekstra støtte, der underbygger selve hjemlen.",
+     "svar": [
+      "rygdækning",
+      "rygdækningen"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Rygdækning kan fx være forskning eller love, der gør hjemlen troværdig.",
+     "kilde": "https://studypedia.au.dk/fileadmin/user_upload/Argumentation.pdf"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "I Toulmins model er dette den del, hvor afsenderen nævner tilfælde, hvor påstanden ikke holder.",
+     "svar": [
+      "gendrivelse",
+      "gendrivelsen",
+      "undtagelse",
+      "forbehold"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Med en gendrivelse imødegår afsenderen modargumenter på forhånd.",
+     "kilde": "https://studypedia.au.dk/fileadmin/user_upload/Argumentation.pdf"
+    }
+   ]
+  },
+  {
+   "navn": "Sprog i Norden",
+   "spor": [
+    {
+     "niveau": 1,
+     "ledetraad": "Mange danskere kan forstå svensk og dette sprog uden at have lært det i skolen – det tales i landet nord for Skagerrak.",
+     "svar": [
+      "norsk",
+      "norsk sprog"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Dansk, norsk og svensk er skandinaviske sprog med mange fælles ord.",
+     "kilde": "https://lex.dk/norsk"
+    },
+    {
+     "niveau": 1,
+     "ledetraad": "Nationalsproget i Finland, som slet ikke er et nordisk sprog, men hører til en helt anden sprogfamilie.",
+     "svar": [
+      "finsk",
+      "finsk sprog"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Finsk hører til de finsk-ugriske sprog ligesom estisk og samisk.",
+     "kilde": "https://lex.dk/finsk"
+    },
+    {
+     "niveau": 2,
+     "ledetraad": "Nordens mindste nationalsprog tales på øgruppen mellem Island og Shetland.",
+     "svar": [
+      "færøsk",
+      "færøsk sprog"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Færøsk har overlevet fra middelalderen, selvom dansk længe var det officielle sprog.",
+     "kilde": "https://lex.dk/f%C3%A6r%C3%B8sk"
+    },
+    {
+     "niveau": 2,
+     "ledetraad": "Det officielle sprog i verdens største ø, som er en del af Rigsfællesskabet.",
+     "svar": [
+      "grønlandsk",
+      "kalaallisut",
+      "vestgrønlandsk"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Grønlandsk er et inuitsprog og er ikke i familie med dansk.",
+     "kilde": "https://lex.dk/gr%C3%B8nlandsk"
+    },
+    {
+     "niveau": 3,
+     "ledetraad": "Dette vestnordiske sprog er nært beslægtet med færøsk og har ændret sig meget lidt siden middelalderen.",
+     "svar": [
+      "islandsk",
+      "islandsk sprog"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Islændinge kan stadig læse middelalderens sagaer forholdsvis let.",
+     "kilde": "https://lex.dk/islandsk"
+    },
+    {
+     "niveau": 3,
+     "ledetraad": "Sproggruppe hos et oprindeligt folk i det nordlige Norge, Sverige, Finland og Rusland.",
+     "svar": [
+      "samisk",
+      "samiske sprog"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Samisk hører til den finsk-ugriske sprogfamilie ligesom finsk.",
+     "kilde": "https://lex.dk/samisk"
+    },
+    {
+     "niveau": 4,
+     "ledetraad": "Norge har to officielle skriftsprog: bokmål og dette, som Ivar Aasen grundlagde omkring 1850.",
+     "svar": [
+      "nynorsk",
+      "landsmål"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Nynorsk bygger på norske dialekter og hed indtil 1929 landsmål.",
+     "kilde": "https://lex.dk/nynorsk"
+    },
+    {
+     "niveau": 4,
+     "ledetraad": "Dette sprog er modersmål for ca. 290.000 mennesker i Finland og er landets andet officielle sprog.",
+     "svar": [
+      "svensk",
+      "finlandssvensk"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Finlandssvensk har sin egen udtale og sætningsmelodi.",
+     "kilde": "https://lex.dk/finlandssvensk"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Det ældste trin af de nordiske sprog, kendt fra runeindskrifter fra ca. 200-800.",
+     "svar": [
+      "urnordisk"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Urnordisk er fælles forfader til dansk, norsk, svensk, islandsk og færøsk.",
+     "kilde": "https://lex.dk/urnordisk"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Betegnelse for beslægtede sprog i landene omkring os, som man kan forstå uden at have lært dem – fx svensk for en dansker.",
+     "svar": [
+      "nabosprog",
+      "nabosprogsforståelse",
+      "nabosprogene"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Dansk, norsk og svensk kaldes nabosprog, fordi de er så nært beslægtede.",
+     "kilde": "https://lex.dk/nordiske_sprog"
+    }
+   ]
+  },
+  {
+   "navn": "Låneord og ords oprindelse",
+   "spor": [
+    {
+     "niveau": 1,
+     "ledetraad": "Fra dette sprog har vi låneord som 'spaghetti', 'pizza' og 'pasta'.",
+     "svar": [
+      "italiensk",
+      "italiensk sprog"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Mange mad- og musikord som 'piano' kommer fra italiensk.",
+     "kilde": "https://lex.dk/l%C3%A5neord"
+    },
+    {
+     "niveau": 1,
+     "ledetraad": "Fra dette sprog har dansk lånt nyere ord som 'internet', 'smart' og 'weekend'.",
+     "svar": [
+      "engelsk",
+      "engelsk sprog",
+      "amerikansk"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Engelsk er i dag det sprog, dansk låner flest nye ord fra.",
+     "kilde": "https://lex.dk/l%C3%A5neord"
+    },
+    {
+     "niveau": 2,
+     "ledetraad": "Ugedagen 'onsdag' er opkaldt efter denne nordiske gud.",
+     "svar": [
+      "Odin",
+      "Oden",
+      "Wotan"
+     ],
+     "form": "Hvem er",
+     "eksakt": false,
+     "forklaring": "Onsdag betyder 'Odins dag', ligesom engelsk Wednesday.",
+     "kilde": "https://lex.dk/onsdag"
+    },
+    {
+     "niveau": 2,
+     "ledetraad": "Fra dette sprog har vi låneord som 'miljø' (milieu) og 'chauffør', der har fået fordansket stavning.",
+     "svar": [
+      "fransk",
+      "fransk sprog"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Franske låneord kaldes også gallicismer.",
+     "kilde": "https://lex.dk/gallicisme"
+    },
+    {
+     "niveau": 3,
+     "ledetraad": "I senmiddelalderen fik dansk mange ord fra dette sprog, som hansestædernes købmænd talte – fx 'arbejde' og 'betale'.",
+     "svar": [
+      "nedertysk",
+      "plattysk",
+      "middelnedertysk"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Fra nedertysk har vi bl.a. mange ord med be- og -hed.",
+     "kilde": "https://lex.dk/det_danske_sprogs_historie"
+    },
+    {
+     "niveau": 3,
+     "ledetraad": "Romerrigets sprog, som har givet dansk mange skole- og videnskabsord, fx 'eksempel' og 'artikel'.",
+     "svar": [
+      "latin",
+      "latinsk"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Latin var lærdommens og kirkens sprog i Europa i over tusind år.",
+     "kilde": "https://lex.dk/latin"
+    },
+    {
+     "niveau": 4,
+     "ledetraad": "Ord som 'demokrati', 'biskop' og 'apotek' stammer oprindelig fra dette oldtidssprog.",
+     "svar": [
+      "græsk",
+      "oldgræsk"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Biskop kommer fx af græsk 'episkopos' (tilsynsmand).",
+     "kilde": "https://lex.dk/det_danske_sprogs_historie"
+    },
+    {
+     "niveau": 4,
+     "ledetraad": "Ordet 'algebra' (al-jabr) stammer fra dette sprog.",
+     "svar": [
+      "arabisk"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Algebra kom til Europa fra den arabiske verden, hvor matematikken blomstrede.",
+     "kilde": "https://lex.dk/algebra"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Låneord, der oversættes led for led fra et andet sprog, fx 'kernefamilie' fra engelsk 'nuclear family'.",
+     "svar": [
+      "oversættelseslån",
+      "kalke",
+      "et oversættelseslån"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Oversættelseslån ligner danske arveord, så man opdager dem sjældent.",
+     "kilde": "https://lex.dk/overs%C3%A6ttelsesl%C3%A5n"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Lån, hvor kun en del af det udenlandske ord er oversat, fx 'speedbåd' og 'hårspray'.",
+     "svar": [
+      "hybridlån",
+      "et hybridlån"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "I et hybridlån er det ene led lånt direkte og det andet oversat.",
+     "kilde": "https://lex.dk/l%C3%A5neord"
+    }
+   ]
+  }
+ ],
+ "finale": [
+  {
+   "kategori": "Danske forfattere",
+   "ledetraad": "Hun skrev erindringsbøgerne 'Barndom', 'Ungdom' og 'Gift' om sin opvækst på Vesterbro i København.",
+   "svar": [
+    "Tove Ditlevsen",
+    "Ditlevsen"
+   ],
+   "form": "Hvem er",
+   "eksakt": false,
+   "forklaring": "Erindringerne er oversat til mange sprog og udkom på engelsk som 'The Copenhagen Trilogy'.",
+   "kilde": "https://lex.dk/Tove_Ditlevsen"
+  },
+  {
+   "kategori": "Svære stavninger",
+   "ledetraad": "Denne ordbog fra Dansk Sprognævn fastlægger de officielle stavemåder og bøjninger i dansk.",
+   "svar": [
+    "Retskrivningsordbogen",
+    "RO",
+    "Retskrivningsordbog"
+   ],
+   "form": "Hvad er",
+   "eksakt": false,
+   "forklaring": "Retskrivningsordbogen udgives i dag primært digitalt af Dansk Sprognævn.",
+   "kilde": "https://lex.dk/Retskrivningsordbogen"
+  },
+  {
+   "kategori": "Litteraturhistorie",
+   "ledetraad": "Islændingen Snorre Sturlason skrev dette værk i 1200-tallet; det er en af hovedkilderne til nordisk mytologi.",
+   "svar": [
+    "Snorres Edda",
+    "Edda",
+    "Den yngre Edda",
+    "Den Yngre Edda"
+   ],
+   "form": "Hvad er",
+   "eksakt": false,
+   "forklaring": "Snorres Edda skulle bevare viden om skjaldedigtningen og de gamle guder.",
+   "kilde": "https://lex.dk/Snorres_Edda"
+  },
+  {
+   "kategori": "Sprog i Norden",
+   "ledetraad": "Dette udtaletræk skiller fx 'man' fra 'mand' og 'ven' fra 'vend' i dansk – norsk og svensk har i stedet tonale accenter.",
+   "svar": [
+    "stød",
+    "stødet"
+   ],
+   "form": "Hvad er",
+   "eksakt": false,
+   "forklaring": "Stødet findes i de fleste danske dialekter, men ikke i norsk og svensk.",
+   "kilde": "https://lex.dk/st%C3%B8d_-_sprogvidenskabeligt_begreb"
+  }
+ ]
+}

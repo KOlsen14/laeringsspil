@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jeopardy – tavlen</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@700&family=Libre+Baskerville:wght@700&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="stil.css">
+<style>
+#opsaet{max-width:1080px;margin:0 auto;padding:clamp(20px,4vh,48px) 16px 40px;display:flex;flex-direction:column;gap:18px;align-items:center}
+.opsGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;width:100%}
+.vaegt{display:grid;gap:10px}
+.vaegt .linje{display:grid;grid-template-columns:150px 1fr 70px;gap:10px;align-items:center;font-weight:900}
+.vaegt input[type=range]{width:100%;accent-color:var(--bl1)}
+.vaegt .tal{text-align:right;font:400 26px "Bebas Neue",sans-serif}
+.fordeling{font-weight:800;color:#3d466f;font-size:14px}
+.rk{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:8px}
+#lobby{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px;text-align:center}
+#lobby .kode{font:400 clamp(90px,16vw,200px)/1 "Bebas Neue",sans-serif;letter-spacing:14px;color:var(--guld);text-shadow:6px 6px 0 #000}
+#lobby .url{font-weight:900;font-size:clamp(18px,2vw,28px);color:#dfe3ff}
+#qr{background:#fff;padding:10px;border-radius:12px;border:3px solid #000;line-height:0}
+#qr svg,#qr img{width:min(26vh,220px);height:auto}
+.lobbyRk{display:flex;gap:28px;align-items:center;flex-wrap:wrap;justify-content:center}
+#spil{min-height:100vh;display:flex;flex-direction:column;gap:clamp(8px,1.6vh,18px);padding:30px clamp(8px,1.4vw,24px) clamp(8px,1.4vh,18px)}
+#topRk{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#topRk .logo{font-size:clamp(28px,3.4vw,46px)}
+#rundeNavn{font:400 clamp(20px,2.4vw,36px)/1 "Bebas Neue",sans-serif;letter-spacing:1px;color:var(--guld)}
+#kodeLille{font-weight:900;color:#c9d0ff}
+#kodeLille b{color:var(--guld);letter-spacing:2px}
+#bord{flex:1}
+#styring{position:fixed;right:12px;bottom:12px;z-index:60;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;max-width:70vw}
+#mellem,#slutSk{position:fixed;inset:0;z-index:35;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3vh;background:radial-gradient(ellipse at 50% 30%,#1428c9,#03087a 70%);text-align:center;padding:20px}
+#mellem h2,#slutSk h2{font:400 clamp(50px,8vw,120px)/1 "Bebas Neue",sans-serif;color:var(--guld);text-shadow:5px 5px 0 #000;margin:0}
+.svarliste{font-weight:900;font-size:clamp(18px,2vw,30px);margin-top:2vh}
+.svarliste .ok{color:var(--groen)} .svarliste .nej{color:var(--roed)}
+.dlgSlor{position:fixed;inset:0;z-index:80;background:#000a;display:grid;place-items:center;padding:16px}
+.dlgSlor .kort{max-width:460px;width:100%}
+.dlgSlor .bund{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:12px}
+#konfetti{position:fixed;inset:0;pointer-events:none;z-index:85}
+.finaleBud{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:3vh}
+.finaleBud span{background:#000a;border:2px solid #fff4;border-radius:10px;padding:6px 12px;font-weight:900}
+.finaleBud span.klar{border-color:var(--groen);color:var(--groen)}
+.afsl{margin-top:3vh;display:grid;gap:10px;min-width:min(90vw,760px)}
+.afsl div{display:grid;grid-template-columns:1fr 1.4fr auto;gap:14px;align-items:center;background:#0008;border-radius:12px;padding:10px 16px;font-weight:900;font-size:clamp(16px,1.8vw,26px);animation:zoom .4s both}
+.afsl .ok{color:var(--groen)} .afsl .nej{color:var(--roed)}
+</style>
+</head>
+<body>
+<a class="tilbage" href="./">← Jeopardy</a>
+
+<!-- ================= OPSÆTNING ================= -->
+<section id="opsaet">
+  <h1 class="logo">JEOP<span>A</span>RDY!</h1>
+  <p style="color:#c9d0ff;margin:0;text-align:center;max-width:640px">Tavlen vises på projektoren. Eleverne eller holdene buzzer og skriver svar på deres egen computer.</p>
+  <div class="opsGrid">
+    <div class="kort">
+      <h2>Spillere</h2>
+      <div class="seg" id="segType"><button data-v="hold" aria-pressed="true">Hold</button><button data-v="spillere" aria-pressed="false">Enkeltspillere</button></div>
+      <h2 style="margin-top:16px">Aldersgruppe</h2>
+      <div class="seg" id="segAlder"><button data-v="7-12" aria-pressed="false">7–12 år</button><button data-v="13-17" aria-pressed="true">13–17 år</button><button data-v="18+" aria-pressed="false">18+</button></div>
+      <h2 style="margin-top:16px">Runder</h2>
+      <div class="seg" id="segRunder"><button data-v="1" aria-pressed="false">1 runde</button><button data-v="2" aria-pressed="true">Jeopardy + Double Jeopardy</button></div>
+      <div class="rk"><label class="chk"><input type="checkbox" id="finale" checked> Final Jeopardy</label><label class="chk"><input type="checkbox" id="minus" checked> Minuspoint ved forkert svar</label></div>
+      <div class="rk"><label class="chk" style="font-weight:800">Tid til at skrive svar:</label><select id="svarTid" style="width:auto"><option value="15">15 sek.</option><option value="20" selected>20 sek.</option><option value="30">30 sek.</option><option value="45">45 sek.</option></select></div>
+    </div>
+    <div class="kort">
+      <h2>Indhold – vægtning</h2>
+      <p>Træk i skyderne. Hver runde har 6 kategorier.</p>
+      <div class="vaegt">
+        <div class="linje"><span>Danskfagligt</span><input type="range" id="vDansk" min="0" max="6" value="3"><span class="tal" id="tDansk"></span></div>
+        <div class="linje"><span>Danmark</span><input type="range" id="vDanmark" min="0" max="6" value="3"><span class="tal" id="tDanmark"></span></div>
+        <div class="linje"><span>Egne kategorier</span><input type="range" id="vEgne" min="0" max="6" value="0"><span class="tal" id="tEgne"></span></div>
+      </div>
+      <div class="rk"><select id="egneSaet" style="flex:1"></select><a class="knap lille hvid" href="editor.html">Lav egne</a></div>
+      <p class="fordeling" id="fordeling"></p>
+    </div>
+  </div>
+  <button class="knap" id="bOpret" style="font-size:22px;padding:12px 30px">Opret spil</button>
+</section>
+
+<!-- ================= LOBBY ================= -->
+<section id="lobby" hidden>
+  <h1 class="logo">JEOP<span>A</span>RDY!</h1>
+  <div class="lobbyRk">
+    <div><div class="url">Gå ind på <span id="url"></span><br>og skriv koden</div><div class="kode" id="kode">----</div></div>
+    <div id="qr"></div>
+  </div>
+  <div class="podier" id="lobbyPodier"></div>
+  <div style="display:flex;gap:10px"><button class="knap hvid" id="bTilbage">Tilbage</button><button class="knap" id="bStart" disabled>Start spillet</button></div>
+</section>
+
+<!-- ================= SPIL ================= -->
+<section id="spil" hidden>
+  <div id="topRk"><h1 class="logo">JEOP<span>A</span>RDY!</h1><div id="rundeNavn"></div><div id="kodeLille">Kode: <b id="kode2"></b></div></div>
+  <div id="bord" class="tavle"></div>
+  <div class="podier" id="podier"></div>
+</section>
+
+<div id="overlay"></div>
+<div id="styring"></div>
+<div id="dlg"></div>
+<div id="toast"></div>
+<canvas id="konfetti"></canvas>
+
+<script src="motor.js"></script>
+<script src="bank.js"></script>
+<script src="sikker.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" defer></script>
+<script>
+"use strict";
+const J = window.Jeopardy, BANK = window.JEOPARDY_BANK || {};
+const $ = id => document.getElementById(id);
+const esc = t => String(t == null ? "" : t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const SB_URL = "https://atgbqpsfecvdxnnbkjlr.supabase.co", SB_KEY = "sb_publishable_bL-h6Wm71eNQvtD1PavIlQ_z7U6CakZ";
+const SPIL_URL = "kolsen14.github.io/laeringsspil/jeopardy";
+let toastT; function toast(t, ms) { const e = $("toast"); e.textContent = t; e.classList.add("vis"); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove("vis"), ms || 2600); }
+
+/* ---------- tilstand (værten ejer alt) ---------- */
+let H = null;
+function nyH(cfg) {
+  return { kode: "", cfg, hold: cfg.hold, spil: null, delt: [], noegler: {}, seq: {}, ri: 0, fase: "lobby", vaelger: null, aktiv: null, svarer: null,
+    provet: [], laast: {}, blok: [], krypto: null, deadline: 0, total: 0, ddBud: 0, dom: null, forkert: null, rettelse: null, fbud: {}, fsvar: {}, afsl: [], afslNr: 0, v: 0, mellemTekst: "" };
+}
+const gemNoegle = "jeopardy-vaert";
+function gem() { try { if (H && H.kode) sessionStorage.setItem(gemNoegle, JSON.stringify(H)); } catch (e) {} }
+
+/* ---------- opsætning ---------- */
+const valg = { type: "hold", alder: "13-17", runder: 2 };
+function seg(id, k) { $(id).addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; valg[k] = k === "runder" ? +b.dataset.v : b.dataset.v; [...$(id).children].forEach(x => x.setAttribute("aria-pressed", x === b)); visFordeling(); }); }
+seg("segType", "type"); seg("segAlder", "alder"); seg("segRunder", "runder");
+function egneSaet() { try { return JSON.parse(localStorage.getItem("jeopardy-saet") || "[]"); } catch (e) { return []; } }
+function fyldEgne() {
+  const s = egneSaet();
+  $("egneSaet").innerHTML = s.length ? s.map((x, i) => `<option value="${i}">${esc(x.navn)} (${x.kategorier.length} kat.)</option>`).join("") : `<option value="">Ingen egne tavlesæt endnu</option>`;
+  if (!s.length) { $("vEgne").value = 0; $("vEgne").disabled = true; } else $("vEgne").disabled = false;
+}
+function visFordeling() {
+  const v = { dansk: +$("vDansk").value, danmark: +$("vDanmark").value, egne: +$("vEgne").value };
+  $("tDansk").textContent = v.dansk; $("tDanmark").textContent = v.danmark; $("tEgne").textContent = v.egne;
+  const sum = v.dansk + v.danmark + v.egne;
+  const f = J.fordel(v, 6);
+  $("fordeling").textContent = sum ? `Hver runde: ${f.dansk || 0} danskfaglige, ${f.danmark || 0} om Danmark${f.egne ? ", " + f.egne + " egne" : ""}. Aldersgruppe ${J.ALDERNAVN[valg.alder]}.` : "Vælg mindst én slags indhold.";
+  $("bOpret").disabled = !sum;
+}
+["vDansk", "vDanmark", "vEgne"].forEach(id => $(id).addEventListener("input", visFordeling));
+$("bOpret").onclick = () => {
+  const egne = egneSaet()[+$("egneSaet").value] || null;
+  const cfg = { hold: valg.type === "hold", alder: valg.alder, runder: valg.runder, finale: $("finale").checked, minus: $("minus").checked, svarTid: +$("svarTid").value,
+    vaegt: { dansk: +$("vDansk").value, danmark: +$("vDanmark").value, egne: egne ? +$("vEgne").value : 0 }, egne, seed: (Math.random() * 4294967295) >>> 0 };
+  H = nyH(cfg);
+  H.spil = J.byggSpil(BANK, cfg);
+  VK = null; Sikker.vaert().then(v => { VK = v; H.krypto = v.jwk; gem(); udsend(); });
+  const tegn = "ABCDEFGHJKLMNPRSTUVXYZ23456789"; for (let i = 0; i < 4; i++) H.kode += tegn[Math.floor(Math.random() * tegn.length)];
+  location.hash = "kode=" + H.kode;
+  forbind(); visLobby(); gem();
+};
+
+/* ---------- netværk ---------- */
+let sb = null, chHoved = null, chInd = null, VK = null, sendKaede = Promise.resolve();
+function forbind() {
+  if (!window.supabase) { setTimeout(forbind, 200); return; }
+  if (!sb) sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: false } });
+  if (chHoved) { sb.removeChannel(chHoved); sb.removeChannel(chInd); }
+  chHoved = sb.channel("jeopardy-" + H.kode, { config: { broadcast: { self: false } } });
+  chInd = sb.channel("jeopardy-" + H.kode + "-ind", { config: { broadcast: { self: false } } });
+  chInd.on("broadcast", { event: "m" }, ({ payload }) => modtagRaa(payload));
+  chHoved.subscribe(st => { if (st === "SUBSCRIBED") udsend(); });
+  chInd.subscribe();
+}
+let sidstUdsendt = 0;
+/* alt, tavlen sender, signeres (sikker.js) – elevskærmene afviser alt andet */
+function udsend(ekstra) {
+  if (!H || !chHoved || !VK) return;
+  H.v++; sidstUdsendt = Date.now();
+  const o = ekstra || offentlig(), ch = chHoved, v = VK;
+  gem();
+  sendKaede = sendKaede.then(() => v.pak(o)).then(p => ch.send({ type: "broadcast", event: "m", payload: p })).catch(() => {});
+}
+function aktivtSpor() { if (!H.aktiv) return null; const r = H.spil.runder[H.ri]; return r.kategorier[H.aktiv.k].spor[H.aktiv.r]; }
+function offentlig() {
+  const r = H.spil && H.spil.runder[H.ri], s = aktivtSpor(), f = H.spil && H.spil.finale;
+  const visTekst = s && H.fase !== "dd";
+  const fin = H.fase[0] === "f" || (H.fase === "slut" && f);
+  return {
+    t: "st", v: H.v, kode: H.kode, hold: H.hold, fase: H.fase, ri: H.ri, antalR: H.spil ? H.spil.runder.length : 0, alder: H.cfg.alder, svarTid: H.cfg.svarTid,
+    tavle: r ? r.kategorier.map(k => ({ navn: k.navn, f: k.spor.map(x => x.brugt ? 0 : x.v) })) : null,
+    delt: H.delt.map(d => ({ id: d.id, navn: d.navn, point: d.point, on: d.online !== false })),
+    vaelger: H.vaelger, svarer: H.svarer, provet: H.provet,
+    spor: s ? { k: H.aktiv.k, r: H.aktiv.r, v: s.v, dd: s.dd, kat: r.kategorier[H.aktiv.k].navn, ledetraad: visTekst ? s.ledetraad : null, form: s.form } : null,
+    ddBud: H.ddBud, rest: H.deadline ? Math.max(0, H.deadline - Date.now()) : 0, total: H.total,
+    dom: H.dom, forkert: H.forkert,
+    finale: fin && f ? { kategori: f.kategori, ledetraad: ["fspor", "fvis", "slut"].includes(H.fase) ? f.ledetraad : null, form: f.form, med: finaleMed().map(d => d.id), bud: Object.keys(H.fbud), svaret: Object.keys(H.fsvar), afsl: H.afsl } : null
+  };
+}
+/* deltagernes beskeder er krypteret til tavlen (sikker.js); ukendte afsendere kan kun melde sig, mens der er plads */
+function modtagRaa(raa) {
+  if (!H || !VK || !raa) return;
+  const h = H;
+  VK.aabn(raa, id => h.noegler[id] || null, () => h.delt.length < 12 && !h.blok.includes(raa.id)).then(o => { if (o && H === h) modtag(o); });
+}
+function modtag(p) {
+  if (!H || !p || typeof p !== "object" || typeof p.id !== "string") return;
+  if (H.blok.includes(p.id)) return;
+  if (typeof p.seq !== "number" || p.seq <= (H.seq[p.id] || 0)) return;
+  H.seq[p.id] = p.seq;
+  if (p.__jwk && !H.noegler[p.id]) { if (p.t !== "hello") return; H.noegler[p.id] = p.__jwk; }
+  const kendt = H.noegler[p.id];
+  if (p.t === "hello") {
+    let d = H.delt.find(x => x.id === p.id);
+    if (!d) {
+      if (H.delt.length >= 12) return;
+      const navn = String(p.navn || "").trim().replace(/\s+/g, " ").slice(0, 18) || (H.hold ? "Hold " : "Spiller ") + (H.delt.length + 1);
+      d = { id: p.id, navn, point: 0, online: true }; H.delt.push(d);
+      if (H.fase !== "lobby") toast(navn + " er kommet med");
+    }
+    const varOff = d.online === false; d.online = true; d.sidst = Date.now();
+    if (H.fase === "lobby") visLobby(); else tegnPodier();
+    if (varOff) tegnStyring();
+    udsend(); return;
+  }
+  if (!kendt) return;
+  const d = H.delt.find(x => x.id === p.id); if (!d) return;
+  d.sidst = Date.now();
+  if (d.online === false) { d.online = true; tegnPodier(); tegnStyring(); udsend(); }
+  if (p.t === "ping") return;
+  if (p.t === "vaelg") { if (H.fase === "tavle" && H.vaelger === p.id) vaelgFelt(+p.k, +p.r); }
+  else if (p.t === "bud") { if (H.fase === "dd" && H.vaelger === p.id) ddBud(p.belob); }
+  else if (p.t === "buzz") buzz(p.id);
+  else if (p.t === "svar") { if (H.fase === "svar" && H.svarer === p.id) bedoem(p.id, String(p.tekst || "").slice(0, 120)); }
+  else if (p.t === "fbud") { if (H.fase === "fkat" && finaleMed().includes(d)) { const b = J.gyldigtFinaleBud(p.belob, d.point); if (b !== null) { H.fbud[p.id] = b; if (finaleMed().every(x => x.id in H.fbud)) startFinaleSpor(); else { tegn(); udsend(); } } } }
+  else if (p.t === "fsvar") { if (H.fase === "fspor" && finaleMed().includes(d) && !(p.id in H.fsvar)) { H.fsvar[p.id] = String(p.tekst || "").slice(0, 120); if (finaleMed().every(x => x.id in H.fsvar)) startAfsloering(); else { tegn(); udsend(); } } }
+  else if (p.t === "bye") { d.online = false; tegnPodier(); udsend(); }
+}
+
+/* ---------- spilforløb ---------- */
+function laesSek(s) { return J.laeseTid(s.ledetraad); }
+function saetUr(ms) { H.total = ms; H.deadline = Date.now() + ms; }
+function startSpil() {
+  H.fase = "tavle"; H.ri = 0;
+  H.vaelger = H.delt.length ? H.delt[Math.floor(Math.random() * H.delt.length)].id : null;
+  vis("spil"); tegn(); udsend(); lyd("start");
+}
+function vaelgFelt(k, r) {
+  if (H.fase !== "tavle") return;
+  const runde = H.spil.runder[H.ri], s = runde && runde.kategorier[k] && runde.kategorier[k].spor[r];
+  if (!s || s.brugt) return;
+  s.brugt = true; H.aktiv = { k, r }; H.provet = []; H.svarer = null; H.dom = null; H.forkert = null; H.rettelse = null; H.laast = {};
+  if (s.dd) { H.fase = "dd"; H.ddBud = 0; saetUr(40000); lyd("dd"); }
+  else { H.fase = "laes"; saetUr(laesSek(s) * 1000); }
+  tegn(); udsend();
+}
+function ddBud(b) {
+  const d = H.delt.find(x => x.id === H.vaelger), s = aktivtSpor();
+  const bud = J.gyldigtDD(b, d ? d.point : 0, H.ri + 1);
+  if (bud === null) return false;
+  H.ddBud = bud; H.fase = "svar"; H.svarer = H.vaelger; saetUr((laesSek(s) + H.cfg.svarTid) * 1000);
+  tegn(); udsend(); return true;
+}
+function buzz(id) {
+  const now = Date.now();
+  if (H.fase === "laes") { H.laast[id] = now + 600; return; }           // for tidligt: kort spærretid
+  if (H.fase !== "buzz" || H.provet.includes(id) || (H.laast[id] || 0) > now) return;
+  H.svarer = id; H.fase = "svar"; saetUr(H.cfg.svarTid * 1000); lyd("buzz");
+  tegn(); udsend();
+}
+function værdi(s) { return s.dd ? H.ddBud : s.v; }
+function bedoem(id, tekst) {
+  const s = aktivtSpor(), d = H.delt.find(x => x.id === id); if (!s || !d) return;
+  const r = J.tjekSvar(tekst, s), v = værdi(s);
+  if (r.ok) d.point += v; else if (H.cfg.minus || s.dd) d.point -= v;
+  H.rettelse = { id, v, ok: r.ok, minus: H.cfg.minus || s.dd, forrige: H.vaelger };
+  if (r.ok) {
+    H.vaelger = id; H.dom = { id, tekst, ok: true, facit: J.svarform(s), forklaring: s.forklaring };
+    H.fase = "vis"; saetUr(6500); lyd("rigtig");
+  } else {
+    H.provet.push(id); H.forkert = { id, tekst };
+    lyd("forkert");
+    const tilbage = H.delt.filter(x => x.online !== false && !H.provet.includes(x.id));
+    if (s.dd || !tilbage.length) { H.dom = { id, tekst, ok: false, facit: J.svarform(s), forklaring: s.forklaring }; H.fase = "vis"; saetUr(7000); }
+    else { H.svarer = null; H.fase = "buzz"; saetUr(6000); }
+  }
+  tegn(); udsend();
+}
+/* læreren retter seneste bedømmelse (fx et rigtigt svar med for mange stavefejl) */
+function ret() {
+  const x = H.rettelse; if (!x) return;
+  const d = H.delt.find(y => y.id === x.id); if (!d) return;
+  const minus = x.minus ? x.v : 0;
+  if (x.ok) {
+    d.point -= x.v + minus; x.ok = false; if (H.dom && H.dom.id === x.id) H.dom.ok = false;
+    if (!x.finale && H.vaelger === x.id && x.forrige !== undefined && H.delt.some(y => y.id === x.forrige)) H.vaelger = x.forrige;
+    toast(d.navn + "s svar er rettet til forkert");
+  } else {
+    d.point += x.v + minus; x.ok = true; if (!x.finale) H.vaelger = x.id; if (H.dom && H.dom.id === x.id) H.dom.ok = true;
+    // godkendt midt i en buzz-runde: sporet er afgjort – ingen andre må få point for det
+    if (!x.finale && H.aktiv && ["buzz", "svar"].includes(H.fase)) {
+      const s = aktivtSpor();
+      if (H.fase === "svar" && H.svarer && H.svarer !== x.id) H.provet.push(H.svarer);
+      H.dom = { id: x.id, tekst: (H.forkert && H.forkert.id === x.id ? H.forkert.tekst : ""), ok: true, facit: J.svarform(s), forklaring: s.forklaring };
+      H.forkert = null; H.svarer = null; H.fase = "vis"; saetUr(6500);
+    }
+    toast(d.navn + "s svar er godkendt");
+  }
+  if (x.finale) { const a = H.afsl.find(y => y.id === x.id); if (a) a.ok = x.ok; }
+  tegn(); udsend();
+}
+function ingenSvar() { const s = aktivtSpor(); H.svarer = null; H.dom = { id: null, ok: false, facit: J.svarform(s), forklaring: s.forklaring }; H.fase = "vis"; saetUr(6500); lyd("tid"); tegn(); udsend(); }
+function efterSpor() {
+  H.aktiv = null; H.dom = null; H.forkert = null; H.svarer = null;
+  const runde = H.spil.runder[H.ri];
+  if (!J.rundeFaerdig(runde)) { H.fase = "tavle"; H.deadline = 0; tegn(); udsend(); return; }
+  if (H.ri + 1 < H.spil.runder.length) { H.fase = "mellem"; H.mellemTekst = "Double Jeopardy!"; saetUr(7000); }
+  else if (H.spil.finale && finaleMed().length) { H.fase = "mellem"; H.mellemTekst = "Final Jeopardy!"; saetUr(6000); }
+  else { H.fase = "slut"; H.deadline = 0; konfetti(); lyd("slut"); }
+  tegn(); udsend();
+}
+function efterMellem() {
+  if (H.ri + 1 < H.spil.runder.length) {
+    H.ri++; H.fase = "tavle"; H.deadline = 0;
+    const lav = H.delt.slice().sort((a, b) => a.point - b.point)[0]; if (lav) H.vaelger = lav.id;   // laveste score vælger først i Double Jeopardy
+    lyd("start");
+  } else { H.fase = "fkat"; H.fbud = {}; H.fsvar = {}; saetUr(40000); lyd("dd"); }
+  tegn(); udsend();
+}
+function finaleMed() { return H.delt.filter(d => d.point > 0); }
+function startFinaleSpor() { for (const d of finaleMed()) if (!(d.id in H.fbud)) H.fbud[d.id] = 0; H.fase = "fspor"; saetUr((laesSek(H.spil.finale) + 30) * 1000); lyd("taenk"); tegn(); udsend(); }
+function startAfsloering() {
+  H.fase = "fvis"; H.deadline = 0; H.afsl = []; H.afslNr = 0;
+  H.finaleOrden = finaleMed().sort((a, b) => a.point - b.point).map(d => d.id);
+  tegn(); udsend();
+}
+function afslørNæste() {
+  const id = H.finaleOrden[H.afslNr]; if (!id) { H.fase = "slut"; konfetti(); lyd("slut"); tegn(); udsend(); return; }
+  const d = H.delt.find(x => x.id === id), f = H.spil.finale, tekst = H.fsvar[id] || "", r = J.tjekSvar(tekst, f), b = H.fbud[id] || 0;
+  if (!d) { H.afslNr++; afslørNæste(); return; }
+  d.point += r.ok ? b : -b;
+  H.afsl.push({ id, navn: d.navn, tekst, ok: r.ok, bud: b }); H.afslNr++;
+  H.rettelse = { id, v: b, ok: r.ok, minus: true, finale: true };
+  lyd(r.ok ? "rigtig" : "forkert"); tegn(); udsend();
+}
+/* ur – kører i en Web Worker, så det ikke går i stå i en skjult fane */
+const ur = new Worker(URL.createObjectURL(new Blob(["setInterval(()=>postMessage(0),200)"], { type: "text/javascript" })));
+ur.onmessage = () => {
+  if (!H) return;
+  if (H.deadline && Date.now() >= H.deadline) {
+    H.deadline = 0;
+    const f = H.fase;
+    if (f === "laes") { H.fase = "buzz"; saetUr(8000); tegn(); udsend(); }
+    else if (f === "buzz") ingenSvar();
+    else if (f === "svar") bedoem(H.svarer, "");
+    else if (f === "dd") ddBud(aktivtSpor().v);
+    else if (f === "vis") efterSpor();
+    else if (f === "mellem") efterMellem();
+    else if (f === "fkat") startFinaleSpor();
+    else if (f === "fspor") startAfsloering();
+  }
+  opdaterUr();
+  // deltagere, vi ikke har hørt fra i 15 sek. (de sender ping hvert 5. sek.), markeres som frakoblet
+  let aendret = false;
+  for (const d of H.delt) if (d.online !== false && d.sidst && Date.now() - d.sidst > 15000) { d.online = false; aendret = true; }
+  if (aendret) { tegnPodier(); tegnStyring(); if (H.fase === "lobby") visLobby(); udsend(); }
+  else if (Date.now() - sidstUdsendt > 4000) udsend();   // puls: tabte beskeder indhentes
+};
+
+/* ---------- tegning ---------- */
+function vis(id) { ["opsaet", "lobby", "spil"].forEach(x => $(x).hidden = x !== id); }
+function visLobby() {
+  vis("lobby"); $("kode").textContent = H.kode; $("url").textContent = SPIL_URL;
+  $("lobbyPodier").innerHTML = H.delt.length ? H.delt.map(d => `<div class="podie"><div class="lys"></div><div class="nv">${esc(d.navn)}</div></div>`).join("") : `<p style="color:#c9d0ff;font-weight:800">Venter på ${H.hold ? "hold" : "spillere"} …</p>`;
+  $("bStart").disabled = !H.delt.length; $("bStart").textContent = `Start spillet (${H.delt.length})`;
+  const q = $("qr"); if (window.qrcode && !q.dataset.k) { const qr = qrcode(0, "M"); qr.addData("https://" + SPIL_URL + "/?kode=" + H.kode); qr.make(); q.innerHTML = qr.createSvgTag({ scalable: true }); q.dataset.k = H.kode; }
+  else if (!window.qrcode) setTimeout(() => H && H.fase === "lobby" && visLobby(), 400);
+}
+$("bStart").onclick = startSpil;
+$("bTilbage").onclick = () => { if (!confirmNy()) return; };
+function confirmNy() { dialog(`<h2>Afslut spillet?</h2><p>Koden lukkes, og eleverne ryger ud.</p><div class="bund"><button class="knap lille hvid" data-a="nej">Fortryd</button><button class="knap lille" data-a="ja">Afslut</button></div>`, a => { if (a === "ja") { try { udsend({ t: "st", v: H.v + 1, fase: "lukket" }); } catch (e) {} sessionStorage.removeItem(gemNoegle); H = null; location.hash = ""; vis("opsaet"); $("overlay").innerHTML = ""; $("styring").innerHTML = ""; } }); }
+function tegnPodier() {
+  if (!H) return;
+  const sv = H.svarer, va = H.vaelger;
+  $("podier").innerHTML = H.delt.map(d => `<div class="podie${d.id === sv ? " buzz" : ""}${d.id === va && H.fase === "tavle" ? " vaelger" : ""}${d.online === false ? " off" : ""}${H.provet.includes(d.id) && H.aktiv ? " ude" : ""}" data-id="${esc(d.id)}"><div class="pt${d.point < 0 ? " minus" : ""}">${d.point < 0 ? "−" : ""}${Math.abs(d.point)}</div><div class="lys"></div><div class="nv">${esc(d.navn)}</div></div>`).join("");
+}
+$("podier").addEventListener("click", e => {
+  const p = e.target.closest(".podie"); if (!p || !H) return;
+  const d = H.delt.find(x => x.id === p.dataset.id); if (!d) return;
+  dialog(`<h2>${esc(d.navn)}</h2><p>Ret point i hånden, gør til vælger, eller fjern fra spillet.</p><input type="number" id="dPt" value="${d.point}" step="100"><div class="bund"><button class="knap lille hvid" data-a="fjern">Fjern</button><button class="knap lille hvid" data-a="vaelger">Gør til vælger</button><button class="knap lille hvid" data-a="nej">Fortryd</button><button class="knap lille" data-a="gem">Gem point</button></div>`, a => {
+    if (a === "gem") d.point = Math.round(Number($("dPt").value) || 0);
+    else if (a === "vaelger") H.vaelger = d.id;
+    else if (a === "fjern") {
+      H.delt = H.delt.filter(x => x !== d); H.blok.push(d.id); delete H.noegler[d.id];
+      if (H.vaelger === d.id) H.vaelger = H.delt[0] ? H.delt[0].id : null;
+      if (H.finaleOrden) H.finaleOrden = H.finaleOrden.filter(x => x !== d.id);
+      if (H.fase === "svar" && H.svarer === d.id) { ingenSvar(); return; }
+      if (H.fase === "dd" && H.vaelger !== d.id && H.aktiv && aktivtSpor().dd && !H.ddBud) { /* vælgeren er fjernet: vis svaret */ ingenSvar(); return; }
+    }
+    else return;
+    tegn(); udsend();
+  });
+});
+function tegn() {
+  if (!H) return;
+  if (H.fase === "lobby") { visLobby(); return; }
+  vis("spil"); $("kode2").textContent = H.kode;
+  const runde = H.spil.runder[H.ri];
+  $("rundeNavn").textContent = H.spil.runder.length > 1 ? (H.ri ? "Double Jeopardy!" : "Jeopardy!") : "";
+  const b = $("bord"), sig = H.ri + ":" + runde.kategorier.map(k => k.navn).join("|");
+  if (b.dataset.sig !== sig) {
+    b.dataset.sig = sig;
+    let h = runde.kategorier.map(k => `<div class="kat">${esc(k.navn)}</div>`).join("");
+    for (let r = 0; r < 5; r++) for (let k = 0; k < 6; k++) h += `<div class="felt ny" data-k="${k}" data-r="${r}" style="animation-delay:${(k * 5 + r) * 25}ms"></div>`;
+    b.innerHTML = h;
+  }
+  b.querySelectorAll(".felt").forEach(el => { const s = runde.kategorier[+el.dataset.k].spor[+el.dataset.r]; el.textContent = s.brugt ? "" : s.v; el.classList.toggle("brugt", !!s.brugt); el.classList.toggle("tom", !!s.tom); });
+  tegnPodier(); tegnOverlay(); tegnStyring();
+}
+$("bord").addEventListener("click", e => { const f = e.target.closest(".felt"); if (f && H && H.fase === "tavle") vaelgFelt(+f.dataset.k, +f.dataset.r); });
+function navn(id) { const d = H.delt.find(x => x.id === id); return d ? esc(d.navn) : ""; }
+function tegnOverlay() {
+  const o = $("overlay"), s = aktivtSpor(), runde = H.spil.runder[H.ri], f = H.fase;
+  const hoved = s ? `<div class="hoved">${esc(runde.kategorier[H.aktiv.k].navn)} · <b>${s.dd && H.ddBud ? "Daily Double – " + H.ddBud : s.v}</b></div>` : "";
+  const sig = f + "|" + (H.aktiv ? H.aktiv.k + "," + H.aktiv.r : "") + "|" + (H.svarer || "") + "|" + JSON.stringify(H.dom) + "|" + JSON.stringify(H.forkert) + "|" + H.ddBud + "|" + Object.keys(H.fbud).length + "|" + Object.keys(H.fsvar).length + "|" + H.afsl.length + "|" + H.delt.map(d => d.point).join();
+  if (o.dataset.sig === sig) return; o.dataset.sig = sig;
+  if (f === "dd") {
+    o.innerHTML = `<div class="dd"><div><div class="ord">DAILY<br>DOUBLE</div><p style="text-align:center;font-weight:900;font-size:clamp(18px,2vw,30px);margin-top:3vh">${navn(H.vaelger)} byder på sin computer (5 – ${J.maxDD((H.delt.find(d => d.id === H.vaelger) || {}).point || 0, H.ri + 1)})</p></div></div>`;
+  } else if (["laes", "buzz", "svar", "vis"].includes(f) && s) {
+    let status = "";
+    if (f === "laes") status = `<div class="urlys">${"<i></i>".repeat(9)}</div><div class="status" style="color:#c9d0ff">Læs ledetråden …</div>`;
+    if (f === "buzz") status = (H.forkert ? `<div class="status" style="color:var(--roed)">✘ ${navn(H.forkert.id)}: »${esc(H.forkert.tekst || "intet svar")}«</div>` : "") + `<div class="status" style="color:var(--guld)">BUZZ NU!</div>`;
+    if (f === "svar") status = `<div class="status">${navn(H.svarer)} svarer …</div>`;
+    if (f === "vis") status = (H.dom && H.dom.id ? `<div class="status" style="color:${H.dom.ok ? "var(--groen)" : "var(--roed)"}">${H.dom.ok ? "✔" : "✘"} ${navn(H.dom.id)}: »${esc(H.dom.tekst || "intet svar")}«</div>` : `<div class="status" style="color:#c9d0ff">Ingen svarede</div>`) + `<div class="facit">${esc(J.svarform(s))}</div>${s.forklaring ? `<div class="forkl">${esc(s.forklaring)}</div>` : ""}`;
+    const nyt = o.dataset.spor !== H.ri + ":" + H.aktiv.k + "," + H.aktiv.r; o.dataset.spor = H.ri + ":" + H.aktiv.k + "," + H.aktiv.r;
+    o.innerHTML = `<div class="spor"${nyt ? "" : ' style="animation:none"'}>${hoved}<div class="tekst">${esc(s.ledetraad)}</div>${status}<div class="ur" id="urBar"></div></div>`;
+  } else if (f === "mellem") {
+    o.innerHTML = `<div id="mellem"><h2>${esc(H.mellemTekst)}</h2><div class="podier">${H.delt.slice().sort((a, b) => b.point - a.point).map(d => `<div class="podie"><div class="pt${d.point < 0 ? " minus" : ""}">${d.point}</div><div class="lys"></div><div class="nv">${esc(d.navn)}</div></div>`).join("")}</div>${H.mellemTekst.startsWith("Double") ? `<p style="font-weight:900;font-size:22px">Nu tæller alt dobbelt – og der er to Daily Doubles.</p>` : `<p style="font-weight:900;font-size:22px">Kun ${H.hold ? "hold" : "spillere"} med flere end 0 point er med.</p>`}</div>`;
+  } else if (f[0] === "f") {
+    const fi = H.spil.finale, med = finaleMed();
+    let ind = "";
+    if (f === "fkat") ind = `<div class="tekst" style="font-size:clamp(34px,6vw,96px)">${esc(fi.kategori)}</div><div class="status">Byd på jeres computer – fra 0 til alle jeres point.</div><div class="finaleBud">${med.map(d => `<span class="${d.id in H.fbud ? "klar" : ""}">${esc(d.navn)} ${d.id in H.fbud ? "✔" : "…"}</span>`).join("")}</div>`;
+    if (f === "fspor") ind = `<div class="tekst">${esc(fi.ledetraad)}</div><div class="finaleBud">${med.map(d => `<span class="${d.id in H.fsvar ? "klar" : ""}">${esc(d.navn)} ${d.id in H.fsvar ? "✔" : "…"}</span>`).join("")}</div>`;
+    if (f === "fvis") ind = `<div class="tekst" style="font-size:clamp(20px,2.6vw,40px)">${esc(fi.ledetraad)}</div><div class="afsl">${H.afsl.map(a => `<div><span>${esc(a.navn)}</span><span class="${a.ok ? "ok" : "nej"}">${a.ok ? "✔" : "✘"} »${esc(a.tekst || "intet svar")}«</span><span>${a.ok ? "+" : "−"}${a.bud}</span></div>`).join("")}</div>${H.afslNr >= (H.finaleOrden || []).length ? `<div class="facit">${esc(J.svarform(fi))}</div>${fi.forklaring ? `<div class="forkl">${esc(fi.forklaring)}</div>` : ""}` : ""}`;
+    const nyF = o.dataset.spor !== f; o.dataset.spor = f;
+    o.innerHTML = `<div class="spor"${nyF ? "" : ' style="animation:none"'}><div class="hoved"><b>FINAL JEOPARDY!</b></div>${ind}<div class="ur" id="urBar"></div></div>`;
+  } else if (f === "slut") {
+    const r = H.delt.slice().sort((a, b) => b.point - a.point);
+    o.innerHTML = `<div id="slutSk"><h2>${r[0] ? esc(r[0].navn) + " vinder!" : "Spillet er slut"}</h2><div class="podier">${r.map((d, i) => `<div class="podie" style="transform:scale(${i ? 1 : 1.18})"><div class="pt${d.point < 0 ? " minus" : ""}">${d.point}</div><div class="lys"></div><div class="nv">${i + 1}. ${esc(d.navn)}</div></div>`).join("")}</div>${H.spil.finale ? `<p style="font-weight:900;font-size:20px;color:#c9d0ff">Finalens svar: ${esc(J.svarform(H.spil.finale))}</p>` : ""}</div>`;
+  } else o.innerHTML = "";
+  opdaterUr();
+}
+function opdaterUr() {
+  const bar = $("urBar"); if (!bar || !H) return;
+  const rest = H.deadline ? Math.max(0, H.deadline - Date.now()) : 0;
+  bar.style.width = (H.total ? rest / H.total * 100 : 0) + "%";
+}
+function tegnStyring() {
+  const f = H.fase, k = [];
+  const kn = (a, t, cls) => k.push(`<button class="knap lille ${cls || "hvid"}" data-a="${a}">${t}</button>`);
+  if (["laes", "buzz", "svar", "dd"].includes(f)) kn("spring", "Vis svaret");
+  if (f === "vis") kn("videre", "Videre ▶", "");
+  if (f === "mellem") kn("videre", "Videre ▶", "");
+  if (f === "fkat") kn("fstart", "Vis finale-ledetråden");
+  if (f === "fspor") kn("fstop", "Stop – afslør svar");
+  if (f === "fvis") kn("afsl", H.afslNr >= (H.finaleOrden || []).length ? "Se vinderen ▶" : "Afslør næste ▶", "");
+  const x = H.rettelse;
+  if (x && ["vis", "buzz", "tavle", "fvis", "slut"].includes(f)) { const d = H.delt.find(y => y.id === x.id); if (d) kn("ret", x.ok ? `Ret: ${esc(d.navn)} svarede forkert` : `Ret: godkend ${esc(d.navn)}s svar`); }
+  if (f === "tavle" && !H.delt.find(d => d.id === H.vaelger && d.online !== false)) k.push(`<span style="font-weight:900;background:#000a;padding:6px 10px;border-radius:8px">Klik på et felt for ${H.hold ? "holdet" : "spilleren"}</span>`);
+  kn("lyd", lydTil ? "🔊" : "🔈"); kn("afslut", "Afslut");
+  $("styring").innerHTML = k.join("");
+}
+$("styring").addEventListener("click", e => {
+  const a = e.target.closest("button") && e.target.closest("button").dataset.a; if (!a || !H) return;
+  if (a === "spring") ingenSvar();
+  else if (a === "videre") { H.deadline = 0; H.fase === "vis" ? efterSpor() : efterMellem(); }
+  else if (a === "fstart") startFinaleSpor();
+  else if (a === "fstop") startAfsloering();
+  else if (a === "afsl") afslørNæste();
+  else if (a === "ret") ret();
+  else if (a === "lyd") { lydTil = !lydTil; tegnStyring(); }
+  else if (a === "afslut") confirmNy();
+});
+function dialog(html, cb) {
+  $("dlg").innerHTML = `<div class="dlgSlor"><div class="kort">${html}</div></div>`;
+  $("dlg").querySelectorAll("[data-a]").forEach(b => b.onclick = () => { const a = b.dataset.a; cb(a); $("dlg").innerHTML = ""; });
+}
+
+/* ---------- lyd (syntetiseret, ingen lydfiler) ---------- */
+let lydTil = true, ax = null;
+function tone(fr, t0, dur, type, vol) { const o = ax.createOscillator(), g = ax.createGain(); o.type = type || "sine"; o.frequency.value = fr; g.gain.setValueAtTime(vol || .15, ax.currentTime + t0); g.gain.exponentialRampToValueAtTime(.001, ax.currentTime + t0 + dur); o.connect(g); g.connect(ax.destination); o.start(ax.currentTime + t0); o.stop(ax.currentTime + t0 + dur); }
+function lyd(n) {
+  if (!lydTil) return;
+  try { ax = ax || new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return; }
+  if (n === "buzz") tone(880, 0, .25, "square", .08);
+  if (n === "rigtig") { tone(660, 0, .15); tone(880, .12, .3); }
+  if (n === "forkert" || n === "tid") { tone(220, 0, .35, "sawtooth", .08); tone(180, .3, .45, "sawtooth", .08); }
+  if (n === "dd") [523, 659, 784, 1047].forEach((f, i) => tone(f, i * .09, .3, "triangle", .12));
+  if (n === "start") [392, 523, 659].forEach((f, i) => tone(f, i * .12, .35, "triangle", .1));
+  if (n === "slut") [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, i * .13, .5, "triangle", .12));
+  if (n === "taenk") for (let i = 0; i < 8; i++) tone([523, 698, 523, 349][i % 4], i * .5, .4, "sine", .06);
+}
+function konfetti() {
+  const c = $("konfetti"), x = c.getContext("2d"); c.width = innerWidth; c.height = innerHeight;
+  const ps = Array.from({ length: 220 }, () => ({ x: Math.random() * innerWidth, y: -20 - Math.random() * innerHeight * .5, vx: (Math.random() - .5) * 3, vy: Math.random() * 3 + 2, r: Math.random() * 7 + 4, f: ["#ffcc00", "#ffffff", "#0a1bd6", "#ff4d4d"][Math.floor(Math.random() * 4)], a: Math.random() * 6 }));
+  let t = 0; (function loop() { x.clearRect(0, 0, c.width, c.height); for (const p of ps) { p.x += p.vx; p.y += p.vy; p.a += .1; x.save(); x.translate(p.x, p.y); x.rotate(p.a); x.fillStyle = p.f; x.fillRect(-p.r / 2, -p.r / 4, p.r, p.r / 2); x.restore(); } if (++t < 260) requestAnimationFrame(loop); else x.clearRect(0, 0, c.width, c.height); })();
+}
+
+/* ---------- opstart ---------- */
+fyldEgne(); visFordeling();
+(function () {
+  let g = null; try { g = JSON.parse(sessionStorage.getItem(gemNoegle) || "null"); } catch (e) {}
+  if (g && location.hash === "#kode=" + g.kode && g.krypto) { H = g; H.blok = H.blok || []; Sikker.vaert(H.krypto).then(v => { VK = v; forbind(); tegn(); }); }
+  if (/[?&]test=1/.test(location.search)) window.__V = { get H() { return H; }, get VK() { return VK; }, J, vaelgFelt, ddBud, bedoem, buzz, efterSpor, efterMellem, startSpil, ret, afslørNæste, udsend };
+})();
+</script>
+</body>
+</html>

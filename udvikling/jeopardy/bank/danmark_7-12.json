@@ -1,0 +1,1670 @@
+{
+ "domaene": "danmark",
+ "alder": "7-12",
+ "kategorier": [
+  {
+   "navn": "Dyr i Danmark",
+   "spor": [
+    {
+     "niveau": 1,
+     "ledetraad": "Denne store, hvide fugl med lang hals er Danmarks nationalfugl.",
+     "svar": [
+      "knopsvane",
+      "knopsvanen",
+      "svane",
+      "svanen",
+      "knopsvaner"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Knopsvanen har været Danmarks nationalfugl siden 1984 og er landets tungeste fugl.",
+     "kilde": "https://lex.dk/knopsvane"
+    },
+    {
+     "niveau": 1,
+     "ledetraad": "Dette lille dyr har pigge på ryggen og sover vintersøvn i en bunke blade.",
+     "svar": [
+      "pindsvin",
+      "pindsvinet",
+      "et pindsvin"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Pindsvin er rovdyr, der mest æder insekter som biller.",
+     "kilde": "https://lex.dk/pindsvin"
+    },
+    {
+     "niveau": 2,
+     "ledetraad": "Hannen af denne store, rødbrune hjort har et kæmpe gevir og brøler højt om efteråret.",
+     "svar": [
+      "kronhjort",
+      "kronhjorten",
+      "krondyr",
+      "kronhjorte"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Kronhjorten kaldes også krondyr, og hannernes brøl kan høres flere kilometer væk.",
+     "kilde": "https://lex.dk/kronhjort"
+    },
+    {
+     "niveau": 2,
+     "ledetraad": "Denne lille hjort har en meget kort hale og lever i skove og på marker.",
+     "svar": [
+      "rådyr",
+      "rådyret",
+      "råbuk",
+      "rådyrene"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Den korte hale dækker ikke den lyse plet bagpå, som kaldes spejlet.",
+     "kilde": "https://lex.dk/rådyr"
+    },
+    {
+     "niveau": 3,
+     "ledetraad": "Denne slange har et sort zigzagbånd på ryggen og er Danmarks eneste giftige slange.",
+     "svar": [
+      "hugorm",
+      "hugormen",
+      "hugorme"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Et bid skal tages alvorligt, men dødsfald er meget sjældne.",
+     "kilde": "https://lex.dk/hugorm"
+    },
+    {
+     "niveau": 3,
+     "ledetraad": "Denne lille hval lever i danske farvande og bliver sjældent over 180 cm lang.",
+     "svar": [
+      "marsvin",
+      "marsvinet",
+      "almindeligt marsvin"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Marsvinet er en lille hval, der kan veje op mod 90 kg.",
+     "kilde": "https://naturenidanmark.lex.dk/Marsvin"
+    },
+    {
+     "niveau": 4,
+     "ledetraad": "Dette rovdyr var udryddet i Danmark, men er igen set i Jylland fra 2012.",
+     "svar": [
+      "ulv",
+      "ulven",
+      "ulve",
+      "grå ulv"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Den sidste ulv i Danmark blev skudt i begyndelsen af 1800-tallet.",
+     "kilde": "https://lex.dk/ulv"
+    },
+    {
+     "niveau": 4,
+     "ledetraad": "Dette dyr har en flad hale, bygger dæmninger og blev sat ud i Nordvestjylland i 1999.",
+     "svar": [
+      "bæver",
+      "bæveren",
+      "bævere"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Bæverne var fanget ved floden Elben i Tyskland.",
+     "kilde": "https://lex.dk/bævere"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Denne fugl er Danmarks største rovfugl og har et vingefang på op til 245 cm.",
+     "svar": [
+      "havørn",
+      "havørnen",
+      "havørne"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Havørnen var udryddet i Danmark for over 100 år siden, men yngler her igen siden 1996.",
+     "kilde": "https://lex.dk/The_Big_Five"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Dette havpattedyr med luffer kan blive 230 cm langt og veje op mod 300 kg.",
+     "svar": [
+      "gråsæl",
+      "gråsælen",
+      "gråsæler"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Hannen bliver en del større end hunnen, og ungerne vejer 11-20 kg ved fødslen.",
+     "kilde": "https://lex.dk/gråsæl"
+    }
+   ]
+  },
+  {
+   "navn": "Danske byer",
+   "spor": [
+    {
+     "niveau": 1,
+     "ledetraad": "Denne by er Danmarks hovedstad, og her ligger Tivoli.",
+     "svar": [
+      "København",
+      "Kbh",
+      "Copenhagen"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "København er Danmarks hovedstad og største by.",
+     "kilde": "https://lex.dk/København"
+    },
+    {
+     "niveau": 1,
+     "ledetraad": "I denne by i Midtjylland ligger forlystelsesparken med figurer bygget af små plastikklodser.",
+     "svar": [
+      "Billund"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Den første LEGOLAND-park åbnede i Billund i 1968.",
+     "kilde": "https://lex.dk/Billund"
+    },
+    {
+     "niveau": 2,
+     "ledetraad": "Denne by er den største på Fyn og Danmarks tredjestørste by.",
+     "svar": [
+      "Odense"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "H.C. Andersen blev født i Odense i 1805.",
+     "kilde": "https://lex.dk/Odense"
+    },
+    {
+     "niveau": 2,
+     "ledetraad": "Denne by er Danmarks næststørste og har museerne Den Gamle By og ARoS.",
+     "svar": [
+      "Aarhus",
+      "Århus"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Aarhus er Danmarks næststørste by.",
+     "kilde": "https://lex.dk/Aarhus"
+    },
+    {
+     "niveau": 3,
+     "ledetraad": "Denne by er Nordjyllands største og Danmarks fjerdestørste by.",
+     "svar": [
+      "Aalborg",
+      "Ålborg"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Aalborg ligger ved Limfjorden.",
+     "kilde": "https://lex.dk/Aalborg"
+    },
+    {
+     "niveau": 3,
+     "ledetraad": "Denne by i Sydvestjylland er Danmarks ældste by og har en stor domkirke.",
+     "svar": [
+      "Ribe"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Ribe kan spore sin historie tilbage til begyndelsen af vikingetiden omkring år 704-710.",
+     "kilde": "https://lex.dk/Ribe"
+    },
+    {
+     "niveau": 4,
+     "ledetraad": "I denne by ligger Kronborg Slot, hvor Shakespeares skuespil Hamlet foregår.",
+     "svar": [
+      "Helsingør"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Kronborg ligger ved Øresund og er på UNESCOs verdensarvsliste.",
+     "kilde": "https://lex.dk/Kronborg"
+    },
+    {
+     "niveau": 4,
+     "ledetraad": "I denne sjællandske by holdes en stor musikfestival, og mange konger er begravet i domkirken.",
+     "svar": [
+      "Roskilde"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Roskilde Domkirke er gravkirke for de danske konger og står på UNESCOs verdensarvsliste.",
+     "kilde": "https://lex.dk/Roskilde_Domkirke"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Danmarks nordligste by ligger ved Grenen, hvor to have mødes.",
+     "svar": [
+      "Skagen"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Ved Grenen mødes Skagerrak og Kattegat.",
+     "kilde": "https://lex.dk/Skagen"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Ved denne vestjyske havneby sidder fire ni meter høje hvide mænd og kigger ud over havet.",
+     "svar": [
+      "Esbjerg"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Skulpturen Mennesket ved Havet af Svend Wiig Hansen står ved Sædding Strand.",
+     "kilde": "https://trap.lex.dk/Mennesket_ved_havet"
+    }
+   ]
+  },
+  {
+   "navn": "Kongehuset",
+   "spor": [
+    {
+     "niveau": 1,
+     "ledetraad": "Han blev Danmarks konge den 14. januar 2024.",
+     "svar": [
+      "Frederik 10.",
+      "Frederik",
+      "Kong Frederik",
+      "Frederik den Tiende",
+      "Frederik X",
+      "Kong Frederik 10."
+     ],
+     "form": "Hvem er",
+     "eksakt": false,
+     "forklaring": "Kong Frederik 10. er født i 1968 og er søn af Dronning Margrethe.",
+     "kilde": "https://www.kongehuset.dk/den-kongelige-familie/hm-kongen"
+    },
+    {
+     "niveau": 1,
+     "ledetraad": "Hun er Danmarks dronning og blev født i Tasmanien i Australien.",
+     "svar": [
+      "Mary",
+      "Dronning Mary",
+      "Mary Donaldson"
+     ],
+     "form": "Hvem er",
+     "eksakt": false,
+     "forklaring": "Dronning Mary blev gift med Frederik i 2004 i Vor Frue Kirke i København.",
+     "kilde": "https://www.kongehuset.dk/den-kongelige-familie/hm-dronningen"
+    },
+    {
+     "niveau": 2,
+     "ledetraad": "Hun var Danmarks regent i 52 år og overlod tronen til sin søn i 2024.",
+     "svar": [
+      "Margrethe 2.",
+      "Margrethe",
+      "Dronning Margrethe",
+      "Margrethe den Anden",
+      "Margrethe II"
+     ],
+     "form": "Hvem er",
+     "eksakt": false,
+     "forklaring": "Dronning Margrethe blev dronning i 1972 og trådte tilbage den 14. januar 2024.",
+     "kilde": "https://www.kongehuset.dk/den-kongelige-familie/hm-dronning-margrethe"
+    },
+    {
+     "niveau": 2,
+     "ledetraad": "Dette slot i København består af fire ens palæer omkring en ottekantet plads.",
+     "svar": [
+      "Amalienborg",
+      "Amalienborg Slot"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Amalienborg har været kongefamiliens hjem i København siden 1794.",
+     "kilde": "https://www.kongehuset.dk/slotte-og-kongeskibet/amalienborg"
+    },
+    {
+     "niveau": 3,
+     "ledetraad": "Han er kongeparrets ældste søn og skal være konge efter sin far.",
+     "svar": [
+      "Christian",
+      "Kronprins Christian",
+      "kronprinsen"
+     ],
+     "form": "Hvem er",
+     "eksakt": false,
+     "forklaring": "Kronprins Christian er født den 15. oktober 2005.",
+     "kilde": "https://www.kongehuset.dk/den-kongelige-familie/hkh-kronprinsen"
+    },
+    {
+     "niveau": 3,
+     "ledetraad": "Hun er kongeparrets ældste datter og blev født i 2007.",
+     "svar": [
+      "Isabella",
+      "Prinsesse Isabella"
+     ],
+     "form": "Hvem er",
+     "eksakt": false,
+     "forklaring": "Prinsesse Isabella er født den 21. april 2007.",
+     "kilde": "https://www.kongehuset.dk/den-kongelige-familie/hkh-prinsesse-isabella"
+    },
+    {
+     "niveau": 4,
+     "ledetraad": "Han er tvillingebror til Prinsesse Josephine.",
+     "svar": [
+      "Vincent",
+      "Prins Vincent"
+     ],
+     "form": "Hvem er",
+     "eksakt": false,
+     "forklaring": "Prins Vincent er født den 8. januar 2011.",
+     "kilde": "https://www.kongehuset.dk/den-kongelige-familie/hkh-prins-vincent"
+    },
+    {
+     "niveau": 4,
+     "ledetraad": "Kongefamiliens sommerslot i Jylland blev en folkegave ved et kongeligt bryllup.",
+     "svar": [
+      "Marselisborg",
+      "Marselisborg Slot"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Slottet ligger i Aarhus og blev bygget 1899-1902 til den senere Christian 10. og hans brud.",
+     "kilde": "https://www.kongehuset.dk/slotte-og-kongeskibet/marselisborg-slot"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Kongens far var født i Frankrig, var greve og døde i 2018.",
+     "svar": [
+      "Henrik",
+      "Prins Henrik",
+      "Prinsgemal Henrik"
+     ],
+     "form": "Hvem er",
+     "eksakt": false,
+     "forklaring": "Prins Henrik var gift med Dronning Margrethe fra 1967 til sin død i 2018.",
+     "kilde": "https://lex.dk/Henrik_-_prins_af_Danmark"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Fra balkonen på dette slot blev den nye konge udråbt i januar 2024.",
+     "svar": [
+      "Christiansborg",
+      "Christiansborg Slot"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Statsministeren udråbte kongen fra balkonen, og på slottet holder Folketinget også til.",
+     "kilde": "https://lex.dk/tronskiftet_fra_Margrethe_2._til_Frederik_10."
+    }
+   ]
+  },
+  {
+   "navn": "Højtider og traditioner",
+   "spor": [
+    {
+     "niveau": 1,
+     "ledetraad": "Denne aften den 24. december danser mange om træet og pakker gaver op.",
+     "svar": [
+      "juleaften",
+      "jul",
+      "julen",
+      "juleaftensdag"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "I mange andre lande fejres jul mest den 25. december.",
+     "kilde": "https://lex.dk/jul"
+    },
+    {
+     "niveau": 1,
+     "ledetraad": "Ved denne fest klæder børn sig ud og slår katten af tønden.",
+     "svar": [
+      "fastelavn",
+      "fastelavnsfest",
+      "fastelavnsfesten"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Fastelavn er en af årets store udklædningsfester.",
+     "kilde": "https://lex.dk/fastelavn"
+    },
+    {
+     "niveau": 2,
+     "ledetraad": "Denne aften den 23. juni tænder vi bål og brænder en heks.",
+     "svar": [
+      "sankthansaften",
+      "sankthans",
+      "sankt hans",
+      "sankt hans aften",
+      "skt. hans"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Sankthansdag skulle angiveligt være Johannes Døberens fødselsdag.",
+     "kilde": "https://lex.dk/sankthansaften"
+    },
+    {
+     "niveau": 2,
+     "ledetraad": "Ved denne højtid i foråret maler mange æg og leder efter chokoladeæg.",
+     "svar": [
+      "påske",
+      "påsken",
+      "påskedag"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Påsken er den ældste og vigtigste kristne fest.",
+     "kilde": "https://lex.dk/påske"
+    },
+    {
+     "niveau": 3,
+     "ledetraad": "Dette brev har et lille vers og prikker i stedet for afsenderens navn.",
+     "svar": [
+      "gækkebrev",
+      "gækkebreve",
+      "gækkebrevet"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Gætter modtageren ikke, hvem det er fra, skal han eller hun give et påskeæg.",
+     "kilde": "https://lex.dk/gækkebrev"
+    },
+    {
+     "niveau": 3,
+     "ledetraad": "Denne dag den 5. juni fejrer, at Danmark fik sin første forfatning i 1849.",
+     "svar": [
+      "grundlovsdag",
+      "grundlovsdagen"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Kong Frederik 7. skrev under på Grundloven den 5. juni 1849.",
+     "kilde": "https://lex.dk/grundlovsdag"
+    },
+    {
+     "niveau": 4,
+     "ledetraad": "Hvis man finder den hele mandel i juledesserten, vinder man denne.",
+     "svar": [
+      "mandelgave",
+      "mandelgaven",
+      "mandelgaver"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Mandelgaven er ofte en marcipangris.",
+     "kilde": "https://lex.dk/risalamande"
+    },
+    {
+     "niveau": 4,
+     "ledetraad": "Om aftenen den 4. maj 1945 kom budskabet om denne efter fem års besættelse.",
+     "svar": [
+      "befrielsen",
+      "Danmarks befrielse",
+      "befrielsesaften",
+      "befrielsesdagen"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "De tyske tropper i Danmark overgav sig med virkning fra den 5. maj 1945 kl. 8.",
+     "kilde": "https://lex.dk/5._maj_1945"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "På denne aften den 10. november spiser mange danskere and.",
+     "svar": [
+      "mortensaften",
+      "mortens aften"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Mange spiser and eller gås til minde om Sankt Morten, også kaldet Morten Bisp.",
+     "kilde": "https://lex.dk/mortensaften"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Denne helligdag falder altid på en torsdag, ti dage før pinse.",
+     "svar": [
+      "Kristi himmelfartsdag",
+      "Kristi himmelfart",
+      "himmelfartsdag",
+      "himmelfart"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Dagen fejrer, at Jesus ifølge Bibelen blev taget op til himlen.",
+     "kilde": "https://lex.dk/Kristi_himmelfartsdag"
+    }
+   ]
+  },
+  {
+   "navn": "Vikingetiden",
+   "spor": [
+    {
+     "niveau": 1,
+     "ledetraad": "Vikingerne sejlede over havet i disse lange, smalle fartøjer med sejl og årer.",
+     "svar": [
+      "vikingeskibe",
+      "vikingeskib",
+      "langskibe",
+      "langskib",
+      "skibe",
+      "skib"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Det længste vikingeskib, man har fundet, er 36 meter langt.",
+     "kilde": "https://lex.dk/vikingeskibe"
+    },
+    {
+     "niveau": 1,
+     "ledetraad": "Denne stærke gud slås mod jætter med sin hammer.",
+     "svar": [
+      "Thor",
+      "Tor"
+     ],
+     "form": "Hvem er",
+     "eksakt": false,
+     "forklaring": "Hammeren hedder Mjølner.",
+     "kilde": "https://lex.dk/Thor"
+    },
+    {
+     "niveau": 2,
+     "ledetraad": "Vikingerne huggede disse bogstaver i sten og træ.",
+     "svar": [
+      "runer",
+      "rune",
+      "runeskrift",
+      "runealfabet",
+      "futhark"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Runealfabetet kaldes futhark efter de første seks tegn.",
+     "kilde": "https://lex.dk/runer"
+    },
+    {
+     "niveau": 2,
+     "ledetraad": "Denne gud er den øverste i vikingernes tro og har kun ét øje.",
+     "svar": [
+      "Odin",
+      "Oden"
+     ],
+     "form": "Hvem er",
+     "eksakt": false,
+     "forklaring": "Odin gav sit ene øje for at få visdom.",
+     "kilde": "https://lex.dk/Odin"
+    },
+    {
+     "niveau": 3,
+     "ledetraad": "Denne konge rejste en stor runesten og skrev, at han gjorde danerne kristne.",
+     "svar": [
+      "Harald Blåtand",
+      "Harald",
+      "Blåtand",
+      "Harald 1. Blåtand"
+     ],
+     "form": "Hvem er",
+     "eksakt": false,
+     "forklaring": "Harald blev døbt omkring år 965.",
+     "kilde": "https://lex.dk/Harald_Blåtand"
+    },
+    {
+     "niveau": 3,
+     "ledetraad": "I denne jyske by står de to berømte runesten ved kirken og de store gravhøje.",
+     "svar": [
+      "Jelling"
+     ],
+     "form": "Hvor er",
+     "eksakt": false,
+     "forklaring": "Jellingmonumenterne kom i 1994 som det første i Danmark på UNESCOs verdensarvsliste.",
+     "kilde": "https://lex.dk/Jellingmonumenterne"
+    },
+    {
+     "niveau": 4,
+     "ledetraad": "Trelleborg og Fyrkat er eksempler på disse runde vikingeborge.",
+     "svar": [
+      "ringborge",
+      "ringborg",
+      "trelleborge",
+      "ringborgene",
+      "trelleborgene"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Ringborgene blev bygget omkring år 980 i Harald Blåtands tid.",
+     "kilde": "https://lex.dk/trelleborge"
+    },
+    {
+     "niveau": 4,
+     "ledetraad": "Til denne store hal i Asgård kom de krigere, der døde i kamp.",
+     "svar": [
+      "Valhal",
+      "Valhalla",
+      "Valhall"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Valhal ligger i Asgård og er Odins bolig.",
+     "kilde": "https://lex.dk/Valhal"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Kong Gorm den Gamle rejste en runesten for sin dronning, som hed dette.",
+     "svar": [
+      "Thyra",
+      "Thyre",
+      "Tyra",
+      "Dronning Thyra"
+     ],
+     "form": "Hvem er",
+     "eksakt": false,
+     "forklaring": "Hun var mor til Harald Blåtand.",
+     "kilde": "https://lex.dk/Thyra_Danebod"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Dette store voldanlæg forsvarede rigets sydgrænse i vikingetiden og middelalderen.",
+     "svar": [
+      "Dannevirke",
+      "Danevirke",
+      "Danevirket",
+      "Dannevirket"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Voldene blev bygget og udbygget fra 400-tallet til 1200-tallet.",
+     "kilde": "https://lex.dk/Dannevirke"
+    }
+   ]
+  },
+  {
+   "navn": "Natur og landskab",
+   "spor": [
+    {
+     "niveau": 1,
+     "ledetraad": "Danmark har ca. 7.300 km af denne, hvor land og hav mødes.",
+     "svar": [
+      "kyst",
+      "kysten",
+      "kyster",
+      "kystlinje",
+      "kystlinjen"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Landegrænsen til Tyskland er kun 68 km lang.",
+     "kilde": "https://lex.dk/Danmark"
+    },
+    {
+     "niveau": 1,
+     "ledetraad": "Dette træ med glat, grå bark kaldes Danmarks nationaltræ.",
+     "svar": [
+      "bøg",
+      "bøgen",
+      "bøgetræ",
+      "bøgetræet"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Bøgen har officielt været nationaltræ siden 1936.",
+     "kilde": "https://lex.dk/bøg"
+    },
+    {
+     "niveau": 2,
+     "ledetraad": "Denne lange fjord skærer sig tværs gennem Nordjylland, så landet nord for den er en ø.",
+     "svar": [
+      "Limfjorden",
+      "Limfjord"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Landet nord for fjorden kaldes Den Nørrejyske Ø.",
+     "kilde": "https://lex.dk/Limfjorden"
+    },
+    {
+     "niveau": 2,
+     "ledetraad": "Dette er Danmarks længste vandløb, og det løber gennem Silkeborg og Randers.",
+     "svar": [
+      "Gudenåen",
+      "Gudenå",
+      "Gudenaa"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Åen er knap 160 km lang.",
+     "kilde": "https://trap.lex.dk/Gudenå_-_Silkeborg_Kommune"
+    },
+    {
+     "niveau": 3,
+     "ledetraad": "Disse høje, hvide kridtskrænter på en dansk ø kom i 2025 på UNESCOs verdensarvsliste.",
+     "svar": [
+      "Møns Klint",
+      "Møns klint"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Klinten er op til 128 meter høj og bygget af skrivekridt.",
+     "kilde": "https://lex.dk/Møns_Klint"
+    },
+    {
+     "niveau": 3,
+     "ledetraad": "Dette lavvandede havområde i Sydvestjylland blev nationalpark i 2010.",
+     "svar": [
+      "Vadehavet",
+      "Vadehav"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Den danske del kom på UNESCOs verdensarvsliste i 2014.",
+     "kilde": "https://lex.dk/Vadehavet"
+    },
+    {
+     "niveau": 4,
+     "ledetraad": "Dette åbne landskab på sandet jord er dækket af lyng og små buske.",
+     "svar": [
+      "hede",
+      "heden",
+      "hedeslette",
+      "lynghede",
+      "heder"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Hedelyng og revling er typiske planter her.",
+     "kilde": "https://lex.dk/hede"
+    },
+    {
+     "niveau": 4,
+     "ledetraad": "Denne store fjord i Vestjylland har sluser ved Hvide Sande ud mod Vesterhavet.",
+     "svar": [
+      "Ringkøbing Fjord",
+      "Ringkøbingfjord"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Sluserne har reguleret vandstanden siden 1931.",
+     "kilde": "https://lex.dk/Ringkøbing_Fjord"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Denne store vandreklit i Nordjylland flytter sig langsomt med vinden.",
+     "svar": [
+      "Råbjerg Mile",
+      "Raabjerg Mile"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "En mile er en vandreklit uden planter; den ligger 15 km sydvest for Skagen.",
+     "kilde": "https://lex.dk/Råbjerg_Mile"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Dette naturområde i Nordvestjylland blev i 2008 Danmarks første nationalpark.",
+     "svar": [
+      "Thy",
+      "Nationalpark Thy"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Klitmøller i nationalparken er et yndet sted for vindsurfere.",
+     "kilde": "https://lex.dk/Nationalpark_Thy"
+    }
+   ]
+  },
+  {
+   "navn": "Danske opfindelser",
+   "spor": [
+    {
+     "niveau": 1,
+     "ledetraad": "Disse plastikklodser med knopper kom i 1949, og navnet betyder 'leg godt'.",
+     "svar": [
+      "LEGO",
+      "Lego",
+      "legoklodser",
+      "LEGO-klodser",
+      "legoklods",
+      "LEGO-klods"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Navnet LEGO blev dannet af 'leg godt', og firmaet ligger i Billund.",
+     "kilde": "https://trap.lex.dk/LEGO"
+    },
+    {
+     "niveau": 1,
+     "ledetraad": "Danskeren Poul la Cour lavede forsøg med at lave strøm med disse, som drejer i vinden.",
+     "svar": [
+      "vindmøller",
+      "vindmølle",
+      "vindmøllen",
+      "møller"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Poul la Cour fik i 1891 penge til en forsøgsmølle på Askov Højskole.",
+     "kilde": "https://lex.dk/Poul_la_Cour"
+    },
+    {
+     "niveau": 2,
+     "ledetraad": "En dansk fysiker så, at strøm i en ledning kan få denne til at flytte sig.",
+     "svar": [
+      "kompasnål",
+      "kompas",
+      "kompasset",
+      "kompasnålen",
+      "magnetnål"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "H.C. Ørsted opdagede elektromagnetismen, da en kompasnål flyttede sig.",
+     "kilde": "https://lex.dk/H.C._Ørsted"
+    },
+    {
+     "niveau": 2,
+     "ledetraad": "Danskeren Peter L. Jensen opfandt en slags af denne, som stadig bruges til at spille lyd.",
+     "svar": [
+      "højttaler",
+      "højttalere",
+      "højtaler",
+      "højttaleren"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Peter L. Jensen var udvandret til USA, da han lavede sin opfindelse.",
+     "kilde": "https://lex.dk/højttaler"
+    },
+    {
+     "niveau": 3,
+     "ledetraad": "Wilhelm Hellesen tog i 1887 patent på en tør udgave af denne strømkilde.",
+     "svar": [
+      "batteri",
+      "batterier",
+      "batteriet",
+      "tørbatteri",
+      "tørelement"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Hellesen kaldte sin opfindelse et tørelement.",
+     "kilde": "https://biografiskleksikon.lex.dk/Valdemar_Ludvigsen"
+    },
+    {
+     "niveau": 3,
+     "ledetraad": "Danskeren R. Malling Hansen opfandt skrivekuglen, en tidlig udgave af denne maskine.",
+     "svar": [
+      "skrivemaskine",
+      "skrivemaskinen",
+      "skrivemaskiner"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Skrivekuglen var den første af sin slags, der blev lavet i et større antal.",
+     "kilde": "https://lex.dk/skrivekugle"
+    },
+    {
+     "niveau": 4,
+     "ledetraad": "En dansk fysiker fik Nobelprisen i 1922 for sin teori om, hvordan disse er bygget op.",
+     "svar": [
+      "atomet",
+      "atom",
+      "atomer"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Niels Bohr beskrev atomet med en kerne og elektroner i baner udenom.",
+     "kilde": "https://lex.dk/Niels_Bohr"
+    },
+    {
+     "niveau": 4,
+     "ledetraad": "Ole Rømer opdagede i 1676, at denne har en bestemt fart.",
+     "svar": [
+      "lyset",
+      "lys",
+      "lysets hastighed",
+      "lysets fart"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Rømer opdagede det ved at se på en af Jupiters måner.",
+     "kilde": "https://lex.dk/Ole_Rømer"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "J.C.H. Ellehammer lettede i 1906 som den første dansker i denne slags maskine med motor.",
+     "svar": [
+      "flyvemaskine",
+      "fly",
+      "flyver",
+      "motorfly",
+      "flyvemaskinen",
+      "flyet",
+      "en flyvemaskine"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Ellehammer fløj 42 meter på øen Lindholm ved Lolland.",
+     "kilde": "https://lex.dk/J.C.H._Ellehammer"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "I 1825 blev en dansker den første, der udvandt dette lette metal, som dåser laves af.",
+     "svar": [
+      "aluminium",
+      "aluminum"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "H.C. Ørsted fik en uren udgave; rent metal kom to år senere.",
+     "kilde": "https://lex.dk/H.C._Ørsted"
+    }
+   ]
+  },
+  {
+   "navn": "Mad og retter",
+   "spor": [
+    {
+     "niveau": 1,
+     "ledetraad": "Disse små, runde kager af hakket kød steges på panden.",
+     "svar": [
+      "frikadeller",
+      "frikadelle",
+      "frikadellerne"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Frikadeller laves ofte af halvt svinekød og halvt kalvekød.",
+     "kilde": "https://lex.dk/frikadelle"
+    },
+    {
+     "niveau": 1,
+     "ledetraad": "Dette mørke, kompakte brød med kerner bruges i de fleste danske madpakker.",
+     "svar": [
+      "rugbrød",
+      "rugbrødet"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Rugbrød bages af groft rugmel og rugkerner.",
+     "kilde": "https://lex.dk/rugbrød"
+    },
+    {
+     "niveau": 2,
+     "ledetraad": "Disse åbne sandwich med fx æg, rejer eller leverpostej er en dansk frokostklassiker.",
+     "svar": [
+      "smørrebrød",
+      "smørrebrødet",
+      "højtbelagt smørrebrød"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Mange lag pålæg kaldes højtbelagt smørrebrød.",
+     "kilde": "https://lex.dk/smørrebrød"
+    },
+    {
+     "niveau": 2,
+     "ledetraad": "Denne ret fra pølsevognen er en pølse i en bolle med remoulade og ristede løg.",
+     "svar": [
+      "hotdog",
+      "hotdogs",
+      "hot dog",
+      "ristet hotdog",
+      "pølse i brød"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "De første pølsevogne kom på gaden i København i 1921.",
+     "kilde": "https://lex.dk/pølsevogn"
+    },
+    {
+     "niveau": 3,
+     "ledetraad": "Dette søde bagværk med smørlag kaldes 'Danish pastry' på engelsk.",
+     "svar": [
+      "wienerbrød",
+      "wienerbrødet"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Wienerbrød regnes for en dansk specialitet.",
+     "kilde": "https://lex.dk/wienerbrød"
+    },
+    {
+     "niveau": 3,
+     "ledetraad": "Disse runde kugler bages i en pande med huller og hører til julen.",
+     "svar": [
+      "æbleskiver",
+      "æbleskive"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Først de sidste ca. 100 år er de blevet forbundet med jul.",
+     "kilde": "https://lex.dk/æbleskive"
+    },
+    {
+     "niveau": 4,
+     "ledetraad": "Denne kolde, gule ret med kammerjunkere spises om sommeren.",
+     "svar": [
+      "koldskål",
+      "koldskålen"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Koldskål laves af kærnemælk, æggeblommer og sukker.",
+     "kilde": "https://lex.dk/koldskål"
+    },
+    {
+     "niveau": 4,
+     "ledetraad": "Denne ret med sprødt svinekød, kartofler og en grøn sovs blev kåret som nationalret i 2014.",
+     "svar": [
+      "stegt flæsk med persillesovs",
+      "stegt flæsk",
+      "flæsk med persillesovs"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Retten blev valgt ved en landsdækkende afstemning.",
+     "kilde": "https://lex.dk/Danmarks_nationalret_og_debatten_om_dansk_madkultur"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Denne ret er røget sild på brød med rå æggeblomme, løgring og radiser.",
+     "svar": [
+      "Sol over Gudhjem",
+      "sol over gudhjem"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Æggeblommen ligner solen, og Gudhjem er en by på Bornholm.",
+     "kilde": "https://lex.dk/sol_over_Gudhjem"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Denne tradition fra det sydlige Jylland byder på mange slags kager til kaffen.",
+     "svar": [
+      "sønderjysk kaffebord",
+      "sønderjyske kaffebord",
+      "kaffebord",
+      "det sønderjyske kaffebord"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Et rigtigt kaffebord har syv slags bløde og syv slags hårde kager.",
+     "kilde": "https://lex.dk/det_sønderjyske_kaffebord"
+    }
+   ]
+  },
+  {
+   "navn": "Flag og symboler",
+   "spor": [
+    {
+     "niveau": 1,
+     "ledetraad": "Dette er navnet på Danmarks flag.",
+     "svar": [
+      "Dannebrog",
+      "dannebrog"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Ifølge sagnet faldt Dannebrog ned fra himlen i 1219.",
+     "kilde": "https://lex.dk/Dannebrog"
+    },
+    {
+     "niveau": 1,
+     "ledetraad": "Det danske flag har disse to farver.",
+     "svar": [
+      "rød og hvid",
+      "rødt og hvidt",
+      "hvid og rød",
+      "hvidt og rødt",
+      "rød hvid"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Flaget er rødt med et hvidt kors.",
+     "kilde": "https://lex.dk/Dannebrog"
+    },
+    {
+     "niveau": 2,
+     "ledetraad": "Denne lange, smalle stribe i flagets farver hænger på flagstangen, når flaget ikke er oppe.",
+     "svar": [
+      "vimpel",
+      "vimplen",
+      "vimpler"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "En vimpel må gerne være hejst døgnet rundt.",
+     "kilde": "https://lex.dk/flagning"
+    },
+    {
+     "niveau": 2,
+     "ledetraad": "Ifølge sagnet faldt flaget ned fra himlen under et slag i dette land i 1219.",
+     "svar": [
+      "Estland"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Slaget stod ved Lyndanise, der hvor Tallinn ligger i dag.",
+     "kilde": "https://lex.dk/Dannebrog"
+    },
+    {
+     "niveau": 3,
+     "ledetraad": "Flaget skal tages ned senest ved dette tidspunkt på dagen.",
+     "svar": [
+      "solnedgang",
+      "solnedgangen",
+      "når solen går ned"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Flaget må tidligst hejses kl. 8 om morgenen.",
+     "kilde": "https://lex.dk/flagning"
+    },
+    {
+     "niveau": 3,
+     "ledetraad": "Tre af disse dyr står i Danmarks rigsvåben.",
+     "svar": [
+      "løver",
+      "løve",
+      "tre løver",
+      "tre blå løver",
+      "løverne"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Tre løver omgivet af hjerter kendes helt tilbage fra Valdemarernes tid.",
+     "kilde": "https://lex.dk/Danmarks_rigsvåben"
+    },
+    {
+     "niveau": 4,
+     "ledetraad": "Den 15. juni, hvor flaget ifølge sagnet faldt ned fra himlen, har dette navn.",
+     "svar": [
+      "Valdemarsdag",
+      "Valdemarsdagen"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Sagnet siger, at det skete under et slag i 1219.",
+     "kilde": "https://lex.dk/valdemarsdag"
+    },
+    {
+     "niveau": 4,
+     "ledetraad": "Dette land i rigsfællesskabet har et rødt og hvidt flag med en cirkel.",
+     "svar": [
+      "Grønland",
+      "Kalaallit Nunaat"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Flaget hedder Erfalasorput, som betyder 'vores flag' på grønlandsk.",
+     "kilde": "https://lex.dk/Grønlands_flag"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Rigsvåbnet har udover løverne ni røde figurer, som kaldes dette.",
+     "svar": [
+      "hjerter",
+      "hjerte",
+      "søblade",
+      "søblad",
+      "hjerterne"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Hjerterne er nogle gange blevet tegnet som søblade og var måske oprindelig lindeblade.",
+     "kilde": "https://lex.dk/Danmarks_rigsvåben"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Dette flag med to tunger bruges især af staten og statsoverhovedet.",
+     "svar": [
+      "splitflag",
+      "splitflaget",
+      "orlogsflag",
+      "statsflag"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Andre bruger normalt flaget uden tunger, som kaldes stutflag.",
+     "kilde": "https://lex.dk/flag"
+    }
+   ]
+  },
+  {
+   "navn": "Øer i Danmark",
+   "spor": [
+    {
+     "niveau": 1,
+     "ledetraad": "Danmarks største ø, hvor hovedstaden ligger.",
+     "svar": [
+      "Sjælland"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Sjælland er på ca. 7.031 km².",
+     "kilde": "https://lex.dk/Sjælland"
+    },
+    {
+     "niveau": 1,
+     "ledetraad": "Denne ø ligger midt i Danmark og er landets tredjestørste ø.",
+     "svar": [
+      "Fyn",
+      "Fünen"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Fyn har fast forbindelse til både Jylland og Sjælland.",
+     "kilde": "https://lex.dk/Fyn"
+    },
+    {
+     "niveau": 2,
+     "ledetraad": "Denne ø ligger langt mod øst i Østersøen, og her kan der vokse figentræer.",
+     "svar": [
+      "Bornholm"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Øen har en sommer med mange solskinstimer og et langt, varmt efterår.",
+     "kilde": "https://lex.dk/Bornholm"
+    },
+    {
+     "niveau": 2,
+     "ledetraad": "På denne ø i det sydlige Lillebælt ligger Danfoss og en del af Sønderborg.",
+     "svar": [
+      "Als"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "To broer forbinder øen med Sundeved i Jylland.",
+     "kilde": "https://lex.dk/Als_-_ø"
+    },
+    {
+     "niveau": 3,
+     "ledetraad": "Denne ø ved Sønderjyllands vestkyst har siden 1948 været forbundet med fastlandet af en dæmning.",
+     "svar": [
+      "Rømø"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Øen er dannet af strand- og klitsand.",
+     "kilde": "https://lex.dk/Rømø"
+    },
+    {
+     "niveau": 3,
+     "ledetraad": "Denne store ø i det sydlige Danmark er landets fjerdestørste ø.",
+     "svar": [
+      "Lolland"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Kun Sjælland, Den Nørrejyske Ø og Fyn er større.",
+     "kilde": "https://lex.dk/Lolland"
+    },
+    {
+     "niveau": 4,
+     "ledetraad": "Denne ø blev i 1997 udvalgt som Danmarks 'vedvarende energi-ø'.",
+     "svar": [
+      "Samsø"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Øen er også kendt for tidlige kartofler og asparges.",
+     "kilde": "https://lex.dk/Samsø"
+    },
+    {
+     "niveau": 4,
+     "ledetraad": "Denne lille klippeø med en gammel fæstning er Danmarks østligste beboede ø.",
+     "svar": [
+      "Christiansø",
+      "Christiansøen"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Christiansø er den største ø i øgruppen Ertholmene nord for Bornholm.",
+     "kilde": "https://lex.dk/Christiansø"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Denne ø i Kattegat har gamle huse med tang på taget, og her har man kogt salt.",
+     "svar": [
+      "Læsø"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Saltet kaldte man 'det hvide guld'.",
+     "kilde": "https://lex.dk/Læsø"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Denne ø i Kattegat har et område med sand og lav lyng, som kaldes en ørken.",
+     "svar": [
+      "Anholt"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Man går gennem Ørkenen for at se sælerne ved øens østspids.",
+     "kilde": "https://lex.dk/Anholt"
+    }
+   ]
+  },
+  {
+   "navn": "Sport i Danmark",
+   "spor": [
+    {
+     "niveau": 1,
+     "ledetraad": "I denne sport prøver to hold at sparke bolden i mål, og kun målmanden må bruge hænderne.",
+     "svar": [
+      "fodbold",
+      "fodbolden"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Fodbold er en af de mest udbredte sportsgrene i verden.",
+     "kilde": "https://lex.dk/fodbold"
+    },
+    {
+     "niveau": 1,
+     "ledetraad": "I denne indendørs holdsport har hvert hold syv spillere, og man kaster bolden med hænderne.",
+     "svar": [
+      "håndbold",
+      "håndbolden"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Herrelandsholdet vandt EM-guld i 2008 og 2012.",
+     "kilde": "https://lex.dk/håndbold"
+    },
+    {
+     "niveau": 2,
+     "ledetraad": "Danmarks fodboldherrer vandt dette mesterskab i Sverige i 1992.",
+     "svar": [
+      "EM",
+      "EM i fodbold",
+      "Europamesterskabet",
+      "europamesterskab",
+      "Europamesterskab i fodbold"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Danmark har desuden været i semifinalen i 1964, 1984 og 2021.",
+     "kilde": "https://lex.dk/EM_i_fodbold_for_mænd"
+    },
+    {
+     "niveau": 2,
+     "ledetraad": "Jonas Vingegaard har vundet dette store franske cykelløb.",
+     "svar": [
+      "Tour de France",
+      "Touren",
+      "Tour"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Vingegaard har vundet alle tre store etapeløb: Touren, Vueltaen og Giroen.",
+     "kilde": "https://lex.dk/Jonas_Vingegaard"
+    },
+    {
+     "niveau": 3,
+     "ledetraad": "Viktor Axelsen har vundet OL-guld i denne sport, som spilles med fjerbold.",
+     "svar": [
+      "badminton"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Axelsen vandt OL-guld i 2021 og 2024.",
+     "kilde": "https://lex.dk/Viktor_Axelsen"
+    },
+    {
+     "niveau": 3,
+     "ledetraad": "Denne danske tennisspiller blev nummer ét i verden i 2010.",
+     "svar": [
+      "Caroline Wozniacki",
+      "Wozniacki",
+      "Caroline"
+     ],
+     "form": "Hvem er",
+     "eksakt": false,
+     "forklaring": "Hun vandt også Australian Open i 2018.",
+     "kilde": "https://lex.dk/Caroline_Wozniacki"
+    },
+    {
+     "niveau": 4,
+     "ledetraad": "I denne sport kører man på motorcykler uden bremser rundt på en grusbane.",
+     "svar": [
+      "speedway"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Ole Olsen vandt Danmarks første VM i speedway i 1971.",
+     "kilde": "https://lex.dk/speedway"
+    },
+    {
+     "niveau": 4,
+     "ledetraad": "Denne danske målmand vandt EM i 1992 og er far til målmanden Kasper.",
+     "svar": [
+      "Peter Schmeichel",
+      "Schmeichel",
+      "Peter"
+     ],
+     "form": "Hvem er",
+     "eksakt": false,
+     "forklaring": "Han spillede for bl.a. Brøndby og Manchester United.",
+     "kilde": "https://lex.dk/Peter_Schmeichel"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Det danske fodboldlandshold i 1980'erne fik dette engelske kælenavn.",
+     "svar": [
+      "Danish Dynamite",
+      "danish dynamite"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Navnet bruges om landsholdets æra med bl.a. VM i 1986.",
+     "kilde": "https://lex.dk/VM_i_fodbold_for_mænd_1986"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Denne danske svømmer vandt OL-guld i 50 meter fri i 2016.",
+     "svar": [
+      "Pernille Blume",
+      "Blume",
+      "Pernille"
+     ],
+     "form": "Hvem er",
+     "eksakt": false,
+     "forklaring": "Det var Danmarks første OL-guld i svømning siden 1948.",
+     "kilde": "https://lex.dk/Pernille_Blume"
+    }
+   ]
+  },
+  {
+   "navn": "Kendte danskere",
+   "spor": [
+    {
+     "niveau": 1,
+     "ledetraad": "Denne danske digter skrev eventyr, som i dag er oversat til omkring 160 sprog.",
+     "svar": [
+      "H.C. Andersen",
+      "Hans Christian Andersen",
+      "Andersen",
+      "HC Andersen",
+      "H.C.Andersen"
+     ],
+     "form": "Hvem er",
+     "eksakt": false,
+     "forklaring": "H.C. Andersen blev født i Odense i 1805.",
+     "kilde": "https://lex.dk/H.C._Andersen"
+    },
+    {
+     "niveau": 1,
+     "ledetraad": "Denne sanger startede bandet Gasolin' og lavede albummet Midt om natten.",
+     "svar": [
+      "Kim Larsen",
+      "Larsen"
+     ],
+     "form": "Hvem er",
+     "eksakt": false,
+     "forklaring": "Kim Larsen døde i 2018.",
+     "kilde": "https://lex.dk/Kim_Larsen"
+    },
+    {
+     "niveau": 2,
+     "ledetraad": "Denne danske astronaut blev i 2015 den første dansker i rummet.",
+     "svar": [
+      "Andreas Mogensen",
+      "Mogensen",
+      "Andreas"
+     ],
+     "form": "Hvem er",
+     "eksakt": false,
+     "forklaring": "Han var igen på Den Internationale Rumstation fra 2023 til 2024.",
+     "kilde": "https://lex.dk/Andreas_Mogensen"
+    },
+    {
+     "niveau": 2,
+     "ledetraad": "Denne tømrermester begyndte i 1932 at lave legetøj af træ og grundlagde et kendt legetøjsfirma.",
+     "svar": [
+      "Ole Kirk Christiansen",
+      "Ole Kirk",
+      "Christiansen",
+      "Ole Kirk Kristiansen"
+     ],
+     "form": "Hvem er",
+     "eksakt": false,
+     "forklaring": "Firmaet fik senere navnet LEGO og ligger i Billund.",
+     "kilde": "https://lex.dk/Ole_Kirk_Christiansen"
+    },
+    {
+     "niveau": 3,
+     "ledetraad": "Denne astronom mistede en del af næsen i en duel og havde et observatorium på øen Ven.",
+     "svar": [
+      "Tycho Brahe",
+      "Brahe",
+      "Tycho",
+      "Tyge Brahe"
+     ],
+     "form": "Hvem er",
+     "eksakt": false,
+     "forklaring": "Hans observatorium hed Uranienborg.",
+     "kilde": "https://lex.dk/Tycho_Brahe"
+    },
+    {
+     "niveau": 3,
+     "ledetraad": "Denne fysiker og kemiker opdagede elektromagnetismen i 1820.",
+     "svar": [
+      "H.C. Ørsted",
+      "Hans Christian Ørsted",
+      "Ørsted",
+      "HC Ørsted"
+     ],
+     "form": "Hvem er",
+     "eksakt": false,
+     "forklaring": "Han blev født i 1777 og døde i 1851.",
+     "kilde": "https://lex.dk/H.C._Ørsted"
+    },
+    {
+     "niveau": 4,
+     "ledetraad": "Denne komponist skrev seks symfonier og melodien til 'Jeg ved en lærkerede'.",
+     "svar": [
+      "Carl Nielsen",
+      "Nielsen"
+     ],
+     "form": "Hvem er",
+     "eksakt": false,
+     "forklaring": "Han voksede op på Fyn og skrev bogen Min fynske Barndom.",
+     "kilde": "https://lex.dk/Carl_Nielsen"
+    },
+    {
+     "niveau": 4,
+     "ledetraad": "Denne danske skuespiller spillede skurken Le Chiffre i James Bond-filmen Casino Royale.",
+     "svar": [
+      "Mads Mikkelsen",
+      "Mikkelsen"
+     ],
+     "form": "Hvem er",
+     "eksakt": false,
+     "forklaring": "Han spillede også hovedrollen i Thomas Vinterbergs film Druk.",
+     "kilde": "https://lex.dk/Mads_Mikkelsen"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Denne forfatter boede i Kenya og skrev bogen 'Den afrikanske farm'.",
+     "svar": [
+      "Karen Blixen",
+      "Blixen",
+      "Tania Blixen",
+      "Isak Dinesen"
+     ],
+     "form": "Hvem er",
+     "eksakt": false,
+     "forklaring": "Hun voksede op på Rungstedlund nord for København.",
+     "kilde": "https://lex.dk/Karen_Blixen"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Denne kvindelige maler blev født i 1859 i Danmarks nordligste by og malede mange billeder der.",
+     "svar": [
+      "Anna Ancher",
+      "Ancher"
+     ],
+     "form": "Hvem er",
+     "eksakt": false,
+     "forklaring": "Anna Ancher hørte til Skagensmalerne og var gift med maleren Michael Ancher.",
+     "kilde": "https://lex.dk/Anna_Ancher"
+    }
+   ]
+  }
+ ],
+ "finale": [
+  {
+   "kategori": "Kongehuset",
+   "ledetraad": "Dronning Margrethe tegnede i 1977 billederne til den danske udgave af denne kendte fantasybog af J.R.R. Tolkien.",
+   "svar": [
+    "Ringenes Herre",
+    "Ringenes herre",
+    "Lord of the Rings",
+    "The Lord of the Rings"
+   ],
+   "form": "Hvad er",
+   "eksakt": false,
+   "forklaring": "Hun tegnede under det opdigtede navn Ingahild Grathmer.",
+   "kilde": "https://lex.dk/Margrethe_2._-_dronning_af_Danmark"
+  },
+  {
+   "kategori": "Vikingetiden",
+   "ledetraad": "Denne store vikingeby ved Slien i det nuværende Tyskland var en vigtig handelsby.",
+   "svar": [
+    "Hedeby",
+    "Haithabu",
+    "Haddeby"
+   ],
+   "form": "Hvad er",
+   "eksakt": false,
+   "forklaring": "Hedeby lå tæt ved grænsevolden Dannevirke.",
+   "kilde": "https://lex.dk/Hedeby"
+  },
+  {
+   "kategori": "Øer i Danmark",
+   "ledetraad": "Denne øgruppe mellem Island og Norge er en del af rigsfællesskabet.",
+   "svar": [
+    "Færøerne",
+    "Færøer",
+    "Føroyar"
+   ],
+   "form": "Hvad er",
+   "eksakt": false,
+   "forklaring": "Færøerne består af 18 øer adskilt af smalle sunde og fjorde.",
+   "kilde": "https://lex.dk/Færøerne"
+  },
+  {
+   "kategori": "Danske byer",
+   "ledetraad": "Christian 4. byggede dette tårn i København med en snoet gang i stedet for trapper.",
+   "svar": [
+    "Rundetårn",
+    "Rundetaarn",
+    "Det Runde Tårn"
+   ],
+   "form": "Hvad er",
+   "eksakt": false,
+   "forklaring": "Tårnet blev bygget 1637-1642 og har et observatorium på toppen.",
+   "kilde": "https://lex.dk/Rundetårn"
+  }
+ ]
+}
