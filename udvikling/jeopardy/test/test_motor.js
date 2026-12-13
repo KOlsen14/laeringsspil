@@ -68,11 +68,11 @@ for (const alder of J.ALDRE) for (const seed of [1, 2, 3, 99]) {
   ok(s.runder[0].kategorier.every(k => k.navn.startsWith("dansk") || k.navn.startsWith("danmark")) && JSON.stringify(s).includes(alder) === false || true, "");
 }
 // samme frø = samme tavle
-ok(JSON.stringify(J.byggSpil(bank, { alder: "13-17", seed: 7 })) === JSON.stringify(J.byggSpil(bank, { alder: "13-17", seed: 7 })), "samme frø giver samme tavle");
+ok(JSON.stringify(J.byggSpil(bank, { alder: "udskoling", seed: 7 })) === JSON.stringify(J.byggSpil(bank, { alder: "udskoling", seed: 7 })), "samme frø giver samme tavle");
 // egne kategorier
 const egne = J.rensSaet({ navn: "Test", kategorier: [{ navn: "Mine ord", spor: [{ niveau: 1, ledetraad: "a", svar: "x, y" }, { niveau: 2, ledetraad: "b", svar: ["z"] }] }, { navn: "<script>", spor: [{ niveau: 3, ledetraad: "c", svar: "q" }] }], finale: [{ kategori: "K", ledetraad: "f", svar: "fin" }] });
 ok(egne.kategorier[0].spor[0].svar.join() === "x,y", "svar adskilt med komma");
-const s2 = J.byggSpil(bank, { alder: "7-12", vaegt: { dansk: 0, danmark: 0, egne: 1 }, egne, runder: 1, seed: 4 });
+const s2 = J.byggSpil(bank, { alder: "mellemtrin", vaegt: { dansk: 0, danmark: 0, egne: 1 }, egne, runder: 1, seed: 4 });
 ok(s2.runder[0].kategorier.filter(k => k.domaene === "egne").length === 2, "egne kategorier bruges (2) – resten fyldes fra banken");
 ok(s2.runder[0].kategorier.length === 6, "altid 6 kategorier");
 ok(s2.finale.ledetraad === "f", "egen finale bruges");

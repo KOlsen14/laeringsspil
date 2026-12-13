@@ -56,8 +56,8 @@
     <div class="kort">
       <h2>Spillere</h2>
       <div class="seg" id="segType"><button data-v="hold" aria-pressed="true">Hold</button><button data-v="spillere" aria-pressed="false">Enkeltspillere</button></div>
-      <h2 style="margin-top:16px">Aldersgruppe</h2>
-      <div class="seg" id="segAlder"><button data-v="7-12" aria-pressed="false">7–12 år</button><button data-v="13-17" aria-pressed="true">13–17 år</button><button data-v="18+" aria-pressed="false">18+</button></div>
+      <h2 style="margin-top:16px">Niveau</h2>
+      <div class="seg" id="segAlder"><button data-v="mellemtrin" aria-pressed="false">Mellemtrin</button><button data-v="udskoling" aria-pressed="true">Udskolingen</button><button data-v="ungdom" aria-pressed="false">Ungdomsudd.</button></div>
       <h2 style="margin-top:16px">Runder</h2>
       <div class="seg" id="segRunder"><button data-v="1" aria-pressed="false">1 runde</button><button data-v="2" aria-pressed="true">Jeopardy + Double Jeopardy</button></div>
       <div class="rk"><label class="chk"><input type="checkbox" id="finale" checked> Final Jeopardy</label><label class="chk"><input type="checkbox" id="minus" checked> Minuspoint ved forkert svar</label></div>
@@ -126,7 +126,7 @@ const gemNoegle = "jeopardy-vaert";
 function gem() { try { if (H && H.kode) sessionStorage.setItem(gemNoegle, JSON.stringify(H)); } catch (e) {} }
 
 /* ---------- opsætning ---------- */
-const valg = { type: "hold", alder: "13-17", runder: 2 };
+const valg = { type: "hold", alder: "udskoling", runder: 2 };
 function seg(id, k) { $(id).addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; valg[k] = k === "runder" ? +b.dataset.v : b.dataset.v; [...$(id).children].forEach(x => x.setAttribute("aria-pressed", x === b)); visFordeling(); }); }
 seg("segType", "type"); seg("segAlder", "alder"); seg("segRunder", "runder");
 function egneSaet() { try { return JSON.parse(localStorage.getItem("jeopardy-saet") || "[]"); } catch (e) { return []; } }
@@ -140,7 +140,7 @@ function visFordeling() {
   $("tDansk").textContent = v.dansk; $("tDanmark").textContent = v.danmark; $("tEgne").textContent = v.egne;
   const sum = v.dansk + v.danmark + v.egne;
   const f = J.fordel(v, 6);
-  $("fordeling").textContent = sum ? `Hver runde: ${f.dansk || 0} danskfaglige, ${f.danmark || 0} om Danmark${f.egne ? ", " + f.egne + " egne" : ""}. Aldersgruppe ${J.ALDERNAVN[valg.alder]}.` : "Vælg mindst én slags indhold.";
+  $("fordeling").textContent = sum ? `Hver runde: ${f.dansk || 0} danskfaglige, ${f.danmark || 0} om Danmark${f.egne ? ", " + f.egne + " egne" : ""}. Niveau: ${J.ALDERNAVN[valg.alder]}.` : "Vælg mindst én slags indhold.";
   $("bOpret").disabled = !sum;
 }
 ["vDansk", "vDanmark", "vEgne"].forEach(id => $(id).addEventListener("input", visFordeling));

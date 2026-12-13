@@ -1,6 +1,6 @@
 {
  "domaene": "danmark",
- "alder": "7-12",
+ "alder": "mellemtrin",
  "kategorier": [
   {
    "navn": "Dyr i Danmark",
@@ -177,7 +177,7 @@
      ],
      "form": "Hvad er",
      "eksakt": false,
-     "forklaring": "H.C. Andersen blev født i Odense i 1805.",
+     "forklaring": "Odense ligger ved Odense Å, og domkirken hedder Sankt Knuds Kirke.",
      "kilde": "https://lex.dk/Odense"
     },
     {
@@ -201,7 +201,7 @@
      ],
      "form": "Hvad er",
      "eksakt": false,
-     "forklaring": "Aalborg ligger ved Limfjorden.",
+     "forklaring": "Aalborgs domkirke hedder Sankt Budolfi Kirke.",
      "kilde": "https://lex.dk/Aalborg"
     },
     {
@@ -250,7 +250,7 @@
     },
     {
      "niveau": 5,
-     "ledetraad": "Ved denne vestjyske havneby sidder fire ni meter høje hvide mænd og kigger ud over havet.",
+     "ledetraad": "Ved denne vestjyske havneby sidder fire ni meter høje hvide figurer og kigger ud over havet.",
      "svar": [
       "Esbjerg"
      ],
@@ -310,7 +310,7 @@
     },
     {
      "niveau": 2,
-     "ledetraad": "Dette slot i København består af fire ens palæer omkring en ottekantet plads.",
+     "ledetraad": "Dette slot i hovedstaden består af fire ens palæer omkring en ottekantet plads.",
      "svar": [
       "Amalienborg",
       "Amalienborg Slot"
@@ -359,14 +359,14 @@
     },
     {
      "niveau": 4,
-     "ledetraad": "Kongefamiliens sommerslot i Jylland blev en folkegave ved et kongeligt bryllup.",
+     "ledetraad": "Kongefamiliens sommerslot i Østjylland blev betalt af en indsamling over hele landet.",
      "svar": [
       "Marselisborg",
       "Marselisborg Slot"
      ],
      "form": "Hvad er",
      "eksakt": false,
-     "forklaring": "Slottet ligger i Aarhus og blev bygget 1899-1902 til den senere Christian 10. og hans brud.",
+     "forklaring": "Slottet blev bygget 1899-1902 som gave til den senere Christian 10. og Dronning Alexandrine.",
      "kilde": "https://www.kongehuset.dk/slotte-og-kongeskibet/marselisborg-slot"
     },
     {
@@ -415,7 +415,7 @@
     },
     {
      "niveau": 1,
-     "ledetraad": "Ved denne fest klæder børn sig ud og slår katten af tønden.",
+     "ledetraad": "Ved denne fest klæder man sig ud og slår katten af tønden.",
      "svar": [
       "fastelavn",
       "fastelavnsfest",
@@ -520,7 +520,7 @@
     },
     {
      "niveau": 5,
-     "ledetraad": "Denne helligdag falder altid på en torsdag, ti dage før pinse.",
+     "ledetraad": "Denne helligdag falder hvert år på en torsdag, ti dage før pinse.",
      "svar": [
       "Kristi himmelfartsdag",
       "Kristi himmelfart",
@@ -567,7 +567,7 @@
     },
     {
      "niveau": 2,
-     "ledetraad": "Vikingerne huggede disse bogstaver i sten og træ.",
+     "ledetraad": "Vikingerne ristede disse tegn på runesten og stykker af træ.",
      "svar": [
       "runer",
       "rune",
@@ -594,7 +594,7 @@
     },
     {
      "niveau": 3,
-     "ledetraad": "Denne konge rejste en stor runesten og skrev, at han gjorde danerne kristne.",
+     "ledetraad": "Denne konge rejste en stor runesten og skrev, at han fik danerne til at blive kristne.",
      "svar": [
       "Harald Blåtand",
       "Harald",
@@ -792,7 +792,7 @@
      ],
      "form": "Hvad er",
      "eksakt": false,
-     "forklaring": "En mile er en vandreklit uden planter; den ligger 15 km sydvest for Skagen.",
+     "forklaring": "En mile er en vandreklit uden planter, som vinden flytter.",
      "kilde": "https://lex.dk/Råbjerg_Mile"
     },
     {
@@ -825,7 +825,7 @@
      ],
      "form": "Hvad er",
      "eksakt": false,
-     "forklaring": "Navnet LEGO blev dannet af 'leg godt', og firmaet ligger i Billund.",
+     "forklaring": "Firmaet lavede først legetøj af træ og senere klodser af plastik.",
      "kilde": "https://trap.lex.dk/LEGO"
     },
     {
@@ -854,7 +854,7 @@
      ],
      "form": "Hvad er",
      "eksakt": false,
-     "forklaring": "H.C. Ørsted opdagede elektromagnetismen, da en kompasnål flyttede sig.",
+     "forklaring": "Opdagelsen viste, at elektricitet og magnetisme hænger sammen.",
      "kilde": "https://lex.dk/H.C._Ørsted"
     },
     {
@@ -940,7 +940,7 @@
      ],
      "form": "Hvad er",
      "eksakt": false,
-     "forklaring": "Ellehammer fløj 42 meter på øen Lindholm ved Lolland.",
+     "forklaring": "Ellehammer fløj 42 meter på den lille ø Lindholm.",
      "kilde": "https://lex.dk/J.C.H._Ellehammer"
     },
     {
@@ -952,7 +952,7 @@
      ],
      "form": "Hvad er",
      "eksakt": false,
-     "forklaring": "H.C. Ørsted fik en uren udgave; rent metal kom to år senere.",
+     "forklaring": "Det var en uren udgave; en tysk kemiker fremstillede rent aluminium to år senere.",
      "kilde": "https://lex.dk/H.C._Ørsted"
     }
    ]
@@ -975,7 +975,7 @@
     },
     {
      "niveau": 1,
-     "ledetraad": "Dette mørke, kompakte brød med kerner bruges i de fleste danske madpakker.",
+     "ledetraad": "Denne mørke, kompakte brødtype med kerner bruges i de fleste danske madpakker.",
      "svar": [
       "rugbrød",
       "rugbrødet"
@@ -1064,14 +1064,14 @@
     },
     {
      "niveau": 5,
-     "ledetraad": "Denne ret er røget sild på brød med rå æggeblomme, løgring og radiser.",
+     "ledetraad": "Denne kolde ret består af røget sild med rå æggeblomme, løgring og radiser.",
      "svar": [
       "Sol over Gudhjem",
       "sol over gudhjem"
      ],
      "form": "Hvad er",
      "eksakt": false,
-     "forklaring": "Æggeblommen ligner solen, og Gudhjem er en by på Bornholm.",
+     "forklaring": "Den gule æggeblomme i løgringen skal ligne solen.",
      "kilde": "https://lex.dk/sol_over_Gudhjem"
     },
     {
@@ -1107,17 +1107,17 @@
     },
     {
      "niveau": 1,
-     "ledetraad": "Det danske flag har disse to farver.",
+     "ledetraad": "Danmarks flag er rødt med et hvidt af denne slags.",
      "svar": [
-      "rød og hvid",
-      "rødt og hvidt",
-      "hvid og rød",
-      "hvidt og rødt",
-      "rød hvid"
+      "kors",
+      "et kors",
+      "korset",
+      "et hvidt kors",
+      "hvidt kors"
      ],
      "form": "Hvad er",
      "eksakt": false,
-     "forklaring": "Flaget er rødt med et hvidt kors.",
+     "forklaring": "Dannebrog er rødt med et hvidt kors og regnes for verdens ældste nationalflag i brug.",
      "kilde": "https://lex.dk/Dannebrog"
     },
     {
@@ -1322,7 +1322,7 @@
     },
     {
      "niveau": 5,
-     "ledetraad": "Denne ø i Kattegat har gamle huse med tang på taget, og her har man kogt salt.",
+     "ledetraad": "Denne ø i Kattegat har gamle bygninger med tang på taget, og her har man kogt salt.",
      "svar": [
       "Læsø"
      ],
@@ -1349,27 +1349,27 @@
    "spor": [
     {
      "niveau": 1,
-     "ledetraad": "I denne sport prøver to hold at sparke bolden i mål, og kun målmanden må bruge hænderne.",
+     "ledetraad": "Danmarks største fodboldstadion ligger i hovedstaden, og her spiller landsholdet sine hjemmekampe.",
      "svar": [
-      "fodbold",
-      "fodbolden"
+      "Parken",
+      "Telia Parken"
      ],
      "form": "Hvad er",
      "eksakt": false,
-     "forklaring": "Fodbold er en af de mest udbredte sportsgrene i verden.",
-     "kilde": "https://lex.dk/fodbold"
+     "forklaring": "Parken er hjemmebane for landsholdet og FC København. Fra 2014 hed det Telia Parken i nogle år, men i dag hedder det igen Parken.",
+     "kilde": "https://lex.dk/Parken"
     },
     {
      "niveau": 1,
-     "ledetraad": "I denne indendørs holdsport har hvert hold syv spillere, og man kaster bolden med hænderne.",
+     "ledetraad": "I denne sport blev Danmarks herrelandshold verdensmestre i 2019, 2021, 2023 og 2025.",
      "svar": [
       "håndbold",
       "håndbolden"
      ],
      "form": "Hvad er",
      "eksakt": false,
-     "forklaring": "Herrelandsholdet vandt EM-guld i 2008 og 2012.",
-     "kilde": "https://lex.dk/håndbold"
+     "forklaring": "Danmark vandt VM i herrehåndbold fire gange i træk.",
+     "kilde": "https://lex.dk/verdensmestre_i_håndbold_for_mænd"
     },
     {
      "niveau": 2,
@@ -1489,7 +1489,7 @@
      ],
      "form": "Hvem er",
      "eksakt": false,
-     "forklaring": "H.C. Andersen blev født i Odense i 1805.",
+     "forklaring": "Han skrev også romaner og digte, men eventyrene gjorde ham verdensberømt.",
      "kilde": "https://lex.dk/H.C._Andersen"
     },
     {
@@ -1528,7 +1528,7 @@
      ],
      "form": "Hvem er",
      "eksakt": false,
-     "forklaring": "Firmaet fik senere navnet LEGO og ligger i Billund.",
+     "forklaring": "Han lavede bl.a. yo-yo’er og legetøjsdyr i træ, før plastikklodserne kom.",
      "kilde": "https://lex.dk/Ole_Kirk_Christiansen"
     },
     {
@@ -1655,7 +1655,7 @@
   },
   {
    "kategori": "Danske byer",
-   "ledetraad": "Christian 4. byggede dette tårn i København med en snoet gang i stedet for trapper.",
+   "ledetraad": "Christian 4. byggede dette tårn i hovedstaden med en snoet gang i stedet for trapper.",
    "svar": [
     "Rundetårn",
     "Rundetaarn",

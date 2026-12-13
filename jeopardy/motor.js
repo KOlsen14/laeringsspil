@@ -3,8 +3,8 @@
 (function (root) {
   "use strict";
   const KAT_PR_RUNDE = 6, SPOR_PR_KAT = 5;
-  const ALDRE = ["7-12", "13-17", "18+"];
-  const ALDERNAVN = { "7-12": "7–12 år", "13-17": "13–17 år", "18+": "18+ år" };
+  const ALDRE = ["mellemtrin", "udskoling", "ungdom"];
+  const ALDERNAVN = { mellemtrin: "mellemtrinnet (4.–6. kl.)", udskoling: "udskolingen (7.–9. kl.)", ungdom: "ungdomsuddannelserne" };
 
   /* ---------- tilfældighed med frø ---------- */
   function rng(seed) {
@@ -79,7 +79,7 @@
   }
 
   /* ---------- bank ---------- */
-  /* bank: {"dansk_7-12": {domaene, alder, kategorier:[{navn, spor:[...]}], finale:[...]}, ...} */
+  /* bank: {"dansk_udskoling": {domaene, alder, kategorier:[{navn, spor:[...]}], finale:[...]}, ...} */
   function kategorierFor(bank, domaene, alder) {
     const f = bank[domaene + "_" + alder];
     return f ? f.kategorier.map(k => Object.assign({ domaene, alder }, k)) : [];

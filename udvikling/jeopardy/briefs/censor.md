@@ -8,7 +8,7 @@ Du har IKKE lavet spørgsmålene. Din opgave er at finde og rette fejl, før ele
 3. **Varianter:** Eleverne skriver selv. Tilføj de svar, en elev realistisk skriver og som er rigtige (ental/flertal, med/uden kendeord, efternavn, fagterm/dansk term, gængse alternative stavemåder). Spillet godtager 1–2 tastefejl selv, så tilføj IKKE tastefejl. Fjern varianter, der er for brede (fx et tal eller et ord, der også passer på et andet spor).
 4. **`eksakt`:** true KUN når stavningen er det, der testes. Ellers false.
 5. **Svaret står ikke i ledetråden** (heller ikke som del af et ord).
-6. **Niveau og alder:** Passer sprog og sværhed til aldersgruppen (7–12 / 13–17 / 18+)? Stiger sværheden fra niveau 1 til 5? Flyt eller omskriv, hvis ikke. Ingen indskolingsniveau i 13–17.
+6. **Niveau og alder:** Passer sprog og sværhed til aldersgruppen (mellemtrin 4.–6. kl. / udskolingen 7.–9. kl. / ungdomsuddannelser)? Stiger sværheden fra niveau 1 til 5? Flyt eller omskriv, hvis ikke. Ingen indskolingsniveau i 13–17.
 7. **Regelsprog:** Undgå "altid/aldrig", hvor der findes undtagelser.
 8. **Ophavsret:** Ingen citater fra digte, sange eller bøger.
 9. **Neutralitet:** Ingen holdninger om politikere/partier.

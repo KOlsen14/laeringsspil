@@ -13,7 +13,7 @@ Lav de 12 kategorier, du får i din opgave, med **10 ledetråde i hver: 2 på hv
 ```json
 {
   "domaene": "dansk | danmark",
-  "alder": "7-12 | 13-17 | 18+",
+  "alder": "mellemtrin | udskoling | ungdom",
   "kategorier": [
     {"navn": "Ordklasser", "spor": [
       {"niveau": 1, "ledetraad": "Denne ordklasse fortæller, hvad nogen gør, fx løbe og skrive.", "svar": ["udsagnsord", "verbum", "verber", "et udsagnsord"], "form": "Hvad er", "eksakt": false, "forklaring": "Udsagnsord (verber) betegner handlinger eller tilstande.", "kilde": "https://..."}
@@ -33,7 +33,8 @@ Lav de 12 kategorier, du får i din opgave, med **10 ledetråde i hver: 2 på hv
 2. **Entydigt.** Ledetråden må kun passe på ét svar. Undgå "altid/aldrig", hvis der findes undtagelser – skriv "de fleste".
 3. **Svaret må ikke stå i ledetråden** (heller ikke som del af et ord).
 4. **Ingen gentagelser:** Samme svar må ikke forekomme to gange i filen.
-5. **Alderstilpasset sprog og indhold:** 7–12: korte sætninger, konkrete ting fra børns verden. 13–17: udskolingens pensum og ungdomskultur. 18+: almen voksen dannelse. Niveau 5 skal være svært, men muligt.
+5. **Trinstilpasset sprog og indhold:** Mellemtrin (4.–6. kl., 10–12 år): korte sætninger, konkrete ting, Fælles Mål for 4.–6. Udskolingen (7.–9. kl.): udskolingens pensum (Fælles Mål efter 9. kl./FP9) og ungdomskultur. Ungdomsuddannelser (stx, hhx, htx, hf, eud): gymnasialt dansk/historie/samfundsfag-niveau. Niveau 5 skal være svært, men muligt for trinnet.
+6b. **Grammatik:** Brug IKKE sætningsled (grundled, genstandsled osv.) – de bruges sjældent i undervisningen. Brug i stedet ordklasser og bøjning: "Skriv datid af …", "Skriv flertal bestemt form af …", gradbøjning, "Hvilken ordklasse er … i sætningen …?". Bøjningsspor har `eksakt: true`.
 6. **Ophavsret:** Citér ikke digte, sangtekster eller bogpassager. Henvis til titler, forfattere og indhold med dine egne ord.
 7. **Aktualitet:** Ting der kan have ændret sig (fx statsminister, regent, rekorder, indbyggertal) skal tjekkes nu (december 2026) og helst undgås, hvis de ændrer sig ofte.
 8. **Neutralt:** Ingen holdninger til partier eller politikere – kun fakta.

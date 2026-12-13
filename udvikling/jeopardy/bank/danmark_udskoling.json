@@ -1,13 +1,13 @@
 {
  "domaene": "danmark",
- "alder": "13-17",
+ "alder": "udskoling",
  "kategorier": [
   {
    "navn": "Danmarkshistorie",
    "spor": [
     {
      "niveau": 1,
-     "ledetraad": "I 1920 kom Nordslesvig tilbage til Danmark efter en folkeafstemning. Denne begivenhed kaldes sådan.",
+     "ledetraad": "I 1920 blev Nordslesvig igen dansk, efter at befolkningen havde stemt om det. Denne begivenhed kaldes sådan.",
      "svar": [
       "Genforeningen",
       "genforeningen 1920"
@@ -19,7 +19,7 @@
     },
     {
      "niveau": 1,
-     "ledetraad": "I domkirken i denne by på Sjælland er de fleste danske konger og dronninger siden reformationen begravet.",
+     "ledetraad": "I domkirken i denne by er de fleste danske konger og dronninger siden 1500-tallet begravet.",
      "svar": [
       "Roskilde",
       "Roskilde Domkirke"
@@ -191,7 +191,7 @@
     },
     {
      "niveau": 3,
-     "ledetraad": "Et parti skal have mindst så mange procent af de gyldige stemmer for at få tillægsmandater.",
+     "ledetraad": "Så mange procent af de gyldige stemmer skal et parti nå op på for at få tillægsmandater (spærregrænsen).",
      "svar": [
       "2 procent",
       "2 %",
@@ -206,7 +206,7 @@
     },
     {
      "niveau": 3,
-     "ledetraad": "I denne form for demokrati vælger borgerne politikere til at træffe beslutningerne for dem.",
+     "ledetraad": "Denne form for folkestyre, hvor borgerne vælger politikere til at træffe beslutningerne for dem.",
      "svar": [
       "repræsentativt demokrati",
       "indirekte demokrati",
@@ -330,7 +330,7 @@
     },
     {
      "niveau": 3,
-     "ledetraad": "Ved grundlovsændringen i 1953 blev dette ene af Rigsdagens to kamre nedlagt.",
+     "ledetraad": "Ved grundlovsændringen efter 2. verdenskrig blev dette ene af Rigsdagens to kamre nedlagt.",
      "svar": [
       "Landstinget",
       "landstinget"
@@ -369,7 +369,7 @@
     },
     {
      "niveau": 4,
-     "ledetraad": "Denne lov, vedtaget sammen med grundloven i 1953, gjorde det muligt for en kvinde at arve tronen.",
+     "ledetraad": "Denne lov, vedtaget sammen med den nuværende grundlov, gjorde det muligt for en kvinde at arve tronen.",
      "svar": [
       "tronfølgeloven",
       "Tronfølgeloven",
@@ -472,7 +472,7 @@
     },
     {
      "niveau": 3,
-     "ledetraad": "Dette farvand går gennem Nordjylland fra Vesterhavet til Kattegat og adskiller Vendsyssel-Thy fra resten af Jylland.",
+     "ledetraad": "Dette farvand går gennem Nordjylland fra Vesterhavet til Kattegat og adskiller Vendsyssel-Thy fra resten af halvøen.",
      "svar": [
       "Limfjorden",
       "Limfjord"
@@ -709,7 +709,7 @@
     },
     {
      "niveau": 2,
-     "ledetraad": "Vikingernes skrifttegn, som blev ristet i sten og træ.",
+     "ledetraad": "Vikingernes skrifttegn, som blev ristet på runesten og i træ og ben.",
      "svar": [
       "runer",
       "rune",
@@ -746,7 +746,7 @@
     },
     {
      "niveau": 3,
-     "ledetraad": "Denne cirkelrunde vikingeborg ligger ved Slagelse og er bygget under Harald Blåtand.",
+     "ledetraad": "Denne cirkelrunde vikingeborg ved Slagelse blev bygget omkring år 980.",
      "svar": [
       "Trelleborg"
      ],
@@ -781,7 +781,7 @@
     },
     {
      "niveau": 5,
-     "ledetraad": "De fem vikingeskibe, som blev sænket som spærring i Roskilde Fjord, er opkaldt efter denne lokalitet.",
+     "ledetraad": "De fem vikingeskibe, der blev sænket som spærring i en fjord og nu står på Vikingeskibsmuseet, er opkaldt efter denne lokalitet.",
      "svar": [
       "Skuldelev",
       "Skuldelevskibene",
@@ -794,7 +794,7 @@
     },
     {
      "niveau": 5,
-     "ledetraad": "Denne danske konge, søn af Harald Blåtand, erobrede England i 1013.",
+     "ledetraad": "Denne danske vikingekonge, der døde i 1014, erobrede England i 1013.",
      "svar": [
       "Svend Tveskæg",
       "Svend 1. Tveskæg",
@@ -906,7 +906,7 @@
     },
     {
      "niveau": 4,
-     "ledetraad": "Denne organisation blev oprettet i september 1943 for at samle og lede modstandsbevægelsen.",
+     "ledetraad": "Denne organisation blev oprettet i september 1943 for at samle og lede kampen mod besættelsesmagten.",
      "svar": [
       "Frihedsrådet",
       "Danmarks Frihedsråd",
@@ -1088,7 +1088,7 @@
    "spor": [
     {
      "niveau": 1,
-     "ledetraad": "Denne bronzestatue fra 1913 ved Langelinie bygger på et af H.C. Andersens eventyr.",
+     "ledetraad": "Denne bronzestatue fra 1913 ved Langelinie i København er en af byens mest fotograferede seværdigheder.",
      "svar": [
       "Den lille Havfrue",
       "Den Lille Havfrue",
@@ -1097,7 +1097,7 @@
      ],
      "form": "Hvad er",
      "eksakt": false,
-     "forklaring": "Statuen er lavet af billedhuggeren Edvard Eriksen og er en af Københavns mest besøgte seværdigheder.",
+     "forklaring": "Statuen af Edvard Eriksen bygger på H.C. Andersens eventyr om den lille havfrue.",
      "kilde": "https://lex.dk/Den_Lille_Havfrue"
     },
     {
@@ -1582,7 +1582,7 @@
     },
     {
      "niveau": 5,
-     "ledetraad": "Grønlands parlament hedder dette på grønlandsk.",
+     "ledetraad": "Grønlands parlament hedder dette på landets eget sprog.",
      "svar": [
       "Inatsisartut",
       "Landstinget i Grønland",

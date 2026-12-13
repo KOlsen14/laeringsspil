@@ -1,5 +1,5 @@
 """Finder ledetråde, der afslører svar: delord fra svaret i egen ledetråd (HINT) og svar på ét spor, der står i en
-   anden ledetråd i samme aldersgruppe (LÆK). Brug: python3 tools/laek.py 7-12|13-17|18+   (vejledende – vurder selv)"""
+   anden ledetråd i samme aldersgruppe (LÆK). Brug: python3 tools/laek.py mellemtrin|udskoling|ungdom   (vejledende – vurder selv)"""
 import json, re, sys, os
 B = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "bank")
 alder = sys.argv[1]

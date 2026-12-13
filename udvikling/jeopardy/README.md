@@ -11,7 +11,7 @@ Klassisk Jeopardy på dansk: tavle med 6 kategorier × 5 felter, Daily Double (1
 | `../../jeopardy/stil.css` | Fælles grafik (tavle, ledetråd, Daily Double, podier, buzzer). |
 | `../../jeopardy/sikker.js` | **Genbrugelig** sikkerhed til broadcast-flerspiller: værten signerer (ECDSA), deltagerne låser værtens nøgle ved første besked og krypterer deres beskeder til værten (ECDH → AES-GCM). |
 | `../../jeopardy/bank.js` | **Bygget** af `build.py` fra `bank/*.json`. Rediger aldrig direkte. |
-| `bank/<dansk|danmark>_<7-12|13-17|18+>.json` | Spørgsmålsbanken: 12 kategorier × 10 spor (2 pr. niveau) + 4 finaler pr. fil. Format: se `briefs/producent.md`. |
+| `bank/<dansk|danmark>_<mellemtrin|udskoling|ungdom>.json` | Spørgsmålsbanken: 12 kategorier × 10 spor (2 pr. niveau) + 4 finaler pr. fil. Format: se `briefs/producent.md`. |
 | `briefs/` | Briefs til producent- og censoragenter. |
 | `build.py` | `python3 build.py` – validerer (niveauer, dubletter, svar i ledetråd) og skriver bank.js. |
 | `test/test_motor.js` | `node test/test_motor.js` – svartjek, vægtning, Daily Doubles, bud, egne kategorier. |
