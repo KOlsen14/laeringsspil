@@ -59,6 +59,15 @@
     negMul: () => { const a = ri(2, 9), b = ri(2, 9); return pick([
       {q: `−${a} × ${b}`, a: -a * b, cat: "Negative tal", op: "×", wrong: [a * b, -a * b - a]},
       {q: `−${a} − ${b}`, a: -a - b, cat: "Negative tal", op: "−", wrong: [b - a === 0 ? a + b : b - a, a + b]}]); },
+    /* lette generatorer til 2.-3. klasse (dec. 2026: 9-årige fandt de gamle for svære i løb) */
+    dblSmall: () => { const n = ri(1, 10); return {q: `Det dobbelte af ${n}`, a: 2 * n, cat: "Fordobling og halvering", op: "×", wrong: [2 * n + 1, n + 2, 2 * n - 2].filter(x => x > 0)}; },
+    halfSmall: () => { const n = 2 * ri(1, 10); return {q: `Halvdelen af ${n}`, a: n / 2, cat: "Fordobling og halvering", op: ":", wrong: [n / 2 + 1, n - 2, n / 2 - 1].filter(x => x > 0)}; },
+    addNoCarry: () => { const e = ri(1, 7), b = ri(1, 9 - e); return {q: `${10 + e} + ${b}`, a: 10 + e + b, cat: "Plus og minus", op: "+", wrong: [e + b, 10 + e + b + 1, 10 + e + b - 1]}; },
+    subNoCarry: () => { const e = ri(3, 9), b = ri(1, e); return {q: `${10 + e} − ${b}`, a: 10 + e - b, cat: "Plus og minus", op: "−", wrong: [e - b || 10 + e - b + 2, 10 + e - b + 1, 10 + e - b - 1].filter(x => x > 0)}; },
+    plTens: () => { const t = ri(1, 8), e = ri(1, 9); return pick([
+      {q: `${10 * t} + ${e}`, a: 10 * t + e, cat: "Tiere og enere", op: "+", wrong: [10 * e + t, 10 * t + e + 10, t + e]},
+      {q: `${10 * t + e} − ${e}`, a: 10 * t, cat: "Tiere og enere", op: "−", wrong: [10 * t + 10, 10 * t + e - 1, 10 * (t - 1) || 10 * t + 1]}]); },
+    tabEasy: list => () => { const m = pick(list), k = ri(1, 6); return {q: `${m} × ${k}`, a: m * k, cat: "Gangetabeller", op: "×", wrong: [m * (k + 1), m * k + 1, m + k]}; },
     square: () => { const k = ri(3, 12); return {q: `${k}²`, a: k * k, cat: "Potenser", op: "×", wrong: [2 * k, k * k + k, (k - 1) * (k - 1)]}; },
   };
 
@@ -108,7 +117,7 @@
 
   const R = {
     even: () => ({cat: "Lige og ulige", prompt: "Løb gennem det LIGE tal", sign: "lige tal",
-      make: () => { const y = 2 * ri(1, 10); return {yes: y, no: two(y, () => ri(1, 21), n => n % 2 === 1)}; },
+      make: () => { const y = 2 * ri(1, 10); return {yes: y, no: two(y, () => ri(1, 19), n => n % 2 === 1)}; },
       why: n => n % 2 === 0 ? `${n} er lige (ender på 0, 2, 4, 6 eller 8)` : `${n} er ulige`}),
     odd: () => ({cat: "Lige og ulige", prompt: "Løb gennem det ULIGE tal", sign: "ulige tal",
       make: () => { const y = 2 * ri(1, 9) + 1; return {yes: y, no: two(y, () => ri(2, 20), n => n % 2 === 0)}; },
@@ -133,7 +142,7 @@
       make: () => { const a = ri(1, 9), b = ri(1, 9); const set = new Set([10 * a + b, 10 * b + a, 10 * a + a, 10 * b + b, 10 * a + b + 1]); const arr = shuffle([...set]).slice(0, 3);
         if (arr.length < 3) { const s2 = new Set(arr); while (s2.size < 3) s2.add(ri(11, 99)); arr.splice(0, 3, ...s2); }
         const y = Math.max(...arr); return {yes: y, no: arr.filter(n => n !== y)}; },
-      why: n => `${n}`}),
+      why: n => `${n} er ikke det største – se på tierne først`}),
     bigDec: () => ({cat: "Decimaltal", prompt: "Løb gennem det STØRSTE tal", sign: "største tal",
       make: () => { let v; do { const d = ri(2, 8); v = shuffle([d / 10, r3((d * 10 + pick([-1, 1]) * ri(1, 9)) / 100), r3((d + pick([-1, 1])) / 10)]); } while (new Set(v).size < 3);
         const y = Math.max(...v); return {yes: y, no: v.filter(n => n !== y)}; },
@@ -152,14 +161,15 @@
   const T = (navn, kind, gen) => ({navn, kind, gen});
   const FT = (navn, g) => T(navn, "facit", facitGate(g));
   const RT = (navn, r) => T(navn, "regel", ruleGate(r));
+  const RD = (navn, mk) => T(navn, "regel", () => ruleGate(mk())());   // ny regel hver port (fx skiftende tabel)
   /* Kalibreret til HOVEDREGNING på ca. 5 sek. mens man løber – et trin under det, eleverne kan regne skriftligt.
      Kilde: Fælles Mål matematik (uvm.dk) – tocifret plus/minus efter 2. kl., begyndende division efter 3. kl., alle fire regningsarter efter 6. kl. */
   const LEVELS = {
     1: () => [FT("Plus til 10", F.add10), FT("Minus fra 10", F.sub10), RT("Lige tal", R.even()), RT("Ulige tal", R.odd()), RT("Større end", R.greater())],
     2: () => [FT("Plus til 20", F.add20), FT("Minus til 20", F.sub20), FT("Tiervenner", F.tenFriend), FT("2- og 10-tabellen", F.tab([2, 10])), RT("Største tal", R.big2()), RT("Lige tal", R.even())],
     3: () => [FT("Hele tiere", pick([F.addTens, F.subTens])), FT("Plus og minus", pick([F.addSmall, F.subSmall])), FT("2-, 5- og 10-tabellen", F.tab([2, 5, 10])), FT("Dobbelt og halvt", pick([F.dbl, F.half])), RT("5-tabellen", R.table(5))],
-    4: () => [FT("Gangetabeller", F.tab([2, 3, 4, 5, 10])), FT("Division", F.div([2, 5, 10])), FT("Tocifrede tal", pick([F.add2d, F.sub2d])), RT("Tabellen", R.table(pick([3, 4]))), RT("Afrunding", R.round())],
-    5: () => [FT("Store gangetabeller", F.tab([6, 7, 8, 9])), FT("Division", F.div([3, 4, 6, 7, 8, 9])), FT("Hele hundreder", F.hundreds), FT("Brøkdele", F.fracOf(false)), RT("Tabellen", R.table(pick([6, 7, 8, 9])))],
+    4: () => [FT("Gangetabeller", F.tab([2, 3, 4, 5, 10])), FT("Division", F.div([2, 5, 10])), FT("Tocifrede tal", pick([F.add2d, F.sub2d])), RD("Tabellen", () => R.table(pick([3, 4]))), RT("Afrunding", R.round())],
+    5: () => [FT("Store gangetabeller", F.tab([6, 7, 8, 9])), FT("Division", F.div([3, 4, 6, 7, 8, 9])), FT("Hele hundreder", F.hundreds), FT("Brøkdele", F.fracOf(false)), RD("Tabellen", () => R.table(pick([6, 7, 8, 9])))],
     6: () => [FT("Gange med større tal", F.mulSmall), FT("Procent", F.pct), FT("Decimaltal", F.decHalf), FT("Find tallet i kassen", F.boxAdd), RT("Decimaltal", R.bigDec()), RT("Primtal", R.prime()), RT("Under nul", R.smallNeg())],
     7: () => [FT("Negative tal", pick([F.negAdd, F.negMul])), FT("Ligninger", F.boxMul), FT("Kvadrattal", F.square), FT("Procent", F.pct2), FT("Brøkdele", F.fracOf(true)), FT("Decimaltal gange", F.decMul), RT("Kvadrattal", R.square()), RT("Brøker", R.bigFrac())],
   };
@@ -169,6 +179,59 @@
     4: [F.tab([2, 3, 4, 5, 10]), F.div([2, 5, 10]), F.add2d, F.sub2d], 5: [F.tab([6, 7, 8, 9]), F.div([3, 4, 6, 7, 8, 9]), F.hundreds, F.fracOf(false)],
     6: [F.mulSmall, F.pct, F.decHalf, F.boxAdd, F.tab([3, 4, 6, 7, 8, 9])], 7: [F.negAdd, F.negMul, F.boxMul, F.square, F.pct2, F.fracOf(true), F.decMul],
   };
+  /* ---------- BANER pr. klassetrin: 2-3 min fra A til B, ét bestemt emne pr. bane ----------
+     Kalibreret ét trin under klassetrinnets skriftlige niveau, fordi man regner i hovedet, mens man løber.
+     Rækkefølgen følger Fælles Mål (tal og algebra): plus/minus til 20 → tiere og enere → små gangetabeller → division → hundreder og brøkdele. */
+  const B = (navn, world, list) => ({navn, world, themes: list});
+  const KLASSER = {
+    2: {navn: "2. klasse", baner: [
+      B("Plus til 10", 0, [FT("Plus til 10", F.add10)]),
+      B("Minus fra 10", 1, [FT("Minus fra 10", F.sub10)]),
+      B("Tiervenner", 2, [FT("Tiervenner", F.tenFriend)]),
+      B("Lige og ulige", 3, [RT("Lige tal", R.even()), RT("Ulige tal", R.odd())]),
+      B("Det dobbelte", 4, [FT("Det dobbelte", F.dblSmall)]),
+      B("Plus over 10", 0, [FT("Plus over 10", F.addNoCarry)]),
+      B("Tiere og enere", 1, [FT("Tiere og enere", F.plTens)]),
+      B("Største tal", 2, [RT("Største tal", R.big2()), RD("Større end", () => R.greater())]),
+      B("2- og 10-tabellen", 3, [FT("2- og 10-tabellen", F.tabEasy([2, 10]))]),
+      B("Mesterbanen", 4, [FT("Plus til 10", F.add10), FT("Minus fra 10", F.sub10), FT("Tiervenner", F.tenFriend), FT("Det dobbelte", F.dblSmall), FT("Plus over 10", F.addNoCarry)])]},
+    3: {navn: "3. klasse", baner: [
+      B("Tiervenner", 0, [FT("Tiervenner", F.tenFriend), FT("Plus til 10", F.add10)]),
+      B("Plus til 20", 1, [FT("Plus til 20", F.add20)]),
+      B("Minus til 20", 2, [FT("Minus til 20", F.sub20)]),
+      B("Dobbelt og halvt", 3, [FT("Det dobbelte", F.dblSmall), FT("Halvdelen", F.halfSmall)]),
+      B("Tiere og enere", 4, [FT("Tiere og enere", F.plTens), FT("Plus over 10", F.addNoCarry), FT("Minus til 10'eren", F.subNoCarry)]),
+      B("Hele tiere", 0, [FT("Hele tiere", F.addTens), FT("Hele tiere", F.subTens)]),
+      B("2-, 5- og 10-tabellen", 1, [FT("2-, 5- og 10-tabellen", F.tabEasy([2, 5, 10])), RD("Tabellen", () => R.table(pick([2, 5, 10])))]),
+      B("Plus med enere", 2, [FT("Plus med enere", F.addSmall)]),
+      B("Minus med enere", 3, [FT("Minus med enere", F.subSmall)]),
+      B("Mesterbanen", 4, [FT("Plus til 20", F.add20), FT("Minus til 20", F.sub20), FT("Det dobbelte", F.dblSmall), FT("Hele tiere", F.addTens), FT("2-, 5- og 10-tabellen", F.tabEasy([2, 5, 10]))])]},
+    4: {navn: "4. klasse", baner: [
+      B("Plus og minus til 20", 0, [FT("Plus til 20", F.add20), FT("Minus til 20", F.sub20)]),
+      B("Hele tiere", 1, [FT("Hele tiere", F.addTens), FT("Hele tiere", F.subTens)]),
+      B("Plus og minus med enere", 2, [FT("Plus med enere", F.addSmall), FT("Minus med enere", F.subSmall)]),
+      B("2-, 5- og 10-tabellen", 3, [FT("2-, 5- og 10-tabellen", F.tab([2, 5, 10]))]),
+      B("3- og 4-tabellen", 4, [FT("3- og 4-tabellen", F.tab([3, 4])), RD("Tabellen", () => R.table(pick([3, 4])))]),
+      B("Del med 2, 5 og 10", 0, [FT("Division", F.div([2, 5, 10]))]),
+      B("Dobbelt og halvt", 1, [FT("Det dobbelte", F.dbl), FT("Halvdelen", F.half)]),
+      B("Afrunding", 2, [RT("Afrunding", R.round())]),
+      B("Tocifrede tal", 3, [FT("Tocifrede tal", F.add2d), FT("Tocifrede tal", F.sub2d)]),
+      B("Mesterbanen", 4, [FT("Gangetabeller", F.tab([2, 3, 4, 5, 10])), FT("Division", F.div([2, 5, 10])), FT("Hele tiere", F.addTens), FT("Tocifrede tal", F.add2d)])]},
+    5: {navn: "5. klasse", baner: [
+      B("Gangetabeller 2-5", 0, [FT("Gangetabeller", F.tab([2, 3, 4, 5]))]),
+      B("6- og 7-tabellen", 1, [FT("6- og 7-tabellen", F.tab([6, 7]))]),
+      B("8- og 9-tabellen", 2, [FT("8- og 9-tabellen", F.tab([8, 9]))]),
+      B("Division", 3, [FT("Division", F.div([3, 4, 5, 6]))]),
+      B("Hele hundreder", 4, [FT("Hele hundreder", F.hundreds)]),
+      B("Tocifrede tal", 0, [FT("Tocifrede tal", F.add2d), FT("Tocifrede tal", F.sub2d)]),
+      B("Brøkdele", 1, [FT("Brøkdele", F.fracOf(false))]),
+      B("Afrunding", 2, [RT("Afrunding", R.round())]),
+      B("I tabellen?", 3, [RD("Tabellen", () => R.table(pick([6, 7, 8, 9])))]),
+      B("Mesterbanen", 4, [FT("Store gangetabeller", F.tab([6, 7, 8, 9])), FT("Division", F.div([3, 4, 5, 6])), FT("Hele hundreder", F.hundreds), FT("Brøkdele", F.fracOf(false))])]},
+  };
+  // frit løb og flerspiller: niveauerne holdes inden for klassetrinnet (lavere end før)
+  const LVRANGE = {2: [1, 1], 3: [1, 2], 4: [2, 3], 5: [3, 4]};
+  const clampK = k => Math.max(2, Math.min(5, k | 0));
   const clampL = n => Math.max(1, Math.min(7, n | 0));
   function themes(lv) { return LEVELS[clampL(lv)](); }
   function ops(lv) { return [...new Set(QUEST[clampL(lv)].map(g => g().op))]; }
@@ -179,6 +242,11 @@
     for (let i = 0; i < 12; i++) { const o = gens[Math.floor(Math.random() * gens.length)](); if (!want.length || want.includes(o.op) || i > 8) return o; }
     return gens[0]();
   }
-  const api = {themes, quest, ops, parse, fmt, GRADE, _F: F, _R: R, _LEVELS: LEVELS, _QUEST: QUEST};
+  /* questen i en bane bruger banens egne emner (kun facit-opgaver, så de kan skrives) */
+  function baneQuest(bane) { const f = bane.themes.filter(t => t.kind === "facit"); if (!f.length) return null; for (let i = 0; i < 20; i++) { const sp = pick(f).gen(); const a = OPG_A(sp); if (a != null) return {q: sp.q, a, cat: sp.cat, op: sp.op}; } return null; }
+  function OPG_A(sp) { const v = parse(sp.labels[sp.correct]); return isNaN(v) ? null : v; }
+  const baner = k => KLASSER[clampK(k)].baner;
+  const lvRange = k => LVRANGE[clampK(k)];
+  const api = {themes, quest, ops, parse, fmt, GRADE, KLASSER, baner, lvRange, baneQuest, _F: F, _R: R, _LEVELS: LEVELS, _QUEST: QUEST};
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.OPG = api;
 })(typeof window !== "undefined" ? window : globalThis);

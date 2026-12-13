@@ -29,6 +29,31 @@ for (let lv = 1; lv <= 7; lv++) {
   }
   console.log(`niveau ${lv}: ${[...cats].join(", ")} · ops ${O.ops(lv).join(" ")}`);
 }
+/* baner pr. klassetrin: 1000 porte pr. bane, sværhedsloft pr. klassetrin, quest-opgaver fra banen */
+const KMAX = {2: 110, 3: 110, 4: 110, 5: 1000}, KMAXBIG = {2: 21, 3: 100, 4: 100, 5: 900};
+const checkGate = (tag, t, g) => {
+  if (g.labels.length !== 3 || new Set(g.labels).size !== 3) bad(tag + " labels", g);
+  if (!(g.correct >= 0 && g.correct < 3)) bad(tag + " correct", g);
+  if (g.labels.some(l => /NaN|undefined|Infinity|−/.test(l))) bad(tag + " NaN/negativ", g);
+  if (g.kind === "facit") { const a = g.right.includes("□") ? g.right.match(/□ = ([^,]+),/)[1] : g.right.split(" = ").pop(); if (g.labels[g.correct] !== a) bad(tag + " facit", g); }
+  if (rules[t.navn]) { const ok = g.labels.map(l => rules[t.navn](O.parse(l))); if (ok.filter(Boolean).length !== 1 || !ok[g.correct]) bad(tag + " regel", g); }
+};
+for (const k of [2, 3, 4, 5]) {
+  const bl = O.baner(k); if (bl.length !== 10) bad("antal baner k" + k, bl.length);
+  bl.forEach((b, bi) => {
+    let hi = 0;
+    for (let i = 0; i < 1000; i++) {
+      const t = b.themes[i % b.themes.length], g = t.gen(); checkGate(`${k}.kl ${b.navn}`, t, g);
+      const nums = (g.prompt + " " + g.labels.join(" ")).match(/\d+/g).map(Number); hi = Math.max(hi, ...nums);
+      if (Math.max(...nums) > KMAX[k]) bad(`${k}.kl ${b.navn}: tal over ${KMAX[k]}`, g);
+      // 2. klasse: kun tal til 20, undtagen tiere og enere / største tal
+      if (k === 2 && !/Tiere|Største|Mester|tabel/.test(b.navn) && Math.max(...nums) > KMAXBIG[2]) bad(`2.kl ${b.navn}: tal over 21`, g);
+      if (i < 200) { const q = O.baneQuest(b); if (q && (!isFinite(q.a) || q.a < 0)) bad("banequest", q); }
+    }
+    if (k === 3 || k === 2) console.log(`  ${k}.kl bane ${bi + 1} ${b.navn}: største tal ${hi} · fx ${b.themes[0].gen().sign} | ${b.themes[0].gen().labels.join(" / ")}`);
+  });
+  const [a, z] = O.lvRange(k); if (!(a >= 1 && z <= 7 && a <= z)) bad("lvRange " + k, [a, z]);
+}
 for (const [t, v] of [["2,5", 2.5], ["-3", -3], ["−3", -3], (" 12 ".length ? [" 12 ", 12] : []), ["abc", NaN]]) { const r = O.parse(t); if (!(r === v || (isNaN(v) && isNaN(r)))) bad("parse " + t, r); }
 for (let lv = 1; lv <= 7; lv++) for (let i = 0; i < 6; i++) { const th = O.themes(lv); const g = th[i % th.length].gen(); if (i < 2) console.log(`  L${lv} ${g.prompt} | ${g.labels.join(" / ")} | ${g.right}`); }
 console.log(fails ? `${fails} FEJL` : "ALT OK");
