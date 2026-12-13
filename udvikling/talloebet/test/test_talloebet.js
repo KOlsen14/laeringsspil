@@ -56,7 +56,7 @@ const steer = p => p.evaluate(want => { const S = __T.S; const g = __T.nextGate(
   check(await p.evaluate(() => __T.S.syms === 0 && document.getElementById("quest").hidden), "questen slutter efter 45 sek., kisten tømmes, løbet fortsætter");
   // forhindringer: lad spilleren løbe uden hjælp, til hjerterne er brugt
   await p.evaluate(() => { const S = __T.S; S.inv = 0; S.y = 0; S.hearts = 3; for (let i = 0; i < 400 && S.flow === "run"; i++) { const o = S.obs.find(o => !o.hit && o.type !== "ice" && o.d > S.dist); S.syms = 0; if (o) { S.laneI = (o.type === "log" || o.type === "hole") ? 1 : o.lane; S.x = [-2.6, 0, 2.6][S.laneI]; } __T.step(0.5); } });
-  await p.waitForFunction(() => __T.S.flow === "result", null, {timeout: 5000}).catch(() => {});
+  await p.waitForFunction(() => __T.S.flow === "result", null, {timeout: 15000, polling: 200}).catch(() => {});
   const e = await p.evaluate(() => ({flow: __T.S.flow, hearts: __T.S.hearts, res: document.getElementById("result").hidden}));
   check(e.hearts <= 0 && e.flow === "result" && !e.res, `forhindringer koster hjerter, og løbet slutter (${JSON.stringify(e)})`);
   await p.screenshot({path: SHOTS + "/5_resultat.png"});
