@@ -1,0 +1,362 @@
+{
+ "domaene": "danmark",
+ "alder": "ungdom",
+ "note": "Spor fjernet dec 2026: for svære efter Kims klassetest (niveauer rykket 1 ned)",
+ "kategorier": [
+  {
+   "navn": "Danmarkshistorie",
+   "spor": [
+    {
+     "niveau": 5,
+     "ledetraad": "Betegnelse for årene 1885-94, hvor regeringen Estrup styrede med midlertidige finanslove mod Folketingets flertal.",
+     "svar": [
+      "Provisorietiden",
+      "provisorieperioden",
+      "provisorierne"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Den første provisoriske finanslov kom i 1877, men i 1885-94 var alle finanslove foreløbige.",
+     "kilde": "https://lex.dk/J.B.S._Estrup"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "På denne dato i 1943 opgav regeringen samarbejdet med besættelsesmagten, og en del af den danske flåde blev sænket af egne folk.",
+     "svar": [
+      "29. august 1943",
+      "29. august",
+      "29 august"
+     ],
+     "form": "Hvornår er",
+     "eksakt": false,
+     "forklaring": "Augustoprøret førte til samarbejdspolitikkens sammenbrud den 29. august 1943.",
+     "kilde": "https://lex.dk/29._august_1943"
+    }
+   ]
+  },
+  {
+   "navn": "Politik og forvaltning",
+   "spor": [
+    {
+     "niveau": 5,
+     "ledetraad": "Dette princip betyder, at en regering kan sidde, så længe der ikke er et flertal imod den i parlamentet.",
+     "svar": [
+      "Negativ parlamentarisme",
+      "den negative parlamentarisme"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Princippet står i grundlovens § 15 og gør det muligt at danne mindretalsregeringer.",
+     "kilde": "https://lex.dk/parlamentarisme"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Grundlovsparagraf, der lader en tredjedel af Folketingets medlemmer kræve folkeafstemning om et vedtaget lovforslag.",
+     "svar": [
+      "§ 42",
+      "42",
+      "paragraf 42",
+      "§42"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Efter § 42 kan et mindretal på 60 medlemmer sende et lovforslag til folkeafstemning.",
+     "kilde": "https://lex.dk/folkeafstemning"
+    }
+   ]
+  },
+  {
+   "navn": "Kongerækken",
+   "spor": [
+    {
+     "niveau": 5,
+     "ledetraad": "Denne konge fik indført arvekongedømme og enevælde i 1660.",
+     "svar": [
+      "Frederik 3.",
+      "Frederik den Tredje",
+      "Frederik III"
+     ],
+     "form": "Hvem er",
+     "eksakt": false,
+     "forklaring": "Enevælden blev indført efter svenskekrigene, da adelens magt var svækket.",
+     "kilde": "https://lex.dk/Frederik_3._-_konge_af_Danmark_og_Norge"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Under hans felttog til Estland i 1219 faldt Dannebrog ifølge sagnet ned fra himlen.",
+     "svar": [
+      "Valdemar Sejr",
+      "Valdemar 2. Sejr",
+      "Valdemar 2.",
+      "Valdemar den Anden"
+     ],
+     "form": "Hvem er",
+     "eksakt": false,
+     "forklaring": "Sagnet knytter sig til slaget ved Lyndanisse, det nuværende Tallinn.",
+     "kilde": "https://lex.dk/Valdemar_Sejr"
+    }
+   ]
+  },
+  {
+   "navn": "Geografi",
+   "spor": [
+    {
+     "niveau": 5,
+     "ledetraad": "Denne pynt på Falster er Danmarks sydligste punkt.",
+     "svar": [
+      "Gedser Odde",
+      "Gedser"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Fra Gedser er der færgeforbindelse til Rostock i Tyskland.",
+     "kilde": "https://lex.dk/Gedser_Odde"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Med en største dybde på ca. 38 meter er denne nordsjællandske sø Danmarks dybeste.",
+     "svar": [
+      "Furesø",
+      "Furesøen"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Furesøen ligger i en tunneldal dannet under istiden.",
+     "kilde": "https://lex.dk/Furesøen"
+    }
+   ]
+  },
+  {
+   "navn": "Kunst og arkitektur",
+   "spor": [
+    {
+     "niveau": 5,
+     "ledetraad": "Denne kunstnergruppe fra 1948-51 havde Asger Jorn som dansk medlem og et navn af tre bynavne.",
+     "svar": [
+      "CoBrA",
+      "Cobra"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Navnet står for København, Bruxelles og Amsterdam.",
+     "kilde": "https://lex.dk/Cobra"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Arkitekten bag Københavns Rådhus, indviet i 1905.",
+     "svar": [
+      "Martin Nyrop",
+      "Nyrop"
+     ],
+     "form": "Hvem er",
+     "eksakt": false,
+     "forklaring": "Rådhuset blev opført 1892-1905 med både italienske og danske forbilleder.",
+     "kilde": "https://lex.dk/Martin_Nyrop"
+    }
+   ]
+  },
+  {
+   "navn": "Dansk design",
+   "spor": [
+    {
+     "niveau": 5,
+     "ledetraad": "Kaldes dansk møbeldesigns fader og stod bag møbelskolen på Kunstakademiet fra 1924.",
+     "svar": [
+      "Kaare Klint",
+      "Klint"
+     ],
+     "form": "Hvem er",
+     "eksakt": false,
+     "forklaring": "Klint byggede sine møbler på målinger af menneskekroppen.",
+     "kilde": "https://lex.dk/Kaare_Klint"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Denne arkitekt designede Høvdingestolen i 1949 og en mødesal i FN-bygningen i New York.",
+     "svar": [
+      "Finn Juhl",
+      "Juhl"
+     ],
+     "form": "Hvem er",
+     "eksakt": false,
+     "forklaring": "Hans hjem i Ordrup er i dag en del af Ordrupgaard.",
+     "kilde": "https://lex.dk/Finn_Juhl"
+    }
+   ]
+  },
+  {
+   "navn": "Videnskab og nobelpriser",
+   "spor": [
+    {
+     "niveau": 5,
+     "ledetraad": "Denne forsker fik Nobelprisen i kemi i 1997 for opdagelsen af natrium-kalium-pumpen.",
+     "svar": [
+      "Jens Christian Skou",
+      "Skou",
+      "J.C. Skou"
+     ],
+     "form": "Hvem er",
+     "eksakt": false,
+     "forklaring": "Pumpen findes i alle kroppens celler og styrer bl.a. nervesignaler.",
+     "kilde": "https://lex.dk/Jens_Christian_Skou"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Professoren fra Københavns Universitet, der delte Nobelprisen i kemi i 2022 for klikkemi.",
+     "svar": [
+      "Morten Meldal",
+      "Meldal"
+     ],
+     "form": "Hvem er",
+     "eksakt": false,
+     "forklaring": "Klikkemi gør det muligt at sætte molekyler sammen hurtigt og præcist.",
+     "kilde": "https://lex.dk/Morten_Meldal"
+    }
+   ]
+  },
+  {
+   "navn": "Erhvervsliv",
+   "spor": [
+    {
+     "niveau": 5,
+     "ledetraad": "Landsby ved Varde, hvor Danmarks første andelsmejeri åbnede i 1882.",
+     "svar": [
+      "Hjedding"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Andelsbevægelsen byggede på princippet én mand, én stemme.",
+     "kilde": "https://lex.dk/andelsbevægelse"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Dagligvarekoncernen fra Brabrand bag Netto, Føtex og Bilka – indtil 2018 kendt som Dansk Supermarked.",
+     "svar": [
+      "Salling Group",
+      "Salling"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Koncernen driver også bl.a. legetøjskæden BR og Starbucks-caféerne i Danmark.",
+     "kilde": "https://lex.dk/Salling_Group"
+    }
+   ]
+  },
+  {
+   "navn": "Film og tv",
+   "spor": [
+    {
+     "niveau": 5,
+     "ledetraad": "Denne instruktør skabte stumfilmen om Jeanne d'Arcs lidelse fra 1928 og senere Ordet.",
+     "svar": [
+      "Carl Th. Dreyer",
+      "Carl Theodor Dreyer",
+      "Dreyer"
+     ],
+     "form": "Hvem er",
+     "eksakt": false,
+     "forklaring": "Dreyer regnes som en af filmhistoriens største instruktører.",
+     "kilde": "https://lex.dk/Carl_Th._Dreyer"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Grundlagt i 1906 af Ole Olsen; regnes for verdens ældste stadig aktive producent af levende billeder.",
+     "svar": [
+      "Nordisk Film"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Selskabets logo med isbjørnen er kendt fra biograferne.",
+     "kilde": "https://lex.dk/Nordisk_Film"
+    }
+   ]
+  },
+  {
+   "navn": "Musik",
+   "spor": [
+    {
+     "niveau": 5,
+     "ledetraad": "Tyskfødt komponist, der skrev musikken til skuespillet Elverhøj fra 1828.",
+     "svar": [
+      "Friedrich Kuhlau",
+      "Kuhlau"
+     ],
+     "form": "Hvem er",
+     "eksakt": false,
+     "forklaring": "Kuhlau brugte melodien til Kong Christian stod ved højen mast i ouverturen til Elverhøj.",
+     "kilde": "https://lex.dk/Kong_Christian_stod_ved_h%C3%B8jen_mast"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Steffen Brandts rockband fra Aarhus, hvis album 'Nærmest lykkelig' fra 1988 er optaget i Kulturkanonen.",
+     "svar": [
+      "TV-2",
+      "TV 2",
+      "TV2",
+      "Tv-2"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Bandet blev dannet i 1981 og er kendt for skarpe, satiriske tekster om dansk hverdagsliv.",
+     "kilde": "https://lex.dk/TV-2_-_dansk_band"
+    }
+   ]
+  },
+  {
+   "navn": "Rigsfællesskabet",
+   "spor": [
+    {
+     "niveau": 5,
+     "ledetraad": "Grønlands officielle sprog, som det hedder på sproget selv.",
+     "svar": [
+      "Kalaallisut"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Kalaallisut bruges især om det vestgrønlandske standardsprog; grønlandsk har tre hoveddialekter.",
+     "kilde": "https://lex.dk/grønlandsk"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Titel på den embedsmand, der repræsenterer den danske stat i hver af de to nordatlantiske rigsdele.",
+     "svar": [
+      "Rigsombudsmanden",
+      "rigsombudsmand"
+     ],
+     "form": "Hvem er",
+     "eksakt": false,
+     "forklaring": "Der er én i Nuuk og én i Tórshavn.",
+     "kilde": "https://lex.dk/rigsombudsmand_-_grønlandske_forhold"
+    }
+   ]
+  },
+  {
+   "navn": "Krige og fredsslutninger",
+   "spor": [
+    {
+     "niveau": 5,
+     "ledetraad": "Ved denne traktat i oktober 1864 afstod Danmark Slesvig, Holsten og Lauenborg.",
+     "svar": [
+      "Freden i Wien",
+      "Wienerfreden"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Danmark måtte afstå hertugdømmerne til Preussen og Østrig.",
+     "kilde": "https://lex.dk/Krigen_i_1864"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Provins i Afghanistan, hvor danske soldater fra 2006 kæmpede sammen med britiske styrker.",
+     "svar": [
+      "Helmand"
+     ],
+     "form": "Hvor er",
+     "eksakt": false,
+     "forklaring": "44 danske soldater mistede livet i Afghanistan, heraf 37 i kamp.",
+     "kilde": "https://lex.dk/Danmark_i_Afghanistan_2001-2021"
+    }
+   ]
+  }
+ ]
+}

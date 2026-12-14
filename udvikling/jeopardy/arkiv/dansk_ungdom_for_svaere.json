@@ -1,0 +1,360 @@
+{
+ "domaene": "dansk",
+ "alder": "ungdom",
+ "note": "Spor fjernet dec 2026: for svære efter Kims klassetest (niveauer rykket 1 ned)",
+ "kategorier": [
+  {
+   "navn": "Sprogrigtighed",
+   "spor": [
+    {
+     "niveau": 5,
+     "ledetraad": "Navneord for styre ved embedsmænd med faste regler og procedurer – første led er lånt fra fransk.",
+     "svar": [
+      "bureaukrati",
+      "bureaukratiet"
+     ],
+     "form": "Hvad er",
+     "eksakt": true,
+     "forklaring": "Bureaukrati = fransk bureau 'kontor' + græsk -krati 'styre'.",
+     "kilde": "https://search.dsn.dk/api/?source=ro&search=bureaukrati"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Fransk låneord for et stævnemøde, som i dansk skrives i ét ord.",
+     "svar": [
+      "rendezvous",
+      "rendezvouset"
+     ],
+     "form": "Hvad er",
+     "eksakt": true,
+     "forklaring": "Rendezvous staves r-e-n-d-e-z-v-o-u-s og er intetkøn: et rendezvous.",
+     "kilde": "https://search.dsn.dk/api/?source=ro&search=rendezvous"
+    }
+   ]
+  },
+  {
+   "navn": "Ordklasser og bøjning",
+   "spor": [
+    {
+     "niveau": 5,
+     "ledetraad": "Skriv datid af 'at lyde': 'Planen ___ som en god idé.'",
+     "svar": [
+      "lød"
+     ],
+     "form": "Hvad er",
+     "eksakt": true,
+     "forklaring": "'Lyde' er et stærkt udsagnsord: lyder – lød – lydt.",
+     "kilde": "https://search.dsn.dk/api/?source=ro&size=1&from=0&search=lyde"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Skriv førnutid af 'at bede' (uden 'har'): 'Jeg har ___ om hjælp.'",
+     "svar": [
+      "bedt"
+     ],
+     "form": "Hvad er",
+     "eksakt": true,
+     "forklaring": "Bede – beder – bad – bedt; mange skriver fejlagtigt 'bed' eller 'bet'.",
+     "kilde": "https://search.dsn.dk/api/?source=ro&size=1&from=0&search=bede"
+    }
+   ]
+  },
+  {
+   "navn": "Talemåders oprindelse",
+   "spor": [
+    {
+     "niveau": 5,
+     "ledetraad": "En ydmygende bodsgang er opkaldt efter denne italienske borg, hvor Henrik 4. i 1077 ventede på pavens tilgivelse.",
+     "svar": [
+      "Canossa",
+      "Canossagang"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "At gå Canossagang betyder at ydmyge sig og bede om tilgivelse.",
+     "kilde": "https://lex.dk/Canossa"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Kvalen ved at se det ønskede lige uden for rækkevidde er opkaldt efter denne mytiske konge, som vand og frugt altid veg for i Hades.",
+     "svar": [
+      "Tantalos",
+      "Tantalus"
+     ],
+     "form": "Hvem er",
+     "eksakt": false,
+     "forklaring": "Tantaluskvaler er pinslen ved at have det eftertragtede inden for synsvidde, men aldrig nå det.",
+     "kilde": "https://lex.dk/Tantalos"
+    }
+   ]
+  },
+  {
+   "navn": "Ords historie",
+   "spor": [
+    {
+     "niveau": 5,
+     "ledetraad": "Ordet meme blev introduceret i 1976 af denne britiske evolutionsbiolog i bogen 'The Selfish Gene'.",
+     "svar": [
+      "Richard Dawkins",
+      "Dawkins"
+     ],
+     "form": "Hvem er",
+     "eksakt": false,
+     "forklaring": "Dawkins brugte meme om en kulturel enhed, der spreder sig ligesom et gen.",
+     "kilde": "https://lex.dk/meme"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Ordet 'gruk' for de korte, vittige tankedigte under pseudonymet Kumbel er en sammentrækning af disse to ord.",
+     "svar": [
+      "grin og suk",
+      "grin + suk",
+      "suk og grin"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Gruk er en sammentrækning af grin og suk.",
+     "kilde": "https://lex.dk/gruk"
+    }
+   ]
+  },
+  {
+   "navn": "Litteraturens perioder",
+   "spor": [
+    {
+     "niveau": 5,
+     "ledetraad": "1960'ernes eksperimenterende lyrik, hvor fx Vagn Steen og Hans-Jørgen Nielsen gjorde sprogets lyd og tegn til selve værket.",
+     "svar": [
+      "konkretismen",
+      "konkretisme",
+      "konkret lyrik"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Konkret lyrik vil virke gennem sprogets materiale – for øjet og for øret.",
+     "kilde": "https://lex.dk/konkret_lyrik"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Betegnelsen for den bølge af forfattere omkring år 1900, fx Jeppe Aakjær, Johan Skjoldborg og Marie Bregendahl.",
+     "svar": [
+      "det folkelige gennembrud",
+      "folkelige gennembrud"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Forfatterne skildrede livet på landet og blandt almindelige mennesker.",
+     "kilde": "https://dansklitteraturshistorie.lex.dk/Det_folkelige_gennembrud"
+    }
+   ]
+  },
+  {
+   "navn": "Danske klassikere",
+   "spor": [
+    {
+     "niveau": 5,
+     "ledetraad": "Johannes V. Jensens roman i tre bind fra Christian 2.s tid, kåret af avislæsere i 1999 som 'århundredets roman'.",
+     "svar": [
+      "Kongens Fald"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Romanen udkom 1900–1901 og har solgt i flere hundrede tusind eksemplarer.",
+     "kilde": "https://lex.dk/Kongens_Fald"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Tom Kristensens roman fra 1930 om litteraturkritikeren Ole Jastraus gradvise selvdestruktion.",
+     "svar": [
+      "Hærværk"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Romanen regnes for et nøgleværk i dansk modernistisk litteratur.",
+     "kilde": "https://lex.dk/H%C3%A6rv%C3%A6rk_-_roman"
+    }
+   ]
+  },
+  {
+   "navn": "Danske digtere",
+   "spor": [
+    {
+     "niveau": 5,
+     "ledetraad": "Læge og lyriker, i sin samtid nærmest tiet ihjel, men i dag regnet for første halvdel af 1800-tallets mest moderne lyriker.",
+     "svar": [
+      "Emil Aarestrup",
+      "Aarestrup"
+     ],
+     "form": "Hvem er",
+     "eksakt": false,
+     "forklaring": "Hans digte kredser om sanselighed og erotik.",
+     "kilde": "https://lex.dk/Emil_Aarestrup"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Symbolistisk digter, der i Paris kom i kreds med Paul Verlaine og skildrede tiden i 'Antonius i Paris' (1896).",
+     "svar": [
+      "Sophus Claussen",
+      "Claussen"
+     ],
+     "form": "Hvem er",
+     "eksakt": false,
+     "forklaring": "Claussen var en af hovedskikkelserne i dansk symbolisme.",
+     "kilde": "https://lex.dk/Sophus_Claussen"
+    }
+   ]
+  },
+  {
+   "navn": "Retorik og stilistik",
+   "spor": [
+    {
+     "niveau": 5,
+     "ledetraad": "Gentagelsesfigur, hvor flere sætninger eller vers slutter med samme ord.",
+     "svar": [
+      "epifor",
+      "epiforen",
+      "epistrofe"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Brorson kombinerer anafor og epifor i salmen, der begynder 'Her vil ties'.",
+     "kilde": "https://lex.dk/anafor_-_talefigur"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Talefigur, hvor en del sættes i stedet for helheden, fx 'der var ikke et øje i salen'.",
+     "svar": [
+      "synekdoke",
+      "pars pro toto",
+      "synekdoken"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Synekdoke (pars pro toto) er en undertype af metonymi – her står 'øje' for 'menneske'.",
+     "kilde": "https://lex.dk/synekdoke"
+    }
+   ]
+  },
+  {
+   "navn": "Dialekter og sprogvarianter",
+   "spor": [
+    {
+     "niveau": 5,
+     "ledetraad": "Fagord for en sprogvariant, der opstår blandt unge i flersprogede miljøer, fx på Nørrebro, med mange lån fra bl.a. tyrkisk og arabisk.",
+     "svar": [
+      "multietnolekt",
+      "multietnolekten",
+      "multietnolekter"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Multietnolekter har dansk som fællessprog, men låner ord og udtale fra deltagernes forskellige modersmål.",
+     "kilde": "https://lex.dk/multietnolekt"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Fagordet for den linje på et dialektkort, der afgrænser udbredelsen af et bestemt sprogligt træk.",
+     "svar": [
+      "isoglosse",
+      "isoglossen",
+      "isoglosser"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Isoglosser lægger sig ofte i bundter, der opleves som dialektskel.",
+     "kilde": "https://lex.dk/dialektologi"
+    }
+   ]
+  },
+  {
+   "navn": "Nyord",
+   "spor": [
+    {
+     "niveau": 5,
+     "ledetraad": "Danmarks allerførste årets ord fra 2006 – et kort ord, man bruger, når noget skal gøres en gang til.",
+     "svar": [
+      "ommer"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Kåret af sprogtidsskriftet Mål & Mæle.",
+     "kilde": "https://lex.dk/%C3%A5rets_ord"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Årets 'spritnye ord' 2016 – om lækkede dokumenter, der viste, at et advokatfirma hjalp rige med at placere penge i skattely.",
+     "svar": [
+      "panamapapirer",
+      "panamapapirerne",
+      "Panama Papers"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Dokumenterne stammede fra advokatfirmaet Mossack Fonseca.",
+     "kilde": "https://lex.dk/%C3%A5rets_ord"
+    }
+   ]
+  },
+  {
+   "navn": "Fremmedord",
+   "spor": [
+    {
+     "niveau": 5,
+     "ledetraad": "Tillægsord om noget, der sker efter en persons død, fx en udgivelse.",
+     "svar": [
+      "posthum",
+      "posthumt",
+      "posthume"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Posthum kommer af latin postumus 'sidst født' – blandet sammen med humus 'jord'.",
+     "kilde": "https://lex.dk/posthum"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Fremmedord for overflødigt sprog, fx 'manden han sagde' eller 'gratis gave'.",
+     "svar": [
+      "pleonasme",
+      "pleonasmen",
+      "pleonasmer"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Pleonasme kaldes i moderne terminologi redundans.",
+     "kilde": "https://lex.dk/pleonasme"
+    }
+   ]
+  },
+  {
+   "navn": "Dansk Sprognævn og retskrivning",
+   "spor": [
+    {
+     "niveau": 5,
+     "ledetraad": "Tegnsætningssystem uden komma foran de fleste ledsætninger, som Dansk Sprognævn indførte i 1996, og som formelt blev afskaffet i 2004.",
+     "svar": [
+      "nyt komma",
+      "det nye komma"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Efter afskaffelsen blev startkomma valgfrit; Sprognævnets anbefaling om at undlade det bortfaldt i 2024.",
+     "kilde": "https://lex.dk/nyt_komma"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Dette retsgrundlag fra 1997 fastslår, at myndigheder og skoler skal følge den officielle stavning fra Dansk Sprognævn.",
+     "svar": [
+      "retskrivningsloven",
+      "lov om dansk retskrivning",
+      "retskrivningslov"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Loven er nr. 332 af 14. maj 1997.",
+     "kilde": "https://lex.dk/Retskrivningsordbogen"
+    }
+   ]
+  }
+ ]
+}

@@ -217,6 +217,21 @@
     };
   }
 
+  /* ---------- store tekster passer altid i bredden og højden (browser) ---------- */
+  function tilpasTekst(el) {
+    const st = el.style; st.fontSize = "";
+    let s = parseFloat(getComputedStyle(el).fontSize) || 40;
+    const maxH = innerHeight * (el.closest(".spor") ? 0.52 : 0.42);
+    for (let i = 0; i < 40 && s > 15 && (el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > maxH); i++) { s *= 0.93; st.fontSize = s + "px"; }
+  }
+  if (typeof document !== "undefined" && typeof MutationObserver !== "undefined") {
+    let ventende = false;
+    const alle = () => { ventende = false; document.querySelectorAll(".spor .tekst, .midt .tekst").forEach(tilpasTekst); };
+    const planlaeg = () => { if (!ventende) { ventende = true; requestAnimationFrame(alle); } };
+    const start = () => { new MutationObserver(planlaeg).observe(document.body, { childList: true, subtree: true }); addEventListener("resize", planlaeg); if (document.fonts) document.fonts.ready.then(planlaeg); };
+    if (document.body) start(); else addEventListener("DOMContentLoaded", start);
+  }
+
   const API = { KAT_PR_RUNDE, SPOR_PR_KAT, ALDRE, ALDERNAVN, rng, bland, normaliser, afstand, tjekSvar, byggSpil, fordel, maxDD, gyldigtDD, gyldigtFinaleBud, svarform, laeseTid, rundeFaerdig, pak, udpak, rensSaet };
   if (typeof module !== "undefined" && module.exports) module.exports = API; else root.Jeopardy = API;
 })(typeof self !== "undefined" ? self : this);

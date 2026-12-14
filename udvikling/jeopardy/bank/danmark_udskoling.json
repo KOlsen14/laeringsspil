@@ -7,7 +7,59 @@
    "spor": [
     {
      "niveau": 1,
-     "ledetraad": "I 1920 blev Nordslesvig igen dansk, efter at befolkningen havde stemt om det. Denne begivenhed kaldes sådan.",
+     "ledetraad": "Danmarks flag, som ifølge sagnet faldt ned fra himlen under et slag i 1219.",
+     "svar": [
+      "Dannebrog",
+      "dannebrogsflaget",
+      "det danske flag"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Sagnet siger, at flaget faldt ned ved Lyndanise i Estland den 15. juni 1219.",
+     "kilde": "https://lex.dk/Dannebrog"
+    },
+    {
+     "niveau": 1,
+     "ledetraad": "Den offentlige skole i Danmark; fra 1814 skulle alle børn have undervisning i syv år.",
+     "svar": [
+      "folkeskolen",
+      "folkeskole"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Skoleanordningerne fra 1814 gav alle børn undervisningspligt – navnet folkeskolen kom senere.",
+     "kilde": "https://lex.dk/skolelove"
+    },
+    {
+     "niveau": 2,
+     "ledetraad": "Ved en folkeafstemning i 2000 sagde danskerne nej til denne fælles europæiske mønt.",
+     "svar": [
+      "euroen",
+      "euro",
+      "€"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Danmark har et forbehold over for euroen og beholdt derfor kronen.",
+     "kilde": "https://lex.dk/danske_EU-forbehold"
+    },
+    {
+     "niveau": 2,
+     "ledetraad": "Dette samarbejde mellem europæiske lande blev Danmark medlem af i 1973.",
+     "svar": [
+      "EU",
+      "EF",
+      "Den Europæiske Union",
+      "Det Europæiske Fællesskab"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Danmark blev medlem af EF i 1973; i 1993 blev samarbejdet til EU.",
+     "kilde": "https://lex.dk/Danmark_i_EF_1973-1993"
+    },
+    {
+     "niveau": 3,
+     "ledetraad": "Ved denne begivenhed i 1920 blev Nordslesvig (Sønderjylland) igen en del af Danmark.",
      "svar": [
       "Genforeningen",
       "genforeningen 1920"
@@ -18,8 +70,8 @@
      "kilde": "https://lex.dk/Genforeningen"
     },
     {
-     "niveau": 1,
-     "ledetraad": "I domkirken i denne by er de fleste danske konger og dronninger siden 1500-tallet begravet.",
+     "niveau": 3,
+     "ledetraad": "I domkirken i denne by, kendt for sin store musikfestival, er de fleste danske konger begravet.",
      "svar": [
       "Roskilde",
       "Roskilde Domkirke"
@@ -30,7 +82,7 @@
      "kilde": "https://lex.dk/Roskilde_Domkirke"
     },
     {
-     "niveau": 2,
+     "niveau": 4,
      "ledetraad": "I 1864 led Danmark et afgørende nederlag ved denne skanse i Sønderjylland mod Preussen.",
      "svar": [
       "Dybbøl",
@@ -43,8 +95,8 @@
      "kilde": "https://lex.dk/Dybbøl"
     },
     {
-     "niveau": 2,
-     "ledetraad": "Ved dette brud med paven i 1536 blev Danmark luthersk, og kongen overtog kirkens jord.",
+     "niveau": 4,
+     "ledetraad": "Ved dette brud med paven i 1536 blev Danmark luthersk, og kronen overtog kirkens jord.",
      "svar": [
       "reformationen",
       "Reformationen",
@@ -56,82 +108,29 @@
      "kilde": "https://lex.dk/Christian_3."
     },
     {
-     "niveau": 3,
-     "ledetraad": "Denne ordning fra 1733 bandt unge bondekarle til det gods, hvor de var født.",
+     "niveau": 5,
+     "ledetraad": "Denne konflikt mellem USA og Sovjetunionen varede fra 1947 til 1991.",
      "svar": [
-      "stavnsbåndet",
-      "stavnsbånd",
-      "stavnsbaandet"
+      "Den Kolde Krig",
+      "den kolde krig",
+      "kolde krig"
      ],
      "form": "Hvad er",
      "eksakt": false,
-     "forklaring": "Stavnsbåndet blev ophævet i 1788 som en del af de store landboreformer.",
-     "kilde": "https://lex.dk/stavnsbånd"
-    },
-    {
-     "niveau": 3,
-     "ledetraad": "Denne union samlede fra 1397 Danmark, Norge og Sverige under én regent.",
-     "svar": [
-      "Kalmarunionen",
-      "Kalmar-unionen"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Kalmarunionen var dronning Margrete 1.'s værk; Sverige brød endeligt ud i 1523.",
-     "kilde": "https://lex.dk/Kalmarunionen"
-    },
-    {
-     "niveau": 4,
-     "ledetraad": "Danmarks første mejeri af denne type åbnede i 1882 i Hjedding i Vestjylland og var ejet i fællesskab af bønderne.",
-     "svar": [
-      "andelsmejeri",
-      "andelsmejeriet",
-      "andelsmejerier",
-      "et andelsmejeri"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Andelsmejerierne bredte sig hurtigt i 1880'erne og blev grundstenen i andelsbevægelsen.",
-     "kilde": "https://danmarkshistorien.lex.dk/Kontrakt_for_Hjedding_Andelsmejeri_1882"
-    },
-    {
-     "niveau": 4,
-     "ledetraad": "Denne styreform blev indført i 1660 under Frederik 3. og gav kongen al magt.",
-     "svar": [
-      "enevælden",
-      "enevælde",
-      "enevælden 1660"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Enevælden varede fra 1660 til 1849, hvor Grundloven indførte folkestyre.",
-     "kilde": "https://lex.dk/enevælde"
+     "forklaring": "Den kolde krig sluttede, da Sovjetunionen brød sammen i 1991.",
+     "kilde": "https://lex.dk/den_kolde_krig"
     },
     {
      "niveau": 5,
-     "ledetraad": "Ved denne fred i 1658 mistede Danmark Skåne, Halland og Blekinge til Sverige.",
+     "ledetraad": "Denne forsvarsalliance med USA i spidsen blev Danmark medlem af i 1949.",
      "svar": [
-      "Roskildefreden",
-      "freden i Roskilde",
-      "Roskilde-freden"
+      "NATO",
+      "Nato"
      ],
      "form": "Hvad er",
      "eksakt": false,
-     "forklaring": "Roskildefreden i 1658 flyttede grænsen til Øresund, som den ligger i dag.",
-     "kilde": "https://lex.dk/Roskildefreden"
-    },
-    {
-     "niveau": 5,
-     "ledetraad": "Ved denne fredsaftale i 1814 måtte Danmark afstå Norge til Sverige.",
-     "svar": [
-      "Kielerfreden",
-      "freden i Kiel",
-      "Kiel-freden"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Kielerfreden afsluttede Danmarks deltagelse i Napoleonskrigene; Grønland, Island og Færøerne forblev danske.",
-     "kilde": "https://lex.dk/Kielerfreden"
+     "forklaring": "NATO blev grundlagt i 1949, og Danmark var med fra starten.",
+     "kilde": "https://lex.dk/NATO"
     }
    ]
   },
@@ -140,31 +139,7 @@
    "spor": [
     {
      "niveau": 1,
-     "ledetraad": "Folketinget holder til i dette slot i København, som også rummer Højesteret.",
-     "svar": [
-      "Christiansborg",
-      "Christiansborg Slot"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Christiansborg huser alle tre statsmagter: Folketinget, Statsministeriet og Højesteret.",
-     "kilde": "https://lex.dk/Christiansborg_Slot"
-    },
-    {
-     "niveau": 1,
-     "ledetraad": "Så mange medlemmer har Folketinget i alt.",
-     "svar": [
-      "179",
-      "179 medlemmer"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "175 vælges i Danmark og to hver på Færøerne og i Grønland.",
-     "kilde": "https://lex.dk/Folketinget"
-    },
-    {
-     "niveau": 2,
-     "ledetraad": "Når man fylder dette antal år, får man valgret til folketingsvalg i Danmark.",
+     "ledetraad": "Så gammel skal man være for at stemme til folketingsvalg.",
      "svar": [
       "18",
       "18 år",
@@ -176,7 +151,83 @@
      "kilde": "https://lex.dk/stemmeret"
     },
     {
+     "niveau": 1,
+     "ledetraad": "Titlen på den politiker, der leder landet og står i spidsen for ministrene.",
+     "svar": [
+      "statsminister",
+      "statsministeren",
+      "en statsminister"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Statsministeren leder regeringen og udskriver folketingsvalg.",
+     "kilde": "https://lex.dk/statsminister"
+    },
+    {
      "niveau": 2,
+     "ledetraad": "En gruppe politikere med fælles holdninger, som stiller op til valg sammen.",
+     "svar": [
+      "parti",
+      "partier",
+      "et politisk parti",
+      "politisk parti"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "I Danmark er der mange partier i Folketinget, og de skal ofte samarbejde.",
+     "kilde": "https://lex.dk/politisk_parti"
+    },
+    {
+     "niveau": 2,
+     "ledetraad": "Det stykke papir, man sætter sit kryds på, når man stemmer.",
+     "svar": [
+      "stemmeseddel",
+      "stemmesedlen",
+      "stemmesedler"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Stemmesedlen afleveres anonymt i en stemmeurne – det kaldes hemmelig afstemning.",
+     "kilde": "https://ordnet.dk/ddo/ordbog?query=stemmeseddel"
+    },
+    {
+     "niveau": 3,
+     "ledetraad": "Folketinget holder til i dette slot i København, som også rummer Højesteret.",
+     "svar": [
+      "Christiansborg",
+      "Christiansborg Slot"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Christiansborg huser alle tre statsmagter: Folketinget, Statsministeriet og Højesteret.",
+     "kilde": "https://lex.dk/Christiansborg_Slot"
+    },
+    {
+     "niveau": 3,
+     "ledetraad": "Statsministeren og alle ministrene udgør tilsammen denne.",
+     "svar": [
+      "regering",
+      "regeringen"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Regeringen er den udøvende magt – den sørger for, at lovene bliver ført ud i livet.",
+     "kilde": "https://lex.dk/regering"
+    },
+    {
+     "niveau": 4,
+     "ledetraad": "Så mange medlemmer har Folketinget i alt.",
+     "svar": [
+      "179",
+      "179 medlemmer"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "175 vælges i Danmark og to hver på Færøerne og i Grønland.",
+     "kilde": "https://lex.dk/Folketinget"
+    },
+    {
+     "niveau": 4,
      "ledetraad": "Denne person leder møderne i Folketingssalen og vælges af tingets medlemmer.",
      "svar": [
       "formanden",
@@ -190,85 +241,30 @@
      "kilde": "https://lex.dk/Folketingets_formand"
     },
     {
-     "niveau": 3,
-     "ledetraad": "Så mange procent af de gyldige stemmer skal et parti nå op på for at få tillægsmandater (spærregrænsen).",
-     "svar": [
-      "2 procent",
-      "2 %",
-      "2%",
-      "to procent",
-      "2"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Spærregrænsen på 2 procent skal sikre, at meget små partier ikke kommer ind via tillægsmandater.",
-     "kilde": "https://lex.dk/spærregrænse"
-    },
-    {
-     "niveau": 3,
-     "ledetraad": "Denne form for folkestyre, hvor borgerne vælger politikere til at træffe beslutningerne for dem.",
-     "svar": [
-      "repræsentativt demokrati",
-      "indirekte demokrati",
-      "det repræsentative demokrati"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Modsætningen er direkte demokrati, hvor borgerne selv stemmer om sagerne, fx ved folkeafstemninger.",
-     "kilde": "https://lex.dk/repræsentativt_demokrati"
-    },
-    {
-     "niveau": 4,
-     "ledetraad": "Når et flertal i Folketinget udtaler, at det ikke har tillid til en minister, kaldes det dette.",
-     "svar": [
-      "mistillidsvotum",
-      "et mistillidsvotum",
-      "mistillid"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Efter Grundlovens § 15 skal en minister gå af, hvis Folketinget vedtager et mistillidsvotum.",
-     "kilde": "https://lex.dk/mistillidsvotum"
-    },
-    {
-     "niveau": 4,
-     "ledetraad": "Denne betegnelse bruges om en regering, hvis partier ikke selv har flertal i Folketinget.",
-     "svar": [
-      "mindretalsregering",
-      "en mindretalsregering"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Mindretalsregeringer har været det mest almindelige i Danmark og må søge støtte hos andre partier.",
-     "kilde": "https://lex.dk/mindretalsregering"
-    },
-    {
      "niveau": 5,
-     "ledetraad": "Denne belgiske matematikers metode bruges til at fordele kredsmandaterne mellem partierne.",
+     "ledetraad": "Før en ny lov gælder, skal den underskrives af denne person.",
      "svar": [
-      "d'Hondts metode",
-      "d'Hondt",
-      "D'Hondt",
-      "dHondt",
-      "d'Hondts"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "d'Hondts metode deler partiernes stemmetal med 1, 2, 3 osv. og giver mandater til de største kvotienter.",
-     "kilde": "https://lex.dk/d'Hondts_fordelingsmetode"
-    },
-    {
-     "niveau": 5,
-     "ledetraad": "Denne uafhængige jurist vælges af Folketinget og undersøger klager over offentlige myndigheder.",
-     "svar": [
-      "ombudsmanden",
-      "Folketingets Ombudsmand",
-      "ombudsmand"
+      "kongen",
+      "monarken",
+      "regenten"
      ],
      "form": "Hvem er",
      "eksakt": false,
-     "forklaring": "Grundloven fik i 1953 en paragraf om en ombudsmand efter svensk forbillede; den første tiltrådte i 1955.",
-     "kilde": "https://lex.dk/Folketingets_Ombudsmand"
+     "forklaring": "Kongen underskriver lovene, men det er Folketinget, der vedtager dem.",
+     "kilde": "https://lex.dk/Folketinget"
+    },
+    {
+     "niveau": 5,
+     "ledetraad": "Partierne i dansk politik deles ofte i rød og blå ___.",
+     "svar": [
+      "blok",
+      "blokke",
+      "blokken"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Rød blok og blå blok er de to grupper af partier, der plejer at samarbejde.",
+     "kilde": "https://lex.dk/Folketinget"
     }
    ]
   },
@@ -277,6 +273,60 @@
    "spor": [
     {
      "niveau": 1,
+     "ledetraad": "Retten til at sige og skrive sin mening offentligt uden censur.",
+     "svar": [
+      "ytringsfriheden",
+      "ytringsfrihed",
+      "trykkefrihed",
+      "trykkefriheden"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Man kan stadig straffes bagefter, fx for injurier eller racisme, men der må ikke være forhåndscensur.",
+     "kilde": "https://lex.dk/ytringsfrihed"
+    },
+    {
+     "niveau": 1,
+     "ledetraad": "Styreform, hvor folket har magten – ordet kommer fra græsk.",
+     "svar": [
+      "demokrati",
+      "folkestyre",
+      "demokratiet"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Demokrati betyder 'folkestyre' – af græsk demos (folk) og kratos (magt).",
+     "kilde": "https://lex.dk/demokrati"
+    },
+    {
+     "niveau": 2,
+     "ledetraad": "Den frihed, der giver dig ret til at tro på den gud, du vil – eller ingen.",
+     "svar": [
+      "religionsfrihed",
+      "religionsfriheden",
+      "trosfrihed"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Grundloven sikrer, at alle må dyrke deres tro, så længe det ikke strider mod sædelighed og offentlig orden.",
+     "kilde": "https://lex.dk/religionsfrihed"
+    },
+    {
+     "niveau": 2,
+     "ledetraad": "Retten til at stemme ved et valg.",
+     "svar": [
+      "valgret",
+      "valgretten",
+      "stemmeret",
+      "stemmeretten"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Valgret til Folketinget har danske statsborgere over 18 år, der bor i riget.",
+     "kilde": "https://lex.dk/stemmeret"
+    },
+    {
+     "niveau": 3,
      "ledetraad": "Den første grundlov blev underskrevet på denne dato i 1849, som stadig markeres hvert år.",
      "svar": [
       "5. juni",
@@ -290,21 +340,20 @@
      "kilde": "https://lex.dk/grundlovsdag"
     },
     {
-     "niveau": 1,
-     "ledetraad": "Denne konge underskrev Danmarks første grundlov i 1849.",
+     "niveau": 3,
+     "ledetraad": "Grundloven kan kun ændres, hvis vælgerne siger ja ved denne afstemning.",
      "svar": [
-      "Frederik 7.",
-      "Frederik 7",
-      "Frederik VII",
-      "Frederik den Syvende"
+      "folkeafstemning",
+      "folkeafstemningen",
+      "en folkeafstemning"
      ],
-     "form": "Hvem er",
+     "form": "Hvad er",
      "eksakt": false,
-     "forklaring": "Frederik 7. opgav enevælden, og Grundloven indførte bl.a. ytringsfrihed og valgret for nogle mænd.",
-     "kilde": "https://lex.dk/Frederik_7."
+     "forklaring": "Ved en grundlovsændring skal et flertal – og mindst 40 % af alle vælgere – stemme ja.",
+     "kilde": "https://lex.dk/folkeafstemning"
     },
     {
-     "niveau": 2,
+     "niveau": 4,
      "ledetraad": "Den grundlov, Danmark har i dag, er fra dette år.",
      "svar": [
       "1953"
@@ -315,7 +364,7 @@
      "kilde": "https://lex.dk/Danmarks_Riges_Grundlov"
     },
     {
-     "niveau": 2,
+     "niveau": 4,
      "ledetraad": "Grundloven deler statsmagten i tre: den lovgivende, den udøvende og denne.",
      "svar": [
       "den dømmende magt",
@@ -329,82 +378,30 @@
      "kilde": "https://lex.dk/den_dømmende_magt"
     },
     {
-     "niveau": 3,
-     "ledetraad": "Ved grundlovsændringen efter 2. verdenskrig blev dette ene af Rigsdagens to kamre nedlagt.",
+     "niveau": 5,
+     "ledetraad": "Grundloven giver ret til at mødes og demonstrere. Det kaldes ___frihed.",
      "svar": [
-      "Landstinget",
-      "landstinget"
+      "forsamlingsfrihed",
+      "forsamlingsfriheden",
+      "forsamling"
      ],
      "form": "Hvad er",
      "eksakt": false,
-     "forklaring": "Siden 1953 har Danmark kun haft ét kammer, Folketinget.",
-     "kilde": "https://lex.dk/Landstinget_-_førstekammeret_i_Rigsdagen"
+     "forklaring": "Forsamlingsfriheden står i Grundloven og betyder, at man frit må samles uden våben.",
+     "kilde": "https://lex.dk/forsamlingsfrihed"
     },
     {
-     "niveau": 3,
-     "ledetraad": "§ 77 sikrer, at enhver må offentliggøre sine tanker på tryk, i skrift og tale uden censur.",
-     "svar": [
-      "ytringsfriheden",
-      "ytringsfrihed",
-      "trykkefrihed",
-      "trykkefriheden"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Man kan stadig straffes bagefter, fx for injurier eller racisme, men der må ikke være forhåndscensur.",
-     "kilde": "https://lex.dk/ytringsfrihed"
-    },
-    {
-     "niveau": 4,
-     "ledetraad": "Ifølge Grundlovens § 4 er den evangelisk-lutherske kirke dette og understøttes af staten.",
+     "niveau": 5,
+     "ledetraad": "Ifølge Grundloven er dette den danske kirke, som staten støtter.",
      "svar": [
       "folkekirken",
       "den danske folkekirke",
-      "Folkekirken"
+      "folkekirke"
      ],
      "form": "Hvad er",
      "eksakt": false,
-     "forklaring": "§ 4 giver folkekirken en særstilling, mens § 67 sikrer religionsfrihed for alle.",
+     "forklaring": "Grundlovens § 4: Den evangelisk-lutherske kirke er den danske folkekirke.",
      "kilde": "https://lex.dk/folkekirken"
-    },
-    {
-     "niveau": 4,
-     "ledetraad": "Denne lov, vedtaget sammen med den nuværende grundlov, gjorde det muligt for en kvinde at arve tronen.",
-     "svar": [
-      "tronfølgeloven",
-      "Tronfølgeloven",
-      "tronfølgelov"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Siden en ændring i 2009 arver det ældste barn tronen uanset køn.",
-     "kilde": "https://lex.dk/tronfølge"
-    },
-    {
-     "niveau": 5,
-     "ledetraad": "En grundlovsændring skal vedtages af to folketing med valg imellem og derefter godkendes ved dette.",
-     "svar": [
-      "folkeafstemning",
-      "en folkeafstemning",
-      "folkeafstemningen"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Mindst 40 procent af alle vælgere skal stemme ja, før ændringen er godkendt (§ 88).",
-     "kilde": "https://lex.dk/Danmarks_Riges_Grundlov"
-    },
-    {
-     "niveau": 5,
-     "ledetraad": "Ifølge § 71 skal en anholdt stilles for en dommer inden for så mange timer.",
-     "svar": [
-      "24",
-      "24 timer",
-      "fireogtyve timer"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Reglen om grundlovsforhør skal beskytte borgerne mod at blive tilbageholdt uden en dommers vurdering.",
-     "kilde": "https://lex.dk/grundlovsforhør"
     }
    ]
   },
@@ -413,18 +410,31 @@
    "spor": [
     {
      "niveau": 1,
-     "ledetraad": "Danmarks største ø, når Grønland ikke tælles med. Her ligger hovedstaden.",
+     "ledetraad": "Danmarks hovedstad.",
      "svar": [
-      "Sjælland"
+      "København",
+      "Kbh",
+      "Kobenhavn"
      ],
-     "form": "Hvad er",
+     "form": "Hvor er",
      "eksakt": false,
-     "forklaring": "Sjælland er ca. 7.000 km² og Danmarks største og folkerigeste ø.",
-     "kilde": "https://lex.dk/Sjælland"
+     "forklaring": "København har været hovedstad siden 1400-tallet og er landets største by.",
+     "kilde": "https://lex.dk/K%C3%B8benhavn"
     },
     {
      "niveau": 1,
-     "ledetraad": "Denne halvø er den eneste del af Danmark, der har landgrænse til Tyskland.",
+     "ledetraad": "Det eneste land, Danmark har landgrænse til.",
+     "svar": [
+      "Tyskland"
+     ],
+     "form": "Hvor er",
+     "eksakt": false,
+     "forklaring": "Grænsen mellem Danmark og Tyskland går gennem Sønderjylland og blev fastlagt i 1920.",
+     "kilde": "https://lex.dk/Tyskland"
+    },
+    {
+     "niveau": 2,
+     "ledetraad": "Halvøen, hvor Aalborg, Esbjerg og Vejle ligger.",
      "svar": [
       "Jylland"
      ],
@@ -435,19 +445,40 @@
     },
     {
      "niveau": 2,
-     "ledetraad": "Danmarks længste vandløb løber gennem bl.a. Silkeborg og Randers.",
+     "ledetraad": "Øen mellem Jylland og Sjælland, hvor Odense ligger.",
      "svar": [
-      "Gudenåen",
-      "Gudenå",
-      "Gudenaa"
+      "Fyn"
+     ],
+     "form": "Hvor er",
+     "eksakt": false,
+     "forklaring": "Fyn er Danmarks tredjestørste ø og forbindes med Sjælland af Storebæltsbroen.",
+     "kilde": "https://lex.dk/Fyn"
+    },
+    {
+     "niveau": 3,
+     "ledetraad": "Danmarks største ø, når Grønland ikke tælles med. Her ligger hovedstaden.",
+     "svar": [
+      "Sjælland"
      ],
      "form": "Hvad er",
      "eksakt": false,
-     "forklaring": "Gudenåen er 158 km lang og munder ud i Randers Fjord.",
-     "kilde": "https://lex.dk/Gudenåen"
+     "forklaring": "Sjælland er ca. 7.000 km² og Danmarks største og folkerigeste ø.",
+     "kilde": "https://lex.dk/Sjælland"
     },
     {
-     "niveau": 2,
+     "niveau": 3,
+     "ledetraad": "Danmarks næststørste by, hvor kunstmuseet ARoS med regnbuen på taget ligger.",
+     "svar": [
+      "Aarhus",
+      "Århus"
+     ],
+     "form": "Hvor er",
+     "eksakt": false,
+     "forklaring": "Aarhus er Danmarks næststørste by og har været det siden 1800-tallet.",
+     "kilde": "https://lex.dk/Aarhus"
+    },
+    {
+     "niveau": 4,
      "ledetraad": "Denne klippeø i Østersøen ligger tættere på Sverige end på resten af Danmark.",
      "svar": [
       "Bornholm"
@@ -458,7 +489,7 @@
      "kilde": "https://lex.dk/Bornholm"
     },
     {
-     "niveau": 3,
+     "niveau": 4,
      "ledetraad": "Denne bro fra år 2000 forbinder Danmark med Sverige mellem København og Malmø.",
      "svar": [
       "Øresundsbroen",
@@ -471,7 +502,20 @@
      "kilde": "https://lex.dk/Øresundsforbindelsen"
     },
     {
-     "niveau": 3,
+     "niveau": 5,
+     "ledetraad": "Danmarks længste vandløb løber gennem bl.a. Silkeborg og Randers.",
+     "svar": [
+      "Gudenåen",
+      "Gudenå",
+      "Gudenaa"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Gudenåen er 158 km lang og munder ud i Randers Fjord.",
+     "kilde": "https://lex.dk/Gudenåen"
+    },
+    {
+     "niveau": 5,
      "ledetraad": "Dette farvand går gennem Nordjylland fra Vesterhavet til Kattegat og adskiller Vendsyssel-Thy fra resten af halvøen.",
      "svar": [
       "Limfjorden",
@@ -481,53 +525,6 @@
      "eksakt": false,
      "forklaring": "Siden en stormflod i 1825 har Limfjorden haft åbning mod Vesterhavet.",
      "kilde": "https://lex.dk/Limfjorden"
-    },
-    {
-     "niveau": 4,
-     "ledetraad": "Danmarks største sø målt i areal ligger i Nordsjælland.",
-     "svar": [
-      "Arresø"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Arresø er ca. 40 km², men den dybeste sø er Furesø.",
-     "kilde": "https://lex.dk/Arresø"
-    },
-    {
-     "niveau": 4,
-     "ledetraad": "Danmarks nordligste punkt er denne sandodde ved Skagen, hvor to have mødes.",
-     "svar": [
-      "Grenen",
-      "Skagen Odde"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "På Grenen mødes Skagerrak og Kattegat.",
-     "kilde": "https://lex.dk/Grenen"
-    },
-    {
-     "niveau": 5,
-     "ledetraad": "Dette punkt i Østjylland, 170,86 meter over havet, er Danmarks højeste naturlige punkt.",
-     "svar": [
-      "Møllehøj"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Møllehøj blev først opmålt som højest i 2005 og slår Yding Skovhøj og Ejer Bavnehøj.",
-     "kilde": "https://lex.dk/Møllehøj"
-    },
-    {
-     "niveau": 5,
-     "ledetraad": "Danmarks vestligste punkt er dette næs med fyr i Sydvestjylland, ud for Horns Rev.",
-     "svar": [
-      "Blåvandshuk",
-      "Blåvands Huk",
-      "Blåvand"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Horns Rev er et langt, lavvandet rev, der har været farligt for skibsfarten.",
-     "kilde": "https://lex.dk/Blåvandshuk_Fyr"
     }
    ]
   },
@@ -536,22 +533,7 @@
    "spor": [
     {
      "niveau": 1,
-     "ledetraad": "Denne dronning abdicerede den 14. januar 2024 efter 52 år på tronen.",
-     "svar": [
-      "Margrethe 2.",
-      "Margrethe",
-      "Dronning Margrethe",
-      "Margrethe II",
-      "Margrethe den Anden"
-     ],
-     "form": "Hvem er",
-     "eksakt": false,
-     "forklaring": "Margrethe 2. blev dronning i 1972 og var den første kvinde på tronen efter tronfølgeloven af 1953.",
-     "kilde": "https://biografiskleksikon.lex.dk/Margrethe_2."
-    },
-    {
-     "niveau": 1,
-     "ledetraad": "Denne konge besteg tronen i januar 2024.",
+     "ledetraad": "Danmarks konge, der overtog tronen efter sin mor i januar 2024.",
      "svar": [
       "Frederik 10.",
       "Frederik 10",
@@ -565,20 +547,48 @@
      "kilde": "https://lex.dk/Frederik_10._-_konge_af_Danmark"
     },
     {
-     "niveau": 2,
-     "ledetraad": "Denne konge regnes som stamfader til den danske kongerække og rejste den lille Jellingsten for sin dronning Thyra.",
+     "niveau": 1,
+     "ledetraad": "Danmarks dronning, der er født og opvokset i Australien.",
      "svar": [
-      "Gorm den Gamle",
-      "Gorm",
-      "Gorm den gamle"
+      "Mary",
+      "Dronning Mary",
+      "Mary Donaldson"
      ],
      "form": "Hvem er",
      "eksakt": false,
-     "forklaring": "Gorm den Gamle døde omkring 958 og er den første konge i den nuværende kongerække.",
-     "kilde": "https://lex.dk/Gorm_den_Gamle"
+     "forklaring": "Mary blev født på Tasmanien i 1972 og blev dronning i 2024.",
+     "kilde": "https://lex.dk/Mary_-_dronning_af_Danmark"
     },
     {
      "niveau": 2,
+     "ledetraad": "Denne dronning abdicerede i januar 2024 efter 52 år på tronen.",
+     "svar": [
+      "Margrethe 2.",
+      "Margrethe",
+      "Dronning Margrethe",
+      "Margrethe II",
+      "Margrethe den Anden"
+     ],
+     "form": "Hvem er",
+     "eksakt": false,
+     "forklaring": "Margrethe 2. blev dronning i 1972 og var den første kvinde på tronen efter tronfølgeloven af 1953.",
+     "kilde": "https://biografiskleksikon.lex.dk/Margrethe_2."
+    },
+    {
+     "niveau": 2,
+     "ledetraad": "Titlen på kongens ældste søn, der skal arve tronen.",
+     "svar": [
+      "kronprins",
+      "kronprinsen",
+      "kronprins Christian"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Den nuværende kronprins er Christian, født i 2005.",
+     "kilde": "https://lex.dk/Mary_-_dronning_af_Danmark"
+    },
+    {
+     "niveau": 3,
      "ledetraad": "Denne byggeglade konge regerede 1588–1648 og lod opføre Rundetårn og Rosenborg.",
      "svar": [
       "Christian 4.",
@@ -593,88 +603,66 @@
     },
     {
      "niveau": 3,
-     "ledetraad": "Denne konge blev under besættelsen et samlingssymbol med sine daglige rideture gennem København.",
+     "ledetraad": "Kongefamiliens slot i København med fire ens palæer omkring en åben plads.",
      "svar": [
-      "Christian 10.",
-      "Christian 10",
-      "Christian X",
-      "Christian den Tiende"
+      "Amalienborg",
+      "Amalienborg Slot"
      ],
-     "form": "Hvem er",
+     "form": "Hvor er",
      "eksakt": false,
-     "forklaring": "Christian 10. var konge 1912–1947 og red ture alene gennem byen i de første besættelsesår.",
-     "kilde": "https://lex.dk/Christian_10."
-    },
-    {
-     "niveau": 3,
-     "ledetraad": "Denne datter af Valdemar Atterdag regerede fra slutningen af 1300-tallet både Danmark, Norge og Sverige.",
-     "svar": [
-      "Margrete 1.",
-      "Margrete den Første",
-      "Margrete I",
-      "Dronning Margrete",
-      "Margrete 1",
-      "Margrete"
-     ],
-     "form": "Hvem er",
-     "eksakt": false,
-     "forklaring": "Margrete 1. styrede de tre riger og fik sin grandnevø Erik af Pommern kronet som unionskonge.",
-     "kilde": "https://lex.dk/Margrete_1."
+     "forklaring": "Kongefamilien flyttede ind på Amalienborg efter Christiansborgs brand i 1794.",
+     "kilde": "https://trap.lex.dk/Amalienborg"
     },
     {
      "niveau": 4,
-     "ledetraad": "Denne konge, kaldt 'Europas svigerfar', regerede 1863–1906.",
+     "ledetraad": "Kongefamiliens sommerslot i Østjylland hedder dette.",
      "svar": [
-      "Christian 9.",
-      "Christian 9",
-      "Christian IX",
-      "Christian den Niende"
+      "Marselisborg",
+      "Marselisborg Slot"
      ],
-     "form": "Hvem er",
+     "form": "Hvad er",
      "eksakt": false,
-     "forklaring": "Christian 9.'s børn blev gift ind i kongehuse i bl.a. Storbritannien, Rusland og Grækenland.",
-     "kilde": "https://lex.dk/Christian_9."
+     "forklaring": "Marselisborg Slot i Aarhus bruges som sommerresidens.",
+     "kilde": "https://lex.dk/Marselisborg"
     },
     {
      "niveau": 4,
-     "ledetraad": "Under denne konges togt til Estland i 1219 faldt Dannebrog ifølge sagnet ned fra himlen.",
+     "ledetraad": "Disse soldater med høje bjørneskindshuer holder vagt ved kongefamiliens slotte.",
      "svar": [
-      "Valdemar Sejr",
-      "Valdemar 2.",
-      "Valdemar II",
-      "Valdemar 2 Sejr"
+      "Livgarden",
+      "Den Kongelige Livgarde",
+      "livgardere",
+      "gardere"
      ],
-     "form": "Hvem er",
+     "form": "Hvad er",
      "eksakt": false,
-     "forklaring": "Sagnet om Dannebrog ved Lyndanisse (Tallinn) blev først skrevet ned i 1500-tallet.",
-     "kilde": "https://lex.dk/Valdemar_Sejr"
+     "forklaring": "Den Kongelige Livgarde blev oprettet i 1658 og holder vagt hver dag.",
+     "kilde": "https://lex.dk/Livgarden"
     },
     {
      "niveau": 5,
-     "ledetraad": "Denne psykisk syge konge lod livlægen Struensee styre landet, indtil Struensee blev henrettet i 1772.",
+     "ledetraad": "Han er kongeparrets ældste søn og skal være Danmarks næste konge.",
      "svar": [
-      "Christian 7.",
-      "Christian 7",
-      "Christian VII",
-      "Christian den Syvende"
+      "Christian",
+      "Kronprins Christian"
      ],
      "form": "Hvem er",
      "eksakt": false,
-     "forklaring": "Christian 7. var formelt konge 1766–1808, men andre styrede i praksis landet.",
-     "kilde": "https://lex.dk/Christian_7."
+     "forklaring": "Kronprins Christian er født i 2005 og er tronfølger.",
+     "kilde": "https://lex.dk/Christian_-_kronprins_til_Danmark"
     },
     {
      "niveau": 5,
-     "ledetraad": "Denne konge herskede i 1000-tallet over både Danmark, England og Norge.",
+     "ledetraad": "Dronning Margrethe har tegnet billeder til denne berømte fantasybog af Tolkien.",
      "svar": [
-      "Knud den Store",
-      "Knud 2.",
-      "Knud den store"
+      "Ringenes Herre",
+      "Ringenes herre",
+      "Lord of the Rings"
      ],
-     "form": "Hvem er",
+     "form": "Hvad er",
      "eksakt": false,
-     "forklaring": "Knud den Stores Nordsøimperium gik i opløsning kort efter hans død i 1035.",
-     "kilde": "https://lex.dk/Knud_den_Store"
+     "forklaring": "Under navnet Ingahild Grathmer illustrerede dronningen Tolkiens romanserie.",
+     "kilde": "https://lex.dk/Ringenes_herre"
     }
    ]
   },
@@ -683,20 +671,32 @@
    "spor": [
     {
      "niveau": 1,
-     "ledetraad": "Vikingernes lange, smalle krigsskibe, som kunne sejle både på havet og op ad floder.",
+     "ledetraad": "Mange tegninger viser vikingehjelme med disse – men det er en myte.",
      "svar": [
-      "langskibe",
-      "langskib",
-      "et langskib"
+      "horn",
+      "hornene"
      ],
      "form": "Hvad er",
      "eksakt": false,
-     "forklaring": "Langskibe havde lav dybgang og kunne både sejles og ros.",
-     "kilde": "https://natmus.dk/historisk-viden/danmark/oldtid-indtil-aar-1050/vikingetiden-800-1050/"
+     "forklaring": "Ingen fund viser, at vikingernes hjelme havde horn – myten stammer fra 1800-tallets kunst og opera.",
+     "kilde": "https://lex.dk/MYTE_Havde_vikingernes_hjelme_horn%3F"
     },
     {
      "niveau": 1,
-     "ledetraad": "Denne konge siger på den store Jellingsten, at han gjorde danerne kristne.",
+     "ledetraad": "Langt våben med skarp klinge, som rige vikinger kæmpede med sammen med skjoldet.",
+     "svar": [
+      "sværd",
+      "sværdet",
+      "et sværd"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Sværd var dyre, så mange vikinger kæmpede i stedet med økse eller spyd.",
+     "kilde": "https://natmus.dk/historisk-viden/danmark/oldtid-indtil-aar-1050/vikingetiden-800-1050/"
+    },
+    {
+     "niveau": 2,
+     "ledetraad": "Bluetooth er opkaldt efter denne vikingekonge, der rejste den store Jellingsten.",
      "svar": [
       "Harald Blåtand",
       "Harald 1. Blåtand",
@@ -709,6 +709,32 @@
     },
     {
      "niveau": 2,
+     "ledetraad": "Vikingernes øverste gud, der ofrede sit ene øje for visdom og havde to ravne.",
+     "svar": [
+      "Odin",
+      "Oden",
+      "Wotan"
+     ],
+     "form": "Hvem er",
+     "eksakt": false,
+     "forklaring": "Odins ravne hed Hugin og Munin – onsdag er opkaldt efter ham.",
+     "kilde": "https://lex.dk/Odin"
+    },
+    {
+     "niveau": 3,
+     "ledetraad": "Vikingernes lange, smalle krigsskibe, som kunne sejle både på havet og op ad floder.",
+     "svar": [
+      "langskibe",
+      "langskib",
+      "et langskib"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Langskibe havde lav dybgang og kunne både sejles og ros.",
+     "kilde": "https://natmus.dk/historisk-viden/danmark/oldtid-indtil-aar-1050/vikingetiden-800-1050/"
+    },
+    {
+     "niveau": 3,
      "ledetraad": "Vikingernes skrifttegn, som blev ristet på runesten og i træ og ben.",
      "svar": [
       "runer",
@@ -721,8 +747,8 @@
      "kilde": "https://lex.dk/runer"
     },
     {
-     "niveau": 2,
-     "ledetraad": "I nordisk mytologi er dette Odins hal, hvor de faldne krigere kommer hen.",
+     "niveau": 4,
+     "ledetraad": "I de nordiske myter er dette hallen, hvor de faldne krigere kommer hen.",
      "svar": [
       "Valhal",
       "Valhalla",
@@ -734,76 +760,42 @@
      "kilde": "https://lex.dk/Valhal"
     },
     {
-     "niveau": 3,
-     "ledetraad": "Vikingetiden regnes ofte for at begynde med angrebet på dette engelske kloster i 793.",
-     "svar": [
-      "Lindisfarne"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Plyndringen af Lindisfarne chokerede kristne Europa.",
-     "kilde": "https://lex.dk/Lindisfarne"
-    },
-    {
-     "niveau": 3,
-     "ledetraad": "Denne cirkelrunde vikingeborg ved Slagelse blev bygget omkring år 980.",
-     "svar": [
-      "Trelleborg"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Ringborgene blev bygget omkring 980 efter et præcist geometrisk mønster.",
-     "kilde": "https://lex.dk/trelleborge"
-    },
-    {
      "niveau": 4,
-     "ledetraad": "Denne store vikingetids handelsby lå ved Slien i det nuværende Nordtyskland.",
+     "ledetraad": "I de nordiske myter er dette gudernes verden, beskyttet mod jætterne af et højt hegn.",
      "svar": [
-      "Hedeby",
-      "Haithabu"
+      "Asgård",
+      "Asgaard",
+      "Asgard"
      ],
-     "form": "Hvad er",
+     "form": "Hvor er",
      "eksakt": false,
-     "forklaring": "Hedeby var en af Nordeuropas vigtigste handelsbyer, indtil den blev ødelagt i 1000-tallet.",
-     "kilde": "https://lex.dk/Hedeby"
-    },
-    {
-     "niveau": 4,
-     "ledetraad": "Dette lange forsvarsværk tværs over Sønderjylland skulle beskytte Danmarks sydgrænse.",
-     "svar": [
-      "Dannevirke",
-      "Danevirke"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Dannevirke blev bygget i flere faser fra jernalderen og brugt militært helt frem til 1864.",
-     "kilde": "https://lex.dk/Dannevirke"
+     "forklaring": "I Asgård står verdenstræet Yggdrasil, og her ligger også Valhal.",
+     "kilde": "https://lex.dk/Asg%C3%A5rd"
     },
     {
      "niveau": 5,
-     "ledetraad": "De fem vikingeskibe, der blev sænket som spærring i en fjord og nu står på Vikingeskibsmuseet, er opkaldt efter denne lokalitet.",
+     "ledetraad": "I vikingernes myter er dette det store verdenstræ, der binder verdenerne sammen.",
      "svar": [
-      "Skuldelev",
-      "Skuldelevskibene",
-      "Skuldelev-skibene"
+      "Yggdrasil",
+      "Yggdrasill",
+      "verdenstræet"
      ],
      "form": "Hvad er",
      "eksakt": false,
-     "forklaring": "Skibene blev udgravet i 1962 og står i dag på Vikingeskibsmuseet i Roskilde.",
-     "kilde": "https://lex.dk/Skuldelevskibene"
+     "forklaring": "Yggdrasil er en kæmpe ask, der står midt i verden i den nordiske mytologi.",
+     "kilde": "https://lex.dk/Yggdrasil"
     },
     {
      "niveau": 5,
-     "ledetraad": "Denne danske vikingekonge, der døde i 1014, erobrede England i 1013.",
+     "ledetraad": "Vikingerne kaldte menneskenes verden dette.",
      "svar": [
-      "Svend Tveskæg",
-      "Svend 1. Tveskæg",
-      "Tveskæg"
+      "Midgård",
+      "Midgaard"
      ],
-     "form": "Hvem er",
+     "form": "Hvad er",
      "eksakt": false,
-     "forklaring": "Svend Tveskæg døde allerede i 1014, og sønnen Knud overtog senere England.",
-     "kilde": "https://lex.dk/Svend_Tveskæg"
+     "forklaring": "Midgård er menneskenes verden i den nordiske mytologi.",
+     "kilde": "https://lex.dk/Midgård"
     }
    ]
   },
@@ -812,6 +804,60 @@
    "spor": [
     {
      "niveau": 1,
+     "ledetraad": "Den tyske diktator, som gav ordre til at besætte Danmark i 1940.",
+     "svar": [
+      "Adolf Hitler",
+      "Hitler"
+     ],
+     "form": "Hvem er",
+     "eksakt": false,
+     "forklaring": "Hitler ledte Tyskland fra 1933 til 1945 og startede 2. verdenskrig.",
+     "kilde": "https://lex.dk/Adolf_Hitler"
+    },
+    {
+     "niveau": 1,
+     "ledetraad": "Besættelsen af Danmark 1940–45 var en del af denne store krig.",
+     "svar": [
+      "2. verdenskrig",
+      "Anden Verdenskrig",
+      "anden verdenskrig",
+      "2. Verdenskrig",
+      "verdenskrig"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "2. verdenskrig varede fra 1939 til 1945 og er den største krig i historien.",
+     "kilde": "https://lex.dk/2._verdenskrig"
+    },
+    {
+     "niveau": 2,
+     "ledetraad": "Dette symbol prydede de tyske nazisters flag.",
+     "svar": [
+      "hagekors",
+      "hagekorset",
+      "svastika"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Hagekorset er et ældgammelt lykketegn, men forbindes i dag med nazismen.",
+     "kilde": "https://lex.dk/hagekors"
+    },
+    {
+     "niveau": 2,
+     "ledetraad": "Danmarks befrielse trådte i kraft om morgenen på denne dato i 1945.",
+     "svar": [
+      "5. maj",
+      "5 maj",
+      "femte maj",
+      "den 5. maj"
+     ],
+     "form": "Hvornår er",
+     "eksakt": false,
+     "forklaring": "Den tyske kapitulation gjaldt fra kl. 8 om morgenen den 5. maj 1945.",
+     "kilde": "https://lex.dk/5._maj_1945"
+    },
+    {
+     "niveau": 3,
      "ledetraad": "Tyske tropper besatte Danmark på denne dato i 1940.",
      "svar": [
       "9. april",
@@ -823,58 +869,6 @@
      "eksakt": false,
      "forklaring": "Besættelsen varede fem år, indtil de tyske tropper i Danmark overgav sig i maj 1945.",
      "kilde": "https://lex.dk/9._april_1940"
-    },
-    {
-     "niveau": 1,
-     "ledetraad": "Da befrielsen blev meldt om aftenen den 4. maj 1945, satte danskerne disse i vinduerne.",
-     "svar": [
-      "lys",
-      "levende lys",
-      "stearinlys",
-      "lysene",
-      "tændte lys",
-      "stearinlysene"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Lysene i vinduerne erstattede mørklægningsgardinerne – en tradition, der holdes i live i dag.",
-     "kilde": "https://www.kb.dk/en/inspiration/liberation/candlelight-windows"
-    },
-    {
-     "niveau": 2,
-     "ledetraad": "I oktober 1943 flygtede de fleste danske jøder over Øresund til dette land.",
-     "svar": [
-      "Sverige"
-     ],
-     "form": "Hvor er",
-     "eksakt": false,
-     "forklaring": "Omkring 7.000 jøder blev reddet; knap 500 blev deporteret til Theresienstadt.",
-     "kilde": "https://lex.dk/Jødeaktionen"
-    },
-    {
-     "niveau": 2,
-     "ledetraad": "Nyheden om den tyske kapitulation blev sendt på dansk fra denne britiske radiostation.",
-     "svar": [
-      "BBC",
-      "British Broadcasting Corporation"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "BBC's danske udsendelser fra London var en vigtig nyhedskilde under besættelsen.",
-     "kilde": "https://lex.dk/5._maj_1945"
-    },
-    {
-     "niveau": 3,
-     "ledetraad": "På denne dato i 1943 brød samarbejdspolitikken sammen, og regeringen holdt op med at fungere.",
-     "svar": [
-      "29. august",
-      "29 august",
-      "den 29. august"
-     ],
-     "form": "Hvornår er",
-     "eksakt": false,
-     "forklaring": "Den 29. august 1943 afviste regeringen tyske krav om bl.a. dødsstraf for sabotage.",
-     "kilde": "https://lex.dk/29._august_1943"
     },
     {
      "niveau": 3,
@@ -893,54 +887,56 @@
     },
     {
      "niveau": 4,
-     "ledetraad": "Denne gruppe af skoleelever i Aalborg udførte sabotage i 1942 og blev en af de første modstandsgrupper.",
+     "ledetraad": "Da befrielsen blev meldt om aftenen den 4. maj 1945, satte danskerne disse i vinduerne.",
      "svar": [
-      "Churchill-klubben",
-      "Churchillklubben",
-      "Churchill klubben"
+      "lys",
+      "levende lys",
+      "stearinlys",
+      "lysene",
+      "tændte lys",
+      "stearinlysene"
      ],
      "form": "Hvad er",
      "eksakt": false,
-     "forklaring": "Drengene fra Aalborg Katedralskole blev anholdt i maj 1942 og fik fængselsstraffe.",
-     "kilde": "https://lex.dk/Churchill-klubben"
+     "forklaring": "Lysene i vinduerne erstattede mørklægningsgardinerne – en tradition, der holdes i live i dag.",
+     "kilde": "https://www.kb.dk/en/inspiration/liberation/candlelight-windows"
     },
     {
      "niveau": 4,
-     "ledetraad": "Denne organisation blev oprettet i september 1943 for at samle og lede kampen mod besættelsesmagten.",
+     "ledetraad": "I oktober 1943 flygtede de fleste danske jøder over Øresund til dette land.",
      "svar": [
-      "Frihedsrådet",
-      "Danmarks Frihedsråd",
-      "Frihedsraadet"
+      "Sverige"
      ],
-     "form": "Hvad er",
+     "form": "Hvor er",
      "eksakt": false,
-     "forklaring": "Frihedsrådet fungerede som en slags illegal regering frem mod befrielsen.",
-     "kilde": "https://lex.dk/Danmarks_Frihedsråd"
+     "forklaring": "Omkring 7.000 jøder blev reddet; knap 500 blev deporteret til Theresienstadt.",
+     "kilde": "https://lex.dk/Jødeaktionen"
     },
     {
      "niveau": 5,
-     "ledetraad": "Ved det britiske angreb på Shellhuset i marts 1945 blev denne skole på Frederiksberg ved en fejl bombet.",
+     "ledetraad": "Den politik, hvor regeringen fra 1940 til 1943 arbejdede sammen med tyskerne.",
      "svar": [
-      "Den Franske Skole",
-      "Jeanne d'Arc Skolen",
-      "Franske Skole"
+      "samarbejdspolitikken",
+      "samarbejdspolitik"
      ],
      "form": "Hvad er",
      "eksakt": false,
-     "forklaring": "På skolen omkom 86 børn og 18 voksne.",
-     "kilde": "https://lex.dk/Den_Franske_Skole"
+     "forklaring": "Samarbejdspolitikken skulle beskytte befolkningen, men endte i august 1943.",
+     "kilde": "https://lex.dk/samarbejdspolitikken"
     },
     {
      "niveau": 5,
-     "ledetraad": "Denne udenrigs- og senere statsminister var samarbejdspolitikkens hovedansigt 1940–43.",
+     "ledetraad": "Det skældsord brugte man om danskere, der angav modstandsfolk til tyskerne.",
      "svar": [
-      "Erik Scavenius",
-      "Scavenius"
+      "stikker",
+      "stikkere",
+      "angiver",
+      "angivere"
      ],
-     "form": "Hvem er",
+     "form": "Hvad er",
      "eksakt": false,
-     "forklaring": "Scavenius ledte regeringen fra 1942, indtil den gik af i august 1943.",
-     "kilde": "https://lex.dk/Erik_Scavenius"
+     "forklaring": "Modstandsbevægelsen likviderede en del stikkere under besættelsen.",
+     "kilde": "https://lex.dk/stikker"
     }
    ]
   },
@@ -949,6 +945,56 @@
    "spor": [
     {
      "niveau": 1,
+     "ledetraad": "Danske virksomheder er blandt verdens førende i at bygge disse, der laver strøm af vind.",
+     "svar": [
+      "vindmøller",
+      "vindmølle",
+      "vindmøllerne",
+      "vindturbiner"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Danmark var et af de første lande, der satsede på vindmøller til strøm – i dag kommer en stor del af strømmen fra vind.",
+     "kilde": "https://lex.dk/vindm%C3%B8lle"
+    },
+    {
+     "niveau": 1,
+     "ledetraad": "Den statslige institution, forkortet med tre bogstaver, der laver vejrudsigter i Danmark.",
+     "svar": [
+      "DMI",
+      "Danmarks Meteorologiske Institut"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "DMI blev grundlagt i 1872 og laver vejrudsigter for Danmark, Færøerne og Grønland.",
+     "kilde": "https://lex.dk/Danmarks_Meteorologiske_Institut"
+    },
+    {
+     "niveau": 2,
+     "ledetraad": "Den første dansker i rummet, der i 2015 besøgte Den Internationale Rumstation.",
+     "svar": [
+      "Andreas Mogensen",
+      "Mogensen"
+     ],
+     "form": "Hvem er",
+     "eksakt": false,
+     "forklaring": "Andreas Mogensen fløj igen i 2023 – denne gang som chef for rumstationen.",
+     "kilde": "https://lex.dk/Andreas_Mogensen"
+    },
+    {
+     "niveau": 2,
+     "ledetraad": "I 1923 begyndte August Krogh at producere dette hormon til mennesker med sukkersyge.",
+     "svar": [
+      "insulin",
+      "insulinen"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Krogh og lægen H.C. Hagedorn grundlagde Nordisk Insulin Laboratorium – i dag en del af Novo Nordisk.",
+     "kilde": "https://lex.dk/August_Krogh"
+    },
+    {
+     "niveau": 3,
      "ledetraad": "Denne danske fysiker fik Nobelprisen i 1922 for sin model af atomet.",
      "svar": [
       "Niels Bohr",
@@ -961,7 +1007,7 @@
      "kilde": "https://lex.dk/Niels_Bohr"
     },
     {
-     "niveau": 1,
+     "niveau": 3,
      "ledetraad": "Denne astronom havde i 1500-tallet sit observatorium Uranienborg på øen Hven.",
      "svar": [
       "Tycho Brahe",
@@ -974,7 +1020,7 @@
      "kilde": "https://lex.dk/Tycho_Brahe"
     },
     {
-     "niveau": 2,
+     "niveau": 4,
      "ledetraad": "Denne danske fysiker opdagede i 1820, at elektrisk strøm påvirker en kompasnål.",
      "svar": [
       "H.C. Ørsted",
@@ -988,98 +1034,41 @@
      "kilde": "https://lex.dk/H.C._Ørsted"
     },
     {
-     "niveau": 2,
-     "ledetraad": "Danskeren S.P.L. Sørensen indførte i 1909 denne skala for, hvor sur eller basisk en væske er.",
+     "niveau": 4,
+     "ledetraad": "Denne skala fra 0 til 14 viser, hvor sur en væske er – en dansker opfandt den.",
      "svar": [
       "pH-skalaen",
       "pH",
-      "pH-værdi",
-      "ph-skalaen",
-      "pH skala"
+      "ph skala",
+      "pH-skala"
      ],
      "form": "Hvad er",
      "eksakt": false,
-     "forklaring": "Rent vand har pH 7; lavere er surt, højere er basisk.",
-     "kilde": "https://lex.dk/S.P.L._Sørensen"
-    },
-    {
-     "niveau": 3,
-     "ledetraad": "Denne danske astronom viste i 1676, at lyset bevæger sig med en endelig hastighed.",
-     "svar": [
-      "Ole Rømer",
-      "Rømer"
-     ],
-     "form": "Hvem er",
-     "eksakt": false,
-     "forklaring": "Rømer brugte forsinkelser i formørkelser af Jupiters måne Io.",
-     "kilde": "https://lex.dk/Ole_Rømer"
-    },
-    {
-     "niveau": 3,
-     "ledetraad": "Denne færøskfødte læge fik Nobelprisen i 1903 for lysbehandling af hudtuberkulose.",
-     "svar": [
-      "Niels Finsen",
-      "Niels Ryberg Finsen",
-      "Finsen"
-     ],
-     "form": "Hvem er",
-     "eksakt": false,
-     "forklaring": "Finsen var den første dansker, der fik en Nobelpris.",
-     "kilde": "https://lex.dk/Niels_R._Finsen"
-    },
-    {
-     "niveau": 4,
-     "ledetraad": "Denne danske seismolog opdagede i 1936, at Jorden har en fast indre kerne.",
-     "svar": [
-      "Inge Lehmann",
-      "Lehmann"
-     ],
-     "form": "Hvem er",
-     "eksakt": false,
-     "forklaring": "Inge Lehmann studerede jordskælvsbølger, der blev afbøjet dybt inde i Jorden.",
-     "kilde": "https://lex.dk/Inge_Lehmann"
-    },
-    {
-     "niveau": 4,
-     "ledetraad": "Denne danske naturforsker fra 1600-tallet blev senere katolsk biskop og regnes som en af geologiens grundlæggere.",
-     "svar": [
-      "Niels Steensen",
-      "Nicolaus Steno",
-      "Steno",
-      "Niels Stensen",
-      "Stensen"
-     ],
-     "form": "Hvem er",
-     "eksakt": false,
-     "forklaring": "Han formulerede princippet om, at nederste jordlag er ældst, og blev saligkåret i 1988.",
-     "kilde": "https://lex.dk/Niels_Steensen"
+     "forklaring": "S.P.L. Sørensen indførte pH-skalaen i 1909.",
+     "kilde": "https://lex.dk/pH"
     },
     {
      "niveau": 5,
-     "ledetraad": "Denne museumsmand inddelte oldtiden i stenalder, bronzealder og jernalder.",
+     "ledetraad": "Dette danske medicinalfirma laver medicin mod sukkersyge og vægttabsmedicinen Wegovy.",
      "svar": [
-      "C.J. Thomsen",
-      "Christian Jürgensen Thomsen",
-      "Thomsen",
-      "CJ Thomsen"
+      "Novo Nordisk",
+      "Novo"
      ],
-     "form": "Hvem er",
+     "form": "Hvad er",
      "eksakt": false,
-     "forklaring": "Treperiodesystemet bruges stadig af arkæologer verden over.",
-     "kilde": "https://lex.dk/Christian_Jürgensen_Thomsen"
+     "forklaring": "Novo Nordisk er en af Danmarks største virksomheder.",
+     "kilde": "https://lex.dk/Novo_Nordisk"
     },
     {
      "niveau": 5,
-     "ledetraad": "Denne danske forsker fik Nobelprisen i kemi i 1997 for opdagelsen af natrium-kalium-pumpen.",
+     "ledetraad": "Denne danske virksomhed er verdensførende i at lave møller, der skaber strøm af vind.",
      "svar": [
-      "Jens Christian Skou",
-      "Jens C. Skou",
-      "Skou"
+      "Vestas"
      ],
-     "form": "Hvem er",
+     "form": "Hvad er",
      "eksakt": false,
-     "forklaring": "Pumpen findes i dyrs og menneskers celler og holder styr på balancen af natrium og kalium.",
-     "kilde": "https://lex.dk/Jens_Christian_Skou"
+     "forklaring": "Vestas startede som en smedje i Lem i 1898 og har i dag hovedkontor i Aarhus.",
+     "kilde": "https://lex.dk/Vestas"
     }
    ]
   },
@@ -1088,6 +1077,33 @@
    "spor": [
     {
      "niveau": 1,
+     "ledetraad": "Den verdenskendte legetøjsklods fra Billund, hvis navn kommer af 'leg godt'.",
+     "svar": [
+      "LEGO",
+      "Lego",
+      "legoklods",
+      "legoklodsen",
+      "LEGO-klodsen"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "LEGO-klodsen i sin nuværende form blev patenteret i 1958.",
+     "kilde": "https://lex.dk/LEGO_System"
+    },
+    {
+     "niveau": 1,
+     "ledetraad": "Den gamle forlystelseshave midt i København, der åbnede i 1843.",
+     "svar": [
+      "Tivoli",
+      "Tivoli Gardens"
+     ],
+     "form": "Hvor er",
+     "eksakt": false,
+     "forklaring": "Tivoli blev anlagt af Georg Carstensen og er Danmarks mest besøgte seværdighed.",
+     "kilde": "https://lex.dk/Tivoli"
+    },
+    {
+     "niveau": 2,
      "ledetraad": "Denne bronzestatue fra 1913 ved Langelinie i København er en af byens mest fotograferede seværdigheder.",
      "svar": [
       "Den lille Havfrue",
@@ -1101,7 +1117,18 @@
      "kilde": "https://lex.dk/Den_Lille_Havfrue"
     },
     {
-     "niveau": 1,
+     "niveau": 2,
+     "ledetraad": "Den farverige havnekanal i København med gamle træskibe og caféer langs kajen.",
+     "svar": [
+      "Nyhavn"
+     ],
+     "form": "Hvor er",
+     "eksakt": false,
+     "forklaring": "Nyhavn blev gravet 1671–73, og husene langs kajen er i dag fredede.",
+     "kilde": "https://lex.dk/Nyhavn"
+    },
+    {
+     "niveau": 3,
      "ledetraad": "Denne danske arkitekt tegnede Operahuset i Sydney.",
      "svar": [
       "Jørn Utzon",
@@ -1113,7 +1140,20 @@
      "kilde": "https://lex.dk/Jørn_Utzon"
     },
     {
-     "niveau": 2,
+     "niveau": 3,
+     "ledetraad": "Byggestil med synlige træbjælker og mursten imellem, som i mange gamle danske huse.",
+     "svar": [
+      "bindingsværk",
+      "bindingsværkshus",
+      "bindingsværkshuse"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Bindingsværk var den mest almindelige byggemåde i danske huse fra middelalderen og frem til 1800-tallet.",
+     "kilde": "https://lex.dk/bindingsv%C3%A6rk"
+    },
+    {
+     "niveau": 4,
      "ledetraad": "Denne billedhugger skabte Kristus-statuen i Vor Frue Kirke og har sit eget museum i København.",
      "svar": [
       "Bertel Thorvaldsen",
@@ -1125,7 +1165,7 @@
      "kilde": "https://lex.dk/Bertel_Thorvaldsen"
     },
     {
-     "niveau": 2,
+     "niveau": 4,
      "ledetraad": "Denne arkitekt og designer skabte stolene Ægget, Svanen og Myren.",
      "svar": [
       "Arne Jacobsen",
@@ -1137,7 +1177,7 @@
      "kilde": "https://lex.dk/Arne_Jacobsen"
     },
     {
-     "niveau": 3,
+     "niveau": 5,
      "ledetraad": "Denne kunstnerkoloni samledes sidst i 1800-tallet i Nordjylland; P.S. Krøyer og Anna Ancher var med.",
      "svar": [
       "Skagensmalerne",
@@ -1150,7 +1190,7 @@
      "kilde": "https://lex.dk/Skagensmalerne"
     },
     {
-     "niveau": 3,
+     "niveau": 5,
      "ledetraad": "Denne blomstringstid i dansk kunst og litteratur dækker cirka 1800–1850.",
      "svar": [
       "guldalderen",
@@ -1162,57 +1202,6 @@
      "eksakt": false,
      "forklaring": "Perioden fik sit navn, fordi kunsten blomstrede, mens landet var fattigt efter statsbankerotten i 1813.",
      "kilde": "https://lex.dk/Danmarks_billedkunst"
-    },
-    {
-     "niveau": 4,
-     "ledetraad": "Denne guldalderkunstner kaldes 'den danske malerkunsts fader'.",
-     "svar": [
-      "C.W. Eckersberg",
-      "Christoffer Wilhelm Eckersberg",
-      "Eckersberg",
-      "CW Eckersberg"
-     ],
-     "form": "Hvem er",
-     "eksakt": false,
-     "forklaring": "Som professor på Kunstakademiet lærte Eckersberg sine elever at tegne nøjagtigt efter naturen.",
-     "kilde": "https://lex.dk/C.W._Eckersberg"
-    },
-    {
-     "niveau": 4,
-     "ledetraad": "Dette kunstmuseum for moderne kunst ved Øresund i Humlebæk åbnede i 1958.",
-     "svar": [
-      "Louisiana",
-      "Louisiana Museum of Modern Art"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Museet er kendt for samspillet mellem arkitektur, kunst og den omgivende park.",
-     "kilde": "https://lex.dk/Louisiana_-_kunstmuseum_på_Sjælland"
-    },
-    {
-     "niveau": 5,
-     "ledetraad": "Denne maler er kendt for stille, grå stuer med en kvinde set bagfra.",
-     "svar": [
-      "Vilhelm Hammershøi",
-      "Hammershøi"
-     ],
-     "form": "Hvem er",
-     "eksakt": false,
-     "forklaring": "Mange af billederne er malet i hans egen lejlighed i Strandgade på Christianshavn.",
-     "kilde": "https://lex.dk/Vilhelm_Hammershøi"
-    },
-    {
-     "niveau": 5,
-     "ledetraad": "Denne dansk-islandske kunstner lavede 'The Weather Project' i London og Cirkelbroen i København.",
-     "svar": [
-      "Olafur Eliasson",
-      "Eliasson",
-      "Ólafur Elíasson"
-     ],
-     "form": "Hvem er",
-     "eksakt": false,
-     "forklaring": "Eliasson arbejder med lys, vand og vejr for at få beskueren til at opleve sanserne på ny.",
-     "kilde": "https://lex.dk/Olafur_Elíasson"
     }
    ]
   },
@@ -1221,20 +1210,33 @@
    "spor": [
     {
      "niveau": 1,
-     "ledetraad": "Denne hvide fugl blev i 1984 valgt som Danmarks nationalfugl.",
+     "ledetraad": "Lille pattedyr med pigge, der går i vinterhi i haver og hække.",
      "svar": [
-      "knopsvanen",
-      "knopsvane",
-      "svanen",
-      "svane"
+      "pindsvin",
+      "pindsvinet",
+      "et pindsvin"
      ],
      "form": "Hvad er",
      "eksakt": false,
-     "forklaring": "Knopsvanen afløste i 1984 sanglærken som nationalfugl og er Danmarks tungeste fugl.",
-     "kilde": "https://lex.dk/knopsvane"
+     "forklaring": "Pindsvinet ruller sig sammen til en pigget kugle, når det bliver bange.",
+     "kilde": "https://lex.dk/pindsvin"
     },
     {
      "niveau": 1,
+     "ledetraad": "Dette rovdyr blev udryddet i Danmark i 1800-tallet, men er set i Jylland igen siden 2012.",
+     "svar": [
+      "ulv",
+      "ulven",
+      "ulve",
+      "grå ulv"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Ulven er fredet i Danmark og lever i dag især i Vest- og Midtjylland.",
+     "kilde": "https://lex.dk/ulv"
+    },
+    {
+     "niveau": 2,
      "ledetraad": "Den eneste giftige slange, der lever vildt i Danmark.",
      "svar": [
       "hugormen",
@@ -1247,39 +1249,17 @@
     },
     {
      "niveau": 2,
-     "ledetraad": "Dette tidevandsområde ud for Sydvestjylland blev UNESCO-verdensarv for den danske del i 2014.",
+     "ledetraad": "Når man sorterer pap, glas og plast, så materialerne kan bruges igen.",
      "svar": [
-      "Vadehavet",
-      "Vadehav"
+      "genbrug",
+      "genanvendelse",
+      "affaldssortering",
+      "genbrugning"
      ],
      "form": "Hvad er",
      "eksakt": false,
-     "forklaring": "Vadehavet er et vigtigt rasteområde for millioner af trækfugle.",
-     "kilde": "https://lex.dk/Vadehavet"
-    },
-    {
-     "niveau": 2,
-     "ledetraad": "Danmarks første nationalpark blev oprettet i 2008 i Nordvestjylland.",
-     "svar": [
-      "Nationalpark Thy",
-      "Thy"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Nationalparken dækker klitter, klitheder og plantager langs Vesterhavet.",
-     "kilde": "https://lex.dk/Nationalpark_Thy"
-    },
-    {
-     "niveau": 3,
-     "ledetraad": "Danmarks største rovfugl forsvandt som ynglefugl omkring 1912, men ynglede igen i Sønderjylland fra 1996.",
-     "svar": [
-      "havørn",
-      "havørnen"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Siden genindvandringen er bestanden vokset kraftigt, bl.a. i Lille Vildmose.",
-     "kilde": "https://lex.dk/havørne"
+     "forklaring": "Genanvendelse sparer råstoffer og energi – derfor sorterer alle kommuner affald.",
+     "kilde": "https://ordnet.dk/ddo/ordbog?query=genanvendelse"
     },
     {
      "niveau": 3,
@@ -1295,52 +1275,68 @@
      "kilde": "https://lex.dk/dræbersnegl"
     },
     {
-     "niveau": 4,
-     "ledetraad": "Fænomenet, hvor kæmpe flokke af stære danser på himlen over marsken i Sønderjylland.",
+     "niveau": 3,
+     "ledetraad": "Dette løvtræ blev i romantikken kaldt Danmarks nationaltræ.",
      "svar": [
-      "sort sol",
-      "Sort sol",
-      "Sort Sol"
+      "bøg",
+      "bøgen",
+      "bøgetræ",
+      "bøgetræet"
      ],
      "form": "Hvad er",
      "eksakt": false,
-     "forklaring": "Sort sol ses især forår og efterår i Tøndermarsken og Vadehavsområdet.",
-     "kilde": "https://lex.dk/sort_sol"
+     "forklaring": "Bøgeskoven blev et symbol på Danmark og folkestyret i 1800-tallet.",
+     "kilde": "https://lex.dk/b%C3%B8g_-_som_symbol"
     },
     {
      "niveau": 4,
-     "ledetraad": "Når næringsstoffer fra landbruget giver algevækst, og bunddyr dør, fordi havet mangler ilt, kaldes det dette.",
+     "ledetraad": "Denne hvide fugl blev i 1984 valgt som Danmarks nationalfugl.",
      "svar": [
-      "iltsvind"
+      "knopsvanen",
+      "knopsvane",
+      "svanen",
+      "svane"
      ],
      "form": "Hvad er",
      "eksakt": false,
-     "forklaring": "Iltsvind rammer især lavvandede fjorde og indre farvande om sensommeren.",
-     "kilde": "https://lex.dk/iltsvind"
+     "forklaring": "Knopsvanen afløste i 1984 sanglærken som nationalfugl og er Danmarks tungeste fugl.",
+     "kilde": "https://lex.dk/knopsvane"
+    },
+    {
+     "niveau": 4,
+     "ledetraad": "Dette tidevandsområde ud for Sydvestjylland blev UNESCO-verdensarv for den danske del i 2014.",
+     "svar": [
+      "Vadehavet",
+      "Vadehav"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Vadehavet er et vigtigt rasteområde for millioner af trækfugle.",
+     "kilde": "https://lex.dk/Vadehavet"
     },
     {
      "niveau": 5,
-     "ledetraad": "Denne store højmose i Himmerland er kendt for krondyr og for, at kongeørnen ynglede her som det første sted i Danmark.",
+     "ledetraad": "Danmarks første nationalpark blev oprettet i 2008 i Nordvestjylland.",
      "svar": [
-      "Lille Vildmose"
+      "Nationalpark Thy",
+      "Thy"
      ],
      "form": "Hvad er",
      "eksakt": false,
-     "forklaring": "Kongeørnen fik første gang unger i Danmark her i 1999, og i dag yngler både kongeørn og havørn i mosen.",
-     "kilde": "https://lex.dk/Lille_Vildmose"
+     "forklaring": "Nationalparken dækker klitter, klitheder og plantager langs Vesterhavet.",
+     "kilde": "https://lex.dk/Nationalpark_Thy"
     },
     {
      "niveau": 5,
-     "ledetraad": "Dette fyr i Vendsyssel blev i 2019 flyttet ca. 70 meter ind i landet, så det ikke styrtede i havet.",
+     "ledetraad": "Danmarks største rovfugl forsvandt som ynglefugl omkring 1912, men ynglede igen i Sønderjylland fra 1996.",
      "svar": [
-      "Rubjerg Knude Fyr",
-      "Rubjerg Knude",
-      "Rubjerg"
+      "havørn",
+      "havørnen"
      ],
      "form": "Hvad er",
      "eksakt": false,
-     "forklaring": "Kystnedbrydningen ved Lønstrup æder flere meter klint om året.",
-     "kilde": "https://lex.dk/Rubjerg_Knude_Fyr"
+     "forklaring": "Siden genindvandringen er bestanden vokset kraftigt, bl.a. i Lille Vildmose.",
+     "kilde": "https://lex.dk/havørne"
     }
    ]
   },
@@ -1349,20 +1345,31 @@
    "spor": [
     {
      "niveau": 1,
-     "ledetraad": "Danmarks herrelandshold i fodbold vandt dette mesterskab i Sverige i 1992.",
+     "ledetraad": "Dette store sportsstævne med fem ringe i logoet holdes hvert fjerde år.",
      "svar": [
-      "EM",
-      "Europamesterskabet",
-      "EM i fodbold",
-      "europamesterskab"
+      "OL",
+      "De Olympiske Lege",
+      "olympiske lege",
+      "Olympiske Lege"
      ],
      "form": "Hvad er",
      "eksakt": false,
-     "forklaring": "Danmark var kun med, fordi Jugoslavien blev udelukket, og slog Tyskland 2–0 i finalen.",
-     "kilde": "https://lex.dk/Danmarks_sejr_ved_EM_i_fodbold_for_mænd_i_1992"
+     "forklaring": "De moderne olympiske lege blev holdt første gang i Athen i 1896.",
+     "kilde": "https://lex.dk/Olympiske_Lege"
     },
     {
      "niveau": 1,
+     "ledetraad": "Viktor Axelsen er Danmarks bedste herresingle nogensinde og vandt OL-guld i denne sport.",
+     "svar": [
+      "badminton"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Viktor Axelsen vandt OL-guld i Tokyo i 2021 og er den eneste dansker, der har vundet både OL, VM og All England.",
+     "kilde": "https://lex.dk/Viktor_Axelsen"
+    },
+    {
+     "niveau": 2,
      "ledetraad": "Danmarks herrer vandt VM-guld i denne sport fire gange i træk fra 2019 til 2025.",
      "svar": [
       "håndbold",
@@ -1375,6 +1382,21 @@
     },
     {
      "niveau": 2,
+     "ledetraad": "Den førende rytter i Tour de France kører i denne trøje.",
+     "svar": [
+      "den gule trøje",
+      "gule trøje",
+      "gul",
+      "den gule",
+      "gul trøje"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Den gule trøje har været førertrøje siden 1919.",
+     "kilde": "https://lex.dk/f%C3%B8rertr%C3%B8jer_i_Tour_de_France"
+    },
+    {
+     "niveau": 3,
      "ledetraad": "Denne danske rytter vandt Tour de France i 2022 og 2023.",
      "svar": [
       "Jonas Vingegaard",
@@ -1384,30 +1406,6 @@
      "eksakt": false,
      "forklaring": "Vingegaard er fra Thy og var den anden dansker, der vandt den gule førertrøje i Paris.",
      "kilde": "https://lex.dk/Jonas_Vingegaard"
-    },
-    {
-     "niveau": 2,
-     "ledetraad": "Denne danske tennisspiller blev verdens nr. 1 i 2010 og vandt Australian Open i 2018.",
-     "svar": [
-      "Caroline Wozniacki",
-      "Wozniacki"
-     ],
-     "form": "Hvem er",
-     "eksakt": false,
-     "forklaring": "Titlen i Melbourne var den første Grand Slam-titel i single til en dansker.",
-     "kilde": "https://lex.dk/Caroline_Wozniacki"
-    },
-    {
-     "niveau": 3,
-     "ledetraad": "Denne midtbanespiller fik hjertestop under Danmarks EM-kamp mod Finland i 2021, men vendte tilbage.",
-     "svar": [
-      "Christian Eriksen",
-      "Eriksen"
-     ],
-     "form": "Hvem er",
-     "eksakt": false,
-     "forklaring": "Hurtig hjertemassage og hjertestarter reddede hans liv på banen.",
-     "kilde": "https://lex.dk/Christian_Eriksen"
     },
     {
      "niveau": 3,
@@ -1423,52 +1421,54 @@
     },
     {
      "niveau": 4,
-     "ledetraad": "Denne danske badmintonspiller vandt OL-guld i herresingle ved legene i både Tokyo og Paris.",
+     "ledetraad": "Denne midtbanespiller fik hjertestop under Danmarks EM-kamp mod Finland i 2021, men vendte tilbage.",
      "svar": [
-      "Viktor Axelsen",
-      "Axelsen"
+      "Christian Eriksen",
+      "Eriksen"
      ],
      "form": "Hvem er",
      "eksakt": false,
-     "forklaring": "Axelsen vandt OL-guld i 2021 (Tokyo) og 2024 (Paris).",
-     "kilde": "https://lex.dk/Viktor_Axelsen"
+     "forklaring": "Hurtig hjertemassage og hjertestarter reddede hans liv på banen.",
+     "kilde": "https://lex.dk/Christian_Eriksen"
     },
     {
      "niveau": 4,
-     "ledetraad": "Danske Tom Kristensen har rekorden med ni sejre i dette franske 24-timersløb.",
+     "ledetraad": "Kælenavnet for de glade og fredelige danske fodboldfans.",
      "svar": [
-      "Le Mans",
-      "24-timersløbet i Le Mans",
-      "Le Mans 24 timer"
+      "roligans",
+      "roligan",
+      "roliganerne"
      ],
      "form": "Hvad er",
      "eksakt": false,
-     "forklaring": "Tom Kristensen kaldes 'Mr. Le Mans' for sine ni sejre mellem 1997 og 2013.",
-     "kilde": "https://lex.dk/Tom_Kristensen_-_racerkører"
+     "forklaring": "Ordet er et ordspil på 'rolig' og 'hooligans' og opstod i 1980'erne.",
+     "kilde": "https://lex.dk/roligans"
     },
     {
      "niveau": 5,
-     "ledetraad": "Denne danske sejler vandt OL-guld fire gange i træk fra 1948 til 1960.",
+     "ledetraad": "Danmarks herrelandshold i fodbold vandt dette mesterskab i Sverige i 1992.",
      "svar": [
-      "Paul Elvstrøm",
-      "Elvstrøm"
+      "EM",
+      "Europamesterskabet",
+      "EM i fodbold",
+      "europamesterskab"
      ],
-     "form": "Hvem er",
+     "form": "Hvad er",
      "eksakt": false,
-     "forklaring": "Elvstrøm sejlede finnjolle og var med til otte olympiske lege.",
-     "kilde": "https://lex.dk/Paul_Elvstrøm"
+     "forklaring": "Danmark var kun med, fordi Jugoslavien blev udelukket, og slog Tyskland 2–0 i finalen.",
+     "kilde": "https://lex.dk/Danmarks_sejr_ved_EM_i_fodbold_for_mænd_i_1992"
     },
     {
      "niveau": 5,
-     "ledetraad": "Denne danske fodboldspiller fra Borussia Mönchengladbach vandt Ballon d'Or i 1977.",
+     "ledetraad": "Denne danske tennisspiller blev verdens nr. 1 i 2010 og vandt Australian Open i 2018.",
      "svar": [
-      "Allan Simonsen",
-      "Simonsen"
+      "Caroline Wozniacki",
+      "Wozniacki"
      ],
      "form": "Hvem er",
      "eksakt": false,
-     "forklaring": "Han er stadig den eneste dansker, der er kåret som Europas bedste fodboldspiller.",
-     "kilde": "https://lex.dk/Allan_Simonsen"
+     "forklaring": "Titlen i Melbourne var den første Grand Slam-titel i single til en dansker.",
+     "kilde": "https://lex.dk/Caroline_Wozniacki"
     }
    ]
   },
@@ -1477,6 +1477,58 @@
    "spor": [
     {
      "niveau": 1,
+     "ledetraad": "Dette store hvide rovdyr jager sæler på havisen omkring Grønland.",
+     "svar": [
+      "isbjørn",
+      "isbjørnen",
+      "isbjørne"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Isbjørnen er verdens største landlevende rovdyr og findes i Grønlands våben.",
+     "kilde": "https://lex.dk/isbj%C3%B8rn"
+    },
+    {
+     "niveau": 1,
+     "ledetraad": "Køretøj trukket af hunde, som fangere bruger til at komme over isen i Nordgrønland.",
+     "svar": [
+      "hundeslæde",
+      "hundeslæder",
+      "slæde"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Hundeslæden er stadig et vigtigt transportmiddel for fangere i Nord- og Østgrønland.",
+     "kilde": "https://lex.dk/hundesl%C3%A6de"
+    },
+    {
+     "niveau": 2,
+     "ledetraad": "Dette enorme islag dækker omkring 80 % af Grønland.",
+     "svar": [
+      "Indlandsisen",
+      "indlandsis",
+      "iskappen"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Indlandsisen er verdens næststørste iskappe – kun Antarktis' er større.",
+     "kilde": "https://lex.dk/Indlandsisen"
+    },
+    {
+     "niveau": 2,
+     "ledetraad": "Navnet Færøerne kommer muligvis af det oldnordiske ord for dette dyr.",
+     "svar": [
+      "får",
+      "fåret",
+      "fårene"
+     ],
+     "form": "Hvad er",
+     "eksakt": false,
+     "forklaring": "Det oldnordiske ord fær betyder 'får', og fåreavl har altid været vigtigt på øerne.",
+     "kilde": "https://lex.dk/F%C3%A6r%C3%B8erne"
+    },
+    {
+     "niveau": 3,
      "ledetraad": "Grønlands hovedstad.",
      "svar": [
       "Nuuk",
@@ -1488,7 +1540,7 @@
      "kilde": "https://lex.dk/Nuuk"
     },
     {
-     "niveau": 1,
+     "niveau": 3,
      "ledetraad": "Færøernes hovedstad.",
      "svar": [
       "Tórshavn",
@@ -1501,7 +1553,7 @@
      "kilde": "https://lex.dk/Tórshavn"
     },
     {
-     "niveau": 2,
+     "niveau": 4,
      "ledetraad": "Grønlands nationaldag fejres på denne dato, der ligger omkring årets længste dag.",
      "svar": [
       "21. juni",
@@ -1515,7 +1567,7 @@
      "kilde": "https://lex.dk/Grønlands_nationaldag"
     },
     {
-     "niveau": 2,
+     "niveau": 4,
      "ledetraad": "Denne dansk-grønlandske polarforsker, født i Ilulissat, ledte de syv Thule-ekspeditioner.",
      "svar": [
       "Knud Rasmussen",
@@ -1527,7 +1579,7 @@
      "kilde": "https://lex.dk/Knud_Rasmussen"
     },
     {
-     "niveau": 3,
+     "niveau": 5,
      "ledetraad": "Denne ordning fra 2009 gav Grønland mulighed for at overtage flere områder og anerkender grønlænderne som et folk.",
      "svar": [
       "selvstyre",
@@ -1541,71 +1593,16 @@
      "kilde": "https://lex.dk/Grønlands_Selvstyre"
     },
     {
-     "niveau": 3,
-     "ledetraad": "Færøernes parlament, som regnes for et af verdens ældste.",
-     "svar": [
-      "Lagtinget",
-      "Løgtingið",
-      "Løgtinget",
-      "lagting"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Tinget har rødder tilbage til vikingetiden og mødes i dag i Tórshavn.",
-     "kilde": "https://lex.dk/Lagtinget_-_parlament_på_Færøerne"
-    },
-    {
-     "niveau": 4,
-     "ledetraad": "Færøerne har aldrig været medlem af denne union, som Danmark kom med i i 1973.",
-     "svar": [
-      "EU",
-      "Den Europæiske Union",
-      "EF",
-      "Det Europæiske Fællesskab"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Færøerne valgte at stå udenfor bl.a. for at bevare kontrollen med fiskeriet.",
-     "kilde": "https://lex.dk/Færøerne"
-    },
-    {
-     "niveau": 4,
-     "ledetraad": "Denne præst kom til Grønland i 1721 og kaldes 'Grønlands apostel'.",
-     "svar": [
-      "Hans Egede",
-      "Egede"
-     ],
-     "form": "Hvem er",
-     "eksakt": false,
-     "forklaring": "Hans Egedes ankomst indledte både missionen og den danske kolonisering af Grønland.",
-     "kilde": "https://lex.dk/Hans_Egede"
-    },
-    {
      "niveau": 5,
-     "ledetraad": "Grønlands parlament hedder dette på landets eget sprog.",
+     "ledetraad": "Dette sprog, kalaallisut, tales af de fleste i Grønland.",
      "svar": [
-      "Inatsisartut",
-      "Landstinget i Grønland",
-      "Grønlands Landsting"
+      "grønlandsk",
+      "vestgrønlandsk"
      ],
      "form": "Hvad er",
      "eksakt": false,
-     "forklaring": "Inatsisartut har 31 medlemmer og vælger Naalakkersuisut, Grønlands regering.",
-     "kilde": "https://lex.dk/Inatsisartut"
-    },
-    {
-     "niveau": 5,
-     "ledetraad": "Denne færøske nationalfest fejres hvert år 28.–29. juli.",
-     "svar": [
-      "Ólavsøka",
-      "Olavsøka",
-      "Olaidagen",
-      "Olavsdag"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Festen hylder Olav den Hellige og falder sammen med åbningen af Lagtinget.",
-     "kilde": "https://lex.dk/Ólavsøka"
+     "forklaring": "Grønlandsk er officielt sprog i Grønland.",
+     "kilde": "https://lex.dk/grønlandsk"
     }
    ]
   }
@@ -1624,7 +1621,7 @@
   },
   {
    "kategori": "Kunst og arkitektur",
-   "ledetraad": "Dette renæssanceslot ved Øresund er UNESCO-verdensarv og ramme om en kendt Shakespeare-tragedie.",
+   "ledetraad": "Dette slot i Helsingør er verdensarv og kendt som Hamlets slot.",
    "svar": [
     "Kronborg",
     "Kronborg Slot"
@@ -1636,7 +1633,7 @@
   },
   {
    "kategori": "Danmarkshistorie",
-   "ledetraad": "I denne jyske by står to runesten, to store gravhøje og en kirke, som samlet er UNESCO-verdensarv.",
+   "ledetraad": "I denne jyske by står de to runesten, der kaldes Danmarks dåbsattest.",
    "svar": [
     "Jelling",
     "Jellingmonumenterne",
@@ -1649,7 +1646,7 @@
   },
   {
    "kategori": "Grønland og Færøerne",
-   "ledetraad": "Denne samlede betegnelse dækker Danmark, Færøerne og Grønland under én grundlov.",
+   "ledetraad": "Danmark, Færøerne og Grønland udgør tilsammen dette fællesskab under samme grundlov.",
    "svar": [
     "rigsfællesskabet",
     "Rigsfællesskabet",

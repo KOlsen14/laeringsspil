@@ -28,6 +28,15 @@ Lav de 12 kategorier, du får i din opgave, med **10 ledetråde i hver: 2 på hv
 - `forklaring`: én kort sætning, der lærer noget (vises efter svaret).
 - `kilde`: en konkret URL, som du faktisk har tjekket.
 
+## Sværhedsgrad (Kims målestok efter klassetest, dec 2026)
+Kalibrér efter hvad elever FAKTISK ved – ikke efter pensum. Deres almene viden er lavere, end man tror.
+- **Niveau 1 (100):** næsten alle i klassen kan svare (ca. 90 %). Hverdagsviden og helt basale fagord.
+- **Niveau 2 (200):** de fleste kan svare (ca. 75 %).
+- **Niveau 3 (300):** cirka halvdelen kan svare.
+- **Niveau 4 (400):** cirka en fjerdedel.
+- **Niveau 5 (500):** de dygtigste (ca. 10 %) – men stadig noget, man kan have mødt i undervisningen.
+Er du i tvivl, så vælg det letteste.
+
 ## Kvalitetsregler
 1. **Research før du skriver.** Brug troværdige kilder: Dansk Sprognævn (dsn.dk, search.dsn.dk = Retskrivningsordbogen), ordnet.dk (Den Danske Ordbog), lex.dk (Den Store Danske), danmarkshistorien.dk, natmus.dk, ft.dk, kongehuset.dk, dst.dk, uvm.dk/emu.dk, forlagenes fagsider. Wikipedia kun som udgangspunkt, ikke som eneste kilde. Stavning tjekkes i RO: `python3 /home/claude/laeringsspil/udvikling/stavejagten/tools/ro2.py ord1 ord2` slår ord op i Retskrivningsordbogen.
 2. **Entydigt.** Ledetråden må kun passe på ét svar. Undgå "altid/aldrig", hvis der findes undtagelser – skriv "de fleste".

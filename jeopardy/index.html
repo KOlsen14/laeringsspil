@@ -30,7 +30,7 @@
 .midt{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px;padding:10px}
 .midt h2{font:400 clamp(36px,6vw,72px)/1 "Bebas Neue",sans-serif;letter-spacing:1px;color:var(--guld);text-shadow:4px 4px 0 #000;margin:0}
 .midt p{margin:0;font-weight:800;color:#dfe3ff;font-size:clamp(16px,2vw,22px)}
-.midt .tekst{font:700 clamp(20px,3.6vw,40px)/1.2 "Libre Baskerville",Georgia,serif;text-transform:uppercase;text-shadow:3px 3px 0 #000;max-width:900px}
+.midt .tekst{font:700 clamp(20px,3.6vw,40px)/1.2 "Libre Baskerville",Georgia,serif;text-transform:uppercase;text-shadow:3px 3px 0 #000;max-width:900px;width:100%;overflow-wrap:normal;word-break:normal}
 .budRk{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
 .budRk input{width:180px;font-size:26px;text-align:center}
 .resultat{font:400 clamp(40px,7vw,90px)/1 "Bebas Neue",sans-serif;text-shadow:4px 4px 0 #000}
@@ -56,7 +56,7 @@
     <div class="kort">
       <h2>Spil alene</h2>
       <p>Hele tavlen, Daily Double og Final Jeopardy – mod uret.</p>
-      <div class="seg" id="segAlder"><button data-v="mellemtrin" aria-pressed="false">Mellemtrin</button><button data-v="udskoling" aria-pressed="true">Udskolingen</button><button data-v="ungdom" aria-pressed="false">Ungdomsudd.</button></div>
+      <div class="seg" id="segAlder"><button data-v="mellemtrin" aria-pressed="false" title="Mellemtrinnet, 4.–6. klasse">Mellemtrin</button><button data-v="udskoling" aria-pressed="true" title="Udskolingen, 7.–9. klasse">Udskoling</button><button data-v="ungdom" aria-pressed="false" title="Ungdomsuddannelser: gymnasium, hf og eud">Ungdom</button></div>
       <div class="vaegt">
         <div class="linje"><span>Danskfagligt</span><input type="range" id="vDansk" min="0" max="6" value="3"><b id="tDansk">3</b></div>
         <div class="linje"><span>Danmark</span><input type="range" id="vDanmark" min="0" max="6" value="3"><b id="tDanmark">3</b></div>
