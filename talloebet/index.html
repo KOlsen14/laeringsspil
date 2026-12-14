@@ -193,9 +193,9 @@ const TEST = /[?&]test=1/.test(location.search);
 const $ = id => document.getElementById(id);
 const LANES = [-2.6, 0, 2.6];
 const GATE_GAP = 58, FIRST_GATE = 70, QUEST_AT = 10, QUEST_SEK = 45, BANE_GATES = 12, BANE_QUEST_SEK = 30;
-/* fart: i en bane går man fra start (3,2) og løber stærkere og stærkere mod målet (7,0).
-   Frit løb og flerspiller: 4,2 → højst 7,0. (Dec. 2026: 9-årige syntes, løberen var for hurtig fra start.) */
-const SPEED = {bane: [3.2, 3.8], fri: [4.2, 2.8]}, TRIN_PORTE = 4;
+/* fart: i en bane går man rask fra start (4,0) og løber stærkere og stærkere mod målet (7,4).
+   Frit løb og flerspiller: 4,8 → højst 7,4. (Dec. 2026: 9-årige syntes, løberen var for hurtig fra start.) */
+const SPEED = {bane: [4.0, 3.4], fri: [4.8, 2.6]}, TRIN_PORTE = 4;   /* dec. 2026: startfarten en anelse op (3,2 → 4,0) */
 const OPCOL = {"+": "#2fae66", "−": "#3b82f6", "×": "#e2504c", ":": "#9b5de5"};
 /* hver verden har sin egen karakter: forhindringer (obs) og landskab (deco) */
 const WORLDS = [
@@ -332,7 +332,7 @@ function makeRunner(shirt, ghost, sk) {
 }
 function animRunner(g, ph, air, v = 6) {
   const [l1, l2] = g.userData.legs, [a1, a2] = g.userData.arms;
-  const run = Math.max(0, Math.min(1, (v - 3.2) / 3.4));          // 0 = gang, 1 = fuldt løb
+  const run = Math.max(0, Math.min(1, (v - 3.8) / 3.4));          // 0 = gang, 1 = fuldt løb
   const amp = 0.35 + 0.6 * run, s = air ? 0.9 : Math.sin(ph) * amp;
   l1.rotation.x = air ? -0.9 : s; l2.rotation.x = air ? 0.5 : -s; a1.rotation.x = air ? -2.4 : -s * (0.6 + 0.4 * run); a2.rotation.x = air ? -2.4 : s * (0.6 + 0.4 * run);
   g.rotation.x = air ? 0 : -0.18 * run;                            // læner sig frem, når farten stiger

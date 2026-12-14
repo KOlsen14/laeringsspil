@@ -30,7 +30,7 @@ for (let lv = 1; lv <= 7; lv++) {
   console.log(`niveau ${lv}: ${[...cats].join(", ")} · ops ${O.ops(lv).join(" ")}`);
 }
 /* baner pr. klassetrin: 1000 porte pr. bane, sværhedsloft pr. klassetrin, quest-opgaver fra banen */
-const KMAX = {2: 110, 3: 110, 4: 110, 5: 1000}, KMAXBIG = {2: 21, 3: 100, 4: 100, 5: 900};
+const KMAX = {2: 110, 3: 200, 4: 110, 5: 1000}, KMAXBIG = {2: 21, 3: 100, 4: 100, 5: 900};
 const checkGate = (tag, t, g) => {
   if (g.labels.length !== 3 || new Set(g.labels).size !== 3) bad(tag + " labels", g);
   if (!(g.correct >= 0 && g.correct < 3)) bad(tag + " correct", g);

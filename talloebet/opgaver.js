@@ -85,6 +85,10 @@
     missAdd20: () => { const sum = ri(11, 20), b = ri(2, sum - 2); return {q: `□ + ${b} = ${sum}`, a: sum - b, cat: "Plus og minus", op: "−", wrong: [sum + b, sum - b + 1, sum - b - 1].filter(x => x > 0)}; },
     missSub20: () => { const a = ri(11, 20), x = ri(2, 9); return {q: `${a} − □ = ${a - x}`, a: x, cat: "Plus og minus", op: "−", wrong: [x + 1, x - 1, a - x].filter(y => y > 0)}; },
     addTensTo: () => { const t = ri(1, 6), e = ri(1, 9), b = 10 * ri(1, 8 - t); const a = 10 * t + e; return {q: `${a} + ${b}`, a: a + b, cat: "Tocifrede tal", op: "+", wrong: [a + b / 10, a + b + 10, a + b - 1]}; },
+    friend100: () => { const b = 10 * ri(1, 9); return {q: `□ + ${b} = 100`, a: 100 - b, cat: "Venner til 100", op: "+", wrong: [b, 110 - b, 90 - b].filter(x => x >= 0)}; },
+    tensCross: () => { const a = 10 * ri(5, 9), b = 10 * ri(2, 9); return pick([
+      {q: `${a} + ${b}`, a: a + b, cat: "Hele tiere", op: "+", wrong: [a + b + 10, a + b - 10, a + b - 20]},
+      {q: `${a + b} − ${b}`, a, cat: "Hele tiere", op: "−", wrong: [a + 10, a - 10, a + 20]}]); },
     hundTens: () => { const h = ri(1, 8), t = ri(0, 7), b = 10 * ri(1, 9 - t); const a = 100 * h + 10 * t; return {q: `${a} + ${b}`, a: a + b, cat: "Hele hundreder", op: "+", wrong: [a + b + 100, a + b + 10, a + b - 10]}; },
     square: () => { const k = ri(3, 12); return {q: `${k}²`, a: k * k, cat: "Potenser", op: "×", wrong: [2 * k, k * k + k, (k - 1) * (k - 1)]}; },
   };
@@ -216,16 +220,17 @@
       B("2- og 10-tabellen", 3, [FT("10-tabellen", F.tabR([10], 1, 5))], [FT("2-tabellen", F.tabR([2], 1, 5))], [FT("2- og 10-tabellen", F.tabR([2, 10], 1, 10))]),
       B("Mesterbanen", 4, [FT("Plus til 10", F.add10), FT("Minus fra 10", F.sub10)], [FT("Tiervenner", F.tenFriend), FT("Det dobbelte", F.dblSmall)], [FT("Plus over 10", F.addNoCarry), FT("2- og 10-tabellen", F.tabR([2, 10], 1, 10))])]},
     3: {navn: "3. klasse", baner: [
-      B("Tiervenner", 0, [FT("Plus til 10", F.add10)], [FT("Tiervenner", F.tenFriend)], [FT("Venner til 20", F.friendTo(20))]),
-      B("Plus til 20", 1, [FT("Plus over 10", F.addNoCarry)], [FT("Plus til 20", F.add20)], [FT("Find tallet", F.missAdd20)]),
-      B("Minus til 20", 2, [FT("Minus til 10'eren", F.subNoCarry)], [FT("Minus til 20", F.sub20)], [FT("Find tallet", F.missSub20)]),
-      B("Dobbelt og halvt", 3, [FT("Det dobbelte", F.dblR(1, 10))], [FT("Halvdelen", F.halfR(1, 10))], [FT("Det dobbelte", F.dblR(10, 25)), FT("Halvdelen", F.halfR(6, 20))]),
-      B("Tiere og enere", 4, [FT("Tiere og enere", F.tensOnes)], [FT("Tiere og enere", F.plTens)], [FT("Plus med enere", F.add1d(false))]),
-      B("Hele tiere", 0, [FT("Hele tiere", F.tensAdd(50))], [FT("Hele tiere", F.tensAdd(100)), FT("Hele tiere", F.tensSub(50))], [FT("Hele tiere", F.addTens), FT("Hele tiere", F.subTens)]),
-      B("2-, 5- og 10-tabellen", 1, [FT("10- og 2-tabellen", F.tabR([10, 2], 1, 5))], [FT("5-tabellen", F.tabR([5], 1, 6))], [FT("2-, 5- og 10-tabellen", F.tabR([2, 5, 10], 1, 10)), RD("Tabellen", () => R.table(pick([2, 5, 10])))]),
-      B("Plus med enere", 2, [FT("Plus med enere", F.add1d(false))], [FT("Over tieren", F.add1d(true))], [FT("Plus med enere", F.add1d(true)), FT("Plus med enere", F.addSmall)]),
-      B("Minus med enere", 3, [FT("Minus med enere", F.sub1d(false))], [FT("Under tieren", F.sub1d(true))], [FT("Minus med enere", F.sub1d(true)), FT("Minus med enere", F.subSmall)]),
-      B("Mesterbanen", 4, [FT("Plus til 20", F.add20), FT("Minus til 20", F.sub20)], [FT("Det dobbelte", F.dblR(5, 20)), FT("Hele tiere", F.tensAdd(100))], [FT("2-, 5- og 10-tabellen", F.tabR([2, 5, 10], 2, 10)), FT("Over tieren", F.add1d(true))])]},
+      /* hævet dec. 2026 (Kims vurdering: for let): trin 3 er tocifret, tiergang, lån, tabeller og division */
+      B("Venner til 10, 20 og 100", 0, [FT("Tiervenner", F.tenFriend)], [FT("Venner til 20", F.friendTo(20))], [FT("Venner til 100", F.friend100)]),
+      B("Plus over tieren", 1, [FT("Plus til 20", F.add20)], [FT("Find tallet", F.missAdd20)], [FT("Over tieren", F.add1d(true))]),
+      B("Minus under tieren", 2, [FT("Minus til 20", F.sub20)], [FT("Find tallet", F.missSub20)], [FT("Under tieren", F.sub1d(true))]),
+      B("Dobbelt og halvt", 3, [FT("Det dobbelte", F.dblR(5, 15)), FT("Halvdelen", F.halfR(5, 15))], [FT("Det dobbelte", F.dbl), FT("Halvdelen", F.half)], [FT("Det dobbelte", F.dblR(20, 50)), FT("Halvdelen", F.halfR(15, 50))]),
+      B("Tocifrede tal", 4, [FT("Plus hele tiere", F.addTensTo)], [FT("Over tieren", F.add1d(true))], [FT("Tocifrede tal", F.add2d)]),
+      B("Hele tiere", 0, [FT("Hele tiere", F.tensAdd(100)), FT("Hele tiere", F.tensSub(100))], [FT("Hele tiere", F.addTens), FT("Hele tiere", F.subTens)], [FT("Over 100", F.tensCross)]),
+      B("Gange og dele", 1, [FT("2-, 5- og 10-tabellen", F.tabR([2, 5, 10], 2, 10))], [FT("Division", F.divR([2, 5, 10], 1, 10))], [FT("Gangetabeller", F.tab([2, 3, 4, 5, 10])), RD("Tabellen", () => R.table(pick([3, 4, 5])))]),
+      B("Plus og minus over tieren", 2, [FT("Over tieren", F.add1d(true))], [FT("Under tieren", F.sub1d(true))], [FT("Over tieren", F.add1d(true)), FT("Under tieren", F.sub1d(true)), FT("Tocifrede tal", F.add2d)]),
+      B("Tocifret minus", 3, [FT("Under tieren", F.sub1d(true))], [FT("Tocifrede tal", F.sub2d)], [FT("Tocifrede tal", F.sub2d), FT("Over 100", F.tensCross)]),
+      B("Mesterbanen", 4, [FT("Over tieren", F.add1d(true)), FT("Under tieren", F.sub1d(true))], [FT("2-, 5- og 10-tabellen", F.tab([2, 5, 10])), FT("Division", F.divR([2, 5, 10], 2, 10))], [FT("Tocifrede tal", F.add2d), FT("Tocifrede tal", F.sub2d), FT("3- og 4-tabellen", F.tabR([3, 4], 2, 10))])]},
     4: {navn: "4. klasse", baner: [
       B("Plus og minus til 20", 0, [FT("Plus til 20", F.add20)], [FT("Minus til 20", F.sub20)], [FT("Find tallet", F.missAdd20), FT("Find tallet", F.missSub20)]),
       B("Hele tiere", 1, [FT("Hele tiere", F.tensAdd(100))], [FT("Hele tiere", F.tensSub(100))], [FT("Hele tiere", F.addTens), FT("Hele tiere", F.subTens)]),
@@ -250,7 +255,7 @@
       B("Mesterbanen", 4, [FT("Store gangetabeller", F.tab([6, 7, 8, 9]))], [FT("Division", F.div([3, 4, 5, 6])), FT("Hele hundreder", F.hundTens)], [FT("Brøkdele", F.fracOf(true)), FT("Division", F.div([6, 7, 8, 9])), FT("Find tallet", F.boxAdd)])]},
   };
   // frit løb og flerspiller: niveauerne holdes inden for klassetrinnet (lavere end før)
-  const LVRANGE = {2: [1, 1], 3: [1, 2], 4: [2, 3], 5: [3, 4]};
+  const LVRANGE = {2: [1, 1], 3: [2, 3], 4: [2, 3], 5: [3, 4]};
   const clampK = k => Math.max(2, Math.min(5, k | 0));
   const clampL = n => Math.max(1, Math.min(7, n | 0));
   function themes(lv) { return LEVELS[clampL(lv)](); }
