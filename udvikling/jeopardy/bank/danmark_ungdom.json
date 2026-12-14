@@ -1,1590 +1,1590 @@
 {
- "domaene": "danmark",
- "alder": "ungdom",
- "kategorier": [
-  {
-   "navn": "Danmarkshistorie",
-   "spor": [
+  "domaene": "danmark",
+  "alder": "ungdom",
+  "kategorier": [
     {
-     "niveau": 1,
-     "ledetraad": "Danmarks flag, der ifølge sagnet faldt ned fra himlen under et slag i Estland i 1219.",
-     "svar": [
-      "Dannebrog",
-      "det danske flag"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Dannebrog regnes for et af verdens ældste nationalflag.",
-     "kilde": "https://lex.dk/Dannebrog"
+      "navn": "Danmarkshistorie",
+      "spor": [
+        {
+          "niveau": 1,
+          "ledetraad": "Danmarks flag, der ifølge sagnet faldt ned fra himlen under et slag i Estland i 1219.",
+          "svar": [
+            "Dannebrog",
+            "det danske flag"
+          ],
+          "form": "Hvad er",
+          "eksakt": false,
+          "forklaring": "Dannebrog regnes for et af verdens ældste nationalflag.",
+          "kilde": "https://lex.dk/Dannebrog"
+        },
+        {
+          "niveau": 1,
+          "ledetraad": "Navnet på perioden 1940–45, hvor Danmark var under tysk kontrol.",
+          "svar": [
+            "besættelsen",
+            "besættelsestiden"
+          ],
+          "form": "Hvad er",
+          "eksakt": false,
+          "forklaring": "Besættelsen varede fra 9. april 1940 til 5. maj 1945.",
+          "kilde": "https://lex.dk/Bes%C3%A6ttelsen"
+        },
+        {
+          "niveau": 2,
+          "ledetraad": "Dette dokument blev underskrevet den 5. juni 1849 og gjorde enevælden til historie.",
+          "svar": [
+            "Grundloven",
+            "Danmarks Riges Grundlov",
+            "grundlov",
+            "Junigrundloven"
+          ],
+          "form": "Hvad er",
+          "eksakt": false,
+          "forklaring": "Junigrundloven fra 1849 indførte folkestyre og er fejret på grundlovsdag.",
+          "kilde": "https://lex.dk/Danmarks_Riges_Grundlov"
+        },
+        {
+          "niveau": 2,
+          "ledetraad": "Efter en folkeafstemning i 1920 kom Nordslesvig tilbage til Danmark; begivenheden har fået dette navn.",
+          "svar": [
+            "Genforeningen",
+            "genforeningen i 1920",
+            "Genforening"
+          ],
+          "form": "Hvad er",
+          "eksakt": false,
+          "forklaring": "Genforeningen i 1920 flyttede grænsen sydpå, så Sønderjylland blev dansk igen.",
+          "kilde": "https://lex.dk/Genforeningen_1920"
+        },
+        {
+          "niveau": 3,
+          "ledetraad": "Under Christian 3. blev den katolske kirke i 1536 afløst af en luthersk kirke i Danmark ved denne omvæltning.",
+          "svar": [
+            "Reformationen",
+            "reformationen i Danmark",
+            "reformation"
+          ],
+          "form": "Hvad er",
+          "eksakt": false,
+          "forklaring": "Ved reformationen blev kongen øverste leder af kirken, og bispernes gods blev inddraget.",
+          "kilde": "https://lex.dk/Reformationen_i_Danmark"
+        },
+        {
+          "niveau": 3,
+          "ledetraad": "Denne række love fra slutningen af 1700-tallet gjorde bønderne friere og samlede jorden på færre, større marker.",
+          "svar": [
+            "Landboreformerne",
+            "landboreformer",
+            "landboreformen"
+          ],
+          "form": "Hvad er",
+          "eksakt": false,
+          "forklaring": "Landboreformerne omfattede bl.a. udskiftningen af jorden og ophævelsen af stavnsbåndet i 1788.",
+          "kilde": "https://lex.dk/landboreformer"
+        },
+        {
+          "niveau": 4,
+          "ledetraad": "Sammenslutningen fra 1397, der samlede de tre nordiske kongeriger under én regent.",
+          "svar": [
+            "Kalmarunionen",
+            "Kalmar-unionen",
+            "Kalmarunion"
+          ],
+          "form": "Hvad er",
+          "eksakt": false,
+          "forklaring": "Kalmarunionen holdt i over hundrede år, men Sverige brød endeligt ud i 1523.",
+          "kilde": "https://lex.dk/Kalmarunionen"
+        },
+        {
+          "niveau": 4,
+          "ledetraad": "Fra 1733 bandt denne ordning unge mænd på landet til det gods, hvor de var født.",
+          "svar": [
+            "Stavnsbåndet",
+            "stavnsbånd"
+          ],
+          "form": "Hvad er",
+          "eksakt": false,
+          "forklaring": "Stavnsbåndet skulle skaffe soldater og arbejdskraft og blev ophævet i 1788.",
+          "kilde": "https://lex.dk/stavnsbånd"
+        },
+        {
+          "niveau": 5,
+          "ledetraad": "Denne lov fra 1665 var enevældens forfatning og gav kongen næsten ubegrænset magt.",
+          "svar": [
+            "Kongeloven",
+            "Lex Regia",
+            "kongelov"
+          ],
+          "form": "Hvad er",
+          "eksakt": false,
+          "forklaring": "Kongeloven er enestående som skriftlig forfatning for et enevældigt styre og gjaldt i Danmark til 1849.",
+          "kilde": "https://lex.dk/Kongeloven"
+        },
+        {
+          "niveau": 5,
+          "ledetraad": "Ved denne overgang i 1901 fik Danmark sin første regering, der byggede på flertallet i det folkevalgte kammer.",
+          "svar": [
+            "Systemskiftet",
+            "systemskiftet i 1901",
+            "systemskifte"
+          ],
+          "form": "Hvad er",
+          "eksakt": false,
+          "forklaring": "Systemskiftet regnes som starten på parlamentarismen i praksis i Danmark.",
+          "kilde": "https://lex.dk/Systemskiftet_1901"
+        }
+      ]
     },
     {
-     "niveau": 1,
-     "ledetraad": "Navnet på perioden 1940–45, hvor Danmark var under tysk kontrol.",
-     "svar": [
-      "besættelsen",
-      "besættelsestiden"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Besættelsen varede fra 9. april 1940 til 5. maj 1945.",
-     "kilde": "https://lex.dk/Bes%C3%A6ttelsen"
+      "navn": "Politik og forvaltning",
+      "spor": [
+        {
+          "niveau": 1,
+          "ledetraad": "Titlen på den politiker, der leder Danmarks regering.",
+          "svar": [
+            "statsminister",
+            "statsministeren"
+          ],
+          "form": "Hvad er",
+          "eksakt": false,
+          "forklaring": "Statsministeren er regeringschef og udpeges efter et folketingsvalg.",
+          "kilde": "https://lex.dk/statsminister"
+        },
+        {
+          "niveau": 1,
+          "ledetraad": "Afgiften på 25 %, som lægges oven i prisen på de fleste varer, man køber.",
+          "svar": [
+            "moms",
+            "momsen",
+            "merværdiafgift"
+          ],
+          "form": "Hvad er",
+          "eksakt": false,
+          "forklaring": "Den danske momssats har været 25 % siden 1992.",
+          "kilde": "https://lex.dk/moms"
+        },
+        {
+          "niveau": 2,
+          "ledetraad": "Danmarks parlament, som har 179 medlemmer, heraf fire valgt i de nordatlantiske dele af riget.",
+          "svar": [
+            "Folketinget",
+            "Folketing"
+          ],
+          "form": "Hvad er",
+          "eksakt": false,
+          "forklaring": "Folketinget vedtager love og har siden 1953 været Danmarks eneste parlamentskammer.",
+          "kilde": "https://lex.dk/Folketinget"
+        },
+        {
+          "niveau": 2,
+          "ledetraad": "Den alder, man skal have nået for at få valgret ved folketingsvalg.",
+          "svar": [
+            "18 år",
+            "18"
+          ],
+          "form": "Hvad er",
+          "eksakt": false,
+          "forklaring": "Valgretsalderen blev sat ned til 18 år efter en folkeafstemning i 1978.",
+          "kilde": "https://lex.dk/Danmarks_forfatning"
+        },
+        {
+          "niveau": 3,
+          "ledetraad": "Denne bygning på Slotsholmen huser både parlamentet, Statsministeriet og landets øverste domstol.",
+          "svar": [
+            "Christiansborg",
+            "Christiansborg Slot"
+          ],
+          "form": "Hvad er",
+          "eksakt": false,
+          "forklaring": "Det nuværende Christiansborg er det tredje slot af det navn på stedet.",
+          "kilde": "https://lex.dk/Christiansborg_Slot"
+        },
+        {
+          "niveau": 3,
+          "ledetraad": "Danmark er delt i fem af disse, som især står for sygehusene.",
+          "svar": [
+            "regioner",
+            "regionerne",
+            "region"
+          ],
+          "form": "Hvad er",
+          "eksakt": false,
+          "forklaring": "De fem regioner afløste amterne ved strukturreformen i 2007.",
+          "kilde": "https://lex.dk/region_-_forvaltningsenhed"
+        },
+        {
+          "niveau": 4,
+          "ledetraad": "Denne domstol er landets øverste og den sidste instans i både civile sager og straffesager.",
+          "svar": [
+            "Højesteret"
+          ],
+          "form": "Hvad er",
+          "eksakt": false,
+          "forklaring": "Højesteret blev oprettet i 1661 og er en af verdens ældste overretter.",
+          "kilde": "https://lex.dk/Højesteret"
+        },
+        {
+          "niveau": 4,
+          "ledetraad": "Denne embedsmand vælges af parlamentet og behandler borgernes klager over den offentlige forvaltning.",
+          "svar": [
+            "Ombudsmanden",
+            "Folketingets Ombudsmand",
+            "ombudsmand"
+          ],
+          "form": "Hvem er",
+          "eksakt": false,
+          "forklaring": "Ombudsmandsinstitutionen blev indført med grundloven af 1953.",
+          "kilde": "https://lex.dk/Folketingets_Ombudsmand"
+        },
+        {
+          "niveau": 5,
+          "ledetraad": "Navnet på mødet, hvor regenten og regeringen samles, og hvor vedtagne love bliver underskrevet.",
+          "svar": [
+            "Statsrådet",
+            "statsråd",
+            "statsrådsmøde"
+          ],
+          "form": "Hvad er",
+          "eksakt": false,
+          "forklaring": "I statsrådet sætter regenten og en minister underskrift på love, før de kan træde i kraft.",
+          "kilde": "https://lex.dk/Statsrådet"
+        },
+        {
+          "niveau": 5,
+          "ledetraad": "Denne særlige domstol dømmer ministre for lovbrud i embedet og blev i 2021 brugt for første gang siden Tamilsagen.",
+          "svar": [
+            "Rigsretten",
+            "rigsret"
+          ],
+          "form": "Hvad er",
+          "eksakt": false,
+          "forklaring": "Rigsretten består af højesteretsdommere og medlemmer valgt af Folketinget.",
+          "kilde": "https://lex.dk/Rigsretten"
+        }
+      ]
     },
     {
-     "niveau": 2,
-     "ledetraad": "Dette dokument blev underskrevet den 5. juni 1849 og gjorde enevælden til historie.",
-     "svar": [
-      "Grundloven",
-      "Danmarks Riges Grundlov",
-      "grundlov",
-      "Junigrundloven"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Junigrundloven fra 1849 indførte folkestyre og er fejret på grundlovsdag.",
-     "kilde": "https://lex.dk/Danmarks_Riges_Grundlov"
+      "navn": "Kongerækken",
+      "spor": [
+        {
+          "niveau": 1,
+          "ledetraad": "Kongens hustru, født i Australien i 1972.",
+          "svar": [
+            "Mary",
+            "Dronning Mary",
+            "Mary Donaldson"
+          ],
+          "form": "Hvem er",
+          "eksakt": false,
+          "forklaring": "Mary blev født i Hobart på Tasmanien i 1972.",
+          "kilde": "https://lex.dk/Mary_-_dronning_af_Danmark"
+        },
+        {
+          "niveau": 1,
+          "ledetraad": "Kongeparrets ældste søn, født i 2005, som er den næste i tronfølgen.",
+          "svar": [
+            "Kronprins Christian",
+            "Christian"
+          ],
+          "form": "Hvem er",
+          "eksakt": false,
+          "forklaring": "Kronprins Christian blev født den 15. oktober 2005.",
+          "kilde": "https://lex.dk/Christian_-_kronprins_til_Danmark"
+        },
+        {
+          "niveau": 2,
+          "ledetraad": "Denne regent abdicerede den 14. januar 2024 efter 52 år på tronen.",
+          "svar": [
+            "Margrethe 2.",
+            "Margrethe den Anden",
+            "Dronning Margrethe",
+            "Margrethe",
+            "Margrethe II"
+          ],
+          "form": "Hvem er",
+          "eksakt": false,
+          "forklaring": "Hun blev regent i 1972 og var den første dronning efter tronfølgeloven af 1953.",
+          "kilde": "https://lex.dk/Margrethe_2._-_dronning_af_Danmark"
+        },
+        {
+          "niveau": 2,
+          "ledetraad": "Denne konge besteg tronen i januar 2024 og er gift med en dronning fra Australien.",
+          "svar": [
+            "Frederik 10.",
+            "Frederik den Tiende",
+            "Kong Frederik",
+            "Frederik X",
+            "Frederik"
+          ],
+          "form": "Hvem er",
+          "eksakt": false,
+          "forklaring": "Han blev udråbt som konge fra Christiansborgs balkon den 14. januar 2024.",
+          "kilde": "https://lex.dk/Frederik_10._-_konge_af_Danmark"
+        },
+        {
+          "niveau": 3,
+          "ledetraad": "Ifølge den store Jellingsten gjorde denne konge danerne kristne.",
+          "svar": [
+            "Harald Blåtand",
+            "Harald 1. Blåtand",
+            "Harald"
+          ],
+          "form": "Hvem er",
+          "eksakt": false,
+          "forklaring": "Den store Jellingsten, rejst omkring 965, kaldes Danmarks dåbsattest.",
+          "kilde": "https://lex.dk/Harald_Blåtand"
+        },
+        {
+          "niveau": 3,
+          "ledetraad": "Denne konge lod både Børsen og Rosenborg bygge og var konge i 60 år, fra 1588 til 1648.",
+          "svar": [
+            "Christian 4.",
+            "Christian den Fjerde",
+            "Christian IV"
+          ],
+          "form": "Hvem er",
+          "eksakt": false,
+          "forklaring": "Han blev først myndig regent i 1596 og grundlagde også byer som Glückstadt og Christianshavn.",
+          "kilde": "https://lex.dk/Christian_4."
+        },
+        {
+          "niveau": 4,
+          "ledetraad": "Kongen, der underskrev Danmarks første grundlov i 1849.",
+          "svar": [
+            "Frederik 7.",
+            "Frederik den Syvende",
+            "Frederik VII"
+          ],
+          "form": "Hvem er",
+          "eksakt": false,
+          "forklaring": "Hans rytterstatue står foran Christiansborg.",
+          "kilde": "https://lex.dk/Frederik_7."
+        },
+        {
+          "niveau": 4,
+          "ledetraad": "Datter af Valdemar Atterdag; hun samlede de tre nordiske riger i én union.",
+          "svar": [
+            "Margrete 1.",
+            "Margrete den Første",
+            "Dronning Margrete",
+            "Margrete I"
+          ],
+          "form": "Hvem er",
+          "eksakt": false,
+          "forklaring": "Hun fik sin grandnevø Erik af Pommern kronet som unionskonge i 1397.",
+          "kilde": "https://lex.dk/Margrete_1."
+        },
+        {
+          "niveau": 5,
+          "ledetraad": "Kongen under 2. verdenskrig, kendt for sine daglige ridture gennem hovedstaden.",
+          "svar": [
+            "Christian 10.",
+            "Christian den Tiende",
+            "Christian X"
+          ],
+          "form": "Hvem er",
+          "eksakt": false,
+          "forklaring": "Hans ridture blev et symbol på dansk sammenhold under krigen.",
+          "kilde": "https://lex.dk/Christian_10."
+        },
+        {
+          "niveau": 5,
+          "ledetraad": "Under denne konge mistede Danmark Norge ved freden i 1814.",
+          "svar": [
+            "Frederik 6.",
+            "Frederik den Sjette",
+            "Frederik VI"
+          ],
+          "form": "Hvem er",
+          "eksakt": false,
+          "forklaring": "Han var regent fra 1784 og konge 1808-1839, og han indførte almindelig skolepligt i 1814.",
+          "kilde": "https://lex.dk/Frederik_6."
+        }
+      ]
     },
     {
-     "niveau": 2,
-     "ledetraad": "Efter en folkeafstemning i 1920 kom Nordslesvig tilbage til Danmark; begivenheden har fået dette navn.",
-     "svar": [
-      "Genforeningen",
-      "genforeningen i 1920",
-      "Genforening"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Genforeningen i 1920 flyttede grænsen sydpå, så Sønderjylland blev dansk igen.",
-     "kilde": "https://lex.dk/Genforeningen_1920"
+      "navn": "Geografi",
+      "spor": [
+        {
+          "niveau": 1,
+          "ledetraad": "Den store halvø, som er den eneste del af Danmark, der hænger sammen med det europæiske fastland.",
+          "svar": [
+            "Jylland"
+          ],
+          "form": "Hvad er",
+          "eksakt": false,
+          "forklaring": "Jylland grænser op til Tyskland mod syd.",
+          "kilde": "https://lex.dk/Jylland"
+        },
+        {
+          "niveau": 1,
+          "ledetraad": "Det eneste land, Danmark har landegrænse til.",
+          "svar": [
+            "Tyskland"
+          ],
+          "form": "Hvad er",
+          "eksakt": false,
+          "forklaring": "Grænsen mellem Danmark og Tyskland går gennem Sønderjylland.",
+          "kilde": "https://lex.dk/Tyskland"
+        },
+        {
+          "niveau": 2,
+          "ledetraad": "Danmarks største ø, når man ser bort fra Rigsfællesskabets øer i Nordatlanten.",
+          "svar": [
+            "Sjælland"
+          ],
+          "form": "Hvad er",
+          "eksakt": false,
+          "forklaring": "Sjælland er ca. 7.000 km² og har landets største befolkning.",
+          "kilde": "https://lex.dk/Sjælland"
+        },
+        {
+          "niveau": 2,
+          "ledetraad": "Farvandet mellem Nyborg og Korsør, der siden 1998 er krydset af bro og tunnel.",
+          "svar": [
+            "Storebælt",
+            "Store Bælt"
+          ],
+          "form": "Hvad er",
+          "eksakt": false,
+          "forklaring": "Storebæltsforbindelsen åbnede for tog i 1997 og for biler i 1998.",
+          "kilde": "https://lex.dk/Storebælt"
+        },
+        {
+          "niveau": 3,
+          "ledetraad": "Danmarks længste vandløb, der løber gennem Silkeborg og Randers.",
+          "svar": [
+            "Gudenåen",
+            "Gudenå"
+          ],
+          "form": "Hvad er",
+          "eksakt": false,
+          "forklaring": "Gudenåen er 158 km lang og munder ud i Randers Fjord.",
+          "kilde": "https://lex.dk/Gudenåen"
+        },
+        {
+          "niveau": 3,
+          "ledetraad": "Ved denne sandtange på Jyllands nordspids mødes Skagerrak og Kattegat.",
+          "svar": [
+            "Grenen"
+          ],
+          "form": "Hvad er",
+          "eksakt": false,
+          "forklaring": "Grenen er Danmarks nordligste punkt på fastlandet og vokser stadig.",
+          "kilde": "https://lex.dk/Grenen"
+        },
+        {
+          "niveau": 4,
+          "ledetraad": "Med knap 171 meter er denne bakke i Østjylland Danmarks højeste naturlige punkt.",
+          "svar": [
+            "Møllehøj"
+          ],
+          "form": "Hvad er",
+          "eksakt": false,
+          "forklaring": "Møllehøj blev først opmålt som højest i 2005 og slog Yding Skovhøj.",
+          "kilde": "https://lex.dk/Møllehøj"
+        },
+        {
+          "niveau": 4,
+          "ledetraad": "Danmarks største sø målt i areal ligger i Nordsjælland.",
+          "svar": [
+            "Arresø"
+          ],
+          "form": "Hvad er",
+          "eksakt": false,
+          "forklaring": "Arresø er 41 km² stor, men meget lavvandet.",
+          "kilde": "https://lex.dk/Arresø"
+        },
+        {
+          "niveau": 5,
+          "ledetraad": "Denne lille øgruppe nordøst for Bornholm er Danmarks østligste punkt og hører ikke til nogen kommune.",
+          "svar": [
+            "Ertholmene",
+            "Christiansø"
+          ],
+          "form": "Hvad er",
+          "eksakt": false,
+          "forklaring": "Ertholmene administreres af Forsvarsministeriet.",
+          "kilde": "https://lex.dk/Ertholmene"
+        },
+        {
+          "niveau": 5,
+          "ledetraad": "Indviet i 2008 som den første af sin art i Danmark; den strækker sig langs Vesterhavet i Nordvestjylland.",
+          "svar": [
+            "Nationalpark Thy",
+            "Thy"
+          ],
+          "form": "Hvad er",
+          "eksakt": false,
+          "forklaring": "Nationalpark Thy strækker sig 55 km langs Vesterhavet fra Hanstholm til Thyborøn Kanal.",
+          "kilde": "https://lex.dk/Nationalpark_Thy"
+        }
+      ]
     },
     {
-     "niveau": 3,
-     "ledetraad": "Under Christian 3. blev den katolske kirke i 1536 afløst af en luthersk kirke i Danmark ved denne omvæltning.",
-     "svar": [
-      "Reformationen",
-      "reformationen i Danmark",
-      "reformation"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Ved reformationen blev kongen øverste leder af kirken, og bispernes gods blev inddraget.",
-     "kilde": "https://lex.dk/Reformationen_i_Danmark"
+      "navn": "Kunst og arkitektur",
+      "spor": [
+        {
+          "niveau": 1,
+          "ledetraad": "Forlystelseshaven midt i København med rutsjebaner og haveanlæg, åbnet i 1843.",
+          "svar": [
+            "Tivoli",
+            "Tivoli Gardens"
+          ],
+          "form": "Hvad er",
+          "eksakt": false,
+          "forklaring": "Tivoli blev grundlagt af Georg Carstensen.",
+          "kilde": "https://lex.dk/Tivoli"
+        },
+        {
+          "niveau": 1,
+          "ledetraad": "Det runde tårn i København, hvor man går op ad en snoet gang uden trapper.",
+          "svar": [
+            "Rundetårn",
+            "Rundetaarn"
+          ],
+          "form": "Hvad er",
+          "eksakt": false,
+          "forklaring": "Tårnet fra 1640'erne har et observatorium på toppen.",
+          "kilde": "https://lex.dk/Rundet%C3%A5rn"
+        },
+        {
+          "niveau": 2,
+          "ledetraad": "Denne danske arkitekt tegnede operahuset i Sydney.",
+          "svar": [
+            "Jørn Utzon",
+            "Utzon"
+          ],
+          "form": "Hvem er",
+          "eksakt": false,
+          "forklaring": "Utzon fik Pritzkerprisen, arkitekturens fornemste pris, i 2003.",
+          "kilde": "https://lex.dk/Jørn_Utzon"
+        },
+        {
+          "niveau": 2,
+          "ledetraad": "Edvard Eriksens bronzeskulptur fra 1913 på Langelinie, inspireret af et eventyr fra 1837.",
+          "svar": [
+            "Den lille Havfrue",
+            "Lille Havfrue",
+            "Havfruen"
+          ],
+          "form": "Hvad er",
+          "eksakt": false,
+          "forklaring": "Skulpturen var en gave fra brygger Carl Jacobsen til København.",
+          "kilde": "https://lex.dk/Den_Lille_Havfrue"
+        },
+        {
+          "niveau": 3,
+          "ledetraad": "Kunstnerkoloni omkring 1880-1900 med bl.a. P.S. Krøyer og Anna Ancher, kendt for det særlige lys.",
+          "svar": [
+            "Skagensmalerne",
+            "Skagenmalerne",
+            "Skagens malere"
+          ],
+          "form": "Hvem er",
+          "eksakt": false,
+          "forklaring": "Kunstnerne samledes ofte på Brøndums Hotel i Skagen.",
+          "kilde": "https://lex.dk/Skagensmalerne"
+        },
+        {
+          "niveau": 3,
+          "ledetraad": "Kongefamiliens slot i København med fire ens palæer omkring en ottekantet plads.",
+          "svar": [
+            "Amalienborg"
+          ],
+          "form": "Hvad er",
+          "eksakt": false,
+          "forklaring": "Palæerne er tegnet af Nicolai Eigtved.",
+          "kilde": "https://lex.dk/Amalienborg"
+        },
+        {
+          "niveau": 4,
+          "ledetraad": "Denne maler er kendt for stille, grå stuer med en kvinde set bagfra, ofte i Strandgade 30.",
+          "svar": [
+            "Vilhelm Hammershøi",
+            "Hammershøi"
+          ],
+          "form": "Hvem er",
+          "eksakt": false,
+          "forklaring": "Hammershøi var næsten glemt efter sin død, men er i dag en af Danmarks mest kendte malere.",
+          "kilde": "https://lex.dk/Vilhelm_Hammershøi"
+        },
+        {
+          "niveau": 4,
+          "ledetraad": "Kunstmuseum for moderne kunst ved Øresund i Humlebæk, åbnet i 1958.",
+          "svar": [
+            "Louisiana",
+            "Louisiana Museum of Modern Art"
+          ],
+          "form": "Hvad er",
+          "eksakt": false,
+          "forklaring": "Museet blev grundlagt af Knud W. Jensen og er bygget sammen med en gammel villa.",
+          "kilde": "https://lex.dk/Louisiana_-_kunstmuseum_på_Sjælland"
+        },
+        {
+          "niveau": 5,
+          "ledetraad": "Denne maler kaldes guldalderens fader og var lærer for Købke og Marstrand på Kunstakademiet.",
+          "svar": [
+            "C.W. Eckersberg",
+            "Christoffer Wilhelm Eckersberg",
+            "Eckersberg"
+          ],
+          "form": "Hvem er",
+          "eksakt": false,
+          "forklaring": "Eckersberg malede bl.a. udsigter gennem Colosseums buer under sit ophold i Rom.",
+          "kilde": "https://lex.dk/C.W._Eckersberg"
+        },
+        {
+          "niveau": 5,
+          "ledetraad": "Dette gudshus på Bispebjerg, tegnet af P.V. Jensen-Klint, har en gavl, der minder om orgelpiber.",
+          "svar": [
+            "Grundtvigs Kirke",
+            "Grundtvigskirken"
+          ],
+          "form": "Hvad er",
+          "eksakt": false,
+          "forklaring": "Kirken blev bygget 1921–40 af gule mursten og er opkaldt efter N.F.S. Grundtvig.",
+          "kilde": "https://lex.dk/Grundtvigskirken"
+        }
+      ]
     },
     {
-     "niveau": 3,
-     "ledetraad": "Denne række love fra slutningen af 1700-tallet gjorde bønderne friere og samlede jorden på færre, større marker.",
-     "svar": [
-      "Landboreformerne",
-      "landboreformer",
-      "landboreformen"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Landboreformerne omfattede bl.a. udskiftningen af jorden og ophævelsen af stavnsbåndet i 1788.",
-     "kilde": "https://lex.dk/landboreformer"
+      "navn": "Dansk design",
+      "spor": [
+        {
+          "niveau": 1,
+          "ledetraad": "Den lille plastikbyggesten med knopper fra Billund, som fik patent i 1958.",
+          "svar": [
+            "LEGO-klodsen",
+            "LEGO",
+            "legoklods",
+            "lego klods",
+            "LEGO-klods"
+          ],
+          "form": "Hvad er",
+          "eksakt": false,
+          "forklaring": "LEGO-klodsen kan sættes sammen på utallige måder, fordi knopperne og rørene klikker fast.",
+          "kilde": "https://lex.dk/LEGO_Koncernen"
+        },
+        {
+          "niveau": 1,
+          "ledetraad": "Dansk smykkefirma, kendt for armbånd, hvor man kan sætte små vedhæng – charms – på.",
+          "svar": [
+            "Pandora"
+          ],
+          "form": "Hvad er",
+          "eksakt": false,
+          "forklaring": "Pandora sælger smykker i over 100 lande.",
+          "kilde": "https://lex.dk/Pandora_-_selskab"
+        },
+        {
+          "niveau": 2,
+          "ledetraad": "Arne Jacobsens lænestol, skabt til SAS Royal Hotel i 1958 og formet som en skal.",
+          "svar": [
+            "Ægget",
+            "Ægget-stolen",
+            "ægget"
+          ],
+          "form": "Hvad er",
+          "eksakt": false,
+          "forklaring": "Både Ægget og Svanen blev skabt til hotellet i København.",
+          "kilde": "https://lex.dk/Arne_Jacobsen"
+        },
+        {
+          "niveau": 2,
+          "ledetraad": "Firma fra Struer, grundlagt i 1925 og kendt for højttalere og tv i markant design.",
+          "svar": [
+            "Bang & Olufsen",
+            "B&O",
+            "Bang og Olufsen"
+          ],
+          "form": "Hvad er",
+          "eksakt": false,
+          "forklaring": "Virksomheden blev grundlagt af Peter Bang og Svend Olufsen.",
+          "kilde": "https://lex.dk/Bang_&_Olufsen"
+        },
+        {
+          "niveau": 3,
+          "ledetraad": "Populært navn for Arne Jacobsens stol nr. 3107 fra 1955, en af verdens mest udbredte stole.",
+          "svar": [
+            "Syveren",
+            "7'eren",
+            "Syver-stolen"
+          ],
+          "form": "Hvad er",
+          "eksakt": false,
+          "forklaring": "Stolen er lavet af formspændt finer på et stålstel.",
+          "kilde": "https://lex.dk/Arne_Jacobsen"
+        },
+        {
+          "niveau": 3,
+          "ledetraad": "Kay Bojesens trædyr fra 1950'erne med lange arme, der kan hænge fra en lampe eller hylde.",
+          "svar": [
+            "Aben",
+            "abe",
+            "Kay Bojesens abe"
+          ],
+          "form": "Hvad er",
+          "eksakt": false,
+          "forklaring": "Kay Bojesen lavede legetøj i træ, som i dag er klassikere i danske hjem.",
+          "kilde": "https://lex.dk/Kay_Bojesen"
+        },
+        {
+          "niveau": 4,
+          "ledetraad": "Denne designer skabte i 1920'erne en lampe med flere skærme, der giver blændfrit lys.",
+          "svar": [
+            "Poul Henningsen",
+            "PH",
+            "Henningsen"
+          ],
+          "form": "Hvem er",
+          "eksakt": false,
+          "forklaring": "Poul Henningsen var også kulturkritiker og revyforfatter.",
+          "kilde": "https://lex.dk/Poul_Henningsen"
+        },
+        {
+          "niveau": 4,
+          "ledetraad": "Hans J. Wegners siddemøbel fra 1950 med et rygstykke formet som et bogstav.",
+          "svar": [
+            "Y-stolen",
+            "CH24",
+            "Ønskebensstolen",
+            "Y-stol"
+          ],
+          "form": "Hvad er",
+          "eksakt": false,
+          "forklaring": "Stolen har et flettet sæde af papirsnor og produceres stadig af Carl Hansen & Søn.",
+          "kilde": "https://lex.dk/Hans_J._Wegner"
+        },
+        {
+          "niveau": 5,
+          "ledetraad": "Denne designer skabte i 1960'erne den første stol støbt i ét stykke plastik.",
+          "svar": [
+            "Verner Panton",
+            "Panton"
+          ],
+          "form": "Hvem er",
+          "eksakt": false,
+          "forklaring": "Han var kendt for stærke farver og organiske former.",
+          "kilde": "https://lex.dk/Verner_Panton"
+        },
+        {
+          "niveau": 5,
+          "ledetraad": "Denne sølvsmed åbnede sit værksted i København i 1904, og firmaet bærer stadig hans navn.",
+          "svar": [
+            "Georg Jensen",
+            "Jensen"
+          ],
+          "form": "Hvem er",
+          "eksakt": false,
+          "forklaring": "Hans sølvarbejder er præget af skønvirke med blomster- og frugtmotiver.",
+          "kilde": "https://lex.dk/Georg_Jensen_-_sølvsmed"
+        }
+      ]
     },
     {
-     "niveau": 4,
-     "ledetraad": "Sammenslutningen fra 1397, der samlede de tre nordiske kongeriger under én regent.",
-     "svar": [
-      "Kalmarunionen",
-      "Kalmar-unionen",
-      "Kalmarunion"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Kalmarunionen holdt i over hundrede år, men Sverige brød endeligt ud i 1523.",
-     "kilde": "https://lex.dk/Kalmarunionen"
+      "navn": "Videnskab og nobelpriser",
+      "spor": [
+        {
+          "niveau": 1,
+          "ledetraad": "Sygdommen, hvor kroppen ikke selv kan styre blodsukkeret, og man ofte skal tage insulin.",
+          "svar": [
+            "diabetes",
+            "sukkersyge"
+          ],
+          "form": "Hvad er",
+          "eksakt": false,
+          "forklaring": "Danmark er et af verdens førende lande i insulinproduktion.",
+          "kilde": "https://lex.dk/diabetes"
+        },
+        {
+          "niveau": 1,
+          "ledetraad": "Den mindste del af et grundstof – en dansk fysiker fik Nobelprisen i 1922 for sin model af den.",
+          "svar": [
+            "atom",
+            "atomet",
+            "atomer"
+          ],
+          "form": "Hvad er",
+          "eksakt": false,
+          "forklaring": "Alt stof er bygget af atomer.",
+          "kilde": "https://lex.dk/Niels_Bohr"
+        },
+        {
+          "niveau": 2,
+          "ledetraad": "Denne fysiker fik Nobelprisen i 1922, og hans institut ved Københavns Universitet bærer hans navn.",
+          "svar": [
+            "Niels Bohr"
+          ],
+          "form": "Hvem er",
+          "eksakt": false,
+          "forklaring": "Niels Bohr grundlagde det institut i København, der i dag bærer hans navn.",
+          "kilde": "https://lex.dk/Niels_Bohr"
+        },
+        {
+          "niveau": 2,
+          "ledetraad": "Astronom fra 1500-tallet med en næse af metal, der byggede observatoriet Uraniborg på øen Hven.",
+          "svar": [
+            "Tycho Brahe",
+            "Brahe",
+            "Tyge Brahe"
+          ],
+          "form": "Hvem er",
+          "eksakt": false,
+          "forklaring": "Hans præcise målinger af planeterne blev brugt af Johannes Kepler.",
+          "kilde": "https://lex.dk/Tycho_Brahe"
+        },
+        {
+          "niveau": 3,
+          "ledetraad": "I 1820 opdagede han, at en elektrisk strøm kan få en kompasnål til at dreje.",
+          "svar": [
+            "H.C. Ørsted",
+            "Hans Christian Ørsted",
+            "Ørsted",
+            "HC Ørsted"
+          ],
+          "form": "Hvem er",
+          "eksakt": false,
+          "forklaring": "Opdagelsen af elektromagnetismen lagde grunden til elmotoren.",
+          "kilde": "https://lex.dk/H.C._Ørsted"
+        },
+        {
+          "niveau": 3,
+          "ledetraad": "Dansk opdagelsesrejsende i russisk tjeneste; strædet mellem Asien og Amerika er opkaldt efter ham.",
+          "svar": [
+            "Vitus Bering",
+            "Bering"
+          ],
+          "form": "Hvem er",
+          "eksakt": false,
+          "forklaring": "Bering sejlede gennem strædet i 1728.",
+          "kilde": "https://lex.dk/Vitus_Bering"
+        },
+        {
+          "niveau": 4,
+          "ledetraad": "Denne fysiker fik Nobelprisen i 1975, 53 år efter at hans far havde fået samme pris.",
+          "svar": [
+            "Aage Bohr",
+            "Aage Niels Bohr"
+          ],
+          "form": "Hvem er",
+          "eksakt": false,
+          "forklaring": "Han fik prisen for arbejdet med atomkernens struktur.",
+          "kilde": "https://lex.dk/Aage_Bohr"
+        },
+        {
+          "niveau": 4,
+          "ledetraad": "Denne forfatter fra Farsø fik i 1944 Nobelprisen i litteratur – den seneste dansker, der har fået den.",
+          "svar": [
+            "Johannes V. Jensen",
+            "Johannes Vilhelm Jensen"
+          ],
+          "form": "Hvem er",
+          "eksakt": false,
+          "forklaring": "Kongens Fald blev i 1999 kåret som århundredets bedste danske roman.",
+          "kilde": "https://lex.dk/Johannes_V._Jensen"
+        },
+        {
+          "niveau": 5,
+          "ledetraad": "Denne anatom og geolog fra 1600-tallet grundlagde læren om jordlag og blev senere saligkåret.",
+          "svar": [
+            "Niels Steensen",
+            "Niels Stensen",
+            "Nicolaus Steno",
+            "Steno",
+            "Steensen"
+          ],
+          "form": "Hvem er",
+          "eksakt": false,
+          "forklaring": "Steensen blev saligkåret af pave Johannes Paul 2. i 1988.",
+          "kilde": "https://lex.dk/Niels_Stensen"
+        },
+        {
+          "niveau": 5,
+          "ledetraad": "Han fik Nobelprisen i medicin i 1903 for at behandle hudtuberkulose med lys.",
+          "svar": [
+            "Niels Finsen",
+            "Niels Ryberg Finsen",
+            "Finsen"
+          ],
+          "form": "Hvem er",
+          "eksakt": false,
+          "forklaring": "Han var den første dansker, der fik en Nobelpris.",
+          "kilde": "https://lex.dk/Niels_R._Finsen"
+        }
+      ]
     },
     {
-     "niveau": 4,
-     "ledetraad": "Fra 1733 bandt denne ordning unge mænd på landet til det gods, hvor de var født.",
-     "svar": [
-      "Stavnsbåndet",
-      "stavnsbånd"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Stavnsbåndet skulle skaffe soldater og arbejdskraft og blev ophævet i 1788.",
-     "kilde": "https://lex.dk/stavnsbånd"
+      "navn": "Erhvervsliv",
+      "spor": [
+        {
+          "niveau": 1,
+          "ledetraad": "Discountkæden, der har en skotsk terrier som logo.",
+          "svar": [
+            "Netto"
+          ],
+          "form": "Hvad er",
+          "eksakt": false,
+          "forklaring": "Netto er Danmarks største discountkæde.",
+          "kilde": "https://lex.dk/Netto"
+        },
+        {
+          "niveau": 1,
+          "ledetraad": "Det store varehus med både mad, tøj og elektronik, som åbnede sin første butik i Tilst ved Aarhus i 1970.",
+          "svar": [
+            "Bilka"
+          ],
+          "form": "Hvad er",
+          "eksakt": false,
+          "forklaring": "Bilka ejes af Salling Group ligesom Netto og Føtex.",
+          "kilde": "https://lex.dk/Salling_Group"
+        },
+        {
+          "niveau": 2,
+          "ledetraad": "Bryggeriet, J.C. Jacobsen grundlagde i Valby i 1847 og opkaldte efter sin søn.",
+          "svar": [
+            "Carlsberg"
+          ],
+          "form": "Hvad er",
+          "eksakt": false,
+          "forklaring": "Bryggeriet ejes i dag delvist af Carlsbergfondet.",
+          "kilde": "https://lex.dk/Carlsberg"
+        },
+        {
+          "niveau": 2,
+          "ledetraad": "Det dansk-svenske andelsmejeri bag Lurpak og mange af mælkekartonerne i butikkerne.",
+          "svar": [
+            "Arla",
+            "Arla Foods"
+          ],
+          "form": "Hvad er",
+          "eksakt": false,
+          "forklaring": "Arla Foods ejes af mælkeproducenter i flere lande.",
+          "kilde": "https://lex.dk/Arla_Foods"
+        },
+        {
+          "niveau": 3,
+          "ledetraad": "Den danske medicinalvirksomhed bag vægttabsmedicinen Wegovy og Ozempic.",
+          "svar": [
+            "Novo Nordisk",
+            "Novo"
+          ],
+          "form": "Hvad er",
+          "eksakt": false,
+          "forklaring": "Novo Nordisk er kontrolleret af Novo Nordisk Fonden.",
+          "kilde": "https://lex.dk/Novo_Nordisk"
+        },
+        {
+          "niveau": 3,
+          "ledetraad": "Dette rederi har lyseblå containere med en hvid stjerne, der ses i havne verden over.",
+          "svar": [
+            "Mærsk",
+            "Maersk",
+            "A.P. Møller - Mærsk",
+            "A.P. Møller-Mærsk"
+          ],
+          "form": "Hvad er",
+          "eksakt": false,
+          "forklaring": "Rederiets historie går tilbage til 1904, og det er i dag et af verdens største.",
+          "kilde": "https://lex.dk/A.P._Møller_-_Mærsk"
+        },
+        {
+          "niveau": 4,
+          "ledetraad": "Denne Aarhus-virksomhed er en af verdens største producenter af vindmøller.",
+          "svar": [
+            "Vestas",
+            "Vestas Wind Systems"
+          ],
+          "form": "Hvad er",
+          "eksakt": false,
+          "forklaring": "Vestas begyndte som smedje i Lem i Vestjylland.",
+          "kilde": "https://lex.dk/Vestas"
+        },
+        {
+          "niveau": 4,
+          "ledetraad": "Tøjkoncernen fra Brande bag mærkerne Jack & Jones, Only og Vero Moda.",
+          "svar": [
+            "Bestseller"
+          ],
+          "form": "Hvad er",
+          "eksakt": false,
+          "forklaring": "Bestseller ledes af Anders Holch Povlsen.",
+          "kilde": "https://lex.dk/Anders_Holch_Povlsen"
+        },
+        {
+          "niveau": 5,
+          "ledetraad": "Det danske spilstudie, grundlagt i 1998, bag Hitman-serien om lejemorderen Agent 47.",
+          "svar": [
+            "IO Interactive",
+            "IOI"
+          ],
+          "form": "Hvad er",
+          "eksakt": false,
+          "forklaring": "IO Interactive lancerede i 2026 også James Bond-spillet 007 First Light.",
+          "kilde": "https://lex.dk/IO_Interactive"
+        },
+        {
+          "niveau": 5,
+          "ledetraad": "Virksomheden fra Nordborg på Als, grundlagt af Mads Clausen i 1933, kendt for termostater og ventiler.",
+          "svar": [
+            "Danfoss"
+          ],
+          "form": "Hvad er",
+          "eksakt": false,
+          "forklaring": "Danfoss er en af Danmarks største industrivirksomheder.",
+          "kilde": "https://lex.dk/Danfoss"
+        }
+      ]
     },
     {
-     "niveau": 5,
-     "ledetraad": "Denne lov fra 1665 var enevældens forfatning og gav kongen næsten ubegrænset magt.",
-     "svar": [
-      "Kongeloven",
-      "Lex Regia",
-      "kongelov"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Kongeloven er enestående som skriftlig forfatning for et enevældigt styre og gjaldt i Danmark til 1849.",
-     "kilde": "https://lex.dk/Kongeloven"
+      "navn": "Film og tv",
+      "spor": [
+        {
+          "niveau": 1,
+          "ledetraad": "Anders Matthesens animationsfilm fra 2018 om drengen Aske og en dræbende dukke.",
+          "svar": [
+            "Ternet Ninja"
+          ],
+          "form": "Hvad er",
+          "eksakt": false,
+          "forklaring": "Der er lavet tre Ternet Ninja-film (2018, 2021 og 2025).",
+          "kilde": "https://lex.dk/Anders_Matthesen"
+        },
+        {
+          "niveau": 1,
+          "ledetraad": "Frank Hvam og Casper Christensens pinlige komedieserie fra 2005, som også blev til spillefilm.",
+          "svar": [
+            "Klovn"
+          ],
+          "form": "Hvad er",
+          "eksakt": false,
+          "forklaring": "Klovn er kendt for sin akavede humor.",
+          "kilde": "https://lex.dk/Casper_Christensen"
+        },
+        {
+          "niveau": 2,
+          "ledetraad": "Egon, Benny og Kjeld udgør denne bande i 14 danske film.",
+          "svar": [
+            "Olsen-Banden",
+            "Olsenbanden",
+            "Olsen Banden"
+          ],
+          "form": "Hvad er",
+          "eksakt": false,
+          "forklaring": "De første 13 film blev instrueret af Erik Balling, og den 14. kom i 1998.",
+          "kilde": "https://lex.dk/Olsen-banden"
+        },
+        {
+          "niveau": 2,
+          "ledetraad": "DR-dramaserie om politikeren Birgitte Nyborg, der bliver landets første kvindelige regeringsleder.",
+          "svar": [
+            "Borgen"
+          ],
+          "form": "Hvad er",
+          "eksakt": false,
+          "forklaring": "Serien blev solgt til mange lande og fik en fjerde sæson i 2022.",
+          "kilde": "https://lex.dk/Sidse_Babett_Knudsen"
+        },
+        {
+          "niveau": 3,
+          "ledetraad": "Thomas Vinterbergs film om fire lærere, der tester alkohol, vandt en Oscar i 2021.",
+          "svar": [
+            "Druk"
+          ],
+          "form": "Hvad er",
+          "eksakt": false,
+          "forklaring": "Mads Mikkelsen spiller hovedrollen som gymnasielæreren Martin.",
+          "kilde": "https://lex.dk/danske_Oscarvindere_og_Oscarnominerede"
+        },
+        {
+          "niveau": 3,
+          "ledetraad": "Lise Nørgaards tv-serie fra 1978–82 om livet i den fiktive by Korsbæk.",
+          "svar": [
+            "Matador"
+          ],
+          "form": "Hvad er",
+          "eksakt": false,
+          "forklaring": "Matador er den mest populære danske tv-serie nogensinde.",
+          "kilde": "https://lex.dk/Matador_-_tv-serie"
+        },
+        {
+          "niveau": 4,
+          "ledetraad": "Thomas Vinterbergs film fra 1998, hvor sønnen ved faderens 60-årsfødselsdag afslører overgreb i barndommen.",
+          "svar": [
+            "Festen"
+          ],
+          "form": "Hvad er",
+          "eksakt": false,
+          "forklaring": "Festen var den første af dogmebrødrenes fire dogmefilm og blev i 2006 optaget i Kulturkanonen.",
+          "kilde": "https://lex.dk/Festen"
+        },
+        {
+          "niveau": 4,
+          "ledetraad": "Dramaserie fra 2012 om en rebelsk og egenrådig folkeskolelærer, spillet af Mille Dinesen.",
+          "svar": [
+            "Rita"
+          ],
+          "form": "Hvad er",
+          "eksakt": false,
+          "forklaring": "Første sæson havde premiere på TV 2 i februar 2012 og blev siden fulgt af flere sæsoner.",
+          "kilde": "https://www.dfi.dk/en/viden-om-film/filmdatabasen/film/rita-1"
+        },
+        {
+          "niveau": 5,
+          "ledetraad": "DR-krimiserie med vicekriminalkommissær Sarah Lund i strikket sweater.",
+          "svar": [
+            "Forbrydelsen",
+            "The Killing"
+          ],
+          "form": "Hvad er",
+          "eksakt": false,
+          "forklaring": "Serien kørte i tre sæsoner 2007–2012 og blev solgt til 130 lande.",
+          "kilde": "https://lex.dk/Sofie_Gråbøl"
+        },
+        {
+          "niveau": 5,
+          "ledetraad": "Jonas Poher Rasmussens animerede dokumentarfilm fra 2021 om en afghansk flygtning – nomineret til tre Oscars.",
+          "svar": [
+            "Flugt",
+            "Flee"
+          ],
+          "form": "Hvad er",
+          "eksakt": false,
+          "forklaring": "Det var første gang, en dansk film blev nomineret som bedste animationsfilm – og første gang en dansk film fik mere end én nominering i filmkategorierne.",
+          "kilde": "https://www.dfi.dk/en/node/49564"
+        }
+      ]
     },
     {
-     "niveau": 5,
-     "ledetraad": "Ved denne overgang i 1901 fik Danmark sin første regering, der byggede på flertallet i det folkevalgte kammer.",
-     "svar": [
-      "Systemskiftet",
-      "systemskiftet i 1901",
-      "systemskifte"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Systemskiftet regnes som starten på parlamentarismen i praksis i Danmark.",
-     "kilde": "https://lex.dk/Systemskiftet_1901"
+      "navn": "Musik",
+      "spor": [
+        {
+          "niveau": 1,
+          "ledetraad": "Begivenheden med musik, telte og en stor Orange Scene, der er holdt hver sommer siden 1971.",
+          "svar": [
+            "Roskilde Festival",
+            "Roskilde"
+          ],
+          "form": "Hvad er",
+          "eksakt": false,
+          "forklaring": "Roskilde Festival er en af Europas største musikfestivaler.",
+          "kilde": "https://lex.dk/Roskilde_Festival"
+        },
+        {
+          "niveau": 1,
+          "ledetraad": "Den store internationale sangkonkurrence, som Danmark har vundet tre gange – senest i 2013.",
+          "svar": [
+            "Eurovision",
+            "Eurovision Song Contest",
+            "Melodi Grand Prix",
+            "Det Europæiske Melodi Grand Prix"
+          ],
+          "form": "Hvad er",
+          "eksakt": false,
+          "forklaring": "Danmark vandt i 1963, 2000 og 2013.",
+          "kilde": "https://lex.dk/Eurovision_Song_Contest"
+        },
+        {
+          "niveau": 2,
+          "ledetraad": "Kim Larsens rockband fra 1970'erne, kendt for Rabalderstræde og Kvinde min.",
+          "svar": [
+            "Gasolin'",
+            "Gasolin"
+          ],
+          "form": "Hvad er",
+          "eksakt": false,
+          "forklaring": "Gasolin' sang på dansk og blev Danmarks største rockband i 1970'erne.",
+          "kilde": "https://lex.dk/Gasolin'"
+        },
+        {
+          "niveau": 2,
+          "ledetraad": "Det danske band, der i 2015 fik et verdenshit med '7 Years' og blev nomineret til Grammy for sangen.",
+          "svar": [
+            "Lukas Graham"
+          ],
+          "form": "Hvad er",
+          "eksakt": false,
+          "forklaring": "Bandet er opkaldt efter forsangeren Lukas Graham Forchhammer, der voksede op på Christiania.",
+          "kilde": "https://www.euronews.com/2017/01/02/danish-band-lukas-graham-set-for-grammy-awards-with-7-years"
+        },
+        {
+          "niveau": 3,
+          "ledetraad": "Denne komponist fra Fyn skrev symfonien De fire temperamenter og operaen Maskarade.",
+          "svar": [
+            "Carl Nielsen",
+            "Nielsen"
+          ],
+          "form": "Hvem er",
+          "eksakt": false,
+          "forklaring": "Han regnes som Danmarks nationalkomponist og stod på 100-kronesedlen.",
+          "kilde": "https://lex.dk/Carl_Nielsen"
+        },
+        {
+          "niveau": 3,
+          "ledetraad": "Denne sangerinde vandt for Danmark i 2013 med Only Teardrops.",
+          "svar": [
+            "Emmelie de Forest",
+            "de Forest"
+          ],
+          "form": "Hvem er",
+          "eksakt": false,
+          "forklaring": "Sejren betød, at Eurovision blev holdt i København i 2014.",
+          "kilde": "https://lex.dk/Emmelie_de_Forest"
+        },
+        {
+          "niveau": 4,
+          "ledetraad": "Den danske popgruppe fik et verdenshit i 1997 med en sang om en plastikdukke.",
+          "svar": [
+            "Aqua"
+          ],
+          "form": "Hvad er",
+          "eksakt": false,
+          "forklaring": "Barbie Girl nåede førstepladsen i mange lande.",
+          "kilde": "https://lex.dk/Aqua"
+        },
+        {
+          "niveau": 4,
+          "ledetraad": "Kunstnernavnet for Karen Marie Ørsted, der i 2015 sang på verdenshittet 'Lean On' med Major Lazer og DJ Snake.",
+          "svar": [
+            "MØ"
+          ],
+          "form": "Hvem er",
+          "eksakt": false,
+          "forklaring": "'Lean On' blev et af 2015's mest streamede numre i verden.",
+          "kilde": "https://lex.dk/M%C3%98"
+        },
+        {
+          "niveau": 5,
+          "ledetraad": "Komponisten bag Champagnegaloppen, skrevet til Tivolis fødselsdag i 1845.",
+          "svar": [
+            "H.C. Lumbye",
+            "Hans Christian Lumbye",
+            "Lumbye"
+          ],
+          "form": "Hvem er",
+          "eksakt": false,
+          "forklaring": "Han skrev knap 700 danse til sit orkester i Tivoli.",
+          "kilde": "https://lex.dk/H.C._Lumbye"
+        },
+        {
+          "niveau": 5,
+          "ledetraad": "Den danskfødte trommeslager fra Gentofte, der i 1981 dannede Metallica i Los Angeles med James Hetfield.",
+          "svar": [
+            "Lars Ulrich",
+            "Ulrich"
+          ],
+          "form": "Hvem er",
+          "eksakt": false,
+          "forklaring": "Metallica er et af heavy metals mest solgte bands nogensinde.",
+          "kilde": "https://lex.dk/Lars_Ulrich"
+        }
+      ]
+    },
+    {
+      "navn": "Rigsfællesskabet",
+      "spor": [
+        {
+          "niveau": 1,
+          "ledetraad": "Betegnelse for Grønlands oprindelige folk – ordet betyder 'mennesker'.",
+          "svar": [
+            "inuit",
+            "inuk",
+            "inuitter"
+          ],
+          "form": "Hvem er",
+          "eksakt": false,
+          "forklaring": "I ental hedder det inuk, 'menneske'.",
+          "kilde": "https://lex.dk/inuit"
+        },
+        {
+          "niveau": 1,
+          "ledetraad": "Den amerikanske præsident, der flere gange har talt om, at USA skal overtage den store arktiske ø i Rigsfællesskabet.",
+          "svar": [
+            "Donald Trump",
+            "Trump"
+          ],
+          "form": "Hvem er",
+          "eksakt": false,
+          "forklaring": "Trump talte første gang om at købe Grønland i 2019.",
+          "kilde": "https://lex.dk/Donald_Trump"
+        },
+        {
+          "niveau": 2,
+          "ledetraad": "Verdens største ø, som er en del af Rigsfællesskabet.",
+          "svar": [
+            "Grønland",
+            "Kalaallit Nunaat"
+          ],
+          "form": "Hvad er",
+          "eksakt": false,
+          "forklaring": "Omkring 80 procent af øen er dækket af indlandsis.",
+          "kilde": "https://lex.dk/Grønland"
+        },
+        {
+          "niveau": 2,
+          "ledetraad": "Øgruppen af 18 øer i Nordatlanten, nordvest for Shetland.",
+          "svar": [
+            "Færøerne",
+            "Færøene"
+          ],
+          "form": "Hvad er",
+          "eksakt": false,
+          "forklaring": "Færøerne har eget sprog, færøsk, og eget flag, Merkið.",
+          "kilde": "https://lex.dk/Færøerne"
+        },
+        {
+          "niveau": 3,
+          "ledetraad": "Grønlands hovedstad, grundlagt af Hans Egede i 1728 på sydvestkysten.",
+          "svar": [
+            "Nuuk",
+            "Godthåb"
+          ],
+          "form": "Hvad er",
+          "eksakt": false,
+          "forklaring": "Nuuk er Grønlands største by og hed tidligere Godthåb.",
+          "kilde": "https://lex.dk/Nuuk"
+        },
+        {
+          "niveau": 3,
+          "ledetraad": "Færøernes hovedstad på øen Streymoy.",
+          "svar": [
+            "Tórshavn",
+            "Thorshavn",
+            "Torshavn"
+          ],
+          "form": "Hvad er",
+          "eksakt": false,
+          "forklaring": "Navnet betyder Tors havn.",
+          "kilde": "https://lex.dk/Tórshavn"
+        },
+        {
+          "niveau": 4,
+          "ledetraad": "Færøernes parlament med 33 medlemmer, som har rødder tilbage til vikingernes ting.",
+          "svar": [
+            "Lagtinget",
+            "Løgtingið",
+            "Løgtinget"
+          ],
+          "form": "Hvad er",
+          "eksakt": false,
+          "forklaring": "Navnet kommer af norrønt lǫgþing 'lovting'.",
+          "kilde": "https://lex.dk/Lagtinget_-_parlament_på_Færøerne"
+        },
+        {
+          "niveau": 4,
+          "ledetraad": "Grønlands parlament på grønlandsk.",
+          "svar": [
+            "Inatsisartut"
+          ],
+          "form": "Hvad er",
+          "eksakt": false,
+          "forklaring": "Inatsisartut har 31 medlemmer og hed på dansk Landstinget indtil selvstyret i 2009.",
+          "kilde": "https://lex.dk/Inatsisartut"
+        },
+        {
+          "niveau": 5,
+          "ledetraad": "Året, hvor Grønlands hjemmestyre blev afløst af selvstyre.",
+          "svar": [
+            "2009"
+          ],
+          "form": "Hvornår er",
+          "eksakt": false,
+          "forklaring": "Selvstyreloven trådte i kraft på nationaldagen den 21. juni 2009.",
+          "kilde": "https://lex.dk/Grønlands_Selvstyre"
+        },
+        {
+          "niveau": 5,
+          "ledetraad": "Dette land var en del af det danske rige, indtil det blev selvstændig republik i 1944.",
+          "svar": [
+            "Island"
+          ],
+          "form": "Hvad er",
+          "eksakt": false,
+          "forklaring": "Island fik hjemmestyre i 1904 og blev et selvstændigt kongerige i personalunion med Danmark i 1918.",
+          "kilde": "https://lex.dk/Islands_historie"
+        }
+      ]
+    },
+    {
+      "navn": "Krige og fredsslutninger",
+      "spor": [
+        {
+          "niveau": 1,
+          "ledetraad": "Krigen 1939–45, hvor Danmark blev besat af tyske tropper.",
+          "svar": [
+            "Anden Verdenskrig",
+            "2. verdenskrig",
+            "anden verdenskrig",
+            "WW2"
+          ],
+          "form": "Hvad er",
+          "eksakt": false,
+          "forklaring": "Krigen sluttede i Europa i maj 1945.",
+          "kilde": "https://lex.dk/2._Verdenskrig"
+        },
+        {
+          "niveau": 1,
+          "ledetraad": "Den 4. maj om aftenen sætter mange danskere lys i vinduerne for at mindes denne begivenhed i 1945.",
+          "svar": [
+            "befrielsen",
+            "Danmarks befrielse"
+          ],
+          "form": "Hvad er",
+          "eksakt": false,
+          "forklaring": "Befrielsesbudskabet blev læst op i BBC's danske radio den 4. maj 1945.",
+          "kilde": "https://lex.dk/5._maj_1945"
+        },
+        {
+          "niveau": 2,
+          "ledetraad": "Den 18. april 1864 stormede preussiske tropper skanserne ved denne sønderjyske by.",
+          "svar": [
+            "Dybbøl",
+            "Dybbøl Banke",
+            "Dybbøl Skanse"
+          ],
+          "form": "Hvad er",
+          "eksakt": false,
+          "forklaring": "Nederlaget ved Dybbøl blev et nationalt traume.",
+          "kilde": "https://lex.dk/Dybbøl_Banke"
+        },
+        {
+          "niveau": 2,
+          "ledetraad": "Datoen i 1940, hvor tyske tropper besatte Danmark.",
+          "svar": [
+            "9. april 1940",
+            "9. april",
+            "9 april"
+          ],
+          "form": "Hvornår er",
+          "eksakt": false,
+          "forklaring": "Besættelsen varede i fem år til befrielsen i maj 1945.",
+          "kilde": "https://lex.dk/9._april_1940"
+        },
+        {
+          "niveau": 3,
+          "ledetraad": "Hertil flygtede de fleste danske jøder i oktober 1943.",
+          "svar": [
+            "Sverige"
+          ],
+          "form": "Hvor er",
+          "eksakt": false,
+          "forklaring": "Omkring 7.000 jøder kom over Øresund i fiskerbåde.",
+          "kilde": "https://lex.dk/Jødeaktionen"
+        },
+        {
+          "niveau": 3,
+          "ledetraad": "Fællesbetegnelsen for de danskere, der under krigen lavede sabotage og udgav illegale blade.",
+          "svar": [
+            "modstandsbevægelsen",
+            "modstandsfolk",
+            "frihedskæmpere"
+          ],
+          "form": "Hvem er",
+          "eksakt": false,
+          "forklaring": "Modstanden voksede især fra 1943.",
+          "kilde": "https://lex.dk/Modstandsbev%C3%A6gelsen_i_Danmark_1940-1945"
+        },
+        {
+          "niveau": 4,
+          "ledetraad": "Ved denne kamp til søs i 1801 ud for København stod den danske flåde over for Nelson.",
+          "svar": [
+            "Slaget på Reden",
+            "Slaget på Københavns Red",
+            "Reden"
+          ],
+          "form": "Hvad er",
+          "eksakt": false,
+          "forklaring": "Slaget fandt sted den 2. april 1801.",
+          "kilde": "https://lex.dk/Slaget_på_Reden"
+        },
+        {
+          "niveau": 4,
+          "ledetraad": "Ved denne traktat i 1658 måtte Danmark afstå Skåne, Halland og Blekinge.",
+          "svar": [
+            "Freden i Roskilde",
+            "Roskildefreden"
+          ],
+          "form": "Hvad er",
+          "eksakt": false,
+          "forklaring": "Freden kom efter Karl 10. Gustavs march over de frosne bælter.",
+          "kilde": "https://lex.dk/Roskildefreden"
+        },
+        {
+          "niveau": 5,
+          "ledetraad": "Ved denne traktat i januar 1814 måtte Danmark afstå Norge til den svenske konge.",
+          "svar": [
+            "Freden i Kiel",
+            "Kielerfreden"
+          ],
+          "form": "Hvad er",
+          "eksakt": false,
+          "forklaring": "Danmark beholdt Færøerne, Island og Grønland.",
+          "kilde": "https://lex.dk/Freden_i_Kiel_14._januar_1814"
+        },
+        {
+          "niveau": 5,
+          "ledetraad": "Dette slag den 25. juli 1850 regnes for det største i Danmarks historie og endte med dansk sejr.",
+          "svar": [
+            "Slaget ved Isted",
+            "Isted",
+            "Isted Hede"
+          ],
+          "form": "Hvad er",
+          "eksakt": false,
+          "forklaring": "Istedløven blev rejst til minde om sejren over den slesvig-holstenske hær.",
+          "kilde": "https://lex.dk/Isted"
+        }
+      ]
     }
-   ]
-  },
-  {
-   "navn": "Politik og forvaltning",
-   "spor": [
+  ],
+  "finale": [
     {
-     "niveau": 1,
-     "ledetraad": "Titlen på den politiker, der leder Danmarks regering.",
-     "svar": [
-      "statsminister",
-      "statsministeren"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Statsministeren er regeringschef og udpeges efter et folketingsvalg.",
-     "kilde": "https://lex.dk/statsminister"
+      "kategori": "Danmarkshistorie",
+      "ledetraad": "Denne sydvestjyske by ved Ribe Å kan spore sin historie tilbage til tidlig vikingetid og regnes for Danmarks ældste by.",
+      "svar": [
+        "Ribe"
+      ],
+      "form": "Hvad er",
+      "eksakt": false,
+      "forklaring": "Ribe var en vigtig handelsplads allerede i 700-tallet.",
+      "kilde": "https://lex.dk/Ribe"
     },
     {
-     "niveau": 1,
-     "ledetraad": "Afgiften på 25 %, som lægges oven i prisen på de fleste varer, man køber.",
-     "svar": [
-      "moms",
-      "momsen",
-      "merværdiafgift"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Den danske momssats har været 25 % siden 1992.",
-     "kilde": "https://lex.dk/moms"
+      "kategori": "Videnskab og nobelpriser",
+      "ledetraad": "Han blev i 2015 den første dansker i rummet og var i 2023 chef for Den Internationale Rumstation.",
+      "svar": [
+        "Andreas Mogensen",
+        "Mogensen"
+      ],
+      "form": "Hvem er",
+      "eksakt": false,
+      "forklaring": "Mogensen har i alt været over 200 dage i rummet.",
+      "kilde": "https://lex.dk/Andreas_Mogensen"
     },
     {
-     "niveau": 2,
-     "ledetraad": "Danmarks parlament, som har 179 medlemmer, heraf fire valgt i de nordatlantiske dele af riget.",
-     "svar": [
-      "Folketinget",
-      "Folketing"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Folketinget vedtager love og har siden 1953 været Danmarks eneste parlamentskammer.",
-     "kilde": "https://lex.dk/Folketinget"
+      "kategori": "Film og tv",
+      "ledetraad": "Sydney Pollacks Oscarvindende film Out of Africa fra 1985 bygger på denne danske forfatters erindringer fra Kenya.",
+      "svar": [
+        "Karen Blixen",
+        "Blixen",
+        "Isak Dinesen",
+        "Tania Blixen"
+      ],
+      "form": "Hvem er",
+      "eksakt": false,
+      "forklaring": "Blixen udgav ofte på engelsk under pseudonymet Isak Dinesen.",
+      "kilde": "https://lex.dk/Karen_Blixen"
     },
     {
-     "niveau": 2,
-     "ledetraad": "Den alder, man skal have nået for at få valgret ved folketingsvalg.",
-     "svar": [
-      "18 år",
-      "18"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Valgretsalderen blev sat ned til 18 år efter en folkeafstemning i 1978.",
-     "kilde": "https://lex.dk/Danmarks_forfatning"
-    },
-    {
-     "niveau": 3,
-     "ledetraad": "Denne bygning på Slotsholmen huser både parlamentet, Statsministeriet og landets øverste domstol.",
-     "svar": [
-      "Christiansborg",
-      "Christiansborg Slot"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Det nuværende Christiansborg er det tredje slot af det navn på stedet.",
-     "kilde": "https://lex.dk/Christiansborg_Slot"
-    },
-    {
-     "niveau": 3,
-     "ledetraad": "Danmark er delt i fem af disse, som især står for sygehusene.",
-     "svar": [
-      "regioner",
-      "regionerne",
-      "region"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "De fem regioner afløste amterne ved strukturreformen i 2007.",
-     "kilde": "https://lex.dk/region_-_forvaltningsenhed"
-    },
-    {
-     "niveau": 4,
-     "ledetraad": "Denne domstol er landets øverste og den sidste instans i både civile sager og straffesager.",
-     "svar": [
-      "Højesteret"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Højesteret blev oprettet i 1661 og er en af verdens ældste overretter.",
-     "kilde": "https://lex.dk/Højesteret"
-    },
-    {
-     "niveau": 4,
-     "ledetraad": "Denne embedsmand vælges af parlamentet og behandler borgernes klager over den offentlige forvaltning.",
-     "svar": [
-      "Ombudsmanden",
-      "Folketingets Ombudsmand",
-      "ombudsmand"
-     ],
-     "form": "Hvem er",
-     "eksakt": false,
-     "forklaring": "Ombudsmandsinstitutionen blev indført med grundloven af 1953.",
-     "kilde": "https://lex.dk/Folketingets_Ombudsmand"
-    },
-    {
-     "niveau": 5,
-     "ledetraad": "Navnet på mødet, hvor regenten og regeringen samles, og hvor vedtagne love bliver underskrevet.",
-     "svar": [
-      "Statsrådet",
-      "statsråd",
-      "statsrådsmøde"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "I statsrådet sætter regenten og en minister underskrift på love, før de kan træde i kraft.",
-     "kilde": "https://lex.dk/Statsrådet"
-    },
-    {
-     "niveau": 5,
-     "ledetraad": "Denne særlige domstol dømmer ministre for lovbrud i embedet og blev i 2021 brugt for første gang siden Tamilsagen.",
-     "svar": [
-      "Rigsretten",
-      "rigsret"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Rigsretten består af højesteretsdommere og medlemmer valgt af Folketinget.",
-     "kilde": "https://lex.dk/Rigsretten"
+      "kategori": "Krige og fredsslutninger",
+      "ledetraad": "Danske soldater var fra 2006 til 2014 udsendt til Helmand-provinsen i dette land.",
+      "svar": [
+        "Afghanistan"
+      ],
+      "form": "Hvad er",
+      "eksakt": false,
+      "forklaring": "Danmark deltog i krigen i Afghanistan fra 2001.",
+      "kilde": "https://lex.dk/Afghanistankrigen"
     }
-   ]
-  },
-  {
-   "navn": "Kongerækken",
-   "spor": [
-    {
-     "niveau": 1,
-     "ledetraad": "Kongens hustru, født i Australien i 1972.",
-     "svar": [
-      "Mary",
-      "Dronning Mary",
-      "Mary Donaldson"
-     ],
-     "form": "Hvem er",
-     "eksakt": false,
-     "forklaring": "Mary blev født i Hobart på Tasmanien i 1972.",
-     "kilde": "https://lex.dk/Mary_-_dronning_af_Danmark"
-    },
-    {
-     "niveau": 1,
-     "ledetraad": "Kongeparrets ældste søn, født i 2005, som er den næste i tronfølgen.",
-     "svar": [
-      "Kronprins Christian",
-      "Christian"
-     ],
-     "form": "Hvem er",
-     "eksakt": false,
-     "forklaring": "Kronprins Christian blev født den 15. oktober 2005.",
-     "kilde": "https://lex.dk/Christian_-_kronprins_til_Danmark"
-    },
-    {
-     "niveau": 2,
-     "ledetraad": "Denne regent abdicerede den 14. januar 2024 efter 52 år på tronen.",
-     "svar": [
-      "Margrethe 2.",
-      "Margrethe den Anden",
-      "Dronning Margrethe",
-      "Margrethe",
-      "Margrethe II"
-     ],
-     "form": "Hvem er",
-     "eksakt": false,
-     "forklaring": "Hun blev regent i 1972 og var den første dronning efter tronfølgeloven af 1953.",
-     "kilde": "https://lex.dk/Margrethe_2._-_dronning_af_Danmark"
-    },
-    {
-     "niveau": 2,
-     "ledetraad": "Denne konge besteg tronen i januar 2024 og er gift med en dronning fra Australien.",
-     "svar": [
-      "Frederik 10.",
-      "Frederik den Tiende",
-      "Kong Frederik",
-      "Frederik X",
-      "Frederik"
-     ],
-     "form": "Hvem er",
-     "eksakt": false,
-     "forklaring": "Han blev udråbt som konge fra Christiansborgs balkon den 14. januar 2024.",
-     "kilde": "https://lex.dk/Frederik_10._-_konge_af_Danmark"
-    },
-    {
-     "niveau": 3,
-     "ledetraad": "Ifølge den store Jellingsten gjorde denne konge danerne kristne.",
-     "svar": [
-      "Harald Blåtand",
-      "Harald 1. Blåtand",
-      "Harald"
-     ],
-     "form": "Hvem er",
-     "eksakt": false,
-     "forklaring": "Den store Jellingsten, rejst omkring 965, kaldes Danmarks dåbsattest.",
-     "kilde": "https://lex.dk/Harald_Blåtand"
-    },
-    {
-     "niveau": 3,
-     "ledetraad": "Denne konge lod både Børsen og Rosenborg bygge og var konge i 60 år, fra 1588 til 1648.",
-     "svar": [
-      "Christian 4.",
-      "Christian den Fjerde",
-      "Christian IV"
-     ],
-     "form": "Hvem er",
-     "eksakt": false,
-     "forklaring": "Han blev først myndig regent i 1596 og grundlagde også byer som Glückstadt og Christianshavn.",
-     "kilde": "https://lex.dk/Christian_4."
-    },
-    {
-     "niveau": 4,
-     "ledetraad": "Kongen, der underskrev Danmarks første grundlov i 1849.",
-     "svar": [
-      "Frederik 7.",
-      "Frederik den Syvende",
-      "Frederik VII"
-     ],
-     "form": "Hvem er",
-     "eksakt": false,
-     "forklaring": "Hans rytterstatue står foran Christiansborg.",
-     "kilde": "https://lex.dk/Frederik_7."
-    },
-    {
-     "niveau": 4,
-     "ledetraad": "Datter af Valdemar Atterdag; hun samlede de tre nordiske riger i én union.",
-     "svar": [
-      "Margrete 1.",
-      "Margrete den Første",
-      "Dronning Margrete",
-      "Margrete I"
-     ],
-     "form": "Hvem er",
-     "eksakt": false,
-     "forklaring": "Hun fik sin grandnevø Erik af Pommern kronet som unionskonge i 1397.",
-     "kilde": "https://lex.dk/Margrete_1."
-    },
-    {
-     "niveau": 5,
-     "ledetraad": "Kongen under 2. verdenskrig, kendt for sine daglige ridture gennem hovedstaden.",
-     "svar": [
-      "Christian 10.",
-      "Christian den Tiende",
-      "Christian X"
-     ],
-     "form": "Hvem er",
-     "eksakt": false,
-     "forklaring": "Hans ridture blev et symbol på dansk sammenhold under krigen.",
-     "kilde": "https://lex.dk/Christian_10."
-    },
-    {
-     "niveau": 5,
-     "ledetraad": "Under denne konge mistede Danmark Norge ved freden i 1814.",
-     "svar": [
-      "Frederik 6.",
-      "Frederik den Sjette",
-      "Frederik VI"
-     ],
-     "form": "Hvem er",
-     "eksakt": false,
-     "forklaring": "Han var regent fra 1784 og konge 1808-1839, og han indførte almindelig skolepligt i 1814.",
-     "kilde": "https://lex.dk/Frederik_6."
-    }
-   ]
-  },
-  {
-   "navn": "Geografi",
-   "spor": [
-    {
-     "niveau": 1,
-     "ledetraad": "Den store halvø, som er den eneste del af Danmark, der hænger sammen med det europæiske fastland.",
-     "svar": [
-      "Jylland"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Jylland grænser op til Tyskland mod syd.",
-     "kilde": "https://lex.dk/Jylland"
-    },
-    {
-     "niveau": 1,
-     "ledetraad": "Det eneste land, Danmark har landegrænse til.",
-     "svar": [
-      "Tyskland"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Grænsen mellem Danmark og Tyskland går gennem Sønderjylland.",
-     "kilde": "https://lex.dk/Jylland"
-    },
-    {
-     "niveau": 2,
-     "ledetraad": "Danmarks største ø, når man ser bort fra Rigsfællesskabets øer i Nordatlanten.",
-     "svar": [
-      "Sjælland"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Sjælland er ca. 7.000 km² og har landets største befolkning.",
-     "kilde": "https://lex.dk/Sjælland"
-    },
-    {
-     "niveau": 2,
-     "ledetraad": "Farvandet mellem Nyborg og Korsør, der siden 1998 er krydset af bro og tunnel.",
-     "svar": [
-      "Storebælt",
-      "Store Bælt"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Storebæltsforbindelsen åbnede for tog i 1997 og for biler i 1998.",
-     "kilde": "https://lex.dk/Storebælt"
-    },
-    {
-     "niveau": 3,
-     "ledetraad": "Danmarks længste vandløb, der løber gennem Silkeborg og Randers.",
-     "svar": [
-      "Gudenåen",
-      "Gudenå"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Gudenåen er 158 km lang og munder ud i Randers Fjord.",
-     "kilde": "https://lex.dk/Gudenåen"
-    },
-    {
-     "niveau": 3,
-     "ledetraad": "Ved denne sandtange på Jyllands nordspids mødes Skagerrak og Kattegat.",
-     "svar": [
-      "Grenen"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Grenen er Danmarks nordligste punkt på fastlandet og vokser stadig.",
-     "kilde": "https://lex.dk/Grenen"
-    },
-    {
-     "niveau": 4,
-     "ledetraad": "Med knap 171 meter er denne bakke i Østjylland Danmarks højeste naturlige punkt.",
-     "svar": [
-      "Møllehøj"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Møllehøj blev først opmålt som højest i 2005 og slog Yding Skovhøj.",
-     "kilde": "https://lex.dk/Møllehøj"
-    },
-    {
-     "niveau": 4,
-     "ledetraad": "Danmarks største sø målt i areal ligger i Nordsjælland.",
-     "svar": [
-      "Arresø"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Arresø er 41 km² stor, men meget lavvandet.",
-     "kilde": "https://lex.dk/Arresø"
-    },
-    {
-     "niveau": 5,
-     "ledetraad": "Denne lille øgruppe nordøst for Bornholm er Danmarks østligste punkt og hører ikke til nogen kommune.",
-     "svar": [
-      "Ertholmene",
-      "Christiansø"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Ertholmene administreres af Forsvarsministeriet.",
-     "kilde": "https://lex.dk/Ertholmene"
-    },
-    {
-     "niveau": 5,
-     "ledetraad": "Indviet i 2008 som den første af sin art i Danmark; den strækker sig langs Vesterhavet i Nordvestjylland.",
-     "svar": [
-      "Nationalpark Thy",
-      "Thy"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Nationalpark Thy strækker sig 55 km langs Vesterhavet fra Hanstholm til Thyborøn Kanal.",
-     "kilde": "https://lex.dk/Nationalpark_Thy"
-    }
-   ]
-  },
-  {
-   "navn": "Kunst og arkitektur",
-   "spor": [
-    {
-     "niveau": 1,
-     "ledetraad": "Forlystelseshaven midt i København med rutsjebaner og haveanlæg, åbnet i 1843.",
-     "svar": [
-      "Tivoli",
-      "Tivoli Gardens"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Tivoli blev grundlagt af Georg Carstensen.",
-     "kilde": "https://lex.dk/Tivoli"
-    },
-    {
-     "niveau": 1,
-     "ledetraad": "Det runde tårn i København, hvor man går op ad en snoet gang uden trapper.",
-     "svar": [
-      "Rundetårn",
-      "Rundetaarn"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Tårnet fra 1640'erne har et observatorium på toppen.",
-     "kilde": "https://lex.dk/Rundet%C3%A5rn"
-    },
-    {
-     "niveau": 2,
-     "ledetraad": "Denne danske arkitekt tegnede operahuset i Sydney.",
-     "svar": [
-      "Jørn Utzon",
-      "Utzon"
-     ],
-     "form": "Hvem er",
-     "eksakt": false,
-     "forklaring": "Utzon fik Pritzkerprisen, arkitekturens fornemste pris, i 2003.",
-     "kilde": "https://lex.dk/Jørn_Utzon"
-    },
-    {
-     "niveau": 2,
-     "ledetraad": "Edvard Eriksens bronzeskulptur fra 1913 på Langelinie, inspireret af et eventyr fra 1837.",
-     "svar": [
-      "Den lille Havfrue",
-      "Lille Havfrue",
-      "Havfruen"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Skulpturen var en gave fra brygger Carl Jacobsen til København.",
-     "kilde": "https://lex.dk/Den_Lille_Havfrue"
-    },
-    {
-     "niveau": 3,
-     "ledetraad": "Kunstnerkoloni omkring 1880-1900 med bl.a. P.S. Krøyer og Anna Ancher, kendt for det særlige lys.",
-     "svar": [
-      "Skagensmalerne",
-      "Skagenmalerne",
-      "Skagens malere"
-     ],
-     "form": "Hvem er",
-     "eksakt": false,
-     "forklaring": "Kunstnerne samledes ofte på Brøndums Hotel i Skagen.",
-     "kilde": "https://lex.dk/Skagensmalerne"
-    },
-    {
-     "niveau": 3,
-     "ledetraad": "Kongefamiliens slot i København med fire ens palæer omkring en ottekantet plads.",
-     "svar": [
-      "Amalienborg"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Palæerne er tegnet af Nicolai Eigtved.",
-     "kilde": "https://lex.dk/Amalienborg"
-    },
-    {
-     "niveau": 4,
-     "ledetraad": "Denne maler er kendt for stille, grå stuer med en kvinde set bagfra, ofte i Strandgade 30.",
-     "svar": [
-      "Vilhelm Hammershøi",
-      "Hammershøi"
-     ],
-     "form": "Hvem er",
-     "eksakt": false,
-     "forklaring": "Hammershøi var næsten glemt efter sin død, men er i dag en af Danmarks mest kendte malere.",
-     "kilde": "https://lex.dk/Vilhelm_Hammershøi"
-    },
-    {
-     "niveau": 4,
-     "ledetraad": "Kunstmuseum for moderne kunst ved Øresund i Humlebæk, åbnet i 1958.",
-     "svar": [
-      "Louisiana",
-      "Louisiana Museum of Modern Art"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Museet blev grundlagt af Knud W. Jensen og er bygget sammen med en gammel villa.",
-     "kilde": "https://lex.dk/Louisiana_-_kunstmuseum_på_Sjælland"
-    },
-    {
-     "niveau": 5,
-     "ledetraad": "Denne maler kaldes guldalderens fader og var lærer for Købke og Marstrand på Kunstakademiet.",
-     "svar": [
-      "C.W. Eckersberg",
-      "Christoffer Wilhelm Eckersberg",
-      "Eckersberg"
-     ],
-     "form": "Hvem er",
-     "eksakt": false,
-     "forklaring": "Eckersberg malede bl.a. udsigter gennem Colosseums buer under sit ophold i Rom.",
-     "kilde": "https://lex.dk/C.W._Eckersberg"
-    },
-    {
-     "niveau": 5,
-     "ledetraad": "Dette gudshus på Bispebjerg, tegnet af P.V. Jensen-Klint, har en gavl, der minder om orgelpiber.",
-     "svar": [
-      "Grundtvigs Kirke",
-      "Grundtvigskirken"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Kirken blev bygget 1921–40 af gule mursten og er opkaldt efter N.F.S. Grundtvig.",
-     "kilde": "https://lex.dk/Grundtvigskirken"
-    }
-   ]
-  },
-  {
-   "navn": "Dansk design",
-   "spor": [
-    {
-     "niveau": 1,
-     "ledetraad": "Den lille plastikbyggesten med knopper, der blev patenteret i Billund i 1958.",
-     "svar": [
-      "LEGO-klodsen",
-      "LEGO",
-      "legoklods",
-      "lego klods",
-      "LEGO-klods"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "LEGO-klodsen kan sættes sammen på utallige måder, fordi knopperne og rørene klikker fast.",
-     "kilde": "https://lex.dk/LEGO_Koncernen"
-    },
-    {
-     "niveau": 1,
-     "ledetraad": "Dansk smykkefirma, kendt for armbånd, hvor man kan sætte små vedhæng – charms – på.",
-     "svar": [
-      "Pandora"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Pandora sælger smykker i over 100 lande.",
-     "kilde": "https://lex.dk/Pandora_-_selskab"
-    },
-    {
-     "niveau": 2,
-     "ledetraad": "Arne Jacobsens lænestol, skabt til SAS Royal Hotel i 1958 og formet som en skal.",
-     "svar": [
-      "Ægget",
-      "Ægget-stolen",
-      "ægget"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Både Ægget og Svanen blev skabt til hotellet i København.",
-     "kilde": "https://lex.dk/Arne_Jacobsen"
-    },
-    {
-     "niveau": 2,
-     "ledetraad": "Firma fra Struer, grundlagt i 1925 og kendt for højttalere og tv i markant design.",
-     "svar": [
-      "Bang & Olufsen",
-      "B&O",
-      "Bang og Olufsen"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Virksomheden blev grundlagt af Peter Bang og Svend Olufsen.",
-     "kilde": "https://lex.dk/Bang_&_Olufsen"
-    },
-    {
-     "niveau": 3,
-     "ledetraad": "Populært navn for Arne Jacobsens stol nr. 3107 fra 1955, en af verdens mest udbredte stole.",
-     "svar": [
-      "Syveren",
-      "7'eren",
-      "Syver-stolen"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Stolen er lavet af formspændt finer på et stålstel.",
-     "kilde": "https://lex.dk/Arne_Jacobsen"
-    },
-    {
-     "niveau": 3,
-     "ledetraad": "Kay Bojesens trædyr fra 1950'erne med lange arme, der kan hænge fra en lampe eller hylde.",
-     "svar": [
-      "Aben",
-      "abe",
-      "Kay Bojesens abe"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Kay Bojesen lavede legetøj i træ, som i dag er klassikere i danske hjem.",
-     "kilde": "https://lex.dk/Kay_Bojesen"
-    },
-    {
-     "niveau": 4,
-     "ledetraad": "Denne designer skabte i 1920'erne en lampe med flere skærme, der giver blændfrit lys.",
-     "svar": [
-      "Poul Henningsen",
-      "PH",
-      "Henningsen"
-     ],
-     "form": "Hvem er",
-     "eksakt": false,
-     "forklaring": "Poul Henningsen var også kulturkritiker og revyforfatter.",
-     "kilde": "https://lex.dk/Poul_Henningsen"
-    },
-    {
-     "niveau": 4,
-     "ledetraad": "Hans J. Wegners siddemøbel fra 1950 med et rygstykke formet som et bogstav.",
-     "svar": [
-      "Y-stolen",
-      "CH24",
-      "Ønskebensstolen",
-      "Y-stol"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Stolen har et flettet sæde af papirsnor og produceres stadig af Carl Hansen & Søn.",
-     "kilde": "https://lex.dk/Hans_J._Wegner"
-    },
-    {
-     "niveau": 5,
-     "ledetraad": "Denne designer skabte i 1960'erne den første stol støbt i ét stykke plastik.",
-     "svar": [
-      "Verner Panton",
-      "Panton"
-     ],
-     "form": "Hvem er",
-     "eksakt": false,
-     "forklaring": "Han var kendt for stærke farver og organiske former.",
-     "kilde": "https://lex.dk/Verner_Panton"
-    },
-    {
-     "niveau": 5,
-     "ledetraad": "Denne sølvsmed åbnede sit værksted i København i 1904, og firmaet bærer stadig hans navn.",
-     "svar": [
-      "Georg Jensen",
-      "Jensen"
-     ],
-     "form": "Hvem er",
-     "eksakt": false,
-     "forklaring": "Hans sølvarbejder er præget af skønvirke med blomster- og frugtmotiver.",
-     "kilde": "https://lex.dk/Georg_Jensen_-_sølvsmed"
-    }
-   ]
-  },
-  {
-   "navn": "Videnskab og nobelpriser",
-   "spor": [
-    {
-     "niveau": 1,
-     "ledetraad": "Sygdommen, hvor kroppen ikke selv kan styre blodsukkeret, og man ofte skal tage insulin.",
-     "svar": [
-      "diabetes",
-      "sukkersyge"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Danmark er et af verdens førende lande i insulinproduktion.",
-     "kilde": "https://lex.dk/diabetes"
-    },
-    {
-     "niveau": 1,
-     "ledetraad": "Den mindste del af et grundstof – en dansk fysiker fik Nobelprisen i 1922 for sin model af den.",
-     "svar": [
-      "atom",
-      "atomet",
-      "atomer"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Alt stof er bygget af atomer.",
-     "kilde": "https://lex.dk/Niels_Bohr"
-    },
-    {
-     "niveau": 2,
-     "ledetraad": "Denne fysiker fik Nobelprisen i 1922, og hans institut ved Københavns Universitet bærer hans navn.",
-     "svar": [
-      "Niels Bohr"
-     ],
-     "form": "Hvem er",
-     "eksakt": false,
-     "forklaring": "Niels Bohr grundlagde det institut i København, der i dag bærer hans navn.",
-     "kilde": "https://lex.dk/Niels_Bohr"
-    },
-    {
-     "niveau": 2,
-     "ledetraad": "Astronom fra 1500-tallet med en næse af metal, der byggede observatoriet Uraniborg på øen Hven.",
-     "svar": [
-      "Tycho Brahe",
-      "Brahe",
-      "Tyge Brahe"
-     ],
-     "form": "Hvem er",
-     "eksakt": false,
-     "forklaring": "Hans præcise målinger af planeterne blev brugt af Johannes Kepler.",
-     "kilde": "https://lex.dk/Tycho_Brahe"
-    },
-    {
-     "niveau": 3,
-     "ledetraad": "I 1820 opdagede han, at en elektrisk strøm kan få en kompasnål til at dreje.",
-     "svar": [
-      "H.C. Ørsted",
-      "Hans Christian Ørsted",
-      "Ørsted",
-      "HC Ørsted"
-     ],
-     "form": "Hvem er",
-     "eksakt": false,
-     "forklaring": "Opdagelsen af elektromagnetismen lagde grunden til elmotoren.",
-     "kilde": "https://lex.dk/H.C._Ørsted"
-    },
-    {
-     "niveau": 3,
-     "ledetraad": "Dansk opdagelsesrejsende i russisk tjeneste; strædet mellem Asien og Amerika er opkaldt efter ham.",
-     "svar": [
-      "Vitus Bering",
-      "Bering"
-     ],
-     "form": "Hvem er",
-     "eksakt": false,
-     "forklaring": "Bering sejlede gennem strædet i 1728.",
-     "kilde": "https://lex.dk/Vitus_Bering"
-    },
-    {
-     "niveau": 4,
-     "ledetraad": "Denne fysiker fik Nobelprisen i 1975, 53 år efter at hans far havde fået samme pris.",
-     "svar": [
-      "Aage Bohr",
-      "Aage Niels Bohr"
-     ],
-     "form": "Hvem er",
-     "eksakt": false,
-     "forklaring": "Han fik prisen for arbejdet med atomkernens struktur.",
-     "kilde": "https://lex.dk/Aage_Bohr"
-    },
-    {
-     "niveau": 4,
-     "ledetraad": "Denne forfatter fra Farsø fik i 1944 Nobelprisen i litteratur – den seneste dansker, der har fået den.",
-     "svar": [
-      "Johannes V. Jensen",
-      "Johannes Vilhelm Jensen"
-     ],
-     "form": "Hvem er",
-     "eksakt": false,
-     "forklaring": "Kongens Fald blev i 1999 kåret som århundredets bedste danske roman.",
-     "kilde": "https://lex.dk/Johannes_V._Jensen"
-    },
-    {
-     "niveau": 5,
-     "ledetraad": "Denne anatom og geolog fra 1600-tallet grundlagde læren om jordlag og blev senere saligkåret.",
-     "svar": [
-      "Niels Steensen",
-      "Niels Stensen",
-      "Nicolaus Steno",
-      "Steno",
-      "Steensen"
-     ],
-     "form": "Hvem er",
-     "eksakt": false,
-     "forklaring": "Steensen blev saligkåret af pave Johannes Paul 2. i 1988.",
-     "kilde": "https://lex.dk/Niels_Stensen"
-    },
-    {
-     "niveau": 5,
-     "ledetraad": "Han fik Nobelprisen i medicin i 1903 for at behandle hudtuberkulose med lys.",
-     "svar": [
-      "Niels Finsen",
-      "Niels Ryberg Finsen",
-      "Finsen"
-     ],
-     "form": "Hvem er",
-     "eksakt": false,
-     "forklaring": "Han var den første dansker, der fik en Nobelpris.",
-     "kilde": "https://lex.dk/Niels_R._Finsen"
-    }
-   ]
-  },
-  {
-   "navn": "Erhvervsliv",
-   "spor": [
-    {
-     "niveau": 1,
-     "ledetraad": "Discountkæden, der har en skotsk terrier som logo.",
-     "svar": [
-      "Netto"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Netto er Danmarks største discountkæde.",
-     "kilde": "https://lex.dk/Netto"
-    },
-    {
-     "niveau": 1,
-     "ledetraad": "Det store varehus med både mad, tøj og elektronik, som åbnede sin første butik i Tilst ved Aarhus i 1970.",
-     "svar": [
-      "Bilka"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Bilka ejes af Salling Group ligesom Netto og Føtex.",
-     "kilde": "https://lex.dk/Salling_Group"
-    },
-    {
-     "niveau": 2,
-     "ledetraad": "Bryggeriet, J.C. Jacobsen grundlagde i Valby i 1847 og opkaldte efter sin søn.",
-     "svar": [
-      "Carlsberg"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Bryggeriet ejes i dag delvist af Carlsbergfondet.",
-     "kilde": "https://lex.dk/Carlsberg"
-    },
-    {
-     "niveau": 2,
-     "ledetraad": "Det dansk-svenske andelsmejeri bag Lurpak og mange af mælkekartonerne i butikkerne.",
-     "svar": [
-      "Arla",
-      "Arla Foods"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Arla Foods ejes af mælkeproducenter i flere lande.",
-     "kilde": "https://lex.dk/Arla_Foods"
-    },
-    {
-     "niveau": 3,
-     "ledetraad": "Den danske medicinalvirksomhed bag vægttabsmedicinen Wegovy og Ozempic.",
-     "svar": [
-      "Novo Nordisk",
-      "Novo"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Novo Nordisk er kontrolleret af Novo Nordisk Fonden.",
-     "kilde": "https://lex.dk/Novo_Nordisk"
-    },
-    {
-     "niveau": 3,
-     "ledetraad": "Dette rederi har lyseblå containere med en hvid stjerne, der ses i havne verden over.",
-     "svar": [
-      "Mærsk",
-      "Maersk",
-      "A.P. Møller - Mærsk",
-      "A.P. Møller-Mærsk"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Rederiets historie går tilbage til 1904, og det er i dag et af verdens største.",
-     "kilde": "https://lex.dk/A.P._Møller_-_Mærsk"
-    },
-    {
-     "niveau": 4,
-     "ledetraad": "Denne Aarhus-virksomhed er en af verdens største producenter af vindmøller.",
-     "svar": [
-      "Vestas",
-      "Vestas Wind Systems"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Vestas begyndte som smedje i Lem i Vestjylland.",
-     "kilde": "https://lex.dk/Vestas"
-    },
-    {
-     "niveau": 4,
-     "ledetraad": "Tøjkoncernen fra Brande bag mærkerne Jack & Jones, Only og Vero Moda.",
-     "svar": [
-      "Bestseller"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Bestseller ledes af Anders Holch Povlsen.",
-     "kilde": "https://lex.dk/Anders_Holch_Povlsen"
-    },
-    {
-     "niveau": 5,
-     "ledetraad": "Det danske spilstudie, grundlagt i 1998, bag Hitman-serien om lejemorderen Agent 47.",
-     "svar": [
-      "IO Interactive",
-      "IOI"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "IO Interactive lancerede i 2026 også James Bond-spillet 007 First Light.",
-     "kilde": "https://lex.dk/IO_Interactive"
-    },
-    {
-     "niveau": 5,
-     "ledetraad": "Virksomheden fra Nordborg på Als, grundlagt af Mads Clausen i 1933, kendt for termostater og ventiler.",
-     "svar": [
-      "Danfoss"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Danfoss er en af Danmarks største industrivirksomheder.",
-     "kilde": "https://lex.dk/Danfoss"
-    }
-   ]
-  },
-  {
-   "navn": "Film og tv",
-   "spor": [
-    {
-     "niveau": 1,
-     "ledetraad": "Anders Matthesens animationsfilm fra 2018 om drengen Aske og en dræbende dukke.",
-     "svar": [
-      "Ternet Ninja"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Der er lavet tre Ternet Ninja-film (2018, 2021 og 2025).",
-     "kilde": "https://lex.dk/Anders_Matthesen"
-    },
-    {
-     "niveau": 1,
-     "ledetraad": "Frank Hvam og Casper Christensens pinlige komedieserie fra 2005, som også blev til spillefilm.",
-     "svar": [
-      "Klovn"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Klovn er kendt for sin akavede humor.",
-     "kilde": "https://lex.dk/Casper_Christensen"
-    },
-    {
-     "niveau": 2,
-     "ledetraad": "Egon, Benny og Kjeld udgør denne bande i 14 danske film.",
-     "svar": [
-      "Olsen-Banden",
-      "Olsenbanden",
-      "Olsen Banden"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "De første 13 film blev instrueret af Erik Balling, og den 14. kom i 1998.",
-     "kilde": "https://lex.dk/Olsen-banden"
-    },
-    {
-     "niveau": 2,
-     "ledetraad": "DR-dramaserie om politikeren Birgitte Nyborg, der bliver landets første kvindelige regeringsleder.",
-     "svar": [
-      "Borgen"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Serien blev solgt til mange lande og fik en fjerde sæson i 2022.",
-     "kilde": "https://lex.dk/Sidse_Babett_Knudsen"
-    },
-    {
-     "niveau": 3,
-     "ledetraad": "Thomas Vinterbergs film om fire lærere, der tester alkohol, vandt en Oscar i 2021.",
-     "svar": [
-      "Druk"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Mads Mikkelsen spiller hovedrollen som gymnasielæreren Martin.",
-     "kilde": "https://lex.dk/danske_Oscarvindere_og_Oscarnominerede"
-    },
-    {
-     "niveau": 3,
-     "ledetraad": "Lise Nørgaards tv-serie fra 1978–82 om livet i den fiktive by Korsbæk.",
-     "svar": [
-      "Matador"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Matador er den mest populære danske tv-serie nogensinde.",
-     "kilde": "https://lex.dk/Matador_-_tv-serie"
-    },
-    {
-     "niveau": 4,
-     "ledetraad": "Thomas Vinterbergs film fra 1998, hvor sønnen ved faderens 60-årsfødselsdag afslører overgreb i barndommen.",
-     "svar": [
-      "Festen"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Festen var den første af dogmebrødrenes fire dogmefilm og blev i 2006 optaget i Kulturkanonen.",
-     "kilde": "https://lex.dk/Festen"
-    },
-    {
-     "niveau": 4,
-     "ledetraad": "Dramaserie fra 2012 om en rebelsk og egenrådig folkeskolelærer, spillet af Mille Dinesen.",
-     "svar": [
-      "Rita"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Første sæson havde premiere på TV 2 i februar 2012 og blev siden fulgt af flere sæsoner.",
-     "kilde": "https://www.dfi.dk/en/viden-om-film/filmdatabasen/film/rita-1"
-    },
-    {
-     "niveau": 5,
-     "ledetraad": "DR-krimiserie med vicekriminalkommissær Sarah Lund i strikket sweater.",
-     "svar": [
-      "Forbrydelsen",
-      "The Killing"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Serien kørte i tre sæsoner 2007–2012 og blev solgt til 130 lande.",
-     "kilde": "https://lex.dk/Sofie_Gråbøl"
-    },
-    {
-     "niveau": 5,
-     "ledetraad": "Jonas Poher Rasmussens animerede dokumentarfilm fra 2021 om en afghansk flygtning – nomineret til tre Oscars.",
-     "svar": [
-      "Flugt",
-      "Flee"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Det var første gang, en dansk film blev nomineret som bedste animationsfilm – og første gang en dansk film fik mere end én nominering i filmkategorierne.",
-     "kilde": "https://www.dfi.dk/en/node/49564"
-    }
-   ]
-  },
-  {
-   "navn": "Musik",
-   "spor": [
-    {
-     "niveau": 1,
-     "ledetraad": "Begivenheden med musik, telte og en stor Orange Scene, der er holdt hver sommer siden 1971.",
-     "svar": [
-      "Roskilde Festival",
-      "Roskilde"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Roskilde Festival er en af Europas største musikfestivaler.",
-     "kilde": "https://lex.dk/Roskilde_Festival"
-    },
-    {
-     "niveau": 1,
-     "ledetraad": "Den store internationale sangkonkurrence, som Danmark har vundet tre gange – senest i 2013.",
-     "svar": [
-      "Eurovision",
-      "Eurovision Song Contest",
-      "Melodi Grand Prix",
-      "Det Europæiske Melodi Grand Prix"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Danmark vandt i 1963, 2000 og 2013.",
-     "kilde": "https://lex.dk/Eurovision_Song_Contest"
-    },
-    {
-     "niveau": 2,
-     "ledetraad": "Kim Larsens rockband fra 1970'erne, kendt for Rabalderstræde og Kvinde min.",
-     "svar": [
-      "Gasolin'",
-      "Gasolin"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Gasolin' sang på dansk og blev Danmarks største rockband i 1970'erne.",
-     "kilde": "https://lex.dk/Gasolin'"
-    },
-    {
-     "niveau": 2,
-     "ledetraad": "Det danske band, der i 2015 fik et verdenshit med '7 Years' og blev nomineret til Grammy for sangen.",
-     "svar": [
-      "Lukas Graham"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Bandet er opkaldt efter forsangeren Lukas Graham Forchhammer, der voksede op på Christiania.",
-     "kilde": "https://www.euronews.com/2017/01/02/danish-band-lukas-graham-set-for-grammy-awards-with-7-years"
-    },
-    {
-     "niveau": 3,
-     "ledetraad": "Denne komponist fra Fyn skrev symfonien De fire temperamenter og operaen Maskarade.",
-     "svar": [
-      "Carl Nielsen",
-      "Nielsen"
-     ],
-     "form": "Hvem er",
-     "eksakt": false,
-     "forklaring": "Han regnes som Danmarks nationalkomponist og stod på 100-kronesedlen.",
-     "kilde": "https://lex.dk/Carl_Nielsen"
-    },
-    {
-     "niveau": 3,
-     "ledetraad": "Denne sangerinde vandt for Danmark i 2013 med Only Teardrops.",
-     "svar": [
-      "Emmelie de Forest",
-      "de Forest"
-     ],
-     "form": "Hvem er",
-     "eksakt": false,
-     "forklaring": "Sejren betød, at Eurovision blev holdt i København i 2014.",
-     "kilde": "https://lex.dk/Emmelie_de_Forest"
-    },
-    {
-     "niveau": 4,
-     "ledetraad": "Den danske popgruppe fik et verdenshit i 1997 med en sang om en plastikdukke.",
-     "svar": [
-      "Aqua"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Barbie Girl nåede førstepladsen i mange lande.",
-     "kilde": "https://lex.dk/Aqua"
-    },
-    {
-     "niveau": 4,
-     "ledetraad": "Kunstnernavnet for Karen Marie Ørsted, der i 2015 sang på verdenshittet 'Lean On' med Major Lazer og DJ Snake.",
-     "svar": [
-      "MØ"
-     ],
-     "form": "Hvem er",
-     "eksakt": false,
-     "forklaring": "'Lean On' blev et af 2015's mest streamede numre i verden.",
-     "kilde": "https://lex.dk/M%C3%98"
-    },
-    {
-     "niveau": 5,
-     "ledetraad": "Komponisten bag Champagnegaloppen, skrevet til Tivolis fødselsdag i 1845.",
-     "svar": [
-      "H.C. Lumbye",
-      "Hans Christian Lumbye",
-      "Lumbye"
-     ],
-     "form": "Hvem er",
-     "eksakt": false,
-     "forklaring": "Han skrev knap 700 danse til sit orkester i Tivoli.",
-     "kilde": "https://lex.dk/H.C._Lumbye"
-    },
-    {
-     "niveau": 5,
-     "ledetraad": "Den danskfødte trommeslager fra Gentofte, der i 1981 dannede Metallica i Los Angeles med James Hetfield.",
-     "svar": [
-      "Lars Ulrich",
-      "Ulrich"
-     ],
-     "form": "Hvem er",
-     "eksakt": false,
-     "forklaring": "Metallica er et af heavy metals mest solgte bands nogensinde.",
-     "kilde": "https://lex.dk/Lars_Ulrich"
-    }
-   ]
-  },
-  {
-   "navn": "Rigsfællesskabet",
-   "spor": [
-    {
-     "niveau": 1,
-     "ledetraad": "Betegnelse for Grønlands oprindelige folk – ordet betyder 'mennesker'.",
-     "svar": [
-      "inuit",
-      "inuitter",
-      "grønlændere"
-     ],
-     "form": "Hvem er",
-     "eksakt": false,
-     "forklaring": "I ental hedder det inuk, 'menneske'.",
-     "kilde": "https://lex.dk/inuit"
-    },
-    {
-     "niveau": 1,
-     "ledetraad": "Den amerikanske præsident, der flere gange har talt om, at USA skal overtage den store arktiske ø i Rigsfællesskabet.",
-     "svar": [
-      "Donald Trump",
-      "Trump"
-     ],
-     "form": "Hvem er",
-     "eksakt": false,
-     "forklaring": "Trump talte første gang om at købe Grønland i 2019.",
-     "kilde": "https://lex.dk/Donald_Trump"
-    },
-    {
-     "niveau": 2,
-     "ledetraad": "Verdens største ø, som er en del af Rigsfællesskabet.",
-     "svar": [
-      "Grønland",
-      "Kalaallit Nunaat"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Omkring 80 procent af øen er dækket af indlandsis.",
-     "kilde": "https://lex.dk/Grønland"
-    },
-    {
-     "niveau": 2,
-     "ledetraad": "Øgruppen af 18 øer i Nordatlanten, nordvest for Shetland.",
-     "svar": [
-      "Færøerne",
-      "Færøene"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Færøerne har eget sprog, færøsk, og eget flag, Merkið.",
-     "kilde": "https://lex.dk/Færøerne"
-    },
-    {
-     "niveau": 3,
-     "ledetraad": "Grønlands hovedstad, grundlagt af Hans Egede i 1728 på sydvestkysten.",
-     "svar": [
-      "Nuuk",
-      "Godthåb"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Nuuk er Grønlands største by og hed tidligere Godthåb.",
-     "kilde": "https://lex.dk/Nuuk"
-    },
-    {
-     "niveau": 3,
-     "ledetraad": "Færøernes hovedstad på øen Streymoy.",
-     "svar": [
-      "Tórshavn",
-      "Thorshavn",
-      "Torshavn"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Navnet betyder Tors havn.",
-     "kilde": "https://lex.dk/Tórshavn"
-    },
-    {
-     "niveau": 4,
-     "ledetraad": "Færøernes parlament med 33 medlemmer, som har rødder tilbage til vikingernes ting.",
-     "svar": [
-      "Lagtinget",
-      "Løgtingið",
-      "Løgtinget"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Navnet kommer af norrønt lǫgþing 'lovting'.",
-     "kilde": "https://lex.dk/Lagtinget_-_parlament_på_Færøerne"
-    },
-    {
-     "niveau": 4,
-     "ledetraad": "Grønlands parlament på grønlandsk.",
-     "svar": [
-      "Inatsisartut"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Inatsisartut har 31 medlemmer og hed på dansk Landstinget indtil selvstyret i 2009.",
-     "kilde": "https://lex.dk/Inatsisartut"
-    },
-    {
-     "niveau": 5,
-     "ledetraad": "Året, hvor Grønlands hjemmestyre blev afløst af selvstyre.",
-     "svar": [
-      "2009"
-     ],
-     "form": "Hvornår er",
-     "eksakt": false,
-     "forklaring": "Selvstyreloven trådte i kraft på nationaldagen den 21. juni 2009.",
-     "kilde": "https://lex.dk/Grønlands_Selvstyre"
-    },
-    {
-     "niveau": 5,
-     "ledetraad": "Dette land var en del af det danske rige, indtil det blev selvstændig republik i 1944.",
-     "svar": [
-      "Island"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Island fik hjemmestyre i 1904 og blev et selvstændigt kongerige i personalunion med Danmark i 1918.",
-     "kilde": "https://lex.dk/Islands_historie"
-    }
-   ]
-  },
-  {
-   "navn": "Krige og fredsslutninger",
-   "spor": [
-    {
-     "niveau": 1,
-     "ledetraad": "Krigen 1939–45, hvor Danmark blev besat af tyske tropper.",
-     "svar": [
-      "Anden Verdenskrig",
-      "2. verdenskrig",
-      "anden verdenskrig",
-      "WW2"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Krigen sluttede i Europa i maj 1945.",
-     "kilde": "https://lex.dk/2._Verdenskrig"
-    },
-    {
-     "niveau": 1,
-     "ledetraad": "Den 4. maj om aftenen sætter mange danskere lys i vinduerne for at mindes denne begivenhed i 1945.",
-     "svar": [
-      "befrielsen",
-      "Danmarks befrielse"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Befrielsesbudskabet blev læst op i BBC's danske radio den 4. maj 1945.",
-     "kilde": "https://lex.dk/5._maj_1945"
-    },
-    {
-     "niveau": 2,
-     "ledetraad": "Den 18. april 1864 stormede preussiske tropper skanserne ved denne sønderjyske by.",
-     "svar": [
-      "Dybbøl",
-      "Dybbøl Banke",
-      "Dybbøl Skanse"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Nederlaget ved Dybbøl blev et nationalt traume.",
-     "kilde": "https://lex.dk/Dybbøl_Banke"
-    },
-    {
-     "niveau": 2,
-     "ledetraad": "Datoen i 1940, hvor tyske tropper besatte Danmark.",
-     "svar": [
-      "9. april 1940",
-      "9. april",
-      "9 april"
-     ],
-     "form": "Hvornår er",
-     "eksakt": false,
-     "forklaring": "Besættelsen varede i fem år til befrielsen i maj 1945.",
-     "kilde": "https://lex.dk/9._april_1940"
-    },
-    {
-     "niveau": 3,
-     "ledetraad": "Hertil flygtede de fleste danske jøder i oktober 1943.",
-     "svar": [
-      "Sverige"
-     ],
-     "form": "Hvor er",
-     "eksakt": false,
-     "forklaring": "Omkring 7.000 jøder kom over Øresund i fiskerbåde.",
-     "kilde": "https://lex.dk/Jødeaktionen"
-    },
-    {
-     "niveau": 3,
-     "ledetraad": "Fællesbetegnelsen for de danskere, der under krigen lavede sabotage og udgav illegale blade.",
-     "svar": [
-      "modstandsbevægelsen",
-      "modstandsfolk",
-      "frihedskæmpere"
-     ],
-     "form": "Hvem er",
-     "eksakt": false,
-     "forklaring": "Modstanden voksede især fra 1943.",
-     "kilde": "https://lex.dk/Modstandsbev%C3%A6gelsen_i_Danmark_1940-1945"
-    },
-    {
-     "niveau": 4,
-     "ledetraad": "Ved denne kamp til søs i 1801 ud for København stod den danske flåde over for Nelson.",
-     "svar": [
-      "Slaget på Reden",
-      "Slaget på Københavns Red",
-      "Reden"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Slaget fandt sted den 2. april 1801.",
-     "kilde": "https://lex.dk/Slaget_på_Reden"
-    },
-    {
-     "niveau": 4,
-     "ledetraad": "Ved denne traktat i 1658 måtte Danmark afstå Skåne, Halland og Blekinge.",
-     "svar": [
-      "Freden i Roskilde",
-      "Roskildefreden"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Freden kom efter Karl 10. Gustavs march over de frosne bælter.",
-     "kilde": "https://lex.dk/Roskildefreden"
-    },
-    {
-     "niveau": 5,
-     "ledetraad": "Ved denne traktat i januar 1814 måtte Danmark afstå Norge til den svenske konge.",
-     "svar": [
-      "Freden i Kiel",
-      "Kielerfreden"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Danmark beholdt Færøerne, Island og Grønland.",
-     "kilde": "https://lex.dk/Freden_i_Kiel_14._januar_1814"
-    },
-    {
-     "niveau": 5,
-     "ledetraad": "Dette slag den 25. juli 1850 regnes for det største i Danmarks historie og endte med dansk sejr.",
-     "svar": [
-      "Slaget ved Isted",
-      "Isted",
-      "Isted Hede"
-     ],
-     "form": "Hvad er",
-     "eksakt": false,
-     "forklaring": "Istedløven blev rejst til minde om sejren over den slesvig-holstenske hær.",
-     "kilde": "https://lex.dk/Isted"
-    }
-   ]
-  }
- ],
- "finale": [
-  {
-   "kategori": "Danmarkshistorie",
-   "ledetraad": "Denne sydvestjyske by ved Ribe Å kan spore sin historie tilbage til tidlig vikingetid og regnes for Danmarks ældste by.",
-   "svar": [
-    "Ribe"
-   ],
-   "form": "Hvad er",
-   "eksakt": false,
-   "forklaring": "Ribe var en vigtig handelsplads allerede i 700-tallet.",
-   "kilde": "https://lex.dk/Ribe"
-  },
-  {
-   "kategori": "Videnskab og nobelpriser",
-   "ledetraad": "Han blev i 2015 den første dansker i rummet og var i 2023 chef for Den Internationale Rumstation.",
-   "svar": [
-    "Andreas Mogensen",
-    "Mogensen"
-   ],
-   "form": "Hvem er",
-   "eksakt": false,
-   "forklaring": "Mogensen har i alt været over 200 dage i rummet.",
-   "kilde": "https://lex.dk/Andreas_Mogensen"
-  },
-  {
-   "kategori": "Film og tv",
-   "ledetraad": "Sydney Pollacks Oscarvindende film Out of Africa fra 1985 bygger på denne danske forfatters erindringer fra Kenya.",
-   "svar": [
-    "Karen Blixen",
-    "Blixen",
-    "Isak Dinesen",
-    "Tania Blixen"
-   ],
-   "form": "Hvem er",
-   "eksakt": false,
-   "forklaring": "Blixen udgav ofte på engelsk under pseudonymet Isak Dinesen.",
-   "kilde": "https://lex.dk/Karen_Blixen"
-  },
-  {
-   "kategori": "Krige og fredsslutninger",
-   "ledetraad": "Danske soldater var fra 2006 til 2014 udsendt til Helmand-provinsen i dette land.",
-   "svar": [
-    "Afghanistan"
-   ],
-   "form": "Hvad er",
-   "eksakt": false,
-   "forklaring": "Danmark deltog i krigen i Afghanistan fra 2001.",
-   "kilde": "https://lex.dk/Afghanistankrigen"
-  }
- ]
+  ]
 }
