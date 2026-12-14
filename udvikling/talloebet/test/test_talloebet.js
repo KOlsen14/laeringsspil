@@ -67,10 +67,16 @@ const steer = p => p.evaluate(want => { const S = __T.S; const g = __T.nextGate(
   await p.screenshot({path: SHOTS + "/b1_banekort.png"});
   const coins0 = await p.evaluate(() => __T.SV.coins);
   await p.click('#mapG button[data-i="0"]'); await p.waitForFunction(() => __T.S.flow === "run");
-  const bi = await p.evaluate(() => ({mode: __T.S.mode, navn: __T.S.bane.navn, fin: __T.S.finishD, secs: Math.round(__T.S.finishD / 5.4)}));
+  const bi = await p.evaluate(() => { const S = __T.S; let t = 0; for (let d = 0; d < S.finishD; d += 1) t += 1 / (3.2 + 3.8 * Math.pow(d / S.finishD, 1.15)); return {mode: S.mode, navn: S.bane.navn, fin: S.finishD, secs: Math.round(t), v0: S.v}; });
+  await p.evaluate(() => { __T.S.inv = 99; __T.S.syms = 0; __T.step(0.5); });
+  check(await p.evaluate(() => __T.S.v < 3.6), "han går i starten af banen (fart " + (await p.evaluate(() => __T.S.v)).toFixed(2) + ")");
   check(bi.mode === "bane" && bi.fin > 0 && bi.secs >= 110 && bi.secs <= 170, `banen har et mål efter ca. ${bi.secs} sek. løb (${bi.navn})`);
-  for (let i = 0; i < 12; i++) await p.evaluate(() => { const S = __T.S, g = __T.nextGate(); if (!g) return; S.laneI = g.spec.correct; S.x = [-2.6, 0, 2.6][S.laneI]; S.inv = 99; S.syms = 0; __T.step((g.d - S.dist) / S.v + 0.2); });
+  const trinSeen = [];
+  for (let i = 0; i < 12; i++) trinSeen.push(await p.evaluate(() => { const S = __T.S, g = __T.nextGate(); if (!g) return -1; const tr = g.trin; S.laneI = g.spec.correct; S.x = [-2.6, 0, 2.6][S.laneI]; S.inv = 99; S.syms = 0; __T.step((g.d - S.dist) / S.v + 0.2); return tr; }));
+  check(trinSeen.join("") === "000011112222", "port 1-4 = trin 1, 5-8 = trin 2, 9-12 = trin 3 (" + trinSeen.join("") + ")");
   check(await p.evaluate(() => __T.S.gatesTotal === 12 && !__T.nextGate()), "banen har præcis 12 porte");
+  const late = await p.evaluate(() => ({v: __T.S.v, trin: __T.S.trin}));
+  check(late.v > 6.3 && late.trin === 2, `mod målet løber han (fart ${late.v.toFixed(2)}) og er på trin 3`);
   await p.evaluate(() => { const S = __T.S; S.inv = 99; S.syms = 0; __T.step(40); });
   await p.waitForFunction(() => !document.getElementById("result").hidden, null, {timeout: 4000}).catch(() => {});
   const r1 = await p.evaluate(() => ({txt: document.getElementById("resBox").textContent, coins: __T.SV.coins, st: (__T.SV.stars[3] || [])[0]}));

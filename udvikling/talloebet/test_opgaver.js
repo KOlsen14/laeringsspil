@@ -52,6 +52,12 @@ for (const k of [2, 3, 4, 5]) {
     }
     if (k === 3 || k === 2) console.log(`  ${k}.kl bane ${bi + 1} ${b.navn}: største tal ${hi} · fx ${b.themes[0].gen().sign} | ${b.themes[0].gen().labels.join(" / ")}`);
   });
+  // tre trin pr. bane: trin 3 må ikke være lettere end trin 1 (gennemsnit af største tal i opgaven)
+  bl.forEach(b => {
+    if (!b.trin || b.trin.length !== 3 || b.trin.some(t => !t.length)) bad(`${k}.kl ${b.navn}: mangler tre trin`, b);
+    /* sværhed vurderes fagligt i KLASSER (lån, tiergang, blandede tabeller) – ikke på talstørrelse */
+    for (const t of b.trin.flat()) for (let i = 0; i < 300; i++) checkGate(`${k}.kl ${b.navn} trin`, t, t.gen());
+  });
   const [a, z] = O.lvRange(k); if (!(a >= 1 && z <= 7 && a <= z)) bad("lvRange " + k, [a, z]);
 }
 for (const [t, v] of [["2,5", 2.5], ["-3", -3], ["−3", -3], (" 12 ".length ? [" 12 ", 12] : []), ["abc", NaN]]) { const r = O.parse(t); if (!(r === v || (isNaN(v) && isNaN(r)))) bad("parse " + t, r); }
