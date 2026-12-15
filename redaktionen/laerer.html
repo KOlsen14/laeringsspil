@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tekstværkstedet – lærer</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9f0fa,#0d1320);--ink:light-dark(#1d2b53,#e6ecf8);--panel:light-dark(#fff,#18202f);--edge:light-dark(#cbd5e6,#2c3744);--quiet:light-dark(#55627f,#9fb0cf);--ok:light-dark(#1f8a4c,#4cc985);--bad:light-dark(#c8372d,#ff6b5f)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:20px max(3vw,16px)}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+h1{font:400 clamp(34px,4.5vw,48px)/1.05 "Patrick Hand",cursive;margin:0}
+h2{font:400 28px/1.2 "Patrick Hand",cursive;margin:0 0 10px}
+h3{font:400 24px/1.2 "Patrick Hand",cursive}
+.sub{color:var(--quiet);font-size:14px;margin:0}
+.card{background:var(--panel);border:1px solid var(--edge);border-radius:14px;padding:18px;margin-bottom:16px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+label{display:grid;gap:4px;font-weight:800;font-size:14px}
+input,select{font:600 16px Nunito,sans-serif;padding:9px 11px;border:2px solid var(--edge);border-radius:10px;background:var(--bg);color:var(--ink)}
+button{font:800 15px/1 Nunito,sans-serif;border-radius:10px;border:2px solid var(--ink);background:var(--panel);color:var(--ink);padding:10px 14px;cursor:pointer;min-height:42px}
+button.main{background:#ffd84d;color:#1d2b53}
+button.small{min-height:32px;padding:6px 10px;font-size:13px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:end}
+.err{color:var(--bad);font-weight:700;min-height:1.2em;margin:6px 0 0}
+.code{font:400 56px/1 "Patrick Hand",cursive;letter-spacing:.06em}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:6px 6px;border-bottom:1px solid var(--edge);text-align:left;vertical-align:top}
+th{font-size:12px;color:var(--quiet)}
+td.c{text-align:center;font-variant-numeric:tabular-nums;font-weight:800;border-radius:6px;white-space:nowrap}
+td.c small{display:block;font-weight:600;font-size:11px;opacity:.75}
+td.n,th.n{text-align:right}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--panel)}
+@media(max-width:800px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.rep h3{margin:18px 0 8px}.focus{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.fc{border:2px solid var(--edge);border-radius:12px;padding:12px}.fc.w{border-color:#e0a39a;background:light-dark(#fff6f4,#2a1d1b)}.fc b.big{font-size:28px;display:block}
+.fc .gt{margin-top:6px;font-size:13px;background:light-dark(#eef4ff,#1c2633);border-radius:8px;padding:6px 8px}
+.bar{height:10px;border-radius:6px;background:var(--edge);overflow:hidden;min-width:120px}.bar i{display:block;height:100%}
+.hold{border:1px solid var(--edge);border-radius:10px;padding:10px;margin-bottom:8px}.pros{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.pro{border:1px solid var(--edge);border-radius:10px;padding:10px;font-size:14px;break-inside:avoid}.pro p{margin:4px 0}
+.tekst{white-space:pre-wrap;font-size:15px;line-height:1.55;max-width:60ch}
+mark{background:#ffe36e;color:#1d2b53;border-radius:3px;padding:0 2px}
+.mk{font-size:13px;color:var(--quiet)}
+#tavle{position:fixed;inset:0;z-index:80;background:#ffd84d;color:#1d2b53;display:grid;place-items:center;text-align:center;padding:20px;cursor:pointer}
+#tavle b{display:block;font:400 clamp(90px,22vw,260px)/1 "Patrick Hand",cursive;letter-spacing:.08em}
+#tavle p{font-size:clamp(18px,2.4vw,30px);margin:8px 0;font-weight:800}
+.danger{border-color:var(--bad);color:var(--bad)}
+.pnavn{display:none}
+@media print{.pnavn{display:inline}}
+@media print{body.pgen .wrap>*:not(#vApp),body.pgen #vApp>*:not(#vClass),body.pgen #vClass>*:not(#vGen),body.pgen #vGen .row,body.pgen #vGen input{display:none!important}
+body:not(.pgen) header,body:not(.pgen) #vLogin,body:not(.pgen) .noprint,body:not(.pgen) #vClass>.grid2,body:not(.pgen) #stuCard,body:not(.pgen) #vGen,body:not(.pgen) #classCard{display:none!important}body{background:#fff;color:#000}.card{border:0;padding:0}.fc,.pro,.hold{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><div><h1>Tekstværkstedet · lærer</h1><p class="sub">Elevernes udvikling i de ti baner (R1–R10) og deres egne tekster fra Din tur</p></div><div class="row" style="align-items:center"><a href="./" class="sub">Åbn spillet</a><button id="out" hidden>Log ud</button></div></header>
+
+  <section id="vLogin" class="card" style="max-width:460px">
+    <h2>Log ind som lærer</h2>
+    <p class="sub" style="margin-bottom:10px">Tekstværkstedet har sit eget login og sine egne klasser.</p>
+    <form id="fLogin" style="display:grid;gap:10px">
+      <label>E-mail<input id="em" type="email" autocomplete="email" required></label>
+      <label>Adgangskode<input id="pw" type="password" autocomplete="current-password" minlength="8" required></label>
+      <div class="row"><button class="main">Log ind</button><button type="button" id="signup">Opret lærerkonto</button></div>
+      <p class="err" id="lerr"></p>
+    </form>
+  </section>
+
+  <section id="vApp" hidden>
+    <div class="card" id="classCard">
+      <div class="row" style="justify-content:space-between">
+        <label style="min-width:220px">Klasse<select id="cls"></select></label>
+        <form id="fNew" class="row"><label>Ny klasse<input id="cname" placeholder="fx 8.A" maxlength="60" required></label><label>Klassetrin<select id="ctrin"><option value="7">7. klasse</option><option value="8" selected>8. klasse</option><option value="9">9. klasse</option></select></label><button>Opret klasse</button></form>
+      </div>
+      <p class="err" id="cerr"></p>
+    </div>
+    <div id="vClass" hidden>
+      <div class="grid2">
+        <div class="card"><h2>Klassekode</h2><div class="code" id="jcode"></div><p class="sub">Eleverne går ind på kolsen14.github.io/laeringsspil/redaktionen og logger ind med koden, deres kaldenavn og deres 4-cifrede kode. Koden gælder kun Tekstværkstedet.</p>
+          <div class="row noprint" style="margin-top:10px"><button class="main" id="bTavle">Vis koden på tavlen</button><button class="danger" id="bDelCls">Slet klassen</button></div></div>
+        <div class="card"><h2>Tilføj elever</h2>
+          <form id="fGen" class="row"><label>Antal elever<input id="ngen" type="number" min="1" max="40" value="20" style="width:110px"></label><button>Lav kaldenavne og koder</button></form>
+          <p class="sub" style="margin-top:8px">Spillet finder på kaldenavne og 4-cifrede koder. Skriv elevernes rigtige navne i listen – de gemmes kun i denne browser og sendes aldrig til serveren.</p></div>
+      </div>
+      <div class="card" id="vGen" hidden>
+        <h2>Nye elever – gem listen nu</h2>
+        <p class="sub">Koderne kan ikke ses igen, når de er gemt. Download eller print listen, før du lukker siden. Klassekode: <b id="genCode"></b></p>
+        <div class="scroll"><table id="tGen"></table></div>
+        <div class="row" style="margin-top:12px"><button class="main" id="saveGen">Gem eleverne på serveren</button><button id="dlGen">Download liste (CSV)</button><button id="prGen">Print</button></div>
+        <p class="err" id="gerr"></p>
+      </div>
+      <div class="grid2">
+        <div class="card"><h2>Periode</h2><div class="tabs" id="per"><button data-d="7" aria-pressed="false">7 dage</button><button data-d="30" aria-pressed="true">30 dage</button><button data-d="0" aria-pressed="false">Hele perioden</button></div>
+          <p class="sub" style="margin-top:10px">Opsamlingen og elevteksterne viser den valgte periode.</p></div>
+      </div>
+
+      <div class="card rep" id="repCard">
+        <div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">Opsamling: hvad skal vi arbejde videre med?</h2>
+          <div class="row noprint"><button id="bPrint">Udskriv rapport</button><button id="bCsv">Download tal (CSV)</button></div></div>
+        <p class="sub" id="repSub"></p>
+        <div id="rep"></div>
+      </div>
+
+      <div class="card" id="txtCard">
+        <div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">Elevernes egne tekster</h2>
+          <div class="row noprint"><label>Bane<select id="tBane"><option value="">Alle baner</option></select></label><label>Elev<select id="tElev"><option value="">Alle elever</option></select></label></div></div>
+        <p class="sub" style="margin:6px 0 10px">Teksterne fra Din tur. Gult = tekstretterens spørgsmål. "Det er rigtigt" betyder, at eleven mente, teksten var rigtig; "rettet" betyder, at eleven ændrede teksten. Tekstretteren er regelbaseret og kan tage fejl.</p>
+        <div class="scroll"><table id="tTxt"></table></div>
+      </div>
+
+      <div class="card" id="stuCard">
+        <h2>Elever</h2>
+        <p class="sub" style="margin-bottom:8px">Rigtige navne gemmes kun i denne browser – aldrig på serveren. Glemt kode? Tryk "Ny kode", og giv eleven den nye kode.</p>
+        <div class="scroll"><table id="tStu"></table></div>
+      </div>
+    </div>
+  </section>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+{
+/* Tekstværkstedets eget Supabase-projekt (ikke Stavejagtens) */
+const SB_URL = "https://psrhvryccxezmukmoawk.supabase.co", SB_KEY = "sb_publishable_GOW9k3lqGGJWg9gghCJP-g_qmkE1zVO";
+const BANER = ["R1", "R2", "R3", "R4", "R5", "R6", "R7", "R8", "R9", "R10"];
+const NAVN = {R1: "Sætningsgrænser", R2: "Komma mellem helsætninger", R3: "Komma efter ledsætning", R4: "Startkomma", R5: "Opremsning og særlige led", R6: "Replikker", R7: "Store bogstaver", R8: "Afsnit", R9: "Sætningsværkstedet", R10: "Tegn og betydning"};
+/* Hvad læreren søger efter i Grammatip (ingen åben adgang udefra – emnet tildeles i Grammatip) */
+const GT = {R1: "sætningsgrænser / punktum", R2: "komma mellem helsætninger (og, men)", R3: "komma efter ledsætning", R4: "startkomma", R5: "komma ved opremsning og tiltale", R6: "direkte tale / replikker", R7: "store og små bogstaver", R8: "afsnit", R9: "sætningsopbygning og bindeord", R10: "tegnsætning og betydning"};
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+let sb = null; try { sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY) : null; } catch (e) { sb = null; }
+let classes = [], cur = null, days = 30;
+/* rigtige navne kun i lærerens browser */
+const nameKey = id => "tekstvaerkstedet-navne-" + id;
+const loadNames = id => { try { return JSON.parse(localStorage.getItem(nameKey(id)) || "{}"); } catch (e) { return {}; } };
+const saveNames = (id, m) => { try { localStorage.setItem(nameKey(id), JSON.stringify(m)); } catch (e) {} };
+
+const NOCONN = "Ingen forbindelse til serveren. Siden kunne ikke hente Supabase – tjek nettet (skolens filter kan blokere cdn.jsdelivr.net), og genindlæs siden.";
+async function boot() {
+  if (!sb) { $("vLogin").hidden = false; $("vApp").hidden = true; $("lerr").textContent = NOCONN; $("fLogin").querySelectorAll("input,button").forEach(x => x.disabled = true); return; }
+  let data = null; try { data = (await sb.auth.getSession()).data; } catch (e) { $("lerr").textContent = NOCONN; return; }
+  if (data && data.session) return app();
+  $("vLogin").hidden = false; $("vApp").hidden = true; $("out").hidden = true;
+}
+$("fLogin").onsubmit = async e => {
+  e.preventDefault(); if (!sb) { $("lerr").textContent = NOCONN; return; } $("lerr").textContent = "Logger ind …";
+  const r = await sb.auth.signInWithPassword({email: $("em").value.trim(), password: $("pw").value});
+  if (r.error) { $("lerr").textContent = String(r.error.message).includes("confirm") ? "Bekræft først din e-mail via linket fra Supabase." : "Forkert e-mail eller adgangskode."; return; }
+  app();
+};
+$("signup").onclick = async () => {
+  if (!sb) { $("lerr").textContent = NOCONN; return; }
+  if (!$("em").value || $("pw").value.length < 8) { $("lerr").textContent = "Skriv e-mail og en adgangskode på mindst 8 tegn."; return; }
+  const r = await sb.auth.signUp({email: $("em").value.trim(), password: $("pw").value, options: {emailRedirectTo: location.href}});
+  $("lerr").textContent = r.error ? r.error.message : "Tjek din mail og tryk på bekræftelseslinket. Log derefter ind her.";
+};
+$("out").onclick = async () => { try { await sb.auth.signOut(); } catch (e) {} location.reload(); };
+
+async function app() {
+  $("vLogin").hidden = true; $("vApp").hidden = false; $("out").hidden = false;
+  const r = await sb.from("classes").select("*").order("created_at");
+  classes = r.data || [];
+  $("cls").innerHTML = classes.length ? classes.map(c => '<option value="' + c.id + '">' + esc(c.name) + (c.klassetrin ? " (" + c.klassetrin + ". kl.)" : "") + "</option>").join("") : '<option value="">Ingen klasser endnu – opret en til højre</option>';
+  if (classes.length) { let last = null; try { last = localStorage.getItem("redaktionen-klasse"); } catch (e) {} pick(classes.find(c => c.id === last) || classes[0]); }
+  else { cur = null; $("vClass").hidden = true; }
+}
+$("cls").onchange = () => pick(classes.find(c => c.id === $("cls").value));
+$("fNew").onsubmit = async e => {
+  e.preventDefault(); $("cerr").textContent = "";
+  const r = await sb.rpc("create_class", {p_name: $("cname").value.trim(), p_klassetrin: +$("ctrin").value});
+  if (r.error) { $("cerr").textContent = r.error.message; return; }
+  $("cname").value = ""; try { localStorage.setItem("redaktionen-klasse", r.data.id); } catch (er) {} await app();
+};
+$("bDelCls").onclick = async () => {
+  if (!cur) return;
+  const svar = prompt('Slet klassen "' + cur.name + '" med alle elever, svar og tekster? Det kan ikke fortrydes. Skriv klassens navn for at bekræfte:');
+  if (svar == null || svar.trim() !== cur.name) { if (svar != null) alert("Navnet passede ikke – klassen er ikke slettet."); return; }
+  const r = await sb.from("classes").delete().eq("id", cur.id);
+  if (r && r.error) { alert("Kunne ikke slette: " + r.error.message); return; }
+  try { localStorage.removeItem(nameKey(cur.id)); localStorage.removeItem("redaktionen-klasse"); } catch (er) {}
+  cur = null; await app();
+};
+$("bTavle").onclick = () => {
+  if (!cur) return;
+  const d = document.createElement("div"); d.id = "tavle"; d.title = "Klik for at lukke";
+  d.innerHTML = "<div><p>Tekstværkstedet · " + esc(cur.name) + "</p><b>" + esc(cur.join_code) + "</b><p>kolsen14.github.io/laeringsspil/redaktionen</p><p style=\"font-weight:600;font-size:18px\">Log ind med klassekoden, dit kaldenavn og din kode. Klik for at lukke.</p></div>";
+  d.onclick = () => d.remove(); document.body.appendChild(d);
+};
+/* ---------- nye elever: kaldenavne og koder ---------- */
+const DYR = ["Ræv", "Ugle", "Los", "Odder", "Falk", "Ulv", "Bæver", "Grævling", "Hjort", "Sæl", "Ørn", "Mår", "Hare", "Krage", "Laks", "Pindsvin", "Elg", "Musvåge", "Spætte", "Ravn"];
+const ORD = ["Lyn", "Storm", "Gnist", "Sne", "Sol", "Skov", "Fjeld", "Bølge", "Frost", "Torden", "Måne", "Sky", "Klippe", "Flamme", "Vind", "Tåge"];
+const rnd = n => Math.floor(Math.random() * n);
+let gen = [];
+$("fGen").onsubmit = async e => {
+  e.preventDefault();
+  const n = Math.max(1, Math.min(40, +$("ngen").value || 0));
+  const r = await sb.from("students").select("alias").eq("class_id", cur.id);
+  const used = new Set(((r && r.data) || []).map(x => x.alias.toLowerCase()));
+  gen = [];
+  for (let g = 0; gen.length < n && g < 5000; g++) {
+    const a = ORD[rnd(ORD.length)] + DYR[rnd(DYR.length)].toLowerCase() + "-" + (10 + rnd(90));
+    if (used.has(a.toLowerCase())) continue; used.add(a.toLowerCase());
+    gen.push({alias: a, pin: String(rnd(10000)).padStart(4, "0"), navn: ""});
+  }
+  drawGen(); $("vGen").hidden = false; $("gerr").textContent = ""; $("genCode").textContent = cur.join_code;
+};
+function drawGen() {
+  $("tGen").innerHTML = "<tr><th>Rigtigt navn (kun i din browser)</th><th>Kaldenavn</th><th>Kode</th></tr>" +
+    gen.map((g, i) => '<tr><td><input data-i="' + i + '" value="' + esc(g.navn) + '" placeholder="Elevens navn"><span class="pnavn">' + esc(g.navn) + "</span></td><td><b>" + esc(g.alias) + "</b></td><td><b>" + g.pin + "</b></td></tr>").join("");
+  $("tGen").querySelectorAll("input").forEach(inp => inp.oninput = () => { gen[+inp.dataset.i].navn = inp.value; inp.nextElementSibling.textContent = inp.value; });
+}
+$("saveGen").onclick = async () => {
+  if (!gen.length) return;
+  $("gerr").textContent = "Gemmer …"; $("gerr").style.color = "";
+  const r = await sb.rpc("teacher_add_students", {p_class: cur.id, p_aliases: gen.map(g => g.alias), p_pins: gen.map(g => g.pin)});
+  if (r.error) { $("gerr").textContent = r.error.message; return; }
+  const m = loadNames(cur.id); gen.forEach(g => { if (g.navn.trim()) m[g.alias] = g.navn.trim(); }); saveNames(cur.id, m);
+  $("gerr").textContent = r.data + " elever er gemt. Husk at downloade eller printe listen med koderne."; $("gerr").style.color = "var(--ok)"; load();
+};
+$("dlGen").onclick = () => {
+  const csv = "Navn;Kaldenavn;Kode;Klassekode\n" + gen.map(g => [g.navn, g.alias, g.pin, cur.join_code].map(v => '"' + String(v).replace(/"/g, '""') + '"').join(";")).join("\n");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + csv], {type: "text/csv"})); a.download = "tekstvaerkstedet-" + cur.name.replace(/[^\wæøåÆØÅ.-]+/g, "_") + "-koder.csv"; a.click();
+};
+$("prGen").onclick = () => { document.body.classList.add("pgen"); window.print(); document.body.classList.remove("pgen"); };
+function pick(c) {
+  if (!c) return; cur = c; $("cls").value = c.id; try { localStorage.setItem("redaktionen-klasse", c.id); } catch (e) {}
+  $("vClass").hidden = false; $("vGen").hidden = true; gen = []; $("jcode").textContent = c.join_code; load();
+}
+$("per").onclick = e => { const b = e.target.closest("button"); if (!b) return; days = +b.dataset.d; $("per").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); load(); };
+
+async function pages(build) {
+  const out = [];
+  for (let from = 0; from < 50000; from += 1000) { const part = ((await build().range(from, from + 999)) || {}).data || []; out.push(...part); if (part.length < 1000) break; }
+  return out;
+}
+let studs = [], texts = [], loadSeq = 0;
+/* hver load får et nummer; et ældre kald (fx forrige klasse eller periode), der bliver færdigt senere, må ikke overskrive det nye */
+async function load() {
+  const my = ++loadSeq, c = cur, stale = () => my !== loadSeq;
+  $("vClass").removeAttribute("data-klar");
+  const names = loadNames(c.id);
+  const st = await sb.from("students").select("id,alias,lvl,created_at").eq("class_id", c.id).order("alias");
+  if (stale()) return;
+  const studsNy = st.data || [];
+  const since = days ? new Date(Date.now() - 2 * days * 864e5).toISOString() : null;
+  const an = await pages(() => { let q = sb.from("answers").select("student_id,bane,correct,qid,context,created_at").eq("class_id", c.id).order("created_at", {ascending: false}); if (since) q = q.gte("created_at", since); return q; });
+  if (stale()) return;
+  studs = studsNy;
+  const cut = days ? Date.now() - days * 864e5 : 0, agg = {};
+  for (const a of an) {
+    if (!BANER.includes(a.bane)) continue;
+    const k = a.student_id + "|" + a.bane, t = Date.parse(a.created_at);
+    const o = agg[k] = agg[k] || {n: 0, c: 0, pn: 0, pc: 0, miss: {}};
+    if (!days || t >= cut) { o.n++; if (a.correct) o.c++; else if (a.context) o.miss[a.context] = (o.miss[a.context] || 0) + 1; }
+    else { o.pn++; if (a.correct) o.pc++; }
+  }
+  report(agg, names);
+  const tot = {}; for (const a of an) if (!days || Date.parse(a.created_at) >= cut) tot[a.student_id] = (tot[a.student_id] || 0) + 1;
+  $("tStu").innerHTML = "<tr><th>Navn</th><th>Kaldenavn</th><th class=\"n\">Svar i perioden</th><th>Niveau R1–R10</th><th></th></tr>" + (studs.length ? studs.map(s =>
+    '<tr><td><input data-a="' + esc(s.alias) + '" value="' + esc(names[s.alias] || "") + '" placeholder="Skriv navn"></td><td>' + esc(s.alias) + '</td><td class="n">' + (tot[s.id] || 0) + "</td><td>" + BANER.map(b => (s.lvl || {})[b] || "–").join(" ") + '</td><td class="noprint"><button class="small" data-pin="' + s.id + '">Ny kode</button> <button class="small danger" data-del="' + s.id + '">Slet</button></td></tr>').join("") : '<tr><td colspan="5" class="sub">Ingen elever endnu. Brug "Tilføj elever" ovenfor.</td></tr>');
+  $("tStu").querySelectorAll("button[data-pin]").forEach(b => b.onclick = async () => {
+    const pin = String(rnd(10000)).padStart(4, "0");
+    const r = await sb.rpc("teacher_reset_pin", {p_student: b.dataset.pin, p_pin: pin});
+    b.textContent = r.error ? "Fejl" : "Ny kode: " + pin; b.disabled = true;
+  });
+  $("tStu").querySelectorAll("button[data-del]").forEach(b => b.onclick = async () => {
+    const s = studs.find(x => x.id === b.dataset.del); if (!s) return;
+    if (!confirm("Slet " + (names[s.alias] || s.alias) + " (" + s.alias + ") med alle svar og tekster? Det kan ikke fortrydes.")) return;
+    const r = await sb.from("students").delete().eq("id", s.id);
+    if (r && r.error) { alert("Kunne ikke slette: " + r.error.message); return; }
+    const m = loadNames(c.id); delete m[s.alias]; saveNames(c.id, m); load();
+  });
+  $("tStu").querySelectorAll("input").forEach(inp => inp.onchange = () => { const m = loadNames(c.id); if (inp.value.trim()) m[inp.dataset.a] = inp.value.trim(); else delete m[inp.dataset.a]; saveNames(c.id, m); load(); });
+  const txNy = await pages(() => { let q = sb.from("rv_tekster").select("id,student_id,bane,opgave,tekst,markeringer,created_at").eq("class_id", c.id).order("created_at", {ascending: false}); if (since && days) q = q.gte("created_at", new Date(cut).toISOString()); return q; });
+  if (stale()) return;
+  texts = txNy;
+  const fb0 = $("tBane").value;
+  $("tBane").innerHTML = '<option value="">Alle baner</option>' + BANER.map(b => '<option value="' + b + '">' + b + " · " + esc(NAVN[b]) + "</option>").join("");
+  $("tElev").innerHTML = '<option value="">Alle elever</option>' + studs.map(s => '<option value="' + s.id + '">' + esc(names[s.alias] || s.alias) + "</option>").join("");
+  $("tBane").value = fb0;
+  drawTexts();
+  $("vClass").setAttribute("data-klar", "1");
+}
+$("tBane").onchange = () => drawTexts();
+$("tElev").onchange = () => drawTexts();
+function drawTexts() {
+  const names = loadNames(cur.id), byId = Object.fromEntries(studs.map(s => [s.id, s]));
+  const fb = $("tBane").value, fe = $("tElev").value;
+  const rows = texts.filter(t => (!fb || t.bane === fb) && (!fe || t.student_id === fe));
+  const marked = t => {
+    let ms = Array.isArray(t.markeringer) ? t.markeringer : []; const s = String(t.tekst || "");
+    ms = ms.filter(m => m.valg === "rigtigt" && m.start >= 0 && m.slut <= s.length && m.start < m.slut).sort((a, b) => a.start - b.start);
+    let h = "", p = 0; for (const m of ms) { if (m.start < p) continue; h += esc(s.slice(p, m.start)) + '<mark title="' + esc(m["spørgsmål"]) + '">' + esc(s.slice(m.start, m.slut)) + "</mark>"; p = m.slut; } return h + esc(s.slice(p));
+  };
+  const sum = t => { const ms = Array.isArray(t.markeringer) ? t.markeringer : []; if (!ms.length) return "Ingen spørgsmål fra tekstretteren"; const r = ms.filter(m => m.valg === "rigtigt"), f = ms.filter(m => m.valg !== "rigtigt");
+    return ms.length + " spørgsmål: " + f.length + " rettet, " + r.length + " \"det er rigtigt\"" + (r.length ? "<br>" + r.map(m => "• " + esc(m["spørgsmål"]) + " (“" + esc(m.ord || "") + "”)").join("<br>") : ""); };
+  $("tTxt").innerHTML = "<tr><th>Elev</th><th>Bane</th><th>Tekst</th><th>Tekstretteren</th><th>Dato</th></tr>" + (rows.length ? rows.map(t => { const s = byId[t.student_id] || {alias: "?"};
+    return "<tr><td><b>" + esc(names[s.alias] || s.alias) + "</b>" + (names[s.alias] ? '<br><span class="sub">' + esc(s.alias) + "</span>" : "") + "</td><td>" + esc(t.bane) + '</td><td><p class="sub" style="max-width:60ch">' + esc(t.opgave) + '</p><div class="tekst">' + marked(t) + '</div></td><td class="mk">' + sum(t) + "</td><td>" + new Date(t.created_at).toLocaleDateString("da-DK") + "</td></tr>"; }).join("") : '<tr><td colspan="5" class="sub">Ingen tekster i perioden endnu.</td></tr>');
+}
+
+/* ---------- opsamling: klassens fokusområder, hold og elevprofiler ---------- */
+let lastCsv = "";
+function report(agg, names) {
+  const MIN_S = 6, MIN_C = 20, pc = (c, n) => n ? Math.round(c / n * 100) : null, nm = s => names[s.alias] || s.alias;
+  const colr = p => p >= 80 ? "#3fa66b" : p >= 60 ? "#e0b13a" : "#d9574b";
+  const cls = BANER.map(b => {
+    const o = {b, n: 0, c: 0, pn: 0, pc: 0, miss: {}, weak: [], strong: [], tried: 0, users: 0};
+    for (const s of studs) {
+      const a = agg[s.id + "|" + b]; if (!a) continue;
+      o.n += a.n; o.c += a.c; o.pn += a.pn; o.pc += a.pc; if (a.n) o.users++;
+      for (const [d, k] of Object.entries(a.miss)) o.miss[d] = (o.miss[d] || 0) + k;
+      if (a.n >= MIN_S) { o.tried++; const p = pc(a.c, a.n); if (p < 60) o.weak.push({s, p, n: a.n}); else if (p >= 80) o.strong.push(s); }
+    }
+    o.p = pc(o.c, o.n); o.pp = o.pn >= MIN_C ? pc(o.pc, o.pn) : null;
+    o.trend = o.pp == null || o.p == null ? "" : o.p - o.pp >= 5 ? "↑ " + (o.p - o.pp) + " pt." : o.pp - o.p >= 5 ? "↓ " + (o.pp - o.p) + " pt." : "→ stabil";
+    o.top = Object.entries(o.miss).sort((x, y) => y[1] - x[1]).slice(0, 2);
+    o.weak.sort((x, y) => x.p - y.p); return o;
+  });
+  /* fokusområde: mindst 20 svar fra mindst 3 elever */
+  const enough = cls.filter(o => o.n >= MIN_C && o.users >= 3).sort((x, y) => x.p - y.p || y.weak.length - x.weak.length);
+  const total = cls.reduce((a, o) => a + o.n, 0);
+  $("repSub").textContent = total ? total + " svar i perioden fra " + studs.length + " elever. En bane tælles med som fokusområde, når klassen har mindst " + MIN_C + " svar fra mindst 3 elever; en elev, når eleven har mindst " + MIN_S + " svar i banen. Kun første forsøg tæller – rettelser er læring og logges ikke." : "";
+  if (!total) { $("rep").innerHTML = '<p class="sub">Der er ingen svar endnu. Lad klassen spille en bane, så kommer opsamlingen her.</p>'; lastCsv = ""; return; }
+  const focus = enough.filter(o => o.p < 80).slice(0, 3), strong = enough.slice().reverse().filter(o => o.p >= 75 && !focus.includes(o)).slice(0, 3);
+  const card = (o, w) => '<div class="fc' + (w ? " w" : "") + '"><span class="sub">' + esc(o.b) + '</span><h4 style="margin:2px 0">' + esc(NAVN[o.b]) + '</h4><b class="big" style="color:' + colr(o.p) + '">' + o.p + ' %</b><span class="sub">rigtige · ' + o.n + " svar " + esc(o.trend) + "</span>" +
+    (w ? "<p>" + o.weak.length + " af " + o.tried + " elever under 60 % · gns. niveau " + (studs.reduce((t, s) => t + ((s.lvl || {})[o.b] || 1), 0) / Math.max(1, studs.length)).toFixed(1) + "</p>" + (o.top.length ? "<p>Flest fejl i: " + o.top.map(([d, k]) => "<b>" + esc(d) + "</b> (" + k + ")").join(", ") + "</p>" : "") + '<div class="gt">Grammatip: søg efter <b>' + esc(GT[o.b]) + "</b></div>" : "") + "</div>";
+  let h = "<h3>Arbejd videre med</h3>" + (!enough.length ? '<p class="sub">For få svar til fokusområder endnu (mindst 20 svar fra mindst 3 elever i en bane).</p>' : focus.length ? '<div class="focus">' + focus.map(o => card(o, true)).join("") + "</div>" : "<p>Klassen ligger på 80 % eller mere i alle baner med nok svar. Flot!</p>");
+  if (strong.length) h += '<h3>Klassens styrker</h3><div class="focus">' + strong.map(o => card(o, false)).join("") + "</div>";
+  h += '<h3>Alle baner</h3><div class="scroll"><table><tr><th>Bane</th><th>Rigtige</th><th></th><th class="n">Svar</th><th>Udvikling</th><th class="n">Elever under 60 %</th><th>Flest fejl i</th></tr>' +
+    cls.map(o => "<tr><td>" + o.b + " · " + esc(NAVN[o.b]) + "</td><td>" + (o.n ? o.p + " %" : "–") + '</td><td><div class="bar"><i style="width:' + (o.p || 0) + "%;background:" + colr(o.p || 0) + '"></i></div></td><td class="n">' + o.n + "</td><td>" + esc(!o.n ? "ikke øvet" : o.n >= MIN_C ? o.trend : "for få svar") + '</td><td class="n">' + (o.tried ? o.weak.length + " / " + o.tried : "–") + "</td><td>" + esc(o.top.map(([d]) => d).join(", ")) + "</td></tr>").join("") + "</table></div>";
+  const holds = cls.filter(o => o.weak.length).sort((x, y) => y.weak.length - x.weak.length).slice(0, 5);
+  if (holds.length) h += '<h3>Hold til Grammatip</h3><p class="sub">Elever under 60 % med mindst ' + MIN_S + " svar i banen. Tildel emnet til holdet i Grammatip.</p>" + holds.map((o, i) =>
+    '<div class="hold"><b>' + o.b + " · " + esc(NAVN[o.b]) + "</b> – Grammatip: <i>" + esc(GT[o.b]) + "</i><br>" + o.weak.map(w => esc(nm(w.s)) + ' <span class="sub">(' + w.p + " %)</span>").join(", ") +
+    ' <button class="small noprint" data-copy="' + i + '">Kopiér holdet</button></div>').join("");
+  const prof = studs.map(s => {
+    const rows = BANER.map(b => { const a = agg[s.id + "|" + b]; return a && a.n >= MIN_S ? {b, p: pc(a.c, a.n), n: a.n} : null; }).filter(Boolean);
+    const n = BANER.reduce((t, b) => t + ((agg[s.id + "|" + b] || {}).n || 0), 0), c = BANER.reduce((t, b) => t + ((agg[s.id + "|" + b] || {}).c || 0), 0);
+    rows.sort((x, y) => y.p - x.p);
+    return {s, n, p: pc(c, n), best: rows.filter(r => r.p >= 75).slice(0, 2), worst: rows.slice().reverse().filter(r => r.p < 75).slice(0, 3), rows};
+  });
+  h += '<h3>Elevprofiler</h3><div class="pros">' + prof.map(x => '<div class="pro"><b>' + esc(nm(x.s)) + "</b>" + (names[x.s.alias] ? ' <span class="sub">' + esc(x.s.alias) + "</span>" : "") +
+    '<p class="sub">' + x.n + " svar" + (x.n ? " · " + x.p + " % rigtige i alt" : "") + "</p>" +
+    (x.rows.length < 1 ? '<p class="sub">For få svar til en profil endnu.</p>' :
+    (x.best.length ? "<p>💪 " + x.best.map(r => esc(NAVN[r.b]) + " " + r.p + " %").join(", ") + "</p>" : "") +
+    (x.worst.length ? "<p>🎯 " + x.worst.map(r => esc(NAVN[r.b]) + " " + r.p + " %").join(", ") + '</p><p class="sub">Grammatip: ' + x.worst.map(r => esc(GT[r.b])).join(" · ") + "</p>" : "<p>Ingen baner under 75 %.</p>")) + "</div>").join("") + "</div>";
+  $("rep").innerHTML = h;
+  $("rep").querySelectorAll("button[data-copy]").forEach(btn => btn.onclick = async () => {
+    const o = holds[+btn.dataset.copy], txt = "Grammatip – " + GT[o.b] + " (" + NAVN[o.b] + "): " + o.weak.map(w => nm(w.s)).join(", ");
+    try { await navigator.clipboard.writeText(txt); btn.textContent = "Kopieret ✓"; } catch (e) { prompt("Kopiér teksten:", txt); }
+  });
+  const q = v => '"' + String(v).replace(/"/g, '""') + '"';
+  lastCsv = [["Elev", "Kaldenavn"].concat(BANER.map(b => b + " " + NAVN[b])).map(q).join(";")].concat(studs.map(s => [names[s.alias] || "", s.alias].concat(BANER.map(b => { const a = agg[s.id + "|" + b]; return a && a.n ? pc(a.c, a.n) + "% (" + a.n + ")" : ""; })).map(q).join(";"))).join("\n");
+}
+$("bPrint").onclick = () => window.print();
+$("bCsv").onclick = () => { if (!lastCsv) return; const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["﻿" + lastCsv], {type: "text/csv;charset=utf-8"})); a.download = "tekstvaerkstedet-opsamling-" + (cur ? cur.name : "klasse") + ".csv"; a.click(); };
+boot();
+}
+</script>
+</body>
+</html>

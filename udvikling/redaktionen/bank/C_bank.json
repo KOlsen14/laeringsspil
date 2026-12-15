@@ -1,0 +1,782 @@
+[
+ {
+  "id": "R6-1-01",
+  "bane": "R6",
+  "niveau": 1,
+  "type": "vaelg",
+  "verden": "Gyserforlaget",
+  "opgave": "Mia står i den mørke kælder. Hvilken version er sat rigtigt?",
+  "svar": [
+   "Mia hviskede: \"Der er nogen i kælderen.\"",
+   "Mia hviskede \"Der er nogen i kælderen.\"",
+   "Mia hviskede: \"der er nogen i kælderen.\""
+  ],
+  "facit": "Mia hviskede: \"Der er nogen i kælderen.\"",
+  "forklaring": "Når den anførende sætning står før replikken, sættes kolon, og replikken begynder med stort.",
+  "delregel": "replik-foer"
+ },
+ {
+  "id": "R6-1-02",
+  "bane": "R6",
+  "niveau": 1,
+  "type": "vaelg",
+  "verden": "Gyserforlaget",
+  "opgave": "Jonas vil have lyset slukket. Hvilken version er sat rigtigt?",
+  "svar": [
+   "\"Sluk lyset nu.\" sagde Jonas.",
+   "\"Sluk lyset nu,\" sagde Jonas.",
+   "\"Sluk lyset nu\", sagde Jonas."
+  ],
+  "facit": "\"Sluk lyset nu,\" sagde Jonas.",
+  "forklaring": "Når den anførende sætning kommer efter, bliver replikkens punktum til komma inden for anførselstegnet.",
+  "delregel": "replik-efter"
+ },
+ {
+  "id": "R6-1-03",
+  "bane": "R6",
+  "niveau": 1,
+  "type": "vaelg",
+  "verden": "Gyserforlaget",
+  "opgave": "Bedstefar fortæller om det gamle hus. Hvilken version er sat rigtigt?",
+  "svar": [
+   "Bedstefar sagde: \"Huset har stået tomt i mange år\".",
+   "Bedstefar sagde: Huset har stået tomt i mange år.",
+   "Bedstefar sagde: \"Huset har stået tomt i mange år.\""
+  ],
+  "facit": "Bedstefar sagde: \"Huset har stået tomt i mange år.\"",
+  "forklaring": "Replikken står i anførselstegn, og dens punktum står inden for det sidste anførselstegn.",
+  "delregel": "replik-foer"
+ },
+ {
+  "id": "R6-1-04",
+  "bane": "R6",
+  "niveau": 1,
+  "type": "vaelg",
+  "verden": "Gyserforlaget",
+  "opgave": "Ida har hørt et skrig. Hvilken version er sat rigtigt?",
+  "svar": [
+   "\"Jeg hørte et skrig,\" Sagde Ida.",
+   "\"Jeg hørte et skrig,\" sagde Ida.",
+   "\"Jeg hørte et skrig\" sagde Ida."
+  ],
+  "facit": "\"Jeg hørte et skrig,\" sagde Ida.",
+  "forklaring": "Efter replikken kommer komma inden for anførselstegnet, og den anførende sætning begynder med lille bogstav.",
+  "delregel": "replik-efter"
+ },
+ {
+  "id": "R6-1-05",
+  "bane": "R6",
+  "niveau": 1,
+  "type": "vaelg",
+  "verden": "Gyserforlaget",
+  "opgave": "Vagten hører skridt på gangen. Hvilken version er sat rigtigt?",
+  "svar": [
+   "Vagten råbte: \"Hvem er der\"?",
+   "Vagten råbte: \"hvem er der?\"",
+   "Vagten råbte: \"Hvem er der?\""
+  ],
+  "facit": "Vagten råbte: \"Hvem er der?\"",
+  "forklaring": "Spørgsmålstegnet hører til replikken og står derfor inden for anførselstegnet.",
+  "delregel": "replik-spoergsmaal"
+ },
+ {
+  "id": "R6-1-06",
+  "bane": "R6",
+  "niveau": 1,
+  "type": "vaelg",
+  "verden": "Gyserforlaget",
+  "opgave": "Emil prøver at åbne kirkedøren. Hvilken version er sat rigtigt?",
+  "svar": [
+   "\"Døren er låst,\" sagde Emil.",
+   "\"Døren er låst, sagde Emil.\"",
+   "Døren er låst, sagde Emil."
+  ],
+  "facit": "\"Døren er låst,\" sagde Emil.",
+  "forklaring": "Kun det, personen siger, står i anførselstegn. Den anførende sætning står udenfor.",
+  "delregel": "replik-efter"
+ },
+ {
+  "id": "R6-1-07",
+  "bane": "R6",
+  "niveau": 1,
+  "type": "vaelg",
+  "verden": "Gyserforlaget",
+  "opgave": "Sara hører en lyd fra loftet. Hvilken version er sat rigtigt?",
+  "svar": [
+   "\"Kan du også høre det,\" spurgte Sara.",
+   "\"Kan du også høre det?\" Spurgte Sara.",
+   "\"Kan du også høre det?\" spurgte Sara."
+  ],
+  "facit": "\"Kan du også høre det?\" spurgte Sara.",
+  "forklaring": "Et spørgsmål beholder sit spørgsmålstegn, og den anførende sætning begynder med lille bogstav.",
+  "delregel": "replik-spoergsmaal"
+ },
+ {
+  "id": "R6-1-08",
+  "bane": "R6",
+  "niveau": 1,
+  "type": "vaelg",
+  "verden": "Gyserforlaget",
+  "opgave": "Moster Grete advarer om skoven. Hvilken version er sat rigtigt?",
+  "svar": [
+   "Moster Grete sagde: \"Gå ikke ind i skoven om natten.\"",
+   "Moster Grete sagde \"Gå ikke ind i skoven om natten.\"",
+   "Moster Grete sagde: \"Gå ikke ind i skoven om natten\""
+  ],
+  "facit": "Moster Grete sagde: \"Gå ikke ind i skoven om natten.\"",
+  "forklaring": "Sæt kolon før replikken, og husk punktum inden for det sidste anførselstegn.",
+  "delregel": "replik-foer"
+ },
+ {
+  "id": "R6-1-09",
+  "bane": "R6",
+  "niveau": 1,
+  "type": "vaelg",
+  "verden": "Gyserforlaget",
+  "opgave": "Malte ser noget komme imod dem. Hvilken version er sat rigtigt?",
+  "svar": [
+   "\"Løb!\", skreg Malte.",
+   "\"Løb!\" skreg Malte.",
+   "\"Løb!\" Skreg Malte."
+  ],
+  "facit": "\"Løb!\" skreg Malte.",
+  "forklaring": "Udråbstegnet bliver stående i replikken. Der kommer ikke komma bagefter, og den anførende sætning har lille bogstav.",
+  "delregel": "replik-udraab"
+ },
+ {
+  "id": "R6-1-10",
+  "bane": "R6",
+  "niveau": 1,
+  "type": "vaelg",
+  "verden": "Gyserforlaget",
+  "opgave": "Pigen i spejlet taler. Hvilken version er sat rigtigt?",
+  "svar": [
+   "Pigen i spejlet sagde: \"Jeg har ventet på dig.",
+   "Pigen i spejlet sagde: Jeg har ventet på dig.\"",
+   "Pigen i spejlet sagde: \"Jeg har ventet på dig.\""
+  ],
+  "facit": "Pigen i spejlet sagde: \"Jeg har ventet på dig.\"",
+  "forklaring": "Replikken skal have anførselstegn både før og efter.",
+  "delregel": "replik-foer"
+ },
+ {
+  "id": "R6-2-01",
+  "bane": "R6",
+  "niveau": 2,
+  "type": "vaelg",
+  "verden": "Gyserforlaget",
+  "opgave": "Noah og hans ven er fanget i en mørk tunnel. Hvilken version er sat rigtigt?",
+  "svar": [
+   "\"Vi skal ud herfra. Lommelygten virker ikke.\" sagde Noah.",
+   "\"Vi skal ud herfra. Lommelygten virker ikke,\" sagde Noah.",
+   "\"Vi skal ud herfra. Lommelygten virker ikke\", sagde Noah."
+  ],
+  "facit": "\"Vi skal ud herfra. Lommelygten virker ikke,\" sagde Noah.",
+  "forklaring": "Når replikken har to sætninger, bliver kun det sidste punktum til komma, fordi den anførende sætning følger.",
+  "delregel": "replik-efter"
+ },
+ {
+  "id": "R6-2-02",
+  "bane": "R6",
+  "niveau": 2,
+  "type": "vaelg",
+  "verden": "Gyserforlaget",
+  "opgave": "En gammel mand advarer to børn. Hvilken version er sat rigtigt?",
+  "svar": [
+   "Den gamle mand på trappen sagde: \"Ingen har boet her siden vinteren. Gå hjem\".",
+   "Den gamle mand på trappen sagde: \"ingen har boet her siden vinteren. Gå hjem.\"",
+   "Den gamle mand på trappen sagde: \"Ingen har boet her siden vinteren. Gå hjem.\""
+  ],
+  "facit": "Den gamle mand på trappen sagde: \"Ingen har boet her siden vinteren. Gå hjem.\"",
+  "forklaring": "Hele replikken står i ét sæt anførselstegn, begynder med stort og slutter med punktum indenfor.",
+  "delregel": "replik-foer"
+ },
+ {
+  "id": "R6-2-03",
+  "bane": "R6",
+  "niveau": 2,
+  "type": "vaelg",
+  "verden": "Gyserforlaget",
+  "opgave": "Mor opdager noget mærkeligt i stuen. Hvilken version er sat rigtigt?",
+  "svar": [
+   "\"Hvorfor står vinduet åbent?\" spurgte mor og kiggede ud i mørket.",
+   "\"Hvorfor står vinduet åbent,\" spurgte mor og kiggede ud i mørket.",
+   "\"Hvorfor står vinduet åbent?\", spurgte mor og kiggede ud i mørket."
+  ],
+  "facit": "\"Hvorfor står vinduet åbent?\" spurgte mor og kiggede ud i mørket.",
+  "forklaring": "Spørgsmålstegnet bliver i replikken. Der skal ikke også komma efter anførselstegnet.",
+  "delregel": "replik-spoergsmaal"
+ },
+ {
+  "id": "R6-2-04",
+  "bane": "R6",
+  "niveau": 2,
+  "type": "vaelg",
+  "verden": "Gyserforlaget",
+  "opgave": "Freja har brug for lygten. Hvilken version er sat rigtigt?",
+  "svar": [
+   "\"Lukas, kom her med lygten!\", råbte Freja.",
+   "\"Lukas, kom her med lygten!\" råbte Freja.",
+   "\"Lukas, kom her med lygten!\" Råbte Freja."
+  ],
+  "facit": "\"Lukas, kom her med lygten!\" råbte Freja.",
+  "forklaring": "Udråbstegnet beholdes inden for anførselstegnet, og den anførende sætning fortsætter med lille bogstav.",
+  "delregel": "replik-udraab"
+ },
+ {
+  "id": "R6-2-05",
+  "bane": "R6",
+  "niveau": 2,
+  "type": "vaelg",
+  "verden": "Gyserforlaget",
+  "opgave": "En stemme i radioen advarer byen. Hvilken version er sat rigtigt?",
+  "svar": [
+   "Stemmen i radioen sagde langsomt: \"Bliv i huset. Lås alle døre.\"",
+   "Stemmen i radioen sagde langsomt: \"Bliv i huset. Lås alle døre\".",
+   "Stemmen i radioen sagde langsomt \"Bliv i huset. Lås alle døre.\""
+  ],
+  "facit": "Stemmen i radioen sagde langsomt: \"Bliv i huset. Lås alle døre.\"",
+  "forklaring": "Kolon før replikken, og replikkens sidste punktum står inden for anførselstegnet.",
+  "delregel": "replik-foer"
+ },
+ {
+  "id": "R6-2-06",
+  "bane": "R6",
+  "niveau": 2,
+  "type": "vaelg",
+  "verden": "Gyserforlaget",
+  "opgave": "Oskar vil vise, at han er modig. Hvilken version er sat rigtigt?",
+  "svar": [
+   "\"Jeg tror ikke på spøgelser.\" sagde Oskar og tændte et stearinlys.",
+   "\"Jeg tror ikke på spøgelser\" sagde Oskar og tændte et stearinlys.",
+   "\"Jeg tror ikke på spøgelser,\" sagde Oskar og tændte et stearinlys."
+  ],
+  "facit": "\"Jeg tror ikke på spøgelser,\" sagde Oskar og tændte et stearinlys.",
+  "forklaring": "Replikkens punktum bliver til komma, når den anførende sætning kommer bagefter.",
+  "delregel": "replik-efter"
+ },
+ {
+  "id": "R6-2-07",
+  "bane": "R6",
+  "niveau": 2,
+  "type": "vaelg",
+  "verden": "Gyserforlaget",
+  "opgave": "Dukken på hylden begynder at tale. Hvilken version er sat rigtigt?",
+  "svar": [
+   "Dukken på hylden spurgte: \"Vil du lege med mig\".",
+   "Dukken på hylden spurgte: \"Vil du lege med mig?\"",
+   "Dukken på hylden spurgte: \"vil du lege med mig?\""
+  ],
+  "facit": "Dukken på hylden spurgte: \"Vil du lege med mig?\"",
+  "forklaring": "Et spørgsmål slutter med spørgsmålstegn inden for anførselstegnet, og replikken begynder med stort.",
+  "delregel": "replik-spoergsmaal"
+ },
+ {
+  "id": "R6-2-08",
+  "bane": "R6",
+  "niveau": 2,
+  "type": "vaelg",
+  "verden": "Gyserforlaget",
+  "opgave": "Alma har fundet spor uden for huset. Hvilken version er sat rigtigt?",
+  "svar": [
+   "\"Der er fodspor i sneen. De går hen til skuret,\" hviskede Alma.",
+   "\"Der er fodspor i sneen. De går hen til skuret.\" hviskede Alma.",
+   "\"Der er fodspor i sneen. De går hen til skuret,\" Hviskede Alma."
+  ],
+  "facit": "\"Der er fodspor i sneen. De går hen til skuret,\" hviskede Alma.",
+  "forklaring": "Det sidste punktum i replikken bliver til komma, og den anførende sætning begynder med lille bogstav.",
+  "delregel": "replik-efter"
+ },
+ {
+  "id": "R6-2-09",
+  "bane": "R6",
+  "niveau": 2,
+  "type": "vaelg",
+  "verden": "Gyserforlaget",
+  "opgave": "Viktor ser noget på badeværelset. Hvilken version er sat rigtigt?",
+  "svar": [
+   "\"Hvem har tegnet på spejlet.\" spurgte Viktor med rystende stemme.",
+   "\"Hvem har tegnet på spejlet\"? spurgte Viktor med rystende stemme.",
+   "\"Hvem har tegnet på spejlet?\" spurgte Viktor med rystende stemme."
+  ],
+  "facit": "\"Hvem har tegnet på spejlet?\" spurgte Viktor med rystende stemme.",
+  "forklaring": "Replikken er et spørgsmål. Spørgsmålstegnet står inden for anførselstegnet.",
+  "delregel": "replik-spoergsmaal"
+ },
+ {
+  "id": "R6-2-10",
+  "bane": "R6",
+  "niveau": 2,
+  "type": "vaelg",
+  "verden": "Gyserforlaget",
+  "opgave": "Graveren på kirkegården sender en dreng væk. Hvilken version er sat rigtigt?",
+  "svar": [
+   "Graveren sagde: Kom tilbage i morgen. \"Det er for mørkt nu.\"",
+   "Graveren sagde: \"Kom tilbage i morgen. Det er for mørkt nu.\"",
+   "Graveren sagde: \"Kom tilbage i morgen. Det er for mørkt nu\"."
+  ],
+  "facit": "Graveren sagde: \"Kom tilbage i morgen. Det er for mørkt nu.\"",
+  "forklaring": "Alt det, graveren siger, står i ét sæt anførselstegn med punktum indenfor.",
+  "delregel": "replik-foer"
+ },
+ {
+  "id": "R6-3-01",
+  "bane": "R6",
+  "niveau": 3,
+  "type": "vaelg",
+  "verden": "Gyserforlaget",
+  "opgave": "En dreng i døren ser noget bag Mathilde. Hvilken version er sat rigtigt?",
+  "svar": [
+   "\"Hvem står bag dig, Mathilde?\" spurgte drengen i døren.",
+   "\"Hvem står bag dig, Mathilde,\" spurgte drengen i døren.",
+   "\"Hvem står bag dig, Mathilde?\" Spurgte drengen i døren."
+  ],
+  "facit": "\"Hvem står bag dig, Mathilde?\" spurgte drengen i døren.",
+  "forklaring": "Replikken er et spørgsmål, så spørgsmålstegnet bliver. Anførende sætning efter replik begynder med lille bogstav.",
+  "delregel": "replik-spoergsmaal"
+ },
+ {
+  "id": "R6-3-02",
+  "bane": "R6",
+  "niveau": 3,
+  "type": "vaelg",
+  "verden": "Gyserforlaget",
+  "opgave": "Arkæologen ser en elev nærme sig en gammel kiste. Hvilken version er sat rigtigt?",
+  "svar": [
+   "\"Stop! Rør ikke ved kassen!\" Råbte arkæologen.",
+   "\"Stop! Rør ikke ved kassen!\", råbte arkæologen.",
+   "\"Stop! Rør ikke ved kassen!\" råbte arkæologen."
+  ],
+  "facit": "\"Stop! Rør ikke ved kassen!\" råbte arkæologen.",
+  "forklaring": "Udråbstegn bliver stående i replikken. Der skal hverken komma eller stort bogstav efter.",
+  "delregel": "replik-udraab"
+ },
+ {
+  "id": "R6-3-03",
+  "bane": "R6",
+  "niveau": 3,
+  "type": "vaelg",
+  "verden": "Gyserforlaget",
+  "opgave": "Liv finder et brev på sin pude. Hvilken version er sat rigtigt?",
+  "svar": [
+   "Liv stirrede på brevet og spurgte: \"Hvem har skrevet det her?\"",
+   "Liv stirrede på brevet og spurgte: \"Hvem har skrevet det her.\"",
+   "Liv stirrede på brevet og spurgte \"Hvem har skrevet det her?\""
+  ],
+  "facit": "Liv stirrede på brevet og spurgte: \"Hvem har skrevet det her?\"",
+  "forklaring": "Selv med en lang anførende sætning før skal der kolon. Replikken er et spørgsmål.",
+  "delregel": "replik-foer"
+ },
+ {
+  "id": "R6-3-04",
+  "bane": "R6",
+  "niveau": 3,
+  "type": "vaelg",
+  "verden": "Gyserforlaget",
+  "opgave": "Far har været oppe på loftet. Hvilken version er sat rigtigt?",
+  "svar": [
+   "\"Jeg har tjekket loftet. Der er ingen.\" sagde far, men han lød ikke sikker.",
+   "\"Jeg har tjekket loftet. Der er ingen,\" sagde far, men han lød ikke sikker.",
+   "\"Jeg har tjekket loftet. Der er ingen\", sagde far, men han lød ikke sikker."
+  ],
+  "facit": "\"Jeg har tjekket loftet. Der er ingen,\" sagde far, men han lød ikke sikker.",
+  "forklaring": "Det sidste punktum i replikken bliver til komma inden for anførselstegnet, selv om sætningen fortsætter længe efter.",
+  "delregel": "replik-efter"
+ },
+ {
+  "id": "R6-3-05",
+  "bane": "R6",
+  "niveau": 3,
+  "type": "vaelg",
+  "verden": "Gyserforlaget",
+  "opgave": "Liva hørte en lyd om natten. Hvilken version er sat rigtigt?",
+  "svar": [
+   "\"Jeg hørte en lyd. Var det dig,\" spurgte Liva.",
+   "\"Jeg hørte en lyd? Var det dig,\" spurgte Liva.",
+   "\"Jeg hørte en lyd. Var det dig?\" spurgte Liva."
+  ],
+  "facit": "\"Jeg hørte en lyd. Var det dig?\" spurgte Liva.",
+  "forklaring": "Replikken har to sætninger: et udsagn og et spørgsmål. Hver beholder sit eget tegn.",
+  "delregel": "replik-spoergsmaal"
+ },
+ {
+  "id": "R6-3-06",
+  "bane": "R6",
+  "niveau": 3,
+  "type": "vaelg",
+  "verden": "Gyserforlaget",
+  "opgave": "Asger har læst i en forbudt bog. Hvilken version er sat rigtigt?",
+  "svar": [
+   "\"Vi burde ikke have åbnet den bog\", mumlede Asger og lukkede den hurtigt.",
+   "\"Vi burde ikke have åbnet den bog,\" mumlede Asger og lukkede den hurtigt.",
+   "\"Vi burde ikke have åbnet den bog,\" Mumlede Asger og lukkede den hurtigt."
+  ],
+  "facit": "\"Vi burde ikke have åbnet den bog,\" mumlede Asger og lukkede den hurtigt.",
+  "forklaring": "Kommaet står inden for anførselstegnet, og den anførende sætning begynder med lille bogstav.",
+  "delregel": "replik-efter"
+ },
+ {
+  "id": "R6-3-07",
+  "bane": "R6",
+  "niveau": 3,
+  "type": "vaelg",
+  "verden": "Gyserforlaget",
+  "opgave": "Klokken i tårnet slår midnat. Hvilken version er sat rigtigt?",
+  "svar": [
+   "Da klokken slog tolv, sagde den gamle kvinde \"Nu kommer de.\"",
+   "Da klokken slog tolv, sagde den gamle kvinde: \"Nu kommer de\".",
+   "Da klokken slog tolv, sagde den gamle kvinde: \"Nu kommer de.\""
+  ],
+  "facit": "Da klokken slog tolv, sagde den gamle kvinde: \"Nu kommer de.\"",
+  "forklaring": "Sætningen starter med noget andet, men reglen er den samme: kolon før replikken og punktum indenfor.",
+  "delregel": "replik-foer"
+ },
+ {
+  "id": "R6-3-08",
+  "bane": "R6",
+  "niveau": 3,
+  "type": "vaelg",
+  "verden": "Gyserforlaget",
+  "opgave": "Bo ser, at hans ven ikke kan se trappen. Hvilken version er sat rigtigt?",
+  "svar": [
+   "\"Pas på trappen!\" råbte Bo, men det var for sent.",
+   "\"Pas på trappen!\", råbte Bo, men det var for sent.",
+   "\"Pas på trappen!\" Råbte Bo, men det var for sent."
+  ],
+  "facit": "\"Pas på trappen!\" råbte Bo, men det var for sent.",
+  "forklaring": "Udråbstegnet bliver i replikken. Den anførende sætning fortsætter med lille bogstav og uden ekstra komma.",
+  "delregel": "replik-udraab"
+ },
+ {
+  "id": "R6-3-09",
+  "bane": "R6",
+  "niveau": 3,
+  "type": "vaelg",
+  "verden": "Gyserforlaget",
+  "opgave": "Ellen hører en lyd fra skoven. Hvilken version er sat rigtigt?",
+  "svar": [
+   "Ellen kiggede op og sagde: \"Hørte du det, Karl.\"",
+   "Ellen kiggede op og sagde: \"Hørte du det, Karl?\"",
+   "Ellen kiggede op og sagde: \"Hørte du det, Karl\"?"
+  ],
+  "facit": "Ellen kiggede op og sagde: \"Hørte du det, Karl?\"",
+  "forklaring": "Replikken er et spørgsmål, selv om verbet er sagde. Spørgsmålstegnet står til sidst inden for anførselstegnet.",
+  "delregel": "replik-spoergsmaal"
+ },
+ {
+  "id": "R6-3-10",
+  "bane": "R6",
+  "niveau": 3,
+  "type": "vaelg",
+  "verden": "Gyserforlaget",
+  "opgave": "Kamma opdager, at en af vennerne er væk. Hvilken version er sat rigtigt?",
+  "svar": [
+   "\"Hvor er Ole? Han var her lige før,\" sagde Kamma.",
+   "\"Hvor er Ole? Han var her lige før?\" sagde Kamma.",
+   "\"Hvor er Ole, han var her lige før,\" sagde Kamma."
+  ],
+  "facit": "\"Hvor er Ole? Han var her lige før,\" sagde Kamma.",
+  "forklaring": "Spørgsmålet beholder sit spørgsmålstegn. Udsagnet til sidst får komma, fordi den anførende sætning følger.",
+  "delregel": "replik-efter"
+ },
+ {
+  "id": "R8-1-01",
+  "bane": "R8",
+  "niveau": 1,
+  "type": "afsnit",
+  "verden": "Feedet",
+  "tekst": "Lørdag var jeg til min første koncert i Aarhus. Musikken var så høj(,) at gulvet rystede. ¶ Søndag lå jeg på sofaen hele dagen. Mine ører susede stadig, men det var det hele værd.",
+  "forklaring": "Blogindlægget hopper til en ny dag. Nyt afsnit, når tiden skifter.",
+  "delregel": "afsnit-tid"
+ },
+ {
+  "id": "R8-1-02",
+  "bane": "R8",
+  "niveau": 1,
+  "type": "afsnit",
+  "verden": "Feedet",
+  "tekst": "En ko er stukket af fra en gård ved Vejle. Den blev sidst set på en cykelsti i går aftes. ¶ I dag har politiet fundet koen i en have. Den stod og spiste af ejerens tulipaner.",
+  "forklaring": "Nyheden springer frem i tid. Start et nyt afsnit der, hvor en ny dag begynder.",
+  "delregel": "afsnit-tid"
+ },
+ {
+  "id": "R8-1-03",
+  "bane": "R8",
+  "niveau": 1,
+  "type": "afsnit",
+  "verden": "Feedet",
+  "tekst": "Emma skrev til mig(,) at hun havde glemt sin nøgle. Jeg svarede(,) at hun kunne komme hjem til mig. ¶ En time senere ringede det på døren. Det var Emma med en pose slik og et stort smil.",
+  "forklaring": "Efter beskederne springer teksten frem i tid. Et tidsspring giver nyt afsnit.",
+  "delregel": "afsnit-tid"
+ },
+ {
+  "id": "R8-1-04",
+  "bane": "R8",
+  "niveau": 1,
+  "type": "afsnit",
+  "verden": "Feedet",
+  "tekst": "Vi tog tidligt af sted mod stranden. Solen skinnede, og vandet var helt roligt. ¶ Om eftermiddagen trak skyerne pludselig ind. Vi nåede lige at pakke tæppet sammen(,) før regnen kom.",
+  "forklaring": "Beretningen skifter fra morgen til eftermiddag. Nyt tidspunkt giver nyt afsnit.",
+  "delregel": "afsnit-tid"
+ },
+ {
+  "id": "R8-1-05",
+  "bane": "R8",
+  "niveau": 1,
+  "type": "afsnit",
+  "verden": "Feedet",
+  "tekst": "I går tabte vores hold alle tre kampe i turneringen. Vi var trætte og skuffede på vej hjem i bussen. ¶ I dag har vi besluttet at træne to gange om ugen. Næste gang skal pokalen med hjem.",
+  "forklaring": "Opslaget går fra i går til i dag. Når tiden skifter, starter et nyt afsnit.",
+  "delregel": "afsnit-tid"
+ },
+ {
+  "id": "R8-1-06",
+  "bane": "R8",
+  "niveau": 1,
+  "type": "afsnit",
+  "verden": "Feedet",
+  "tekst": "Hjemme hos os er der larm om morgenen. Min lillebror synger, og hunden gør ad postbuddet. ¶ På skolen er der helt stille i første time. Alle sidder bare og gaber.",
+  "forklaring": "Teksten flytter sig til et nyt sted. Nyt sted giver nyt afsnit.",
+  "delregel": "afsnit-sted"
+ },
+ {
+  "id": "R8-1-07",
+  "bane": "R8",
+  "niveau": 1,
+  "type": "afsnit",
+  "verden": "Feedet",
+  "tekst": "Den nye pizzeria på torvet har de lækreste pizzaer. Dejen er sprød, og osten trækker lange tråde. ¶ Desværre var ventetiden lang. Vi sad i over en time(,) før maden kom på bordet.",
+  "forklaring": "Anmeldelsen går fra det gode til det dårlige. Et nyt emne får sit eget afsnit.",
+  "delregel": "afsnit-emne"
+ },
+ {
+  "id": "R8-1-08",
+  "bane": "R8",
+  "niveau": 1,
+  "type": "afsnit",
+  "verden": "Feedet",
+  "tekst": "Min mormor elsker at strikke om aftenen. Hun har lavet huer til hele familien. ¶ Min morfar er helt anderledes. Han sidder hellere ude i garagen og skruer på sin gamle knallert.",
+  "forklaring": "Teksten skifter fra én person til en anden. Ny person giver nyt afsnit.",
+  "delregel": "afsnit-person"
+ },
+ {
+  "id": "R8-1-09",
+  "bane": "R8",
+  "niveau": 1,
+  "type": "afsnit",
+  "verden": "Feedet",
+  "tekst": "Bakkeskolen har fået en ny legeplads. Eleverne har selv været med til at tegne den. ¶ I næste uge åbner skolens nye kantine. Der kommer varm suppe på menuen hver fredag.",
+  "forklaring": "Nyheden har to forskellige sager. Hver sag får sit eget afsnit.",
+  "delregel": "afsnit-emne"
+ },
+ {
+  "id": "R8-1-10",
+  "bane": "R8",
+  "niveau": 1,
+  "type": "afsnit",
+  "verden": "Feedet",
+  "tekst": "Første dag i London regnede det hele tiden. Vi gemte os på et museum med dinosaurer. ¶ Næste morgen var himlen blå. Vi sejlede en tur på floden og spiste is bagefter.",
+  "forklaring": "Rejsebloggen springer til en ny dag. Ny dag giver nyt afsnit.",
+  "delregel": "afsnit-tid"
+ },
+ {
+  "id": "R8-2-01",
+  "bane": "R8",
+  "niveau": 2,
+  "type": "afsnit",
+  "verden": "Feedet",
+  "tekst": "Sidste sommer fik jeg mit første skateboard. Jeg faldt hele tiden og havde skrammer på knæene. ¶ I efteråret begyndte jeg at gå til skate i en hal. Træneren viste mig(,) hvordan man holder balancen. ¶ Nu kan jeg lave mit første trick. Min lillesøster siger(,) at jeg er verdens sejeste storebror.",
+  "forklaring": "Blogindlægget bevæger sig gennem tre tidspunkter. Hvert tidspunkt får sit eget afsnit.",
+  "delregel": "afsnit-tid"
+ },
+ {
+  "id": "R8-2-02",
+  "bane": "R8",
+  "niveau": 2,
+  "type": "afsnit",
+  "verden": "Feedet",
+  "tekst": "Oliver skrev(,) at bussen var forsinket. Han spurgte(,) om vi kunne vente på ham ved kiosken. ¶ Imens stod Ida og jeg og frøs ved stoppestedet. Vi delte en pose chips og talte om weekenden. ¶ Tyve minutter senere kom Oliver løbende. Han havde taget den forkerte bus.",
+  "forklaring": "Sms'en, ventetiden og det, der sker senere, er tre dele. Skift person eller tid, så skifter du afsnit.",
+  "delregel": "afsnit-tid-person"
+ },
+ {
+  "id": "R8-2-03",
+  "bane": "R8",
+  "niveau": 2,
+  "type": "afsnit",
+  "verden": "Feedet",
+  "tekst": "Byens svømmehal lukker i to uger. Der skal lægges nye fliser i det store bassin. ¶ Samtidig får biblioteket nye åbningstider. Det holder nu åbent til klokken otte om aftenen. ¶ Til sidst en god nyhed for alle hundeejere. Der er åbnet en ny hundeskov ved søen.",
+  "forklaring": "Nyhedsoversigten har tre sager. Hver ny sag begynder i et nyt afsnit.",
+  "delregel": "afsnit-emne"
+ },
+ {
+  "id": "R8-2-04",
+  "bane": "R8",
+  "niveau": 2,
+  "type": "afsnit",
+  "verden": "Feedet",
+  "tekst": "Første aften på lejrskolen var vi alle nervøse. Ingen kunne sove(,) fordi nogen hele tiden fniste. ¶ Dagen efter skulle vi i kano på søen. Min kano væltede, og jeg blev gennemblødt. ¶ Den sidste aften holdt vi fest i hytten. Vi dansede, sang og spiste kage(,) indtil lærerne sagde stop.",
+  "forklaring": "Beretningen går gennem lejrskolens dage. Hver gang en ny dag eller aften begynder, kommer nyt afsnit.",
+  "delregel": "afsnit-tid"
+ },
+ {
+  "id": "R8-2-05",
+  "bane": "R8",
+  "niveau": 2,
+  "type": "afsnit",
+  "verden": "Feedet",
+  "tekst": "Velkommen til min kanal om dyr. I dag skal det handle om pindsvin(,) der sover hele vinteren. ¶ Pindsvin samler blade og laver en rede under en busk. Her ligger de helt stille i flere måneder. ¶ Til sidst et godt råd. Hvis du finder et pindsvin om vinteren, skal du lade det være.",
+  "forklaring": "Indlægget har en indledning, en forklaring og et råd. Nyt emne giver nyt afsnit.",
+  "delregel": "afsnit-emne"
+ },
+ {
+  "id": "R8-2-06",
+  "bane": "R8",
+  "niveau": 2,
+  "type": "afsnit",
+  "verden": "Feedet",
+  "tekst": "I køkkenet stod far og brændte pandekagerne på. Røgalarmen hylede, og katten løb under sofaen. ¶ Ude i haven legede min lillesøster med vandslangen. Hun sprøjtede vand på naboens vasketøj. ¶ Oppe på mit værelse sad jeg med høretelefoner på. Jeg havde ingen anelse om(,) hvad der foregik.",
+  "forklaring": "Teksten besøger tre steder i huset. Hvert nyt sted får sit eget afsnit.",
+  "delregel": "afsnit-sted"
+ },
+ {
+  "id": "R8-2-07",
+  "bane": "R8",
+  "niveau": 2,
+  "type": "afsnit",
+  "verden": "Feedet",
+  "tekst": "Vores pigehold vandt søndagens kamp med tre mål mod et. Målmanden reddede to straffespark. ¶ Fra næste uge er der ny træningstid om onsdagen. Vi mødes nu på den store bane bag hallen. ¶ Husk også klubfesten på lørdag. Alle spillere må tage en voksen med.",
+  "forklaring": "Klubbens opslag har tre beskeder. Hver ny besked starter et nyt afsnit.",
+  "delregel": "afsnit-emne"
+ },
+ {
+  "id": "R8-2-08",
+  "bane": "R8",
+  "niveau": 2,
+  "type": "afsnit",
+  "verden": "Feedet",
+  "tekst": "Det begyndte at sne(,) mens vi sov. Om morgenen var hele vejen dækket af hvidt. ¶ Efter morgenmaden byggede min bror og jeg en kæmpe snemand. Vi gav den fars gamle hat på. ¶ Om aftenen kom tøvejret. Da vi kiggede ud, var snemanden blevet til en lille bunke med en hat.",
+  "forklaring": "Historien følger én dag fra nat til aften. Nyt afsnit, når tiden tager et tydeligt spring.",
+  "delregel": "afsnit-tid"
+ },
+ {
+  "id": "R8-2-09",
+  "bane": "R8",
+  "niveau": 2,
+  "type": "afsnit",
+  "verden": "Feedet",
+  "tekst": "Mathias elsker gyserfilm. Han ser dem alene(,) når hans forældre er ude. ¶ Jeg er det modsatte. Jeg kan ikke engang se en trailer(,) uden at jeg må kigge væk. ¶ I weekenden lavede vi en aftale. Vi så en sjov film først og en uhyggelig film bagefter.",
+  "forklaring": "Teksten skifter mellem to personer og slutter med noget, der sker senere. Skift giver nyt afsnit.",
+  "delregel": "afsnit-person-tid"
+ },
+ {
+  "id": "R8-2-10",
+  "bane": "R8",
+  "niveau": 2,
+  "type": "afsnit",
+  "verden": "Feedet",
+  "tekst": "I går aftes forsvandt en papegøje fra en lejlighed i Odense. Den fløj ud gennem et åbent vindue. ¶ I nat hørte flere naboer en stemme sige hej oppe i træerne. Nogle troede(,) at det var et spøgelse. ¶ I morges sad papegøjen på en altan tre gader væk. Nu er den hjemme igen.",
+  "forklaring": "Nyheden følger papegøjen over tre tidspunkter. Hvert nyt tidspunkt begynder et nyt afsnit.",
+  "delregel": "afsnit-tid"
+ },
+ {
+  "id": "R8-3-01",
+  "bane": "R8",
+  "niveau": 3,
+  "type": "afsnit",
+  "verden": "Feedet",
+  "tekst": "Klokken var mange(,) da Sofie skrev til gruppechatten. Hun havde fundet en hundehvalp i en papkasse ved containerne. ¶ Mikkel svarede med det samme. Han ville komme med et tæppe og noget vand. ¶ Asta var mere fornuftig. Hun skrev(,) at de skulle ringe til dyreinternatet først.",
+  "forklaring": "Her er ingen tidsord at gå efter. Hver gang en ny person i chatten skriver, begynder et nyt afsnit.",
+  "delregel": "afsnit-person"
+ },
+ {
+  "id": "R8-3-02",
+  "bane": "R8",
+  "niveau": 3,
+  "type": "afsnit",
+  "verden": "Feedet",
+  "tekst": "Skolens elevråd har samlet penge ind til nye bordtennisborde. Pengene kom fra et loppemarked i gymnastiksalen. ¶ Skolens kor har også travlt. De øver på en julekoncert(,) som skal holdes i kirken. ¶ Hittegodskassen bliver tømt på fredag. Alt(,) hvad der ikke er hentet, bliver givet til genbrug.",
+  "forklaring": "Nyhedsbrevet har tre sager uden tidsord. Find stederne, hvor emnet skifter.",
+  "delregel": "afsnit-emne"
+ },
+ {
+  "id": "R8-3-03",
+  "bane": "R8",
+  "niveau": 3,
+  "type": "afsnit",
+  "verden": "Feedet",
+  "tekst": "Jeg stod ved startlinjen og rystede. Hele klassen så på(,) mens jeg bandt mine sko. ¶ Oppe på tribunen kunne min mor se(,) at jeg var nervøs. Hun vinkede med et stort flag med mit navn på. ¶ Da skuddet lød, glemte jeg alt om nerverne. Jeg løb af sted og kom i mål som nummer to.",
+  "forklaring": "Beretningen skifter synsvinkel til en anden person og springer derefter i tid. Begge skift giver nyt afsnit.",
+  "delregel": "afsnit-person-tid"
+ },
+ {
+  "id": "R8-3-04",
+  "bane": "R8",
+  "niveau": 3,
+  "type": "afsnit",
+  "verden": "Feedet",
+  "tekst": "Vi er flyttet fra en lejlighed i København til et hus på landet. I byen kunne jeg høre busser og sirener hele natten. ¶ Herude kan jeg kun høre ugler og en traktor langt væk. Den første nat lå jeg vågen i timevis. ¶ Nu har vi boet her i en måned. Jeg savner mine venner, men jeg elsker at cykle til søen.",
+  "forklaring": "Blogindlægget skifter først sted og derefter tid. Læs efter ord, der fortæller hvor og hvornår.",
+  "delregel": "afsnit-sted-tid"
+ },
+ {
+  "id": "R8-3-05",
+  "bane": "R8",
+  "niveau": 3,
+  "type": "afsnit",
+  "verden": "Feedet",
+  "tekst": "Mandag morgen opdagede en buschauffør en stor skildpadde midt på vejen. Han stoppede bussen og bar den forsigtigt ind i grøften. ¶ Om eftermiddagen kom forklaringen. Skildpadden var stukket af fra en dyrepark i nærheden. ¶ Buschaufføren fik en stor tak fra dyreparken. Han og hans familie må fodre skildpadden næste sommer.",
+  "forklaring": "Nyheden har en hændelse, en forklaring og en afslutning. Nyt afsnit ved skift i tid eller emne.",
+  "delregel": "afsnit-tid-emne"
+ },
+ {
+  "id": "R8-3-06",
+  "bane": "R8",
+  "niveau": 3,
+  "type": "afsnit",
+  "verden": "Feedet",
+  "tekst": "Det nye racerspil er flot og hurtigt. Banerne går gennem ørkener, jungler og store byer. ¶ Styringen er derimod svær at lære. Jeg kørte ud over kanten(,) hver gang jeg skulle dreje. ¶ Alt i alt får spillet fire ud af seks stjerner. Det er sjovt(,) hvis man har tålmodighed.",
+  "forklaring": "Anmeldelsen går fra det gode til det svære og ender med en samlet vurdering. Nyt emne, nyt afsnit.",
+  "delregel": "afsnit-emne"
+ },
+ {
+  "id": "R8-3-07",
+  "bane": "R8",
+  "niveau": 3,
+  "type": "afsnit",
+  "verden": "Feedet",
+  "tekst": "Far skrev(,) at aftensmaden var klar. Det var hans berømte lasagne. ¶ Mor skrev noget helt andet. Hun spurgte(,) hvem der havde spist den sidste is. ¶ Min lillebror svarede ikke. Han sad allerede ved bordet med is i hele ansigtet.",
+  "forklaring": "Familiens chat fortalt i prosa. Der er ingen tidsord, men hver gang en ny person er i fokus, kommer nyt afsnit.",
+  "delregel": "afsnit-person"
+ },
+ {
+  "id": "R8-3-08",
+  "bane": "R8",
+  "niveau": 3,
+  "type": "afsnit",
+  "verden": "Feedet",
+  "tekst": "I dag fandt jeg en gammel dagbog på loftet. Den havde tilhørt min oldemor. ¶ Da hun var tretten år, boede hun på en gård ved Ribe. Hun skrev om at malke køer klokken fem om morgenen. ¶ Nu sidder jeg på mit værelse med min telefon. Jeg tror(,) at hun ville grine ad mine problemer.",
+  "forklaring": "Indlægget hopper fra nu til oldemorens barndom og tilbage igen. Hvert tidsspring giver nyt afsnit.",
+  "delregel": "afsnit-tid"
+ },
+ {
+  "id": "R8-3-09",
+  "bane": "R8",
+  "niveau": 3,
+  "type": "afsnit",
+  "verden": "Feedet",
+  "tekst": "Elever fra en skole i Vejle har bygget en robot(,) der kan sortere affald. Robotten kan kende forskel på plastik og pap. ¶ Skolens leder er meget stolt. Hun håber(,) at robotten kan komme med i en konkurrence i Tyskland. ¶ Eleverne selv tænker mest på det næste projekt. De vil bygge en robot(,) som kan rydde op på deres værelser.",
+  "forklaring": "Nyheden skifter mellem personer: først eleverne, så lederen, så eleverne igen. Nyt fokus på en person giver nyt afsnit.",
+  "delregel": "afsnit-person"
+ },
+ {
+  "id": "R8-3-10",
+  "bane": "R8",
+  "niveau": 3,
+  "type": "afsnit",
+  "verden": "Feedet",
+  "tekst": "Min første dag som avisbud begyndte klokken halv seks. Det var mørkt og koldt, og min cykel havde fladt dæk. ¶ Halvvejs gennem ruten begyndte det at regne. Aviserne blev våde(,) selvom de lå i plastik. ¶ Da jeg kom hjem, havde mor lavet varm kakao. Jeg faldt i søvn ved bordet med koppen i hånden.",
+  "forklaring": "Beretningen følger én morgen fra start til slut. Find de steder, hvor handlingen tager et tydeligt spring.",
+  "delregel": "afsnit-tid-sted"
+ }
+]

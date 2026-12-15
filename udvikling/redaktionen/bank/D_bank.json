@@ -1,0 +1,962 @@
+[
+ {
+  "id": "R9-1-01",
+  "bane": "R9",
+  "niveau": 1,
+  "type": "vaelg",
+  "verden": "Studiet",
+  "opgave": "Manus til podcasten Natteravne. Sæt de to sætninger sammen med men: Vi optog hele aftenen. Lyden var dårlig. Hvilken version er rigtig?",
+  "svar": [
+   "Vi optog hele aftenen, men lyden var dårlig.",
+   "Vi optog hele aftenen men lyden var dårlig.",
+   "Vi optog hele aftenen, så lyden var dårlig."
+  ],
+  "facit": "Vi optog hele aftenen, men lyden var dårlig.",
+  "forklaring": "Men binder to helsætninger sammen. Begge dele har grundled og udsagnsled, så der skal komma foran bindeordet.",
+  "delregel": "saet-sammen-men"
+ },
+ {
+  "id": "R9-1-02",
+  "bane": "R9",
+  "niveau": 1,
+  "type": "vaelg",
+  "verden": "Studiet",
+  "opgave": "Youtubemanus. Sæt sammen til én sætning med samme betydning: Kameraet løb tør for strøm. Vi lånte Idas telefon. Hvilken version er rigtig?",
+  "svar": [
+   "Kameraet løb tør for strøm, for vi lånte Idas telefon.",
+   "Kameraet løb tør for strøm, så vi lånte Idas telefon.",
+   "Kameraet løb tør for strøm så vi lånte Idas telefon."
+  ],
+  "facit": "Kameraet løb tør for strøm, så vi lånte Idas telefon.",
+  "forklaring": "Så viser en følge og binder to helsætninger. For ville vende årsag og følge om. Husk komma foran bindeordet.",
+  "delregel": "saet-sammen-saa"
+ },
+ {
+  "id": "R9-1-03",
+  "bane": "R9",
+  "niveau": 1,
+  "type": "vaelg",
+  "verden": "Studiet",
+  "opgave": "Tekst under en video: Velkommen til kanalen, i dag tester vi slim. Del den op i to sætninger. Hvilken version er rigtig?",
+  "svar": [
+   "Velkommen til kanalen, I dag tester vi slim.",
+   "Velkommen til kanalen. i dag tester vi slim.",
+   "Velkommen til kanalen. I dag tester vi slim."
+  ],
+  "facit": "Velkommen til kanalen. I dag tester vi slim.",
+  "forklaring": "To sætninger uden bindeord skal adskilles med punktum. Efter punktum kommer stort bogstav.",
+  "delregel": "del-op-punktum"
+ },
+ {
+  "id": "R9-1-04",
+  "bane": "R9",
+  "niveau": 1,
+  "type": "vaelg",
+  "verden": "Studiet",
+  "opgave": "Radiomanus. Sæt sammen med og: Mikrofonen er tændt. Lampen lyser rødt. Hvilken version er rigtig?",
+  "svar": [
+   "Mikrofonen er tændt, og lampen lyser rødt.",
+   "Mikrofonen er tændt og lampen lyser rødt.",
+   "Mikrofonen er tændt, og Lampen lyser rødt."
+  ],
+  "facit": "Mikrofonen er tændt, og lampen lyser rødt.",
+  "forklaring": "Og binder to helsætninger med hvert sit grundled. Så skal der komma foran og, og lampen er ikke et navn.",
+  "delregel": "saet-sammen-og"
+ },
+ {
+  "id": "R9-1-05",
+  "bane": "R9",
+  "niveau": 1,
+  "type": "vaelg",
+  "verden": "Studiet",
+  "opgave": "Podcastmanus. Sæt sammen til én sætning med samme betydning: Vi skal optage igen. Hunden gøede midt i det hele. Hvilken version er rigtig?",
+  "svar": [
+   "Vi skal optage igen, men hunden gøede midt i det hele.",
+   "Vi skal optage igen, for hunden gøede midt i det hele.",
+   "Vi skal optage igen for hunden gøede midt i det hele."
+  ],
+  "facit": "Vi skal optage igen, for hunden gøede midt i det hele.",
+  "forklaring": "Hunden er grunden til en ny optagelse. For viser en grund og binder to helsætninger, så der skal komma foran.",
+  "delregel": "saet-sammen-for"
+ },
+ {
+  "id": "R9-1-06",
+  "bane": "R9",
+  "niveau": 1,
+  "type": "vaelg",
+  "verden": "Studiet",
+  "opgave": "Slutningen på en video: Tak for i dag, vi ses på fredag. Del den op i to sætninger. Hvilken version er rigtig?",
+  "svar": [
+   "Tak for i dag vi ses på fredag.",
+   "Tak for i dag, Vi ses på fredag.",
+   "Tak for i dag. Vi ses på fredag."
+  ],
+  "facit": "Tak for i dag. Vi ses på fredag.",
+  "forklaring": "Her er to selvstændige sætninger uden bindeord. Sæt punktum mellem dem og stort bogstav bagefter.",
+  "delregel": "del-op-punktum"
+ },
+ {
+  "id": "R9-1-07",
+  "bane": "R9",
+  "niveau": 1,
+  "type": "vaelg",
+  "verden": "Studiet",
+  "opgave": "Planlægning i studiet. Sæt de to spørgsmål sammen med eller: Skal vi filme i parken? Skal vi blive i studiet? Hvilken version er rigtig?",
+  "svar": [
+   "Skal vi filme i parken, eller skal vi blive i studiet?",
+   "Skal vi filme i parken? eller skal vi blive i studiet?",
+   "Skal vi filme i parken, eller skal vi blive i studiet."
+  ],
+  "facit": "Skal vi filme i parken, eller skal vi blive i studiet?",
+  "forklaring": "Eller binder to helsætninger med komma foran. Hele sætningen er stadig et spørgsmål og slutter med spørgsmålstegn.",
+  "delregel": "saet-sammen-eller"
+ },
+ {
+  "id": "R9-1-08",
+  "bane": "R9",
+  "niveau": 1,
+  "type": "vaelg",
+  "verden": "Studiet",
+  "opgave": "Podcastmanus om en gæst. Sæt sammen til én sætning med samme betydning: Gæsten kom for sent. Hun var meget sjov. Hvilken version er rigtig?",
+  "svar": [
+   "Gæsten kom for sent men hun var meget sjov.",
+   "Gæsten kom for sent, men hun var meget sjov.",
+   "Gæsten kom for sent, så hun var meget sjov."
+  ],
+  "facit": "Gæsten kom for sent, men hun var meget sjov.",
+  "forklaring": "Der er en modsætning mellem de to dele, så bindeordet er men. Efter men følger en ny helsætning, så der skal komma foran.",
+  "delregel": "saet-sammen-men"
+ },
+ {
+  "id": "R9-1-09",
+  "bane": "R9",
+  "niveau": 1,
+  "type": "vaelg",
+  "verden": "Studiet",
+  "opgave": "Besked før en livestream: Batteriet er ladet op, kameraet står rigtigt, nu mangler vi kun dig. Del den op i tre sætninger. Hvilken version er rigtig?",
+  "svar": [
+   "Batteriet er ladet op, kameraet står rigtigt. Nu mangler vi kun dig.",
+   "Batteriet er ladet op. Kameraet står rigtigt, nu mangler vi kun dig.",
+   "Batteriet er ladet op. Kameraet står rigtigt. Nu mangler vi kun dig."
+  ],
+  "facit": "Batteriet er ladet op. Kameraet står rigtigt. Nu mangler vi kun dig.",
+  "forklaring": "Teksten har tre selvstændige sætninger uden bindeord. Hver af dem skal slutte med punktum.",
+  "delregel": "del-op-punktum"
+ },
+ {
+  "id": "R9-1-10",
+  "bane": "R9",
+  "niveau": 1,
+  "type": "vaelg",
+  "verden": "Studiet",
+  "opgave": "Radiomanus. Sæt sammen med og: Nyhederne er slut. Nu kommer vejret. Hvilken version er rigtig?",
+  "svar": [
+   "Nyhederne er slut, og nu kommer vejret.",
+   "Nyhederne er slut og nu kommer vejret.",
+   "Nyhederne er slut, nu kommer vejret."
+  ],
+  "facit": "Nyhederne er slut, og nu kommer vejret.",
+  "forklaring": "To helsætninger kan bindes sammen med og og komma foran. Uden og skal der punktum, ikke komma.",
+  "delregel": "saet-sammen-og"
+ },
+ {
+  "id": "R9-2-01",
+  "bane": "R9",
+  "niveau": 2,
+  "type": "vaelg",
+  "verden": "Studiet",
+  "opgave": "Youtubemanus. Sæt sammen til én sætning og begynd med Hvis: Det regner. Vi optager inde. Hvilken version er rigtig?",
+  "svar": [
+   "Hvis det regner, vi optager inde.",
+   "Hvis det regner, optager vi inde.",
+   "Hvis det regner optager vi inde."
+  ],
+  "facit": "Hvis det regner, optager vi inde.",
+  "forklaring": "Ledsætningen med hvis står først. Derfor skal der komma efter den, og udsagnsordet kommer før vi.",
+  "delregel": "slutkomma-hvis"
+ },
+ {
+  "id": "R9-2-02",
+  "bane": "R9",
+  "niveau": 2,
+  "type": "vaelg",
+  "verden": "Studiet",
+  "opgave": "Podcastmanus. Sæt sammen til én sætning og begynd med Selvom: Vi var trætte. Vi blev ved med at optage. Hvilken version er rigtig?",
+  "svar": [
+   "Fordi vi var trætte, blev vi ved med at optage.",
+   "Selvom vi var trætte blev vi ved med at optage.",
+   "Selvom vi var trætte, blev vi ved med at optage."
+  ],
+  "facit": "Selvom vi var trætte, blev vi ved med at optage.",
+  "forklaring": "Selvom viser en modsætning. Bindeordet fordi ville give en anden betydning. Efter ledsætningen først skal der komma.",
+  "delregel": "slutkomma-selvom"
+ },
+ {
+  "id": "R9-2-03",
+  "bane": "R9",
+  "niveau": 2,
+  "type": "vaelg",
+  "verden": "Studiet",
+  "opgave": "Radiomanus. Sæt sammen til én sætning og begynd med Da: Lampen blev rød. Alle i studiet blev stille. Hvilken version er rigtig?",
+  "svar": [
+   "Da lampen blev rød, blev alle i studiet stille.",
+   "Da lampen blev rød, alle i studiet blev stille.",
+   "Da lampen blev rød blev alle i studiet stille."
+  ],
+  "facit": "Da lampen blev rød, blev alle i studiet stille.",
+  "forklaring": "Når ledsætningen står først, sættes komma efter den. Bagefter kommer udsagnsordet før grundleddet.",
+  "delregel": "slutkomma-da"
+ },
+ {
+  "id": "R9-2-04",
+  "bane": "R9",
+  "niveau": 2,
+  "type": "vaelg",
+  "verden": "Studiet",
+  "opgave": "Besked til lytterne. Sæt sammen til én sætning og begynd med Fordi: Gæsten var syg. Afsnittet blev udsat. Hvilken version er rigtig?",
+  "svar": [
+   "Fordi gæsten var syg. Blev afsnittet udsat.",
+   "Fordi gæsten var syg, blev afsnittet udsat.",
+   "Selvom gæsten var syg, blev afsnittet udsat."
+  ],
+  "facit": "Fordi gæsten var syg, blev afsnittet udsat.",
+  "forklaring": "Sygdommen er grunden, så bindeordet er fordi. Ledsætningen kan ikke stå alene. Den skal have komma efter sig.",
+  "delregel": "slutkomma-fordi"
+ },
+ {
+  "id": "R9-2-05",
+  "bane": "R9",
+  "niveau": 2,
+  "type": "vaelg",
+  "verden": "Studiet",
+  "opgave": "Plan for kanalen. Sæt sammen til én sætning og begynd med Når: Klippet er færdigt. Vi lægger det op. Hvilken version er rigtig?",
+  "svar": [
+   "Når klippet er færdigt, vi lægger det op.",
+   "Når klippet er færdigt lægger vi det op.",
+   "Når klippet er færdigt, lægger vi det op."
+  ],
+  "facit": "Når klippet er færdigt, lægger vi det op.",
+  "forklaring": "Ledsætningen med når står først. Sæt komma efter den, og lad udsagnsordet komme før vi.",
+  "delregel": "slutkomma-naar"
+ },
+ {
+  "id": "R9-2-06",
+  "bane": "R9",
+  "niveau": 2,
+  "type": "vaelg",
+  "verden": "Studiet",
+  "opgave": "Kædesætning i et vlogmanus: Vi startede optagelsen og så gik strømmen og Malte skreg og så grinede alle. Del den op. Hvilken version er rigtig?",
+  "svar": [
+   "Vi startede optagelsen. Så gik strømmen. Malte skreg, og så grinede alle.",
+   "Vi startede optagelsen, så gik strømmen. Malte skreg, og så grinede alle.",
+   "Vi startede optagelsen. Så gik strømmen. Malte skreg og så grinede alle."
+  ],
+  "facit": "Vi startede optagelsen. Så gik strømmen. Malte skreg, og så grinede alle.",
+  "forklaring": "Sætninger uden bindeord adskilles med punktum. Bliver to helsætninger bundet med og, skal der komma foran.",
+  "delregel": "del-op-kaede"
+ },
+ {
+  "id": "R9-2-07",
+  "bane": "R9",
+  "niveau": 2,
+  "type": "vaelg",
+  "verden": "Studiet",
+  "opgave": "Podcastmanus. Sæt sammen til én sætning med samme betydning: Vi havde ikke noget manus. Afsnittet blev godt. Hvilken version er rigtig?",
+  "svar": [
+   "Vi havde ikke noget manus men afsnittet blev godt.",
+   "Vi havde ikke noget manus, men afsnittet blev godt.",
+   "Vi havde ikke noget manus, så afsnittet blev godt."
+  ],
+  "facit": "Vi havde ikke noget manus, men afsnittet blev godt.",
+  "forklaring": "Der er en modsætning, så men passer. Så ville gøre det manglende manus til grunden. Komma foran bindeordet.",
+  "delregel": "saet-sammen-men"
+ },
+ {
+  "id": "R9-2-08",
+  "bane": "R9",
+  "niveau": 2,
+  "type": "vaelg",
+  "verden": "Studiet",
+  "opgave": "Studiets plan. Sæt sammen til én sætning og begynd med Mens: Ida klippede videoen. Jonas skrev teksten. Hvilken version er rigtig?",
+  "svar": [
+   "Mens Ida klippede videoen skrev Jonas teksten.",
+   "Mens Ida klippede videoen, Jonas skrev teksten.",
+   "Mens Ida klippede videoen, skrev Jonas teksten."
+  ],
+  "facit": "Mens Ida klippede videoen, skrev Jonas teksten.",
+  "forklaring": "Ledsætningen med mens står først og skal have komma efter sig. Derefter kommer udsagnsordet før Jonas.",
+  "delregel": "slutkomma-mens"
+ },
+ {
+  "id": "R9-2-09",
+  "bane": "R9",
+  "niveau": 2,
+  "type": "vaelg",
+  "verden": "Studiet",
+  "opgave": "Konkurrence i en video: Hvis du vil være med i quizzen så skriv i kommentarerne vi trækker en vinder på søndag. Ret tegnsætningen. Hvilken version er rigtig?",
+  "svar": [
+   "Hvis du vil være med i quizzen, så skriv i kommentarerne. Vi trækker en vinder på søndag.",
+   "Hvis du vil være med i quizzen så skriv i kommentarerne. Vi trækker en vinder på søndag.",
+   "Hvis du vil være med i quizzen, så skriv i kommentarerne, vi trækker en vinder på søndag."
+  ],
+  "facit": "Hvis du vil være med i quizzen, så skriv i kommentarerne. Vi trækker en vinder på søndag.",
+  "forklaring": "Efter ledsætningen med hvis kommer komma. Den sidste sætning har intet bindeord og skal stå for sig selv.",
+  "delregel": "del-op-slutkomma"
+ },
+ {
+  "id": "R9-2-10",
+  "bane": "R9",
+  "niveau": 2,
+  "type": "vaelg",
+  "verden": "Studiet",
+  "opgave": "Teknikvideo. Sæt sammen til én sætning med samme betydning: Vi købte en ny mikrofon. Den gamle knitrede. Hvilken version er rigtig?",
+  "svar": [
+   "Vi købte en ny mikrofon for den gamle knitrede.",
+   "Vi købte en ny mikrofon, for den gamle knitrede.",
+   "Vi købte en ny mikrofon, så den gamle knitrede."
+  ],
+  "facit": "Vi købte en ny mikrofon, for den gamle knitrede.",
+  "forklaring": "Den gamle mikrofon er grunden til købet. For viser grunden og skal have komma foran.",
+  "delregel": "saet-sammen-for"
+ },
+ {
+  "id": "R9-3-01",
+  "bane": "R9",
+  "niveau": 3,
+  "type": "vaelg",
+  "verden": "Studiet",
+  "opgave": "Vlogmanus. Sæt sammen med og uden at gentage Nora: Nora tændte kameraet. Nora satte sig i stolen. Hvilken version er rigtig?",
+  "svar": [
+   "Nora tændte kameraet, og satte sig i stolen.",
+   "Nora tændte kameraet. Og satte sig i stolen.",
+   "Nora tændte kameraet og satte sig i stolen."
+  ],
+  "facit": "Nora tændte kameraet og satte sig i stolen.",
+  "forklaring": "Der står ikke et nyt grundled efter og. Så er det én helsætning, og der skal ikke komma.",
+  "delregel": "og-uden-grundled"
+ },
+ {
+  "id": "R9-3-02",
+  "bane": "R9",
+  "niveau": 3,
+  "type": "vaelg",
+  "verden": "Studiet",
+  "opgave": "Radiomanus. Sæt de tre sætninger sammen til én og begynd med Da: Vi kom ind. Lyset var tændt. Kameraet kørte. Hvilken version er rigtig?",
+  "svar": [
+   "Da vi kom ind, var lyset tændt, og kameraet kørte.",
+   "Da vi kom ind, var lyset tændt og kameraet kørte.",
+   "Da vi kom ind var lyset tændt, og kameraet kørte."
+  ],
+  "facit": "Da vi kom ind, var lyset tændt, og kameraet kørte.",
+  "forklaring": "Der skal komma efter ledsætningen med da. Og binder to helsætninger med hvert sit grundled, så der skal også komma.",
+  "delregel": "slutkomma-og"
+ },
+ {
+  "id": "R9-3-03",
+  "bane": "R9",
+  "niveau": 3,
+  "type": "vaelg",
+  "verden": "Studiet",
+  "opgave": "Podcastmanus. Sæt sammen med en forklarende tilføjelse: Vores lydmand hedder Bertil. Han har sendt radio i tyve år. Hvilken version er rigtig?",
+  "svar": [
+   "Vores lydmand Bertil, har sendt radio i tyve år.",
+   "Vores lydmand, Bertil, har sendt radio i tyve år.",
+   "Vores lydmand, Bertil har sendt radio i tyve år."
+  ],
+  "facit": "Vores lydmand, Bertil, har sendt radio i tyve år.",
+  "forklaring": "En forklarende tilføjelse midt i sætningen skal have komma på begge sider.",
+  "delregel": "tilfoejelse"
+ },
+ {
+  "id": "R9-3-04",
+  "bane": "R9",
+  "niveau": 3,
+  "type": "vaelg",
+  "verden": "Studiet",
+  "opgave": "Vlogmanus: Vi pakkede kameraet ned og cyklede hjem, det var blevet mørkt. Del den op i to sætninger. Hvilken version er rigtig?",
+  "svar": [
+   "Vi pakkede kameraet ned, og cyklede hjem. Det var blevet mørkt.",
+   "Vi pakkede kameraet ned. Og cyklede hjem. Det var blevet mørkt.",
+   "Vi pakkede kameraet ned og cyklede hjem. Det var blevet mørkt."
+  ],
+  "facit": "Vi pakkede kameraet ned og cyklede hjem. Det var blevet mørkt.",
+  "forklaring": "Den sidste sætning står uden bindeord og kræver punktum. Efter og mangler et nyt grundled, så der skal ikke komma.",
+  "delregel": "del-op-og"
+ },
+ {
+  "id": "R9-3-05",
+  "bane": "R9",
+  "niveau": 3,
+  "type": "vaelg",
+  "verden": "Studiet",
+  "opgave": "Podcastmanus. Sæt sammen med ét bindeord og uden ordet alligevel: Mikrofonen var i stykker. Vi optog afsnittet alligevel. Hvilken version er rigtig?",
+  "svar": [
+   "Selvom mikrofonen var i stykker, optog vi afsnittet.",
+   "Fordi mikrofonen var i stykker, optog vi afsnittet.",
+   "Selvom mikrofonen var i stykker optog vi afsnittet."
+  ],
+  "facit": "Selvom mikrofonen var i stykker, optog vi afsnittet.",
+  "forklaring": "Alligevel viser en modsætning, og det gør selvom også. Efter ledsætningen først skal der komma.",
+  "delregel": "slutkomma-selvom"
+ },
+ {
+  "id": "R9-3-06",
+  "bane": "R9",
+  "niveau": 3,
+  "type": "vaelg",
+  "verden": "Studiet",
+  "opgave": "Spørgsmål til seerne. Sæt sammen med og uden at gentage har du: Har du set videoen? Har du delt den med en ven? Hvilken version er rigtig?",
+  "svar": [
+   "Har du set videoen og delt den med en ven.",
+   "Har du set videoen og delt den med en ven?",
+   "Har du set videoen, og delt den med en ven?"
+  ],
+  "facit": "Har du set videoen og delt den med en ven?",
+  "forklaring": "Efter og kommer ikke et nyt grundled, så der er intet komma. Sætningen er et spørgsmål og slutter med spørgsmålstegn.",
+  "delregel": "og-uden-grundled"
+ },
+ {
+  "id": "R9-3-07",
+  "bane": "R9",
+  "niveau": 3,
+  "type": "vaelg",
+  "verden": "Studiet",
+  "opgave": "Regler i studiet: Når lampen lyser er vi live og ingen må sige noget, det gælder også dig. Ret tegnsætningen. Hvilken version er rigtig?",
+  "svar": [
+   "Når lampen lyser, er vi live og ingen må sige noget. Det gælder også dig.",
+   "Når lampen lyser, er vi live, og ingen må sige noget, det gælder også dig.",
+   "Når lampen lyser, er vi live, og ingen må sige noget. Det gælder også dig."
+  ],
+  "facit": "Når lampen lyser, er vi live, og ingen må sige noget. Det gælder også dig.",
+  "forklaring": "Komma efter ledsætningen og foran og med nyt grundled. Den sidste sætning har intet bindeord og skal stå alene.",
+  "delregel": "del-op-slutkomma"
+ },
+ {
+  "id": "R9-3-08",
+  "bane": "R9",
+  "niveau": 3,
+  "type": "vaelg",
+  "verden": "Studiet",
+  "opgave": "Podcastintro. Sæt sammen til én sætning: Vi har to gæster i dag. Den ene er Emma. Den anden er hendes bror Oskar. Hvilken version er rigtig?",
+  "svar": [
+   "Vi har to gæster i dag, Emma og hendes bror Oskar.",
+   "Vi har to gæster i dag, Emma, hendes bror og Oskar.",
+   "Vi har to gæster i dag Emma og hendes bror Oskar."
+  ],
+  "facit": "Vi har to gæster i dag, Emma og hendes bror Oskar.",
+  "forklaring": "Navnene forklarer de to gæster og skal have komma foran. Med komma efter Emma bliver det til tre personer.",
+  "delregel": "tilfoejelse"
+ },
+ {
+  "id": "R9-3-09",
+  "bane": "R9",
+  "niveau": 3,
+  "type": "vaelg",
+  "verden": "Studiet",
+  "opgave": "Manus til en natvideo. Sæt sammen med bindeordet for: Vi optog om natten. Byen var stille. Hvilken version er rigtig?",
+  "svar": [
+   "For byen var stille, optog vi om natten.",
+   "Vi optog om natten, for byen var stille.",
+   "Vi optog om natten for byen var stille."
+  ],
+  "facit": "Vi optog om natten, for byen var stille.",
+  "forklaring": "For binder to helsætninger og står mellem dem med komma foran. Det kan ikke flyttes først som fordi.",
+  "delregel": "saet-sammen-for"
+ },
+ {
+  "id": "R9-3-10",
+  "bane": "R9",
+  "niveau": 3,
+  "type": "vaelg",
+  "verden": "Studiet",
+  "opgave": "Besked fra kanalen: Vores klipper, Freja, har lavet en fejl, introen mangler, vi uploader i morgen. Del den op. Hvilken version er rigtig?",
+  "svar": [
+   "Vores klipper, Freja har lavet en fejl. Introen mangler. Vi uploader i morgen.",
+   "Vores klipper, Freja, har lavet en fejl, introen mangler. Vi uploader i morgen.",
+   "Vores klipper, Freja, har lavet en fejl. Introen mangler. Vi uploader i morgen."
+  ],
+  "facit": "Vores klipper, Freja, har lavet en fejl. Introen mangler. Vi uploader i morgen.",
+  "forklaring": "Tilføjelsen om Freja skal have komma på begge sider. Sætninger uden bindeord adskilles med punktum.",
+  "delregel": "del-op-tilfoejelse"
+ },
+ {
+  "id": "R10-1-01",
+  "bane": "R10",
+  "niveau": 1,
+  "type": "vaelg",
+  "verden": "Studiet",
+  "opgave": "Madkanal. Kokken taler til sin hjælper Ella. Hvilken replik passer?",
+  "svar": [
+   "Nu skal vi koge, Ella.",
+   "Nu skal vi koge Ella.",
+   "Nu, skal vi koge Ella."
+  ],
+  "facit": "Nu skal vi koge, Ella.",
+  "forklaring": "Når man taler direkte til en person, sættes komma foran navnet. Uden komma bliver Ella selv kogt.",
+  "delregel": "tiltale"
+ },
+ {
+  "id": "R10-1-02",
+  "bane": "R10",
+  "niveau": 1,
+  "type": "vaelg",
+  "verden": "Studiet",
+  "opgave": "Podcast. Værten vil spørge lytterne om noget. Hvilken sætning er et rigtigt tegnsat spørgsmål?",
+  "svar": [
+   "I har hørt det nye afsnit.",
+   "Har I hørt det nye afsnit?",
+   "Har I hørt det nye afsnit."
+  ],
+  "facit": "Har I hørt det nye afsnit?",
+  "forklaring": "Sætningen begynder med udsagnsordet og spørger om noget. Et direkte spørgsmål slutter med spørgsmålstegn.",
+  "delregel": "spoergsmaal"
+ },
+ {
+  "id": "R10-1-03",
+  "bane": "R10",
+  "niveau": 1,
+  "type": "vaelg",
+  "verden": "Studiet",
+  "opgave": "Gamingkanal. Streameren vil vise sin ven Kasper frem i videoen. Hvilken sætning passer?",
+  "svar": [
+   "Nu filmer vi, Kasper.",
+   "Nu, filmer vi Kasper.",
+   "Nu filmer vi Kasper."
+  ],
+  "facit": "Nu filmer vi Kasper.",
+  "forklaring": "Kasper bliver filmet og er ikke tiltalt. Derfor skal der ikke være komma foran navnet.",
+  "delregel": "tiltale"
+ },
+ {
+  "id": "R10-1-04",
+  "bane": "R10",
+  "niveau": 1,
+  "type": "vaelg",
+  "verden": "Studiet",
+  "opgave": "Tekst på en thumbnail. Youtuberen er vild med sin store fisk. Hvilken tekst er rigtig?",
+  "svar": [
+   "Sikke en fangst!",
+   "Sikke en fangst?",
+   "Sikke, en fangst!"
+  ],
+  "facit": "Sikke en fangst!",
+  "forklaring": "Sikke indleder et udråb, ikke et spørgsmål. Et udråb slutter med udråbstegn.",
+  "delregel": "udraab"
+ },
+ {
+  "id": "R10-1-05",
+  "bane": "R10",
+  "niveau": 1,
+  "type": "vaelg",
+  "verden": "Studiet",
+  "opgave": "Radioquiz. Værten spørger deltageren om finalen. Hvilken version er rigtig?",
+  "svar": [
+   "Hvem vandt finalen, sidste år?",
+   "Hvem vandt finalen sidste år?",
+   "Hvem vandt finalen sidste år."
+  ],
+  "facit": "Hvem vandt finalen sidste år?",
+  "forklaring": "Hvem indleder her et direkte spørgsmål. Derfor slutter sætningen med spørgsmålstegn.",
+  "delregel": "spoergsmaal"
+ },
+ {
+  "id": "R10-1-06",
+  "bane": "R10",
+  "niveau": 1,
+  "type": "vaelg",
+  "verden": "Studiet",
+  "opgave": "Sketch i studiet. Instruktøren vil have Ida ind i studiet nu. Hvilken replik er en ordre til Ida?",
+  "svar": [
+   "Ida kom ind i studiet.",
+   "Ida kom, ind i studiet.",
+   "Ida, kom ind i studiet."
+  ],
+  "facit": "Ida, kom ind i studiet.",
+  "forklaring": "Med komma efter Ida bliver navnet en tiltale, og kom bliver en ordre. Uden komma fortæller sætningen om Ida.",
+  "delregel": "tiltale"
+ },
+ {
+  "id": "R10-1-07",
+  "bane": "R10",
+  "niveau": 1,
+  "type": "vaelg",
+  "verden": "Studiet",
+  "opgave": "Vlog fra en tur. Youtuberen fortæller om sin lillebror Emil på vejen hjem i går. Hvilken sætning passer?",
+  "svar": [
+   "Emil sov hele vejen hjem.",
+   "Emil, sov hele vejen hjem.",
+   "Emil sov, hele vejen hjem."
+  ],
+  "facit": "Emil sov hele vejen hjem.",
+  "forklaring": "Uden komma handler sætningen om Emil, og sov er datid. Med komma bliver det en ordre til Emil.",
+  "delregel": "tiltale"
+ },
+ {
+  "id": "R10-1-08",
+  "bane": "R10",
+  "niveau": 1,
+  "type": "vaelg",
+  "verden": "Studiet",
+  "opgave": "Tegneserieskolen på kanalen. Værten spørger Oskar om lov til at tegne. Hvilken version passer?",
+  "svar": [
+   "Skal vi, tegne Oskar?",
+   "Skal vi tegne, Oskar?",
+   "Skal vi tegne Oskar?"
+  ],
+  "facit": "Skal vi tegne, Oskar?",
+  "forklaring": "Værten taler til Oskar, så navnet er en tiltale med komma foran. Uden komma skal Oskar tegnes.",
+  "delregel": "tiltale"
+ },
+ {
+  "id": "R10-1-09",
+  "bane": "R10",
+  "niveau": 1,
+  "type": "vaelg",
+  "verden": "Studiet",
+  "opgave": "Tekst under en video. Youtuberen vil have seerne til at svare. Hvilken sætning er et spørgsmål til seerne?",
+  "svar": [
+   "Vi skal lave en del to.",
+   "Vi skal lave en del to!",
+   "Skal vi lave en del to?"
+  ],
+  "facit": "Skal vi lave en del to?",
+  "forklaring": "Et spørgsmål begynder her med udsagnsordet og slutter med spørgsmålstegn. De andre er udsagn.",
+  "delregel": "spoergsmaal"
+ },
+ {
+  "id": "R10-1-10",
+  "bane": "R10",
+  "niveau": 1,
+  "type": "vaelg",
+  "verden": "Studiet",
+  "opgave": "Podcastmanus. Værten giver Sara besked om at starte. Hvilken version er rigtig?",
+  "svar": [
+   "Sara, du starter.",
+   "Sara du starter.",
+   "Sara, du, starter."
+  ],
+  "facit": "Sara, du starter.",
+  "forklaring": "Sara bliver tiltalt først i sætningen. Navnet skal have komma efter sig, og resten er en almindelig sætning.",
+  "delregel": "tiltale"
+ },
+ {
+  "id": "R10-2-01",
+  "bane": "R10",
+  "niveau": 2,
+  "type": "vaelg",
+  "verden": "Studiet",
+  "opgave": "Podcastintro: I dag har vi besøg af min træner, Ali og Mia. Hvor mange gæster er der?",
+  "svar": [
+   "Én gæst",
+   "Tre gæster",
+   "To gæster"
+  ],
+  "facit": "Tre gæster",
+  "forklaring": "Uden komma efter Ali er det en opremsning. Træneren, Ali og Mia er tre forskellige personer.",
+  "delregel": "opremsning-tilfoejelse"
+ },
+ {
+  "id": "R10-2-02",
+  "bane": "R10",
+  "niveau": 2,
+  "type": "vaelg",
+  "verden": "Studiet",
+  "opgave": "Podcastintro: I dag har vi besøg af min kusine, Laura, og hendes hund. Hvem er Laura?",
+  "svar": [
+   "Laura er en tredje gæst.",
+   "Laura er hundens navn.",
+   "Laura er kusinen."
+  ],
+  "facit": "Laura er kusinen.",
+  "forklaring": "Laura står mellem to kommaer lige efter min kusine. Det er en forklarende tilføjelse om kusinen.",
+  "delregel": "opremsning-tilfoejelse"
+ },
+ {
+  "id": "R10-2-03",
+  "bane": "R10",
+  "niveau": 2,
+  "type": "vaelg",
+  "verden": "Studiet",
+  "opgave": "Radiomanus. Værten siger: Sofie, Noah er gæst i dag. Hvem er gæst?",
+  "svar": [
+   "Noah",
+   "Sofie",
+   "Sofie og Noah"
+  ],
+  "facit": "Noah",
+  "forklaring": "Sofie står først med komma efter. Det er en tiltale: værten taler til Sofie og fortæller om Noah.",
+  "delregel": "tiltale"
+ },
+ {
+  "id": "R10-2-04",
+  "bane": "R10",
+  "niveau": 2,
+  "type": "vaelg",
+  "verden": "Studiet",
+  "opgave": "Youtuberen vil takke to personer: sin klipper Malte og sin veninde Sofie. Hvilken version takker præcis to personer?",
+  "svar": [
+   "Tak til min klipper Malte, og Sofie.",
+   "Tak til min klipper, Malte, og Sofie.",
+   "Tak til min klipper, Malte og Sofie."
+  ],
+  "facit": "Tak til min klipper, Malte, og Sofie.",
+  "forklaring": "Malte forklarer klipperen og står derfor mellem kommaer. Uden komma efter Malte bliver det tre personer.",
+  "delregel": "opremsning-tilfoejelse"
+ },
+ {
+  "id": "R10-2-05",
+  "bane": "R10",
+  "niveau": 2,
+  "type": "vaelg",
+  "verden": "Studiet",
+  "opgave": "Teknikvideo: Vi tester den nye mikrofon, en dyr model, og en billig. Hvor mange mikrofoner testes?",
+  "svar": [
+   "Tre",
+   "Én",
+   "To"
+  ],
+  "facit": "To",
+  "forklaring": "En dyr model står mellem kommaer og forklarer den nye mikrofon. Derfor er der kun to mikrofoner.",
+  "delregel": "opremsning-tilfoejelse"
+ },
+ {
+  "id": "R10-2-06",
+  "bane": "R10",
+  "niveau": 2,
+  "type": "vaelg",
+  "verden": "Studiet",
+  "opgave": "Podcastmanus. Værten taler til Liam midt i sætningen. Hvilken version er rigtig?",
+  "svar": [
+   "Hvis du er klar, Liam, så tænder vi.",
+   "Hvis du er klar, Liam så tænder vi.",
+   "Hvis du er klar Liam, så tænder vi."
+  ],
+  "facit": "Hvis du er klar, Liam, så tænder vi.",
+  "forklaring": "En tiltale midt i sætningen skal have komma på begge sider af navnet.",
+  "delregel": "tiltale"
+ },
+ {
+  "id": "R10-2-07",
+  "bane": "R10",
+  "niveau": 2,
+  "type": "vaelg",
+  "verden": "Studiet",
+  "opgave": "Rulletekst til en podcast: Tak til producer Maja, Sebastian og Lea. Hvor mange personer takkes?",
+  "svar": [
+   "To",
+   "Tre",
+   "Fire"
+  ],
+  "facit": "Tre",
+  "forklaring": "Producer Maja er én person. Titlen står tæt foran navnet uden komma. Opremsningen har tre navne.",
+  "delregel": "opremsning-tilfoejelse"
+ },
+ {
+  "id": "R10-2-08",
+  "bane": "R10",
+  "niveau": 2,
+  "type": "vaelg",
+  "verden": "Studiet",
+  "opgave": "Rejsevlog. Værten står på en bjergtop og er begejstret for udsigten. Hvilken version passer?",
+  "svar": [
+   "Hvor er det flot?",
+   "Hvor, er det flot!",
+   "Hvor er det flot!"
+  ],
+  "facit": "Hvor er det flot!",
+  "forklaring": "Her er hvor et udråbsord og ikke et spørgeord. Et udråb slutter med udråbstegn.",
+  "delregel": "udraab"
+ },
+ {
+  "id": "R10-2-09",
+  "bane": "R10",
+  "niveau": 2,
+  "type": "vaelg",
+  "verden": "Studiet",
+  "opgave": "Radiomanus: Vores vært, Asta, er syg i dag. Hvor mange personer er syge?",
+  "svar": [
+   "Én",
+   "To",
+   "Ingen"
+  ],
+  "facit": "Én",
+  "forklaring": "Asta står mellem kommaer og er værtens navn. Værten og Asta er samme person.",
+  "delregel": "opremsning-tilfoejelse"
+ },
+ {
+  "id": "R10-2-10",
+  "bane": "R10",
+  "niveau": 2,
+  "type": "vaelg",
+  "verden": "Studiet",
+  "opgave": "Gyserpodcast. Fortælleren er i fare og råber efter hjælp fra Viggo. Hvilken replik passer?",
+  "svar": [
+   "Hjælp Viggo?",
+   "Hjælp, Viggo!",
+   "Hjælp Viggo!"
+  ],
+  "facit": "Hjælp, Viggo!",
+  "forklaring": "Fortælleren taler til Viggo, så navnet er en tiltale med komma foran. Uden komma skal en anden hjælpe Viggo.",
+  "delregel": "tiltale"
+ },
+ {
+  "id": "R10-3-01",
+  "bane": "R10",
+  "niveau": 3,
+  "type": "vaelg",
+  "verden": "Studiet",
+  "opgave": "Madprogram: Mød vores kok, Bertram, og vores tekniker, Selma. Hvor mange personer skal vi møde?",
+  "svar": [
+   "Fire",
+   "Tre",
+   "To"
+  ],
+  "facit": "To",
+  "forklaring": "Hvert navn står med komma foran lige efter en titel. Navnene forklarer kokken og teknikeren.",
+  "delregel": "opremsning-tilfoejelse"
+ },
+ {
+  "id": "R10-3-02",
+  "bane": "R10",
+  "niveau": 3,
+  "type": "vaelg",
+  "verden": "Studiet",
+  "opgave": "Bagevideo. Holdet spiste kage, og bagefter sang Bo. Hvilken version er rigtig?",
+  "svar": [
+   "Vi spiste kagen, og Bo sang en sang.",
+   "Vi spiste kagen og Bo, og sang en sang.",
+   "Vi spiste kagen og Bo sang en sang."
+  ],
+  "facit": "Vi spiste kagen, og Bo sang en sang.",
+  "forklaring": "Bo er grundled i en ny helsætning. Kommaet foran og viser grænsen. Uden komma bliver Bo spist sammen med kagen.",
+  "delregel": "hovedsaetning-og"
+ },
+ {
+  "id": "R10-3-03",
+  "bane": "R10",
+  "niveau": 3,
+  "type": "vaelg",
+  "verden": "Studiet",
+  "opgave": "Gyserpodcast. Nikolaj løber mod den farlige dør. Fortælleren råber til de andre om at holde ham tilbage. Hvilken replik passer?",
+  "svar": [
+   "Stop Nikolaj?",
+   "Stop Nikolaj!",
+   "Stop, Nikolaj!"
+  ],
+  "facit": "Stop Nikolaj!",
+  "forklaring": "Fortælleren taler til de andre. Nikolaj skal stoppes og er ikke tiltalt. Derfor skal der ikke komma.",
+  "delregel": "tiltale"
+ },
+ {
+  "id": "R10-3-04",
+  "bane": "R10",
+  "niveau": 3,
+  "type": "vaelg",
+  "verden": "Studiet",
+  "opgave": "Livestream. Værten kan ikke høre gæsten Mathilde og spørger teknikeren Sander. Hvilken version er rigtig?",
+  "svar": [
+   "Kan du høre, Mathilde, Sander?",
+   "Kan du høre Mathilde Sander?",
+   "Kan du høre Mathilde, Sander?"
+  ],
+  "facit": "Kan du høre Mathilde, Sander?",
+  "forklaring": "Sander er tiltalt og får komma foran. Mathilde skal høres og er ikke tiltalt, så hun får intet komma.",
+  "delregel": "tiltale"
+ },
+ {
+  "id": "R10-3-05",
+  "bane": "R10",
+  "niveau": 3,
+  "type": "vaelg",
+  "verden": "Studiet",
+  "opgave": "Skolepodcast: Vi interviewer vores rektor, Birgit, og to elever. Hvor mange personer interviewes?",
+  "svar": [
+   "Tre",
+   "Fire",
+   "To"
+  ],
+  "facit": "Tre",
+  "forklaring": "Birgit står mellem kommaer og er rektors navn. Rektor og to elever giver tre personer.",
+  "delregel": "opremsning-tilfoejelse"
+ },
+ {
+  "id": "R10-3-06",
+  "bane": "R10",
+  "niveau": 3,
+  "type": "vaelg",
+  "verden": "Studiet",
+  "opgave": "Radiomanus: Mød vores tekniker, Signe og Aksel. Hvad ved vi om Signe?",
+  "svar": [
+   "Signe og Aksel er begge teknikere.",
+   "Signe er en anden person end teknikeren.",
+   "Signe er teknikeren."
+  ],
+  "facit": "Signe er en anden person end teknikeren.",
+  "forklaring": "Der er intet komma efter Signe, så det er en opremsning med tre personer, ikke en forklaring.",
+  "delregel": "opremsning-tilfoejelse"
+ },
+ {
+  "id": "R10-3-07",
+  "bane": "R10",
+  "niveau": 3,
+  "type": "vaelg",
+  "verden": "Studiet",
+  "opgave": "Rejsepodcast: Vi rejste til Ribe, Danmarks ældste by, og Skagen. Hvor mange byer besøgte de?",
+  "svar": [
+   "Tre",
+   "Én",
+   "To"
+  ],
+  "facit": "To",
+  "forklaring": "Danmarks ældste by står mellem kommaer og forklarer Ribe. Det er ikke en ekstra by.",
+  "delregel": "opremsning-tilfoejelse"
+ },
+ {
+  "id": "R10-3-08",
+  "bane": "R10",
+  "niveau": 3,
+  "type": "vaelg",
+  "verden": "Studiet",
+  "opgave": "Sketch i studiet. Instruktøren siger: Ellen, kom ind. Mikkel venter. Hvem skal komme ind?",
+  "svar": [
+   "Ellen",
+   "Mikkel",
+   "Både Ellen og Mikkel"
+  ],
+  "facit": "Ellen",
+  "forklaring": "Ellen står først med komma efter og er tiltalt. Ordren går til hende. Mikkel venter bare.",
+  "delregel": "tiltale"
+ },
+ {
+  "id": "R10-3-09",
+  "bane": "R10",
+  "niveau": 3,
+  "type": "vaelg",
+  "verden": "Studiet",
+  "opgave": "Radiointerview. Værten spørger om datoen for koncerten. Hvilken version passer?",
+  "svar": [
+   "Hvilken, dag?",
+   "Hvilken dag?",
+   "Hvilken dag!"
+  ],
+  "facit": "Hvilken dag?",
+  "forklaring": "Værten spørger om noget og mangler et svar. Så er det et spørgsmål med spørgsmålstegn, ikke et udråb.",
+  "delregel": "spoergsmaal"
+ },
+ {
+  "id": "R10-3-10",
+  "bane": "R10",
+  "niveau": 3,
+  "type": "vaelg",
+  "verden": "Studiet",
+  "opgave": "Undertekst i en sketchvideo: Jeg filmede Rosa, og Gustav dansede. Hvem dansede?",
+  "svar": [
+   "Rosa og Gustav",
+   "Kun Rosa",
+   "Kun Gustav"
+  ],
+  "facit": "Kun Gustav",
+  "forklaring": "Kommaet foran og viser en ny helsætning med Gustav som grundled. Rosa blev filmet, Gustav dansede.",
+  "delregel": "hovedsaetning-og"
+ }
+]

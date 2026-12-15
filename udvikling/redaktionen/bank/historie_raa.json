@@ -1,0 +1,532 @@
+{
+ "titel": "Skyggen og de forsvundne tegn",
+ "intro": "Nogen fjerner tegnene i byens tekster, og beskeder bliver misforstået overalt. Ingen har set personen, så folk kalder den bare Skyggen. Du er byens nye tekstretter, og kun du kan læse sporene rigtigt.",
+ "kapitler": [
+  {
+   "verden": "Sportsklubben",
+   "titel": "Kaos på tavlen",
+   "intro": "Lørdagens kamp endte i kaos. Halvdelen af holdet ventede ved hallen, mens resten stod nede på stranden. Nogen havde fjernet alle tegn fra opslaget på tavlen, og under opslaget stod der kun ét ord: Skyggen.",
+   "spor": [
+    {
+     "id": "S1-1",
+     "bane": "R1",
+     "type": "klik",
+     "tekst": "Jeg låste klubhuset klokken ti. Alt var i orden. Kioskdamen havde glemt sin røde kuglepen på disken. Jeg lagde den i skuffen under kassen. Næste morgen var skuffen tom. Hvem har været herinde?",
+     "forklaring": "Viggos logbog har seks sætninger. Sæt punktum, hvor en tanke slutter. Den sidste sætning er et spørgsmål.",
+     "delregel": "punktum+spørgsmål",
+     "spoergsmaal": {
+      "type": "laes",
+      "opgave": "Hvad var forsvundet fra skuffen næste morgen?",
+      "svar": [
+       "Opslaget fra tavlen",
+       "Kioskdamens røde kuglepen",
+       "Nøglen til klubhuset"
+      ],
+      "facit": "Kioskdamens røde kuglepen",
+      "hint": "Læs igen, hvad Viggo lagde i skuffen.",
+      "forklaring": "Viggo lagde kioskdamens røde kuglepen i skuffen. Næste morgen var skuffen tom."
+     }
+    },
+    {
+     "id": "S1-2",
+     "bane": "R1",
+     "type": "klik",
+     "tekst": "Jeres tavle er nu helt uden tegn. Prøv selv at læse den. Mit næste mål vågner tidligt hver morgen. Jeg har stadig en gammel nøgle til stedet. Vi ses snart.",
+     "forklaring": "Skyggens seddel består af fem korte sætninger. Hver sætning slutter med punktum.",
+     "delregel": "punktum",
+     "spoergsmaal": {
+      "type": "fortolk",
+      "opgave": "Skyggen skriver, at det næste mål vågner tidligt hver morgen. Hvad betyder det?",
+      "svar": [
+       "Stedet ligger tæt på stranden.",
+       "Arbejdet på stedet går i gang tidligt om morgenen.",
+       "Stedet har et vækkeur, der ringer hver morgen."
+      ],
+      "facit": "Arbejdet på stedet går i gang tidligt om morgenen.",
+      "hint": "Kan en bygning vågne? Tænk på det som et billede.",
+      "forklaring": "En bygning kan ikke vågne. Det er et billede på, at folk begynder at arbejde der tidligt."
+     }
+    },
+    {
+     "id": "S1-3",
+     "bane": "R2",
+     "type": "klik",
+     "tekst": "Opslaget på tavlen var ændret, og alle punktummer var væk. En stavefejl i ordet fodbold var rettet med rød kuglepen, men ingen fra klubben havde gjort det. Træneren kløede sig i nakken, for hun staver selv ret dårligt.",
+     "forklaring": "Når og, men eller for binder to hele sætninger sammen, skal der komma foran.",
+     "delregel": "hovedsætning-og-men-for",
+     "spoergsmaal": {
+      "type": "mellem",
+      "opgave": "Hvad fortæller den rettede stavefejl om Skyggen?",
+      "svar": [
+       "Skyggen er træneren i klubben.",
+       "Skyggen havde travlt og skrev hurtigt.",
+       "Skyggen går op i at skrive rigtigt."
+      ],
+      "facit": "Skyggen går op i at skrive rigtigt.",
+      "hint": "Hvem gider rette en stavefejl, samtidig med at de sletter tegn?",
+      "forklaring": "Skyggen sletter tegn, men retter stavefejl. Det tyder på en, der kan og vil skrive rigtigt."
+     }
+    },
+    {
+     "id": "S1-4",
+     "bane": "R2",
+     "type": "klik",
+     "tekst": "Jeg hilste på Viggo, og mormor låste kiosken. Lidt senere løb en mørk skikkelse forbi klubhuset, og bagefter duftede der af blæk og nyt papir. Jeg prøvede at følge efter, men skikkelsen var allerede væk.",
+     "forklaring": "Astas besked har tre steder, hvor og eller men binder to hele sætninger sammen. Sæt komma foran.",
+     "delregel": "hovedsætning-og-men",
+     "spoergsmaal": {
+      "type": "laes",
+      "opgave": "Hvem låste kiosken?",
+      "svar": [
+       "Asta",
+       "Astas mormor",
+       "Viggo"
+      ],
+      "facit": "Astas mormor",
+      "hint": "Se på kommaet foran og. Hvor begynder den nye sætning?",
+      "forklaring": "Kommaet viser, at en ny sætning begynder. Asta hilste på Viggo, og hendes mormor låste kiosken."
+     }
+    }
+   ],
+   "laas": {
+    "opgave": "Hvor slår Skyggen til næste gang? Kombinér sporene.",
+    "svar": [
+     "Bageriet",
+     "Avisen",
+     "Biblioteket"
+    ],
+    "facit": "Avisen",
+    "hint": "Find det sted, der både går i gang tidligt hver morgen og dufter af blæk og nyt papir."
+   },
+   "slut": "Skyggens næste mål er avisen, der bliver trykt tidligt hver morgen. Men hvem har en gammel nøgle til et trykkeri? Skynd dig ned på redaktionen."
+  },
+  {
+   "verden": "Avisen",
+   "titel": "Nyheder uden komma",
+   "intro": "Morgenens avis var fyldt med sætninger uden komma, og forvirrede læsere ringer ind hele formiddagen. Redaktøren er rasende. Praktikanten Ida viser dig rundt, men pas på: alle med adgang til trykkeriet er mistænkte.",
+   "spor": [
+    {
+     "id": "S2-1",
+     "bane": "R3",
+     "type": "klik",
+     "tekst": "Da jeg gik min runde ved midnat, var alt stille i trykkeriet. Klokken fire hørte jeg en dør(,) der gik op. Hvis nogen var brudt ind, ville alarmen have hylet. Men alarmen sagde ikke en lyd.",
+     "forklaring": "Nattevagtens rapport har to perioder, der begynder med en ledsætning. Sæt komma efter ledsætningen.",
+     "delregel": "slutkomma-da-hvis",
+     "spoergsmaal": {
+      "type": "mellem",
+      "opgave": "Hvad kan vi slutte af, at alarmen ikke hylede?",
+      "svar": [
+       "Nattevagten havde slukket alarmen.",
+       "Personen kom ind gennem et vindue.",
+       "Døren blev åbnet med en nøgle."
+      ],
+      "facit": "Døren blev åbnet med en nøgle.",
+      "hint": "Læs sætningen, der begynder med Hvis.",
+      "forklaring": "Alarmen hyler ved indbrud. Når den var stille, er døren nok åbnet med en rigtig nøgle."
+     }
+    },
+    {
+     "id": "S2-2",
+     "bane": "R3",
+     "type": "klik",
+     "tekst": "Selvom Viggo har nøgler til hele byen, kan han ikke være Skyggen. Fordi hallen holdt natløb, stod han ved målstregen fra midnat til klokken fem. Praktikanten Ida har slet ingen nøgle endnu.",
+     "forklaring": "Når en sætning begynder med selvom eller fordi, skal der komma, hvor helsætningen fortsætter.",
+     "delregel": "slutkomma-selvom-fordi",
+     "spoergsmaal": {
+      "type": "laes",
+      "opgave": "Hvorfor kan Viggo ikke være Skyggen?",
+      "svar": [
+       "Han stod ved målstregen, da døren gik op.",
+       "Han lå syg i sin seng hele natten.",
+       "Han har ingen nøgle til trykkeriet."
+      ],
+      "facit": "Han stod ved målstregen, da døren gik op.",
+      "hint": "Hvor var Viggo klokken fire?",
+      "forklaring": "Viggo stod ved målstregen til klokken fem. Døren i trykkeriet gik op klokken fire."
+     }
+    },
+    {
+     "id": "S2-3",
+     "bane": "R4",
+     "type": "klik",
+     "tekst": "Ida fortalte(,) at avisen fyrede sin korrekturlæser sidste forår. Nu retter et program alle tekster(,) før de bliver trykt. Det finder stavefejl. Men det forstår ikke(,) hvor kommaerne skal stå.",
+     "forklaring": "Tre ledsætninger med at, før og hvor. Sæt komma foran alle tre eller ingen af dem.",
+     "delregel": "startkomma-blandet",
+     "spoergsmaal": {
+      "type": "mellem",
+      "opgave": "Hvad antyder Ida om programmet?",
+      "svar": [
+       "Det er bedre end korrekturlæseren til alting.",
+       "Det kan ikke finde stavefejl.",
+       "Det er dårligere til kommaer, end korrekturlæseren var."
+      ],
+      "facit": "Det er dårligere til kommaer, end korrekturlæseren var.",
+      "hint": "Hvad kan programmet, og hvad kan det ikke?",
+      "forklaring": "Programmet forstår ikke kommaer. Ida antyder, at korrekturlæseren var bedre til netop det."
+     }
+    },
+    {
+     "id": "S2-4",
+     "bane": "R4",
+     "type": "klik",
+     "tekst": "Redaktøren kiggede på listen over nøgler og sukkede. Den gamle korrekturlæser afleverede aldrig sin nøgle(,) da hun stoppede. Hun sagde bare(,) at tegnene nok ville savne hende.",
+     "forklaring": "To ledsætninger med da og at. Vælg ét system: komma foran begge eller foran ingen.",
+     "delregel": "startkomma-blandet",
+     "spoergsmaal": {
+      "type": "fortolk",
+      "opgave": "Hvad mente korrekturlæseren med, at tegnene ville savne hende?",
+      "svar": [
+       "Hun var ked af at sige farvel til redaktøren.",
+       "Hun ville tage tegnene med sig hjem.",
+       "Uden hende ville teksterne få flere fejl i tegnene."
+      ],
+      "facit": "Uden hende ville teksterne få flere fejl i tegnene.",
+      "hint": "Tegn kan ikke savne nogen. Hvad sker der med tegnene, når ingen retter dem?",
+      "forklaring": "Tegn kan ikke føle. Hun mente, at ingen ville passe på tegnene, når hun var væk."
+     }
+    }
+   ],
+   "laas": {
+    "opgave": "Sporene peger på et bestemt job. Hvilket job har Skyggen haft?",
+    "svar": [
+     "Pedel i hallen",
+     "Praktikant på avisen",
+     "Korrekturlæser på avisen"
+    ],
+    "facit": "Korrekturlæser på avisen",
+    "hint": "Skyggen har en gammel nøgle og går op i tegn og stavning. Hvem har et alibi, og hvem har ingen nøgle?"
+   },
+   "slut": "Skyggen har engang været avisens korrekturlæser, men ingen på redaktionen vil sige hendes navn. I hendes gamle skuffe ligger et brev fra Gyserforlaget med en lille tegning i hjørnet."
+  },
+  {
+   "verden": "Gyserforlaget",
+   "titel": "Uglen i margenen",
+   "intro": "Gyserforfatteren Holm har fået sit nye manuskript tilbage uden et eneste tegn. Til gengæld er der små tegninger i margenen. Holm tænder et stearinlys og lader dig læse med.",
+   "spor": [
+    {
+     "id": "S3-1",
+     "bane": "R5",
+     "type": "klik",
+     "tekst": "Kære detektiv, se selv på siderne. Skyggen har fjernet punktummer, kommaer og spørgsmålstegn fra hele kapitlet. I hjørnet af hver side har hun tegnet en lille ugle med rød kuglepen.",
+     "forklaring": "Holm taler til detektiven, og bagefter kommer en opremsning. Komma efter tiltale og mellem leddene, ikke foran og.",
+     "delregel": "tiltale+opremsning",
+     "spoergsmaal": {
+      "type": "laes",
+      "opgave": "Hvad har Skyggen tegnet i hjørnet af hver side?",
+      "svar": [
+       "En sort kat",
+       "En flagermus",
+       "En lille ugle"
+      ],
+      "facit": "En lille ugle",
+      "hint": "Læs den sidste sætning i Holms besked.",
+      "forklaring": "Holm skriver, at Skyggen har tegnet en lille ugle med rød kuglepen i hjørnet af hver side."
+     }
+    },
+    {
+     "id": "S3-2",
+     "bane": "R5",
+     "type": "klik",
+     "tekst": "Den ugle kender jeg godt. Kun to personer har rettet mine bøger. Det er min redaktør, Bent, og en korrekturlæser fra avisen. Det var hende(,) der tegnede ugler i margenen.",
+     "forklaring": "Bent er en forklarende tilføjelse midt i sætningen. Den skal have komma på begge sider.",
+     "delregel": "forklarende-tilføjelse",
+     "spoergsmaal": {
+      "type": "laes",
+      "opgave": "Hvor mange personer har rettet Holms bøger?",
+      "svar": [
+       "To",
+       "Tre",
+       "Én"
+      ],
+      "facit": "To",
+      "hint": "Hvem er Bent? Se på kommaerne omkring navnet.",
+      "forklaring": "Kommaerne om Bent viser, at Bent er redaktøren. Altså to personer: Bent og korrekturlæseren."
+     }
+    },
+    {
+     "id": "S3-3",
+     "bane": "R6",
+     "type": "vaelg",
+     "opgave": "Holm ser på uglerne og ryster langsomt på hovedet. Hvilken version er sat rigtigt?",
+     "svar": [
+      "\"Hvorfor skulle hun dog ødelægge mine tekster,\" spurgte Holm.",
+      "\"Hvorfor skulle hun dog ødelægge mine tekster?\" Spurgte Holm.",
+      "\"Hvorfor skulle hun dog ødelægge mine tekster?\" spurgte Holm."
+     ],
+     "facit": "\"Hvorfor skulle hun dog ødelægge mine tekster?\" spurgte Holm.",
+     "forklaring": "Et spørgsmålstegn i replikken bevares. Den anførende sætning efter replikken starter med lille bogstav.",
+     "delregel": "replik-spørgsmål",
+     "spoergsmaal": {
+      "type": "mellem",
+      "opgave": "Hvad mener Holm med sit spørgsmål?",
+      "svar": [
+       "Han vil gerne vide, hvor korrekturlæseren bor.",
+       "Han er sikker på, at korrekturlæseren er Skyggen.",
+       "Han tror ikke, at korrekturlæseren vil ødelægge hans tekster."
+      ],
+      "facit": "Han tror ikke, at korrekturlæseren vil ødelægge hans tekster.",
+      "hint": "Venter Holm på et svar, eller siger han noget med sit spørgsmål?",
+      "forklaring": "Holm stiller et spørgsmål uden at vente på svar. Han siger dermed, at han ikke tror, hun ville gøre det."
+     }
+    },
+    {
+     "id": "S3-4",
+     "bane": "R6",
+     "type": "vaelg",
+     "opgave": "Nederst på sidste side har Skyggen skrevet en note til Holm. Hvilken version er sat rigtigt?",
+     "svar": [
+      "\"Uden tegn står ord i mørke. Snart slukker jeg lyset på alle byens telefoner.\" skrev Skyggen.",
+      "\"Uden tegn står ord i mørke, snart slukker jeg lyset på alle byens telefoner,\" skrev Skyggen.",
+      "\"Uden tegn står ord i mørke. Snart slukker jeg lyset på alle byens telefoner,\" skrev Skyggen."
+     ],
+     "facit": "\"Uden tegn står ord i mørke. Snart slukker jeg lyset på alle byens telefoner,\" skrev Skyggen.",
+     "forklaring": "Replikken har to sætninger. Kun det sidste punktum bliver til komma, fordi den anførende sætning følger.",
+     "delregel": "replik-efter",
+     "spoergsmaal": {
+      "type": "fortolk",
+      "opgave": "Hvad mener Skyggen med, at ord uden tegn står i mørke?",
+      "svar": [
+       "Ord uden tegn er svære at forstå.",
+       "Gyserbøger er mest uhyggelige uden tegn.",
+       "Teksten skal læses om natten."
+      ],
+      "facit": "Ord uden tegn er svære at forstå.",
+      "hint": "Hvad gør mørke ved det, man prøver at se?",
+      "forklaring": "I mørke kan man ikke se tydeligt. Uden tegn kan man ikke forstå teksten tydeligt."
+     }
+    }
+   ],
+   "laas": {
+    "opgave": "Hvad ved vi nu om Skyggen? Kombinér sporene.",
+    "svar": [
+     "Hun har rettet Holms bøger og tegner ugler med rød kuglepen.",
+     "Hun er Holms redaktør og tegner ugler med rød kuglepen.",
+     "Hun er Holm selv, som vil sælge flere gyserbøger."
+    ],
+    "facit": "Hun har rettet Holms bøger og tegner ugler med rød kuglepen.",
+    "hint": "Hvem tegnede ugler i Holms margen? Og hvem er Bent?"
+   },
+   "slut": "Nu ved du, at Skyggen tegner ugler med rød kuglepen og engang rettede Holms bøger. Hendes navn står ingen steder. Men hendes sidste note lover, at hun går efter det, hele byen læser på telefonen."
+  },
+  {
+   "verden": "Feedet",
+   "titel": "Uglen på skærmen",
+   "intro": "Byens app Feedet er gået amok. Opslag står uden store bogstaver og uden afsnit, og folk misforstår hinanden. En ny profil med en ugle som billede har liket alle de ødelagte opslag.",
+   "spor": [
+    {
+     "id": "S4-1",
+     "bane": "R7",
+     "type": "stort",
+     "tekst": "På byens app er der dukket en ny profil op. Den hedder Natugle, og profilbilledet er en tegnet ugle. Natugle skriver kun klokken fem om morgenen. Indtil videre har profilen liket alle de ødelagte opslag fra Havnstrup.",
+     "forklaring": "Første ord i hver sætning får stort. Navne på profiler og byer får også stort.",
+     "delregel": "navn-profil-by",
+     "spoergsmaal": {
+      "type": "laes",
+      "opgave": "Hvad er Natugle?",
+      "svar": [
+       "En ugle, der bor ved havnen",
+       "Navnet på en profil",
+       "Navnet på en ny app"
+      ],
+      "facit": "Navnet på en profil",
+      "hint": "Natugle skal have stort bogstav. Hvad fortæller det dig?",
+      "forklaring": "Natugle har stort, fordi det er et navn. Teksten siger, at profilen hedder Natugle."
+     }
+    },
+    {
+     "id": "S4-2",
+     "bane": "R7",
+     "type": "stort",
+     "tekst": "Youtuberen Malte Storm har fået tusind nye følgere på en uge. Han sender live fra studiet ved havnen hver fredag klokken tolv. Hans søster Liv siger(,) at han aldrig står op før klokken elleve.",
+     "forklaring": "Personers fornavn og efternavn får stort. Ugedage skrives med lille.",
+     "delregel": "navn-person+ugedag",
+     "spoergsmaal": {
+      "type": "mellem",
+      "opgave": "Kan Malte være Natugle?",
+      "svar": [
+       "Ja, for han får flere følgere af kaosset.",
+       "Ja, for han sender live hver fredag.",
+       "Næppe, for han sover, når Natugle skriver."
+      ],
+      "facit": "Næppe, for han sover, når Natugle skriver.",
+      "hint": "Sammenlign med det tidspunkt, hvor Natugle skriver.",
+      "forklaring": "Natugle skriver klokken fem om morgenen. Malte står ikke op før klokken elleve."
+     }
+    },
+    {
+     "id": "S4-3",
+     "bane": "R8",
+     "type": "afsnit",
+     "tekst": "I går var jeg hos min mormor. Hun stod tidligt op som altid og drak kaffe i køkkenet. ¶ Om eftermiddagen pakkede hun min madpakke. På sedlen i madkassen havde hun tegnet en lille ugle med rød kuglepen. ¶ Om aftenen spurgte jeg(,) om hun kendte Natugle. Hun smilede bare og sagde(,) at ugler ser alt.",
+     "forklaring": "Astas blog bevæger sig gennem tre tidspunkter på dagen. Hvert tidspunkt får sit eget afsnit.",
+     "delregel": "afsnit-tid",
+     "spoergsmaal": {
+      "type": "mellem",
+      "opgave": "Hvad antyder mormors svar?",
+      "svar": [
+       "Hun er bange for ugler.",
+       "Hun ved mere om Natugle, end hun vil sige.",
+       "Hun har aldrig hørt om Natugle."
+      ],
+      "facit": "Hun ved mere om Natugle, end hun vil sige.",
+      "hint": "Svarer mormor ja eller nej? Hvad gør hun i stedet?",
+      "forklaring": "Mormor svarer hverken ja eller nej, men smiler. Hun antyder, at hun ved noget."
+     }
+    },
+    {
+     "id": "S4-4",
+     "bane": "R8",
+     "type": "afsnit",
+     "tekst": "I en hel uge har I læst opslag uden tegn. Mange af jer har misforstået hinanden og er blevet sure. ¶ På fredag kommer jeg forbi studiet(,) mens Malte sender live. Når den røde lampe lyser, træder jeg frem i lyset. Så får I hele historien. Hilsen Natugle.",
+     "forklaring": "Opslaget skifter fra det, der er sket, til det, der skal ske. Skiftet i tid giver nyt afsnit.",
+     "delregel": "afsnit-tid",
+     "spoergsmaal": {
+      "type": "fortolk",
+      "opgave": "Hvad mener Natugle med, at hun vil træde frem i lyset?",
+      "svar": [
+       "Hun vil tænde alle lamperne i studiet.",
+       "Hun vil vise sig og fortælle, hvem hun er.",
+       "Hun vil spille med i Maltes næste video."
+      ],
+      "facit": "Hun vil vise sig og fortælle, hvem hun er.",
+      "hint": "Hvad betyder det at stå i lyset, når alle kan se en?",
+      "forklaring": "At træde frem i lyset betyder at vise sig for alle. Natugle vil afsløre, hvem hun er."
+     }
+    }
+   ],
+   "laas": {
+    "opgave": "Hvornår og hvor dukker Skyggen op? Kombinér sporene.",
+    "svar": [
+     "Fredag klokken fem i studiet",
+     "Fredag klokken tolv i studiet",
+     "Lørdag klokken tolv i klubhuset"
+    ],
+    "facit": "Fredag klokken tolv i studiet",
+    "hint": "Natugle siger hvilken dag og hvilket sted. Malte siger, hvornår han sender live."
+   },
+   "slut": "Fredag klokken tolv i studiet. Du har en aftale med Skyggen, selvom hun ikke ved, at du kommer. Eller gør hun?"
+  },
+  {
+   "verden": "Studiet",
+   "titel": "Når lampen lyser",
+   "intro": "Fredag klokken tolv. Den røde lampe lyser, og Malte er live. Ida fra avisen sidder klar, og på bordet ligger et brev, som ingen har set nogen lægge. Saml de sidste spor, før Skyggen træder frem.",
+   "spor": [
+    {
+     "id": "S5-1",
+     "bane": "R9",
+     "type": "vaelg",
+     "opgave": "I brevet står der: Nu har I mærket, hvad der sker uden tegn. Brevet slutter med to korte sætninger: Jeg mistede mit job. Et program skulle rette byens tekster. Den anden sætning er grunden til den første. Hvilken version samler dem rigtigt?",
+     "svar": [
+      "Jeg mistede mit job, fordi et program skulle rette byens tekster.",
+      "Jeg mistede mit job fordi, et program skulle rette byens tekster.",
+      "Jeg mistede mit job, selvom et program skulle rette byens tekster."
+     ],
+     "facit": "Jeg mistede mit job, fordi et program skulle rette byens tekster.",
+     "forklaring": "Fordi viser en grund. Kommaet står foran bindeordet, ikke efter det.",
+     "delregel": "bindeord-fordi",
+     "spoergsmaal": {
+      "type": "mellem",
+      "opgave": "Hvorfor fjernede Skyggen tegnene i byens tekster?",
+      "svar": [
+       "Hun ville true avisen til at give hende jobbet igen.",
+       "Hun ville vise byen, at tegnene betyder noget.",
+       "Hun syntes, det var sjovt at gøre folk sure."
+      ],
+      "facit": "Hun ville vise byen, at tegnene betyder noget.",
+      "hint": "Læs, hvad hun skriver lige før de to korte sætninger.",
+      "forklaring": "Hun mistede jobbet til et program og skriver: Nu har I mærket, hvad der sker uden tegn."
+     }
+    },
+    {
+     "id": "S5-2",
+     "bane": "R9",
+     "type": "vaelg",
+     "opgave": "Malte skriver i chatten under sin live. Beskeden er én lang kædesætning: Ida og jeg har redigeret video hele natten og min søster har filmet os og ingen af os har rørt appen. Hvilken version deler den rigtigt op og siger det samme?",
+     "svar": [
+      "Ida og jeg har redigeret video hele natten. Min søster har filmet os. Ingen af os har rørt appen.",
+      "Ida og jeg har redigeret video hele natten, min søster har filmet os, ingen af os har rørt appen.",
+      "Ida og jeg har redigeret video hele natten. Min søster har ikke filmet os. Ingen af os har rørt appen."
+     ],
+     "facit": "Ida og jeg har redigeret video hele natten. Min søster har filmet os. Ingen af os har rørt appen.",
+     "forklaring": "Hele sætninger uden bindeord skilles med punktum, ikke komma. Betydningen skal være den samme.",
+     "delregel": "del-kædesætning",
+     "spoergsmaal": {
+      "type": "laes",
+      "opgave": "Hvad har Maltes søster gjort hele natten?",
+      "svar": [
+       "Filmet Malte og Ida",
+       "Skrevet opslag på appen",
+       "Redigeret video alene"
+      ],
+      "facit": "Filmet Malte og Ida",
+      "hint": "Læs den midterste sætning i den rigtige version.",
+      "forklaring": "Malte skriver, at hans søster har filmet ham og Ida. Det giver dem begge et alibi."
+     }
+    },
+    {
+     "id": "S5-3",
+     "bane": "R10",
+     "type": "vaelg",
+     "opgave": "Malte læser sin gæsteliste op. Han siger, at der kommer to gæster i studiet i dag. Hvilken version af listen passer med det?",
+     "svar": [
+      "I dag har vi besøg af Astas mormor, Ellen Vinter og Ida fra avisen.",
+      "I dag har vi besøg af Astas mormor Ellen Vinter, og Ida fra avisen.",
+      "I dag har vi besøg af Astas mormor, Ellen Vinter, og Ida fra avisen."
+     ],
+     "facit": "I dag har vi besøg af Astas mormor, Ellen Vinter, og Ida fra avisen.",
+     "forklaring": "Kommaer på begge sider af et navn viser, at navnet forklarer ordet foran. Så er det samme person.",
+     "delregel": "tilføjelse-eller-opremsning",
+     "spoergsmaal": {
+      "type": "laes",
+      "opgave": "Hvem er Astas mormor?",
+      "svar": [
+       "Ellen Vinter",
+       "Det står ikke på listen",
+       "Ida fra avisen"
+      ],
+      "facit": "Ellen Vinter",
+      "hint": "Se på kommaerne omkring Ellen Vinter i den rigtige version.",
+      "forklaring": "Kommaerne om Ellen Vinter viser, at hun er Astas mormor. Derfor er der kun to gæster."
+     }
+    },
+    {
+     "id": "S5-4",
+     "bane": "R10",
+     "type": "vaelg",
+     "opgave": "Døren går op. Ellen Vinter kommer ind med en kop kaffe fra klubbens kiosk og en rød kuglepen bag øret. Asta er ikke sikker endnu og vil spørge hende. Hvilken version passer?",
+     "svar": [
+      "Mormor, er du Skyggen.",
+      "Mormor, du er Skyggen.",
+      "Mormor, er du Skyggen?"
+     ],
+     "facit": "Mormor, er du Skyggen?",
+     "forklaring": "Et spørgsmål slutter med spørgsmålstegn. Et punktum gør det til en påstand eller en fejl.",
+     "delregel": "spørgsmål-udsagn",
+     "spoergsmaal": {
+      "type": "mellem",
+      "opgave": "Hvorfor tror Asta, at mormor kan være Skyggen?",
+      "svar": [
+       "Mormor kommer for sent til udsendelsen.",
+       "Mormor har en rød kuglepen og kommer fra klubbens kiosk.",
+       "Mormor har en ugle med i studiet."
+      ],
+      "facit": "Mormor har en rød kuglepen og kommer fra klubbens kiosk.",
+      "hint": "Tænk tilbage på sportsklubben. Hvad glemte kioskdamen på disken?",
+      "forklaring": "Kioskdamen glemte en rød kuglepen i klubben. Nu står mormor med kaffe fra kiosken og en rød kuglepen."
+     }
+    }
+   ],
+   "laas": {
+    "opgave": "Hvem er Skyggen? Kombinér alle sporene.",
+    "svar": [
+     "Ellen Vinter",
+     "Malte Storm",
+     "Ida fra avisen"
+    ],
+    "facit": "Ellen Vinter",
+    "hint": "Hvem har et alibi? Og hvem er Astas mormor, kioskdamen med den røde kuglepen?"
+   },
+   "slut": "Ellen Vinter smiler og tager kuglepennen frem. Hun var avisens korrekturlæser i mange år, og hun fjernede tegnene for at vise byen, hvor meget de betyder. Sporene lagde hun med vilje, for hun ledte efter en ny tekstretter, og nu har hun fundet dig."
+  }
+ ]
+}

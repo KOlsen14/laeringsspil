@@ -1,0 +1,902 @@
+[
+ {
+  "id": "R1-1-01",
+  "bane": "R1",
+  "niveau": 1,
+  "type": "klik",
+  "verden": "Sportsklubben",
+  "tekst": "Træningen i morgen er aflyst. Banen er oversvømmet. Vi ses på torsdag i stedet. Husk at tage vand med.",
+  "forklaring": "Hver sætning er en hel tanke og slutter med punktum. Næste sætning starter med stort bogstav.",
+  "delregel": "punktum"
+ },
+ {
+  "id": "R1-1-02",
+  "bane": "R1",
+  "niveau": 1,
+  "type": "klik",
+  "verden": "Sportsklubben",
+  "tekst": "Har du set min målmandshandske? Den lå i omklædningsrummet i går. Nu er den væk. Skriv tilbage hurtigst muligt.",
+  "forklaring": "Et direkte spørgsmål slutter med spørgsmålstegn. De andre sætninger slutter med punktum.",
+  "delregel": "spørgsmål"
+ },
+ {
+  "id": "R1-1-03",
+  "bane": "R1",
+  "niveau": 1,
+  "type": "klik",
+  "verden": "Sportsklubben",
+  "tekst": "Vi tabte søndagens kamp med et enkelt mål. Holdet kæmpede hele vejen. Målmanden reddede to straffespark. Næste uge spiller vi hjemme.",
+  "forklaring": "Referatet består af fire hele sætninger. Hver sætning slutter med punktum.",
+  "delregel": "punktum"
+ },
+ {
+  "id": "R1-1-04",
+  "bane": "R1",
+  "niveau": 1,
+  "type": "klik",
+  "verden": "Sportsklubben",
+  "tekst": "Pak tasken aftenen før. Du skal have benskinner og fodboldstøvler med. Glem ikke madpakken. Vi starter præcis klokken ni.",
+  "forklaring": "Også korte beskeder som en ordre er hele sætninger. De slutter med punktum.",
+  "delregel": "punktum"
+ },
+ {
+  "id": "R1-1-05",
+  "bane": "R1",
+  "niveau": 1,
+  "type": "klik",
+  "verden": "Sportsklubben",
+  "tekst": "Klubben har fået nye mål. De står på den store bane. Trænerne er meget glade. Pas godt på dem.",
+  "forklaring": "Hvor en ny tanke begynder med et nyt grundled, sætter du punktum. Komma er ikke nok.",
+  "delregel": "kommasplejsning"
+ },
+ {
+  "id": "R1-1-06",
+  "bane": "R1",
+  "niveau": 1,
+  "type": "klik",
+  "verden": "Sportsklubben",
+  "tekst": "Hvem har lånt klubbens pumpe? Den skal bruges til lørdagens kamp. Læg den i boldrummet igen. Tak for hjælpen.",
+  "forklaring": "Opslaget starter med et spørgsmål til læseren. Resten er udsagn og beskeder med punktum.",
+  "delregel": "spørgsmål"
+ },
+ {
+  "id": "R1-1-07",
+  "bane": "R1",
+  "niveau": 1,
+  "type": "klik",
+  "verden": "Sportsklubben",
+  "tekst": "Vi mødes ved klubhuset klokken fem. Bussen kører kvart over. Tag varmt tøj på. Det bliver koldt i aften.",
+  "forklaring": "Fire korte, hele sætninger. Sæt punktum, hver gang en tanke er færdig.",
+  "delregel": "punktum"
+ },
+ {
+  "id": "R1-1-08",
+  "bane": "R1",
+  "niveau": 1,
+  "type": "klik",
+  "verden": "Sportsklubben",
+  "tekst": "Svømmeholdet har fået ny træner. Hun hedder Lone. Hun har selv vundet mange medaljer. Første træning er på mandag.",
+  "forklaring": "Hver sætning har sit eget grundled og udsagnsled. Derfor skal de skilles med punktum.",
+  "delregel": "kommasplejsning"
+ },
+ {
+  "id": "R1-1-09",
+  "bane": "R1",
+  "niveau": 1,
+  "type": "klik",
+  "verden": "Sportsklubben",
+  "tekst": "Kommer du til håndbold i dag? Jeg har glemt mine sko. Kan jeg låne dine gamle? De står nok i din kælder.",
+  "forklaring": "Beskeden blander spørgsmål og udsagn. Spørgsmålene får spørgsmålstegn, udsagnene punktum.",
+  "delregel": "spørgsmål"
+ },
+ {
+  "id": "R1-1-10",
+  "bane": "R1",
+  "niveau": 1,
+  "type": "klik",
+  "verden": "Sportsklubben",
+  "tekst": "Kiosken er åben under alle hjemmekampe. Vi sælger saftevand og boller. Overskuddet går til nye bolde. Kom forbi og støt klubben.",
+  "forklaring": "Hver hel tanke slutter med punktum. Ord bundet sammen med og i samme sætning skal ikke skilles.",
+  "delregel": "punktum"
+ },
+ {
+  "id": "R1-2-01",
+  "bane": "R1",
+  "niveau": 2,
+  "type": "klik",
+  "verden": "Sportsklubben",
+  "tekst": "Pigeholdet spillede en vild kamp mod Bøgely i lørdags. Efter første halvleg stod det nul til nul. I anden halvleg scorede Asta to flotte mål. Publikum jublede på sidelinjen. Næste kamp er på udebane om en uge.",
+  "forklaring": "Referatet har fem hele sætninger. Find ud af, hvor hver tanke slutter, og sæt punktum.",
+  "delregel": "punktum"
+ },
+ {
+  "id": "R1-2-02",
+  "bane": "R1",
+  "niveau": 2,
+  "type": "klik",
+  "verden": "Sportsklubben",
+  "tekst": "Vi skal til stævne i Herning på søndag. Hvem kan køre nogle af børnene? Skriv til mig senest torsdag. Vi kører fra klubhuset klokken otte om morgenen. Husk madpakke og drikkedunk.",
+  "forklaring": "Mailen har både udsagn, et spørgsmål og beskeder. Brug punktum og spørgsmålstegn.",
+  "delregel": "spørgsmål"
+ },
+ {
+  "id": "R1-2-03",
+  "bane": "R1",
+  "niveau": 2,
+  "type": "klik",
+  "verden": "Sportsklubben",
+  "tekst": "Hvad synes du om de nye træningstider? Skal vi starte tidligere om lørdagen? Bestyrelsen vil gerne høre din mening. Svar på sedlen ved døren inden fredag.",
+  "forklaring": "To direkte spørgsmål til læseren får spørgsmålstegn. Resten af opslaget slutter med punktum.",
+  "delregel": "spørgsmål"
+ },
+ {
+  "id": "R1-2-04",
+  "bane": "R1",
+  "niveau": 2,
+  "type": "klik",
+  "verden": "Sportsklubben",
+  "tekst": "I dag var første træning med det nye hold. Jeg kendte næsten ingen af de andre. Træneren satte os sammen i par. Min makker hedder Yusuf. Han er vildt god til at drible.",
+  "forklaring": "Dagbogen har mange korte, hele sætninger. Hver får punktum, selvom de handler om det samme.",
+  "delregel": "kommasplejsning"
+ },
+ {
+  "id": "R1-2-05",
+  "bane": "R1",
+  "niveau": 2,
+  "type": "klik",
+  "verden": "Sportsklubben",
+  "tekst": "Der er fundet en blå jakke i omklædningsrummet. Den har et rødt mærke på ærmet. Er det din? Den hænger på knagen ved kontoret. Efter fredag giver vi den til genbrug.",
+  "forklaring": "Et kort spørgsmål midt i opslaget skal have spørgsmålstegn. De andre sætninger slutter med punktum.",
+  "delregel": "spørgsmål"
+ },
+ {
+  "id": "R1-2-06",
+  "bane": "R1",
+  "niveau": 2,
+  "type": "klik",
+  "verden": "Sportsklubben",
+  "tekst": "Velkommen til dagens kamp på Engbanen. Hjemmeholdet spiller i grønt. Gæsterne er kommet helt fra Skagen. Vi håber på en god og fair kamp. Kiosken holder åbent i pausen.",
+  "forklaring": "Speakeren siger fem hele sætninger. Sæt punktum, hvor en ny tanke begynder.",
+  "delregel": "punktum"
+ },
+ {
+  "id": "R1-2-07",
+  "bane": "R1",
+  "niveau": 2,
+  "type": "klik",
+  "verden": "Sportsklubben",
+  "tekst": "Hvor er I henne? Kampen starter om ti minutter. Træneren leder efter jer. Jeg har jeres trøjer i min taske. Vi venter ved indgangen.",
+  "forklaring": "Sms'en starter med et spørgsmål. Bagefter kommer udsagn og en opfordring med punktum.",
+  "delregel": "spørgsmål"
+ },
+ {
+  "id": "R1-2-08",
+  "bane": "R1",
+  "niveau": 2,
+  "type": "klik",
+  "verden": "Sportsklubben",
+  "tekst": "Start med at løbe to omgange rundt om banen. Lav derefter ti armbøjninger. Hold en pause på et minut. Gentag det hele tre gange. Til sidst strækker I ud sammen.",
+  "forklaring": "Hver instruktion er en hel sætning. Sæt punktum mellem dem, ikke komma.",
+  "delregel": "kommasplejsning"
+ },
+ {
+  "id": "R1-2-09",
+  "bane": "R1",
+  "niveau": 2,
+  "type": "klik",
+  "verden": "Sportsklubben",
+  "tekst": "Klubben fylder halvtreds år i maj. Det skal fejres med en stor sportsdag. Alle hold spiller mod deres forældre. Om aftenen er der grillmad i klubhuset. Hvem vil hjælpe til? Skriv dig på listen på opslagstavlen.",
+  "forklaring": "Opslaget har udsagn og ét spørgsmål til læseren. Find spørgsmålet og sæt de rigtige tegn.",
+  "delregel": "spørgsmål"
+ },
+ {
+  "id": "R1-2-10",
+  "bane": "R1",
+  "niveau": 2,
+  "type": "klik",
+  "verden": "Sportsklubben",
+  "tekst": "Bordtennisafdelingen mangler spillere. Vi træner hver tirsdag i den lille hal. Man behøver ikke at have prøvet før. Ketsjere kan lånes. Bliver du klubbens næste mester?",
+  "forklaring": "Det sidste er et spørgsmål til læseren. Resten af opslaget slutter med punktum.",
+  "delregel": "spørgsmål"
+ },
+ {
+  "id": "R1-3-01",
+  "bane": "R1",
+  "niveau": 3,
+  "type": "klik",
+  "verden": "Sportsklubben",
+  "tekst": "Holdet var nervøst før finalen. Derfor holdt træneren en kort tale i omklædningsrummet. Spillerne lyttede og nikkede. Bagefter løb de ud på banen med højt løftede hoveder.",
+  "forklaring": "Ord som derfor og bagefter kan starte en ny sætning. Men to udsagnsled med samme grundled er én sætning.",
+  "delregel": "fælles-grundled"
+ },
+ {
+  "id": "R1-3-02",
+  "bane": "R1",
+  "niveau": 3,
+  "type": "klik",
+  "verden": "Sportsklubben",
+  "tekst": "Har nogen set klubbens maskot? Den store bamse plejer at sidde i kiosken. I morges var den pludselig forsvundet. Nu sidder den måske hos en af de små spillere. Ellers må vi købe en ny.",
+  "forklaring": "En sætning kan starte med ellers eller nu. Se efter, hvor en hel tanke slutter.",
+  "delregel": "punktum"
+ },
+ {
+  "id": "R1-3-03",
+  "bane": "R1",
+  "niveau": 3,
+  "type": "klik",
+  "verden": "Sportsklubben",
+  "tekst": "Gæsterne pressede højt fra første minut. Alligevel holdt vores forsvar stand. Lige før pausen kom kontraangrebet. Emil spurtede op langs kanten og sendte bolden i nettet. Hvem havde troet det?",
+  "forklaring": "Lange sætninger kan have to udsagnsled med samme grundled. Det sidste er et spørgsmål til læseren.",
+  "delregel": "fælles-grundled"
+ },
+ {
+  "id": "R1-3-04",
+  "bane": "R1",
+  "niveau": 3,
+  "type": "klik",
+  "verden": "Sportsklubben",
+  "tekst": "Er du stadig syg? Træneren spurgte efter dig i dag. Vi øvede hjørnespark hele timen. Det var ret kedeligt. Forhåbentlig kommer du snart tilbage. Holdet savner sin bedste målmand.",
+  "forklaring": "Kun direkte spørgsmål får spørgsmålstegn. At træneren spurgte efter dig, er et udsagn.",
+  "delregel": "spørgsmål"
+ },
+ {
+  "id": "R1-3-05",
+  "bane": "R1",
+  "niveau": 3,
+  "type": "klik",
+  "verden": "Sportsklubben",
+  "tekst": "Vil du være dommer? Klubben søger unge dommere til de små hold. Du får et kursus og en flot dommertrøje. Kurset varer to aftener. Tilmeld dig på kontoret senest den første marts.",
+  "forklaring": "Opslaget åbner med et spørgsmål. Pas på: ikke alle sætninger, der henvender sig til dig, er spørgsmål.",
+  "delregel": "spørgsmål"
+ },
+ {
+  "id": "R1-3-06",
+  "bane": "R1",
+  "niveau": 3,
+  "type": "klik",
+  "verden": "Sportsklubben",
+  "tekst": "Det regnede hele dagen. Alligevel stod hele holdet klar på banen. Mudderet sprøjtede op ad benene. Til sidst kunne man ikke se forskel på trøjerne. Var det årets sjoveste kamp? Det synes jeg.",
+  "forklaring": "Et spørgsmål kan starte med udsagnsleddet. Svaret bagefter er en ny, kort sætning.",
+  "delregel": "spørgsmål"
+ },
+ {
+  "id": "R1-3-07",
+  "bane": "R1",
+  "niveau": 3,
+  "type": "klik",
+  "verden": "Sportsklubben",
+  "tekst": "Stil jer på en lang række. Første mand løber hen til keglen og tilbage igen. Derefter giver han stafetten videre. Hvilket hold bliver hurtigst? Vinderne slipper for at samle kegler op.",
+  "forklaring": "Instruktionen blander ordrer, udsagn og et spørgsmål. Find ud af, hvor hver tanke slutter.",
+  "delregel": "spørgsmål"
+ },
+ {
+  "id": "R1-3-08",
+  "bane": "R1",
+  "niveau": 3,
+  "type": "klik",
+  "verden": "Sportsklubben",
+  "tekst": "Klubbens bus kørte i går fast i en grøft ved Brande. Ingen kom til skade. Spillerne skubbede sammen med chaufføren. Efter en halv time var bussen fri. Kampen startede derfor lidt forsinket.",
+  "forklaring": "Nyheden har korte og lange sætninger. Sæt punktum, hver gang en ny tanke får sit eget grundled.",
+  "delregel": "kommasplejsning"
+ },
+ {
+  "id": "R1-3-09",
+  "bane": "R1",
+  "niveau": 3,
+  "type": "klik",
+  "verden": "Sportsklubben",
+  "tekst": "Hvorfor er kiosken lukket om søndagen? Det spørger mange forældre om. Svaret er enkelt. Vi mangler frivillige. Hvem melder sig først? Tilmeldingen foregår i kiosken.",
+  "forklaring": "Kun de direkte spørgsmål får spørgsmålstegn. En sætning om at spørge er selv et udsagn.",
+  "delregel": "spørgsmål"
+ },
+ {
+  "id": "R1-3-10",
+  "bane": "R1",
+  "niveau": 3,
+  "type": "klik",
+  "verden": "Sportsklubben",
+  "tekst": "Tak for en fantastisk sæson. I har trænet hårdt og grinet meget. Vi sluttede som nummer to i rækken. Næste år går vi efter guldet. Sommerfesten holdes i klubhuset den sidste lørdag i juni.",
+  "forklaring": "To udsagnsled med samme grundled hører til samme sætning. Nye grundled giver nye sætninger.",
+  "delregel": "fælles-grundled"
+ },
+ {
+  "id": "R2-1-01",
+  "bane": "R2",
+  "niveau": 1,
+  "type": "klik",
+  "verden": "Sportsklubben",
+  "tekst": "Træningen starter klokken fire, og den slutter klokken seks. Husk at tage drikkedunk og håndklæde med.",
+  "forklaring": "Når og binder to hele sætninger sammen, sætter du komma foran og.",
+  "delregel": "hovedsætning-og"
+ },
+ {
+  "id": "R2-1-02",
+  "bane": "R2",
+  "niveau": 1,
+  "type": "klik",
+  "verden": "Sportsklubben",
+  "tekst": "Vi tabte kampen mod Søby i går, men vi spillede rigtig godt. Næste weekend får vi revanche på hjemmebane.",
+  "forklaring": "Men binder to hele sætninger sammen. Derfor skal der komma foran men.",
+  "delregel": "hovedsætning-men"
+ },
+ {
+  "id": "R2-1-03",
+  "bane": "R2",
+  "niveau": 1,
+  "type": "klik",
+  "verden": "Sportsklubben",
+  "tekst": "Jeg kan ikke komme til træning i dag, for jeg har tandlæge. Sig det til træneren. Vi ses på torsdag.",
+  "forklaring": "For betyder her fordi og binder to hele sætninger. Sæt komma foran.",
+  "delregel": "hovedsætning-for"
+ },
+ {
+  "id": "R2-1-04",
+  "bane": "R2",
+  "niveau": 1,
+  "type": "klik",
+  "verden": "Sportsklubben",
+  "tekst": "Hallen er lukket på fredag, så træningen bliver flyttet til lørdag. Vi mødes ved indgangen klokken ti.",
+  "forklaring": "Så binder to hele sætninger sammen og viser en følge. Komma foran så.",
+  "delregel": "hovedsætning-så"
+ },
+ {
+  "id": "R2-1-05",
+  "bane": "R2",
+  "niveau": 1,
+  "type": "klik",
+  "verden": "Sportsklubben",
+  "tekst": "Skal vi cykle til kampen sammen, eller tager du bussen? Jeg skal være der klokken et.",
+  "forklaring": "Eller binder to hele sætninger med hvert sit grundled. Sæt komma foran eller.",
+  "delregel": "hovedsætning-eller"
+ },
+ {
+  "id": "R2-1-06",
+  "bane": "R2",
+  "niveau": 1,
+  "type": "klik",
+  "verden": "Sportsklubben",
+  "tekst": "Maja scorede to mål, og Freja lavede det sidste. Holdet vandt tre til en. Det var sæsonens første sejr.",
+  "forklaring": "To hele sætninger med hver sin målscorer er bundet med og. Komma foran og.",
+  "delregel": "hovedsætning-og"
+ },
+ {
+  "id": "R2-1-07",
+  "bane": "R2",
+  "niveau": 1,
+  "type": "klik",
+  "verden": "Sportsklubben",
+  "tekst": "Svømmehallen er kold i denne uge, men træningen bliver ikke aflyst. Tag en ekstra trøje med til bagefter.",
+  "forklaring": "Der står en hel sætning på begge sider af men. Så skal der komma.",
+  "delregel": "hovedsætning-men"
+ },
+ {
+  "id": "R2-1-08",
+  "bane": "R2",
+  "niveau": 1,
+  "type": "klik",
+  "verden": "Sportsklubben",
+  "tekst": "Vi har fået nye trøjer, og de bliver delt ud på onsdag. Den gamle trøje skal afleveres samme dag.",
+  "forklaring": "Efter og kommer et nyt grundled og udsagnsled. Det er en ny helsætning, så sæt komma.",
+  "delregel": "hovedsætning-og"
+ },
+ {
+  "id": "R2-1-09",
+  "bane": "R2",
+  "niveau": 1,
+  "type": "klik",
+  "verden": "Sportsklubben",
+  "tekst": "Det regnede hele natten, så banen er alt for våd. Kampen er udsat til næste søndag. Fortæl det til dine forældre.",
+  "forklaring": "Så viser følgen af regnen og starter en ny helsætning. Komma foran så.",
+  "delregel": "hovedsætning-så"
+ },
+ {
+  "id": "R2-1-10",
+  "bane": "R2",
+  "niveau": 1,
+  "type": "klik",
+  "verden": "Sportsklubben",
+  "tekst": "Lukas er syg i dag, for han har feber. Oliver står i mål i stedet. Han har øvet sig hele ugen.",
+  "forklaring": "For forklarer hvorfor og binder to helsætninger. Sæt komma foran for.",
+  "delregel": "hovedsætning-for"
+ },
+ {
+  "id": "R2-2-01",
+  "bane": "R2",
+  "niveau": 2,
+  "type": "klik",
+  "verden": "Sportsklubben",
+  "tekst": "Vi kom bagud efter fem minutter, men holdet gav ikke op. Sara udlignede før pausen, og i anden halvleg scorede Noah sejrsmålet. Træneren var stolt, og spillerne fejrede det med is.",
+  "forklaring": "Hver gang bindeordet og eller men binder to hele sætninger sammen, skal der komma foran.",
+  "delregel": "hovedsætning-og"
+ },
+ {
+  "id": "R2-2-02",
+  "bane": "R2",
+  "niveau": 2,
+  "type": "klik",
+  "verden": "Sportsklubben",
+  "tekst": "Løbeklubben mødes hver tirsdag ved søen, og alle kan være med. Du kan løbe den korte tur, eller du kan prøve den lange. Bagefter er der kaffe og kage, så tag gerne en ven med.",
+  "forklaring": "Tjek bindeordene og, eller og så. Står der en hel sætning efter dem, skal der komma.",
+  "delregel": "hovedsætning-og"
+ },
+ {
+  "id": "R2-2-03",
+  "bane": "R2",
+  "niveau": 2,
+  "type": "klik",
+  "verden": "Sportsklubben",
+  "tekst": "Jeg har glemt min nøgle til skabet, så mine støvler er låst inde. Har du en ekstra nøgle, eller ved træneren noget? Jeg står ved døren nu.",
+  "forklaring": "Også i et spørgsmål kan eller binde to helsætninger. Komma foran bindeordet.",
+  "delregel": "hovedsætning-eller"
+ },
+ {
+  "id": "R2-2-04",
+  "bane": "R2",
+  "niveau": 2,
+  "type": "klik",
+  "verden": "Sportsklubben",
+  "tekst": "I dag var jeg ret nervøs, for det var min første kamp på førsteholdet. Jeg rørte ikke bolden de første ti minutter, men så fik jeg en chance. Bolden ramte overliggeren.",
+  "forklaring": "For og men binder hver to hele sætninger. Komma foran begge.",
+  "delregel": "hovedsætning-for"
+ },
+ {
+  "id": "R2-2-05",
+  "bane": "R2",
+  "niveau": 2,
+  "type": "klik",
+  "verden": "Sportsklubben",
+  "tekst": "Kiosken mangler hjælpere til lørdag, og vi håber på mange tilmeldinger. Man står der i to timer, men man får en gratis pølse. Skriv dit navn på listen, så kontakter vi dig.",
+  "forklaring": "Tre steder binder et bindeord to hele sætninger. Der skal komma foran bindeordet.",
+  "delregel": "hovedsætning-så"
+ },
+ {
+  "id": "R2-2-06",
+  "bane": "R2",
+  "niveau": 2,
+  "type": "klik",
+  "verden": "Sportsklubben",
+  "tekst": "Kommunen bygger en ny hal ved skolen, og den skal stå klar til efteråret. Badmintonholdet får flere baner, men fodboldholdet må stadig træne udenfor. Formanden er meget glad for byggeriet.",
+  "forklaring": "Find bindeordene mellem to hele sætninger. Hver har nyt grundled, så sæt komma.",
+  "delregel": "hovedsætning-men"
+ },
+ {
+  "id": "R2-2-07",
+  "bane": "R2",
+  "niveau": 2,
+  "type": "klik",
+  "verden": "Sportsklubben",
+  "tekst": "Holdet har spillet godt i hele sæsonen, men vi mangler stadig point. Vi træner ekstra på torsdag, og alle skal helst være der. Send mig en besked ved afbud.",
+  "forklaring": "Begge bindeord binder her to hele sætninger med hvert sit grundled. Sæt komma foran dem.",
+  "delregel": "hovedsætning-og"
+ },
+ {
+  "id": "R2-2-08",
+  "bane": "R2",
+  "niveau": 2,
+  "type": "klik",
+  "verden": "Sportsklubben",
+  "tekst": "Kampen er flyttet til klokken tre, for dommeren er blevet forsinket. Vi kan godt nå at spise frokost først, eller vi kan gå i kiosken. Hvad vil du helst?",
+  "forklaring": "For og eller starter hver en ny helsætning. Sæt komma foran dem.",
+  "delregel": "hovedsætning-eller"
+ },
+ {
+  "id": "R2-2-09",
+  "bane": "R2",
+  "niveau": 2,
+  "type": "klik",
+  "verden": "Sportsklubben",
+  "tekst": "Vores juniorhold har vundet kredsmesterskabet, og nu venter landsfinalen. Turen går til Odense, så der bliver en lang bustur. Holdet sover på en skole, men spillerne spiser i hallens cafeteria.",
+  "forklaring": "Hver periode har to helsætninger bundet sammen af et bindeord. Komma foran bindeordet.",
+  "delregel": "hovedsætning-og"
+ },
+ {
+  "id": "R2-2-10",
+  "bane": "R2",
+  "niveau": 2,
+  "type": "klik",
+  "verden": "Sportsklubben",
+  "tekst": "Målmanden var i storform, og hun reddede ni skud. Vores angreb gik i stå i slutningen, men forsvaret holdt. Kampen endte uafgjort, så vi er stadig nummer tre.",
+  "forklaring": "Tre bindeord binder hele sætninger sammen. Sæt komma foran hvert af dem.",
+  "delregel": "hovedsætning-så"
+ },
+ {
+  "id": "R2-3-01",
+  "bane": "R2",
+  "niveau": 3,
+  "type": "klik",
+  "verden": "Sportsklubben",
+  "tekst": "Line tog bolden og løb mod mål. Forsvarerne kunne ikke følge med, og hun scorede med venstre fod. Træneren klappede og råbte hendes navn.",
+  "forklaring": "Komma foran og kun når der kommer nyt grundled. Samme grundled med to udsagnsled giver intet komma.",
+  "delregel": "og-uden-grundled"
+ },
+ {
+  "id": "R2-3-02",
+  "bane": "R2",
+  "niveau": 3,
+  "type": "klik",
+  "verden": "Sportsklubben",
+  "tekst": "Jonas glemte sine støvler og måtte låne et par af træneren. De var to numre for store, men han spillede alligevel. Efter kampen grinede han og takkede for lånet.",
+  "forklaring": "Står der ikke et nyt grundled efter og, er det samme sætning. Så skal der ikke komma.",
+  "delregel": "og-uden-grundled"
+ },
+ {
+  "id": "R2-3-03",
+  "bane": "R2",
+  "niveau": 3,
+  "type": "klik",
+  "verden": "Sportsklubben",
+  "tekst": "Tak for en god sæson til alle spillere. Vi har trænet hårdt, for vi ville op i en ny række. Det lykkedes, og nu skal vi spille mod de bedste hold.",
+  "forklaring": "For kan være forholdsord eller bindeord. Kun når for betyder fordi, skal der komma.",
+  "delregel": "for-forholdsord"
+ },
+ {
+  "id": "R2-3-04",
+  "bane": "R2",
+  "niveau": 3,
+  "type": "klik",
+  "verden": "Sportsklubben",
+  "tekst": "Først varmede vi op, og så løb vi intervaller. Så var det tid til kamp. Det blå hold vandt, men det røde hold spillede flottest.",
+  "forklaring": "Komma foran bindeord, der starter en ny helsætning. Så kan også stå først i en ny sætning efter punktum.",
+  "delregel": "hovedsætning-og"
+ },
+ {
+  "id": "R2-3-05",
+  "bane": "R2",
+  "niveau": 3,
+  "type": "klik",
+  "verden": "Sportsklubben",
+  "tekst": "Jeg venter på dig ved hallen og fryser. Skynd dig, eller jeg går ind uden dig. Har du husket billetterne, eller ligger de derhjemme?",
+  "forklaring": "Kun hvor eller binder to hele sætninger, skal der komma. Et og med samme grundled får intet.",
+  "delregel": "og-uden-grundled"
+ },
+ {
+  "id": "R2-3-06",
+  "bane": "R2",
+  "niveau": 3,
+  "type": "klik",
+  "verden": "Sportsklubben",
+  "tekst": "Klubben søger en ny træner til drengeholdet og håber på mange ansøgninger. Erfaring er en fordel, men det vigtigste er godt humør. Holdet træner to gange om ugen, og der er kamp hver lørdag.",
+  "forklaring": "Tjek om der er nyt grundled efter og. Mangler det, er det én sætning uden komma.",
+  "delregel": "og-uden-grundled"
+ },
+ {
+  "id": "R2-3-07",
+  "bane": "R2",
+  "niveau": 3,
+  "type": "klik",
+  "verden": "Sportsklubben",
+  "tekst": "Træneren siger(,) at vi skal løbe ekstra i dag, men det orker ingen. Vi tager skoene på og går ud på banen. Det bliver en lang aften, for regnen vælter ned.",
+  "forklaring": "Komma foran men og for, der starter helsætninger. Komma foran at er valgfrit, men vær konsekvent.",
+  "delregel": "hovedsætning-men"
+ },
+ {
+  "id": "R2-3-08",
+  "bane": "R2",
+  "niveau": 3,
+  "type": "klik",
+  "verden": "Sportsklubben",
+  "tekst": "Holdet spillede for fulde huse i lørdags. Tilskuerne sang og klappede hele kampen, for det var sæsonens sidste hjemmekamp. Vi vandt ikke, men stemningen var fantastisk.",
+  "forklaring": "For med betydningen fordi får komma. For som forholdsord og og uden nyt grundled får intet.",
+  "delregel": "for-forholdsord"
+ },
+ {
+  "id": "R2-3-09",
+  "bane": "R2",
+  "niveau": 3,
+  "type": "klik",
+  "verden": "Sportsklubben",
+  "tekst": "Mor kørte mig til stævnet og blev der hele dagen. Jeg vandt to løb, men jeg tabte finalen. Bagefter fik vi pizza, og jeg faldt i søvn i bilen.",
+  "forklaring": "Se efter nyt grundled efter bindeordet. Kun så er der to helsætninger og komma.",
+  "delregel": "og-uden-grundled"
+ },
+ {
+  "id": "R2-3-10",
+  "bane": "R2",
+  "niveau": 3,
+  "type": "klik",
+  "verden": "Sportsklubben",
+  "tekst": "Vi har fået lov til at bruge den store hal og glæder os meget. Hallen er lånt til klokken ni, så vi skal rydde op i god tid. Husk at sætte bolde og net på plads, eller vi mister lånet.",
+  "forklaring": "Komma foran bindeord, når en helsætning følger. Og mellem to ord eller to udsagnsled giver intet komma.",
+  "delregel": "og-uden-grundled"
+ },
+ {
+  "id": "R3-1-01",
+  "bane": "R3",
+  "niveau": 1,
+  "type": "klik",
+  "verden": "Avisen",
+  "tekst": "Da brandbilen kom frem, var ilden allerede slukket. Ingen kom til skade ved branden i Vestergade.",
+  "forklaring": "Sætningen starter med en ledsætning med da. Sæt komma, hvor ledsætningen slutter.",
+  "delregel": "slutkomma-da"
+ },
+ {
+  "id": "R3-1-02",
+  "bane": "R3",
+  "niveau": 1,
+  "type": "klik",
+  "verden": "Avisen",
+  "tekst": "Hvis vinden lægger sig, bliver weekenden solrig. Søndag kan temperaturen nå op på tyve grader.",
+  "forklaring": "En ledsætning med hvis står først. Når den er slut, kommer et komma.",
+  "delregel": "slutkomma-hvis"
+ },
+ {
+  "id": "R3-1-03",
+  "bane": "R3",
+  "niveau": 1,
+  "type": "klik",
+  "verden": "Avisen",
+  "tekst": "Når skolen holder vinterferie, lukker byens svømmehal. Den åbner igen den første mandag i marts.",
+  "forklaring": "Ledsætningen med når står først i perioden. Sæt komma efter den.",
+  "delregel": "slutkomma-når"
+ },
+ {
+  "id": "R3-1-04",
+  "bane": "R3",
+  "niveau": 1,
+  "type": "klik",
+  "verden": "Avisen",
+  "tekst": "Fordi broen bliver repareret, må cyklister køre en omvej. Arbejdet varer cirka to uger.",
+  "forklaring": "Fordi starter en ledsætning. Komma, hvor helsætningen tager over.",
+  "delregel": "slutkomma-fordi"
+ },
+ {
+  "id": "R3-1-05",
+  "bane": "R3",
+  "niveau": 1,
+  "type": "klik",
+  "verden": "Avisen",
+  "tekst": "Selvom det regnede, kom over tusind mennesker til byfesten. Mange dansede i regnvejret til sent på aftenen.",
+  "forklaring": "Selvom indleder en ledsætning først i perioden. Den skal afsluttes med komma.",
+  "delregel": "slutkomma-selvom"
+ },
+ {
+  "id": "R3-1-06",
+  "bane": "R3",
+  "niveau": 1,
+  "type": "klik",
+  "verden": "Avisen",
+  "tekst": "Mens politiet ledte efter den bortløbne hest, gik den selv hjem til stalden. Ejeren var meget lettet.",
+  "forklaring": "Ledsætningen med mens er lang. Find hvor den slutter, og sæt komma der.",
+  "delregel": "slutkomma-mens"
+ },
+ {
+  "id": "R3-1-07",
+  "bane": "R3",
+  "niveau": 1,
+  "type": "klik",
+  "verden": "Avisen",
+  "tekst": "Efter at biblioteket har fået nye computere, kommer flere unge forbi. Biblioteket holder åbent til klokken otte.",
+  "forklaring": "Efter at indleder en ledsætning. Sæt komma, når helsætningen begynder.",
+  "delregel": "slutkomma-efter-at"
+ },
+ {
+  "id": "R3-1-08",
+  "bane": "R3",
+  "niveau": 1,
+  "type": "klik",
+  "verden": "Avisen",
+  "tekst": "Hvis byen får en skaterpark, vil mange unge bruge den. Jeg håber(,) at byrådet siger ja.",
+  "forklaring": "Komma efter ledsætningen først i perioden. Komma foran at er valgfrit.",
+  "delregel": "slutkomma-hvis"
+ },
+ {
+  "id": "R3-1-09",
+  "bane": "R3",
+  "niveau": 1,
+  "type": "klik",
+  "verden": "Avisen",
+  "tekst": "Før koncerten begyndte, var der lang kø ved indgangen. Mange havde ventet i flere timer.",
+  "forklaring": "Før indleder en ledsætning. Når den står først, kommer der komma efter den.",
+  "delregel": "slutkomma-før"
+ },
+ {
+  "id": "R3-1-10",
+  "bane": "R3",
+  "niveau": 1,
+  "type": "klik",
+  "verden": "Avisen",
+  "tekst": "Da den lille kat sad fast i et træ, ringede en nabo efter hjælp. Brandmændene fik den ned med en stige.",
+  "forklaring": "Ledsætningen med da fortæller hvornår. Sæt komma, hvor den slutter.",
+  "delregel": "slutkomma-da"
+ },
+ {
+  "id": "R3-2-01",
+  "bane": "R3",
+  "niveau": 2,
+  "type": "klik",
+  "verden": "Avisen",
+  "tekst": "Da reporteren nåede frem til havnen, var færgen allerede sejlet. Hvis hun havde taget en tidligere bus, kunne hun have fået et interview med kaptajnen. Nu må historien vente til i morgen.",
+  "forklaring": "To perioder starter med en ledsætning. Komma efter hver ledsætning.",
+  "delregel": "slutkomma-da"
+ },
+ {
+  "id": "R3-2-02",
+  "bane": "R3",
+  "niveau": 2,
+  "type": "klik",
+  "verden": "Avisen",
+  "tekst": "Når eleverne på Bakkeskolen har madlavning, sælger de maden i frikvarteret. Fordi retterne er populære, bliver de udsolgt på få minutter. Overskuddet går til en klassetur.",
+  "forklaring": "Find ledsætningerne først i perioderne. Der skal komma, hvor de slutter.",
+  "delregel": "slutkomma-når"
+ },
+ {
+  "id": "R3-2-03",
+  "bane": "R3",
+  "niveau": 2,
+  "type": "klik",
+  "verden": "Avisen",
+  "tekst": "Selvom kommunen har sat skilte op, kører mange bilister for stærkt ved skolen. Hvis det fortsætter, vil politiet lave fartkontrol. Forældrene håber(,) at det hjælper.",
+  "forklaring": "Komma efter ledsætninger, der står først. Kommaet foran at er valgfrit.",
+  "delregel": "slutkomma-selvom"
+ },
+ {
+  "id": "R3-2-04",
+  "bane": "R3",
+  "niveau": 2,
+  "type": "klik",
+  "verden": "Avisen",
+  "tekst": "Mens tusindvis af løbere gennemførte byløbet, stod en lille dreng og delte vand ud. Da løbet var slut, fik han et kram af vinderen. Billedet er blevet delt mange gange på nettet.",
+  "forklaring": "Begge lange perioder starter med en ledsætning. Sæt komma ved skiftet til helsætningen.",
+  "delregel": "slutkomma-mens"
+ },
+ {
+  "id": "R3-2-05",
+  "bane": "R3",
+  "niveau": 2,
+  "type": "klik",
+  "verden": "Avisen",
+  "tekst": "Hvis du kan lide spænding, skal du se den nye film i biografen. Når lyset slukkes, sidder man helt ude på kanten af sædet. Filmen får fem stjerner af vores anmelder.",
+  "forklaring": "Anmeldelsen har to ledsætninger først i perioden. Komma efter hver af dem.",
+  "delregel": "slutkomma-hvis"
+ },
+ {
+  "id": "R3-2-06",
+  "bane": "R3",
+  "niveau": 2,
+  "type": "klik",
+  "verden": "Avisen",
+  "tekst": "Efter at stormen havde raset hele natten, lå der væltede træer overalt. Før vejene var ryddet, kunne busserne ikke køre. Skolerne holdt derfor lukket til middag.",
+  "forklaring": "Ledsætninger med efter at og før står først. Sæt komma, hvor de slutter.",
+  "delregel": "slutkomma-før"
+ },
+ {
+  "id": "R3-2-07",
+  "bane": "R3",
+  "niveau": 2,
+  "type": "klik",
+  "verden": "Avisen",
+  "tekst": "Fordi mange børn savner et sted at mødes, åbner ungdomsklubben nu også om lørdagen. Når klubben åbner, er der gratis boller. Lederen siger(,) at alle er velkomne.",
+  "forklaring": "Komma efter ledsætninger først i perioden. Komma foran at er valgfrit, men vær konsekvent.",
+  "delregel": "slutkomma-fordi"
+ },
+ {
+  "id": "R3-2-08",
+  "bane": "R3",
+  "niveau": 2,
+  "type": "klik",
+  "verden": "Avisen",
+  "tekst": "Hvis du finder en fugleunge i haven, skal du lade den være. Når forældrene kommer tilbage, tager de sig af den. Ring kun til en dyrlæge(,) hvis ungen er kommet til skade.",
+  "forklaring": "Komma efter ledsætning først. Står ledsætningen sidst, er kommaet foran valgfrit.",
+  "delregel": "slutkomma-hvis"
+ },
+ {
+  "id": "R3-2-09",
+  "bane": "R3",
+  "niveau": 2,
+  "type": "klik",
+  "verden": "Avisen",
+  "tekst": "Da kampen var slut, stormede fansene banen. Selvom holdet kun havde vundet med et enkelt mål, føltes det som en finale. Træneren lovede(,) at holdet ville gøre det igen.",
+  "forklaring": "Sæt komma efter ledsætningerne, der står først. Komma foran at er valgfrit.",
+  "delregel": "slutkomma-da"
+ },
+ {
+  "id": "R3-2-10",
+  "bane": "R3",
+  "niveau": 2,
+  "type": "klik",
+  "verden": "Avisen",
+  "tekst": "Mens byens bibliotek bliver ombygget, kan man låne bøger i rådhusets kælder. Når ombygningen er færdig, får biblioteket en café. Det forventes at ske til sommer.",
+  "forklaring": "To ledsætninger står først i perioden. Hver skal afsluttes med komma.",
+  "delregel": "slutkomma-mens"
+ },
+ {
+  "id": "R3-3-01",
+  "bane": "R3",
+  "niveau": 3,
+  "type": "klik",
+  "verden": "Avisen",
+  "tekst": "Cyklen(,) som blev stjålet fra skolen i mandags, er fundet igen. Den stod bag en container ved stationen. Politiet tror(,) at tyven fik travlt.",
+  "forklaring": "En indskudt ledsætning skal have komma efter sig. Komma foran den er valgfrit.",
+  "delregel": "indskudt-ledsætning"
+ },
+ {
+  "id": "R3-3-02",
+  "bane": "R3",
+  "niveau": 3,
+  "type": "klik",
+  "verden": "Avisen",
+  "tekst": "At skolen vandt konkurrencen, kom bag på alle. Dommerne sagde(,) at elevernes robot var den mest opfindsomme. Når præmien bliver udbetalt, skal pengene bruges på en ny tur.",
+  "forklaring": "En ledsætning med at kan også stå først. Så skal der komma efter den.",
+  "delregel": "ledsætning-først-at"
+ },
+ {
+  "id": "R3-3-03",
+  "bane": "R3",
+  "niveau": 3,
+  "type": "klik",
+  "verden": "Avisen",
+  "tekst": "Om festivalen bliver aflyst, afgøres i morgen. Arrangøren(,) der har haft travlt hele ugen, håber på bedre vejr. Billetterne refunderes(,) hvis det bliver nødvendigt.",
+  "forklaring": "Ledsætninger først og indskudte ledsætninger skal afsluttes med komma. Komma foran er valgfrit.",
+  "delregel": "indskudt-ledsætning"
+ },
+ {
+  "id": "R3-3-04",
+  "bane": "R3",
+  "niveau": 3,
+  "type": "klik",
+  "verden": "Avisen",
+  "tekst": "Når man spørger eleverne(,) hvad de ønsker sig, svarer de fleste en ny boldbane. Hvorfor kommunen ikke har bygget den endnu, er et godt spørgsmål. Vi har spurgt borgmesteren.",
+  "forklaring": "Find hvor hele ledsætningen slutter, også når den rummer en ledsætning mere. Sæt komma der.",
+  "delregel": "ledsætning-først-hv"
+ },
+ {
+  "id": "R3-3-05",
+  "bane": "R3",
+  "niveau": 3,
+  "type": "klik",
+  "verden": "Avisen",
+  "tekst": "Hunden(,) der fandt den forsvundne dreng, har fået en medalje. Da drengen blev fundet, sad han i en hule i skoven. Han fortalte(,) at han bare ville på eventyr.",
+  "forklaring": "Komma efter den indskudte ledsætning og efter ledsætningen først. Komma foran er valgfrit.",
+  "delregel": "indskudt-ledsætning"
+ },
+ {
+  "id": "R3-3-06",
+  "bane": "R3",
+  "niveau": 3,
+  "type": "klik",
+  "verden": "Avisen",
+  "tekst": "Selvom eleverne havde øvet sig i måneder, var de nervøse før premieren. Forestillingen(,) som handler om en tidsrejse, blev en stor succes. Hvis du vil se den, spilles den igen på fredag.",
+  "forklaring": "Ledsætninger først og midt i sætningen afsluttes med komma. Kommaet foran er valgfrit.",
+  "delregel": "indskudt-ledsætning"
+ },
+ {
+  "id": "R3-3-07",
+  "bane": "R3",
+  "niveau": 3,
+  "type": "klik",
+  "verden": "Avisen",
+  "tekst": "Den gamle mølle(,) hvor byens børn plejede at lege, skal rives ned. Mange borgere er kede af det. Hvis der kommer nok underskrifter, vil byrådet tage sagen op igen.",
+  "forklaring": "En indskudt ledsætning med hvor skal have komma efter sig. Det samme gælder en ledsætning først.",
+  "delregel": "indskudt-ledsætning"
+ },
+ {
+  "id": "R3-3-08",
+  "bane": "R3",
+  "niveau": 3,
+  "type": "klik",
+  "verden": "Avisen",
+  "tekst": "Biblioteket holder lukket(,) mens taget bliver repareret. Når arbejdet er færdigt, åbner det med en fest. Alle(,) der kommer, får en gratis bog.",
+  "forklaring": "Står ledsætningen sidst, er kommaet valgfrit. Står den først eller indskudt, skal der komma efter.",
+  "delregel": "indskudt-ledsætning"
+ },
+ {
+  "id": "R3-3-09",
+  "bane": "R3",
+  "niveau": 3,
+  "type": "klik",
+  "verden": "Avisen",
+  "tekst": "Hvad den nye butik kommer til at hedde, ved ingen endnu. Butikken(,) som åbner i næste måned, skal sælge brugt tøj. Ejeren lover(,) at priserne bliver lave.",
+  "forklaring": "En ledsætning med hvad kan stå først. Den og den indskudte ledsætning skal have komma efter.",
+  "delregel": "ledsætning-først-hv"
+ },
+ {
+  "id": "R3-3-10",
+  "bane": "R3",
+  "niveau": 3,
+  "type": "klik",
+  "verden": "Avisen",
+  "tekst": "Mens alle så på fyrværkeriet, sneg en ræv sig ind på pladsen. Ræven(,) som tydeligvis var sulten, stjal en pølse fra grillen. Om den kommer igen næste år, må tiden vise.",
+  "forklaring": "Tre ledsætninger skal afsluttes med komma: to står først, én er indskudt.",
+  "delregel": "indskudt-ledsætning"
+ }
+]

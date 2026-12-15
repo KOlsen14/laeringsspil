@@ -1,0 +1,830 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tekstværkstedet</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9f0fa,#0d1320);--paper:light-dark(#fff,#18202f);--ink:light-dark(#1d2b53,#e6ecf8);--muted:light-dark(#55627f,#9fb0cf);--edge:light-dark(#1d2b53,#e6ecf8);--soft:light-dark(#eef2f8,#222c3e);--ok:light-dark(#1f8a4c,#4cc985);--okbg:light-dark(#d9f3e2,#173a28);--bad:light-dark(#c2552d,#ff9a6b);--badbg:light-dark(#ffe9dc,#3a2418);--hint:light-dark(#fff1b8,#4a3f12);--acc:#2f9e57}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 Nunito,system-ui,sans-serif;min-height:100vh}
+h1,h2,h3{font-family:"Patrick Hand",cursive;font-weight:400;margin:0 0 8px;line-height:1.1}
+h1{font-size:clamp(40px,7vw,62px)} h2{font-size:34px} h3{font-size:26px}
+.wrap{max-width:1000px;margin:0 auto;padding:18px 16px 60px}
+.card{background:var(--paper);border:3px solid var(--edge);border-radius:16px;box-shadow:5px 5px 0 var(--edge);padding:18px;margin-bottom:16px}
+.sub{color:var(--muted);font-size:15px;margin:0}
+button{font:800 16px/1.1 Nunito,sans-serif;border-radius:12px;border:3px solid var(--edge);background:var(--paper);color:var(--ink);padding:10px 16px;cursor:pointer;min-height:44px}
+button:hover:not(:disabled){transform:translateY(-1px)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.main{background:#ffd84d;color:#1d2b53}
+button.ghost{border-color:transparent;background:transparent;box-shadow:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.sp{justify-content:space-between}
+label{display:grid;gap:4px;font-weight:800;font-size:15px}
+input,textarea{font:600 18px Nunito,sans-serif;padding:10px 12px;border:3px solid var(--edge);border-radius:12px;background:var(--paper);color:var(--ink);width:100%}
+textarea{min-height:160px;line-height:1.6;resize:vertical}
+.err{color:var(--bad);font-weight:800;min-height:1.3em;margin:6px 0 0}
+.hl{background:linear-gradient(transparent 55%,#ffd84d 55%);padding:0 6px}
+/* top */
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--paper);border:3px solid var(--edge);border-radius:999px;padding:4px 12px;font-weight:900}
+.coins{transition:transform .2s}.coins.bump{transform:scale(1.25)}
+/* kort */
+.worlds{display:grid;gap:16px}
+.world{border:3px solid var(--edge);border-radius:18px;box-shadow:5px 5px 0 var(--edge);overflow:hidden;background:var(--paper)}
+.world .scene{min-height:96px;padding:14px 16px;color:#fff;display:flex;align-items:center;gap:14px;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.world .scene .ic{font-size:44px;filter:drop-shadow(0 3px 0 rgba(0,0,0,.25))}
+.world .scene b{font:400 32px/1 "Patrick Hand",cursive;display:block}
+.world .baner{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;padding:12px}
+.world.lock{filter:grayscale(.8);opacity:.75}
+.world .scene.wl{background:repeating-linear-gradient(45deg,#8a93a6 0 12px,#7c8598 12px 24px)}
+.bb{display:flex;justify-content:space-between;align-items:center;text-align:left;gap:8px;width:100%}
+.bb small{display:block;font-weight:600;color:var(--muted)}
+.stars{letter-spacing:2px;white-space:nowrap}
+.w0{background:radial-gradient(circle at 50% 50%,transparent 36px,rgba(255,255,255,.4) 37px 39px,transparent 40px),linear-gradient(90deg,transparent calc(50% - 1px),rgba(255,255,255,.4) 0 calc(50% + 1px),transparent 0),repeating-linear-gradient(90deg,#2f9e57 0 40px,#2a8f4e 40px 80px)}
+.w1{background:linear-gradient(90deg,transparent 31%,#c9c2b1 31% 32%,transparent 32% 65%,#c9c2b1 65% 66%,transparent 66%),repeating-linear-gradient(0deg,#d8d2c3 0 2px,transparent 2px 10px),#f1ece0;color:#1d2b53!important;text-shadow:none!important}
+.w2{background:radial-gradient(circle at 85% 30%,rgba(255,190,80,.65),transparent 28%),repeating-linear-gradient(90deg,#3a2352 0 14px,#46295f 14px 22px,#2c1a3f 22px 30px)}
+.w3{background:radial-gradient(circle at 18% 30%,rgba(255,255,255,.35) 0 12px,transparent 13px),radial-gradient(circle at 72% 68%,rgba(255,255,255,.3) 0 16px,transparent 17px),radial-gradient(circle at 45% 20%,rgba(255,255,255,.25) 0 8px,transparent 9px),linear-gradient(135deg,#ff5fa2,#5fb8ff)}
+.w4{background:radial-gradient(circle at 88% 22%,#ff3b3b 0 9px,rgba(255,59,59,.35) 10px 26px,transparent 27px),repeating-linear-gradient(45deg,#1e1f2b 0 10px,#262839 10px 20px)}
+/* spil */
+.hud{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between;margin-bottom:12px}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--edge);display:inline-block;background:var(--paper)}
+.dots i.ok{background:#4cc985}.dots i.no{background:#ffb48a}.dots i.cur{box-shadow:0 0 0 3px #ffd84d}.dots i.spor{border-style:dashed}
+.stage{border-radius:18px;padding:14px;border:3px solid var(--edge);margin-bottom:16px}
+.kunde{display:inline-block;font-weight:900;font-size:14px;background:var(--paper);border:2px solid var(--edge);border-radius:999px;padding:2px 10px;margin-bottom:8px}
+.txt{font-size:22px;line-height:2.25;background:var(--paper);border:3px solid var(--edge);border-radius:14px;padding:16px 18px;word-wrap:break-word}
+.txt .w{white-space:nowrap}
+.txt .w.wb{cursor:pointer;border-radius:6px;padding:0 2px;border-bottom:2px dotted var(--muted)}
+.txt .w.wb.on{background:var(--soft)}
+.gap{display:inline-block;min-width:22px;min-height:0;height:34px;vertical-align:middle;padding:0 3px;margin:0 2px;border:2px dotted color-mix(in srgb,var(--muted) 45%,transparent);border-radius:8px;background:transparent;font:900 24px/22px Nunito,sans-serif;color:var(--ink)}
+.gap.c{cursor:pointer}.gap.c:hover,.gap.c:focus-visible{border-color:var(--muted);background:var(--soft);outline:none}
+.gap.set{color:#1c5d99;background:light-dark(#e6f0ff,#1c2a44);border-color:light-dark(#9cc0f0,#3a5a8c);border-style:solid;min-width:22px}
+.gap.p{font-size:18px}
+.gap:not(.c){border-color:transparent}
+@media (pointer:coarse){.gap{min-width:30px;height:40px}}
+.sysbox{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 10px}
+.sysbox button[aria-pressed=true]{background:#ffd84d;color:#1d2b53}
+.menu.sheet{position:fixed;left:0;right:0;bottom:0;max-width:none;border-radius:16px 16px 0 0;justify-content:center;padding:10px 10px calc(10px + env(safe-area-inset-bottom))}
+.menu.sheet button{min-width:64px;min-height:48px}
+.st-ok{background:var(--okbg)!important;border-color:var(--ok)!important;border-style:solid!important;color:var(--ok)!important}
+.st-bad{background:var(--badbg)!important;border-color:var(--bad)!important;border-style:solid!important;animation:wob .4s}
+.st-tip{box-shadow:0 0 0 4px #ffd84d}
+.gap .gh{opacity:.5}
+.par{display:block;height:10px}
+@keyframes wob{0%,100%{transform:none}30%{transform:translateX(-3px)}60%{transform:translateX(3px)}}
+.menu{position:absolute;z-index:40;background:var(--paper);border:3px solid var(--edge);border-radius:14px;box-shadow:4px 4px 0 var(--edge);padding:8px;display:flex;gap:6px;flex-wrap:wrap;max-width:min(360px,92vw)}
+.menu p{width:100%;margin:0 0 4px;font-size:14px;font-weight:700}
+.menu button{min-height:40px;padding:6px 12px}
+.menu button.rt{background:var(--hint)}
+.ctl .sub{background:var(--paper);color:var(--ink);padding:4px 10px;border-radius:8px;border:2px solid var(--edge)}
+.ctl{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.meter{flex:1;min-width:160px;height:14px;border:2px solid var(--edge);border-radius:8px;overflow:hidden;background:var(--paper)}
+.meter i{display:block;height:100%;background:#4cc985;transition:width .25s}
+.fb{margin-top:12px;padding:12px 14px;border-radius:12px;border:2px solid var(--edge);background:var(--paper)}
+.fb.good{background:var(--okbg)}
+.fb ol{margin:6px 0 0;padding-left:22px}
+.cards{display:grid;gap:10px}
+.choice{text-align:left;font:600 19px/1.45 Nunito,sans-serif;padding:14px 16px}
+.choice.wr{background:var(--badbg);border-color:var(--bad)}.choice.rt{background:var(--okbg);border-color:var(--ok)}.choice.show{box-shadow:0 0 0 4px #ffd84d}
+.timer{font-weight:900;font-size:20px}
+.pop{animation:pop .5s}
+@keyframes pop{0%{transform:scale(.7);opacity:0}60%{transform:scale(1.08);opacity:1}100%{transform:none}}
+.bigstars{font-size:64px;letter-spacing:8px;text-align:center}
+.bigstars span{display:inline-block;animation:pop .5s both;color:var(--muted)}
+.bigstars span.on{color:#f2c230;text-shadow:0 3px 0 #1d2b53}
+.stars{color:#e0a800}
+/* overlay */
+#ov{position:fixed;inset:0;background:rgba(10,16,30,.55);display:grid;place-items:center;z-index:50;padding:16px}
+#md{max-width:620px;width:100%;max-height:92vh;overflow:auto}
+.flash{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;background:#ffd84d;color:#1d2b53;border:3px solid #1d2b53;border-radius:999px;padding:8px 18px;font-weight:900;transition:opacity .3s;pointer-events:none}
+mark.rv{background:#ffe36e;color:#1d2b53;border-radius:4px;padding:0 2px}
+mark.rv.ok{background:#c9f0d6}
+.mk{border:2px solid var(--edge);border-radius:12px;padding:10px;margin-top:8px}
+.mk.ok{opacity:.6}
+.av{width:44px;height:44px}
+.shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.shop button{display:grid;gap:4px;justify-items:center;font-size:14px}
+.shop button.sel{background:#ffd84d;color:#1d2b53}
+.note{border-left:6px solid #ffd84d;padding:6px 12px;margin:8px 0;background:var(--soft);border-radius:0 10px 10px 0}
+@media (max-width:600px){.txt{font-size:19px;line-height:2.2;padding:12px}body{font-size:17px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top" id="top" hidden>
+    <div class="row"><span id="avatar"></span><b id="who"></b></div>
+    <div class="row"><span class="pill coins" id="coins">🪙 0</span><button class="ghost" id="bSound" title="Lyd til/fra">🔊</button><button class="ghost" id="bNote" hidden>📓 Notesbog</button><button class="ghost" id="bShop">🛒 Butik</button><button class="ghost" id="bOut">Log ud</button></div>
+  </div>
+
+  <section id="sLogin">
+    <h1><span class="hl">Tekstværkstedet</span></h1>
+    <p class="sub" style="margin-bottom:18px">Nogen fjerner tegnene i byens tekster. Du er tekstretter – sæt punktum, komma og store bogstaver, så beskederne giver mening igen.</p>
+    <div class="card" style="max-width:520px">
+      <h3>Log ind</h3>
+      <p class="sub" style="margin-bottom:8px">Brug Tekstværkstedets klassekode fra din lærer – ikke koden fra Stavejagten.</p>
+      <form id="fLogin" style="display:grid;gap:10px">
+        <label>Klassekode<input id="lc" inputmode="numeric" autocomplete="off" maxlength="6"></label>
+        <label>Kaldenavn<input id="la" autocomplete="off" maxlength="24"></label>
+        <label>Kode<input id="lp" type="password" inputmode="numeric" maxlength="4" autocomplete="off"></label>
+        <p class="err" id="le"></p>
+        <button class="main">Log ind</button>
+      </form>
+    </div>
+    <div class="card" style="max-width:520px">
+      <h3>Spil som gæst</h3>
+      <p class="sub">Som gæst gemmes intet hos din lærer – kun i denne browser.</p>
+      <div class="row" style="margin-top:10px"><button id="g7">7. klasse</button><button id="g8">8. klasse</button></div>
+    </div>
+  </section>
+
+  <section id="sMap" hidden>
+    <div class="row sp" style="margin-bottom:10px"><h2 style="margin:0">Byens kort</h2><span class="pill" id="allStars">⭐ 0 / 30</span></div>
+    <p class="sub" id="mapSub" style="margin-bottom:14px"></p>
+    <div class="worlds" id="worlds"></div>
+  </section>
+
+  <section id="sPlay" hidden>
+    <div class="hud"><div class="row"><button class="ghost" id="bQuit" title="Tilbage til kortet">←</button><b id="hBane"></b><span class="pill" id="hLvl"></span></div><div class="dots" id="dots"></div><div class="row"><span class="timer" id="timer" hidden></span><button class="ghost" id="bWhy" title="Hvorfor-kort">❓ Reglen</button></div></div>
+    <div class="stage" id="stage">
+      <span class="kunde" id="kunde"></span>
+      <p id="task" style="font-weight:800;margin:0 0 8px"></p>
+      <div id="area"></div>
+      <div class="ctl" id="ctl"></div>
+      <div id="fb"></div>
+    </div>
+  </section>
+
+  <section id="sWrite" hidden>
+    <div class="card">
+      <span class="kunde" id="wKunde">✍️ Din tur</span>
+      <h3 id="wTitle">Din tur</h3>
+      <p id="wTask" style="font-weight:700"></p>
+      <label id="wNamesL" hidden>Navne i din tekst (skriv dem med komma imellem)<input id="wNames" autocomplete="off"></label>
+      <label style="margin-top:10px">Din tekst<textarea id="wText" spellcheck="false"></textarea></label>
+      <p class="err" id="wErr"></p>
+      <div class="row"><button class="main" id="wCheck">Tjek min tekst</button><button id="wSkip" hidden>Spring over</button></div>
+      <div id="wOut"></div>
+    </div>
+  </section>
+
+  <section id="sEnd" hidden>
+    <div class="card" style="text-align:center">
+      <h2 id="eTitle"></h2>
+      <div class="bigstars" id="eStars"></div>
+      <p id="eTxt"></p>
+      <div class="row" style="justify-content:center;margin-top:10px"><button id="eMap">Til kortet</button><button class="main" id="eNext">Næste bane →</button></div>
+    </div>
+  </section>
+
+  <section id="sShop" hidden>
+    <div class="row sp"><h2>Butikken</h2><button id="shBack">← Tilbage</button></div>
+    <div class="card"><div class="row"><span id="shAv"></span><p class="sub">Køb med mønter. Mønter får du for rigtige tekster (niveau 1/2/3 = 5/8/10), quests, spor og Din tur.</p></div></div>
+    <div id="shop"></div>
+  </section>
+</div>
+<div id="ov" hidden><div class="card" id="md"></div></div>
+<div class="flash" id="flash" style="opacity:0"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+/*MOTOR*/
+</script>
+<script>
+{
+"use strict";
+/* ---------- data (indsat af build.py, kodet så facit ikke står i kildeteksten) ---------- */
+const RAW = "__DATA__";
+function decode(s) {
+  if (!s || s[0] === "[") return {bank: [], historie: null};
+  const b = atob(s), k = "tekstvaerksted", u = new Uint8Array(b.length);
+  for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i) ^ k.charCodeAt(i % k.length);
+  return JSON.parse(new TextDecoder().decode(u));
+}
+const D = decode(RAW), M = window.MOTOR;
+const BANK = D.bank || [], H = D.historie && D.historie.kapitler && D.historie.kapitler.length ? D.historie : null;
+const TEST = /*TEST*/ /[?&]test=1/.test(location.search) || /*/TEST*/ false;
+/* Din tur er altid til for eleverne. URL-parameteren dintur (fra/kort) virker KUN i testversionen (lærerstyring pr. klasse er et åbent punkt) */
+const DINTUR = /*TEST*/ (TEST && (location.search.match(/[?&]dintur=(fra|kort)/) || [])[1]) || /*/TEST*/ "til";
+
+/* ---------- verdener, baner, hvorfor-kort og Din tur ---------- */
+const VERDENER = [
+  {navn: "Sportsklubben", ic: "⚽", farve: "#2f9e57", kunde: "Klubbens opslagstavle"},
+  {navn: "Avisen", ic: "📰", farve: "#3a5a8c", kunde: "Nyhedsdesken"},
+  {navn: "Gyserforlaget", ic: "🕯️", farve: "#5b3480", kunde: "Gyserforfatteren"},
+  {navn: "Feedet", ic: "📱", farve: "#d6407f", kunde: "Gruppechatten"},
+  {navn: "Studiet", ic: "🎙️", farve: "#c2362f", kunde: "On air"}
+];
+const BANER = [
+  {b: "R1", navn: "Sætningsgrænser", v: 0}, {b: "R2", navn: "Komma mellem helsætninger", v: 0},
+  {b: "R3", navn: "Komma efter ledsætning", v: 1}, {b: "R4", navn: "Startkomma", v: 1},
+  {b: "R5", navn: "Opremsning og særlige led", v: 2}, {b: "R6", navn: "Replikker", v: 2},
+  {b: "R7", navn: "Store bogstaver", v: 3}, {b: "R8", navn: "Afsnit", v: 3},
+  {b: "R9", navn: "Sætningsværkstedet", v: 4}, {b: "R10", navn: "Tegn og betydning", v: 4}
+];
+const HVORFOR = {
+  R1: ["En sætning er en hel tanke. Den slutter med punktum, spørgsmålstegn eller udråbstegn.", "Næste sætning begynder med stort – det sætter spillet selv, når du har sat tegnet.", "Vi kom for sent. Bussen var kørt."],
+  R2: ["Når og, men, eller, for eller så binder to hele sætninger sammen, sætter du komma foran bindeordet.", "En hel sætning har sit eget grundled og udsagnsled. Kommer der ikke et nyt grundled, er der intet komma.", "Det regnede, men vi gik en tur. · Hun købte en is og spiste den."],
+  R3: ["En ledsætning kan ikke stå alene. Den begynder tit med da, når, hvis, fordi, selvom eller mens.", "Står ledsætningen først, sætter du komma, hvor den slutter.", "Hvis det regner, bliver vi inde."],
+  R4: ["Komma foran en ledsætning hedder startkomma. Det er valgfrit.", "Men du skal vælge ét system og holde det i hele teksten: komma alle steder eller ingen steder.", "Jeg tror, at hun kommer. · Jeg tror at hun kommer."],
+  R5: ["Sæt komma mellem led i en opremsning – men ikke foran det sidste og.", "Komma om tiltale (Kom her, Sara) og efter ja og nej, når de står for sig selv.", "Vi skal bruge mel, sukker, æg og smør. · Nej, det gør jeg ikke."],
+  R6: ["Replikker står i anførselstegn. Står den anførende sætning før, sætter du kolon, og replikken begynder med stort.", "Står den efter, bliver punktum til komma inde i anførselstegnet. Spørgsmålstegn og udråbstegn bliver.", "Hun sagde: \"Jeg kommer nu.\" · \"Jeg kommer nu,\" sagde hun."],
+  R7: ["Stort bogstav: første ord i en sætning og navne på personer, byer, lande, gader og firmaer.", "Lille bogstav: ugedage, måneder, højtider, sprog og nationaliteter.", "På mandag kører Sara til Vejle for at holde jul."],
+  R8: ["Begynd et nyt afsnit, når teksten skifter tid, sted, person eller emne – og ved en ny taler.", "Afsnit gør teksten let at læse. Klik mellem to sætninger for at sætte et afsnit.", "… og så gik vi hjem. ¶ Næste morgen var sneen væk."],
+  R9: ["Sæt korte sætninger sammen med et bindeord, eller del en lang kædesætning op.", "Tegnene skal passe, og betydningen må ikke ændre sig.", "Vi optog hele aftenen. Lyden var dårlig. → Vi optog hele aftenen, men lyden var dårlig."],
+  R10: ["Et lille tegn kan ændre, hvad teksten betyder.", "Komma kan vise, om man taler TIL en person eller OM en person.", "Vi spiser, mormor. · Vi spiser mormor."]
+};
+/* Din tur: [opgave, min. antal sætninger, regler til tekstretteren]. Anden bane i en verden = verdensopgave, der samler begge baners regler. */
+const SKRIV = {
+  R1: ["Klubben har fået en ny boldmaskine. Skriv 2 sætninger til opslagstavlen om den. Husk tegnet til sidst i hver sætning.", 2, "R1"],
+  R2: ["Verdensopgave: Skriv et kampreferat til klubbens hjemmeside på 5–6 sætninger. Bind mindst to hele sætninger sammen med og eller men – og husk punktum mellem sætningerne.", 5, "R1+R2"],
+  R3: ["Skriv en nyhed på 3–4 sætninger om en kat, der sad fast i et træ. Mindst to sætninger skal begynde med Da, Når eller Hvis.", 3, "R3"],
+  R4: ["Verdensopgave: Skriv en nyhed på 5–6 sætninger om en vild aften i byen. Begynd mindst én sætning med Da eller Når, og lad to personer udtale sig med 'siger at' eller 'tror at' – med eller uden startkomma, men ens.", 5, "R3+R4"],
+  R5: ["Skriv 3–4 sætninger til bagsiden af en gyserbog. Lav en opremsning af mindst tre uhyggelige ting, og tal direkte til læseren (Pas på, kære læser).", 3, "R5"],
+  R6: ["Verdensopgave: Skriv starten på en gyserhistorie på 5–6 sætninger. Brug en opremsning og mindst to replikker – én med 'sagde' før og én med 'spurgte' efter.", 5, "R5+R6"],
+  R7: ["Skriv 4–6 sætninger i to afsnit til gruppechatten om en tur. Nævn mindst to personer, en by og en ugedag. Skriv navnene i feltet ovenover også.", 4, "R7+R8"],
+  R8: ["Verdensopgave: Skriv et blogindlæg på 5–6 sætninger i to afsnit: først om morgenen, så om aftenen. Nævn navne og en by. Tryk Enter to gange mellem afsnittene.", 5, "R7+R8"],
+  R9: ["Skriv et youtubemanus på 4–6 sætninger i to afsnit. Byg mindst én sætning med fordi, når eller men.", 4, "R9+R8"],
+  R10: ["Verdensopgave: Skriv den sidste nyhed om Skyggen på 5–6 sætninger i to afsnit. Tal direkte til seerne mindst én gang, og brug en replik.", 5, "R10+R6+R8"]
+};
+const MULT = [0, 5, 8, 10];   /* mønter pr. rigtig tekst (niveau 1/2/3): en god bane ≈ én ting i butikken */
+
+/* ---------- lagring (kun i browseren; alt i try/catch) ---------- */
+let LS = "rv-gaest", SV;
+const fresh = () => ({coins: 0, stars: {}, lvl: {}, hist: {}, seen: [], tips: 0, kl: 8, sound: true, look: {cap: "blaa", glas: "ingen", kop: "hvid"}, owned: ["blaa", "ingen", "hvid"], story: {intro: false, kap: {}, spor: {}, laas: {}, slut: false}});
+function loadSV() { let s = null; try { s = JSON.parse(localStorage.getItem(LS) || "null"); } catch (e) { s = null; } SV = Object.assign(fresh(), s || {}); SV.story = Object.assign(fresh().story, SV.story || {}); }
+function save() { try { localStorage.setItem(LS, JSON.stringify(SV)); } catch (e) {} if (typeof S !== "undefined" && S.token) pushSoon(); }
+/* ---------- fremskridt på serveren (kun loggede ind; gæster bruger localStorage) ---------- */
+const PROG_KEYS = ["coins", "stars", "lvl", "hist", "tips", "kl", "sound", "look", "owned", "story"];
+function progOf(o) { const p = {}; PROG_KEYS.forEach(k => { if (o[k] != null) p[k] = o[k]; }); return p; }
+const totStars = o => Object.values((o && o.stars) || {}).reduce((a, x) => a + (+x || 0), 0);
+/* flet lokalt og server: flest stjerner pr. bane; historien lægges sammen; resten fra den med flest stjerner (lige: flest mønter) */
+function flet(lok, srv) {
+  if (!srv || typeof srv !== "object" || !Object.keys(srv).length) return lok;
+  const a = Object.assign(fresh(), lok), b = Object.assign(fresh(), srv);
+  const win = totStars(b) > totStars(a) || (totStars(b) === totStars(a) && (b.coins || 0) > (a.coins || 0)) ? b : a;
+  const out = Object.assign(fresh(), win, {seen: a.seen || []});
+  out.stars = {}; for (const k of new Set(Object.keys(a.stars || {}).concat(Object.keys(b.stars || {})))) out.stars[k] = Math.max(+(a.stars || {})[k] || 0, +(b.stars || {})[k] || 0);
+  const sa = Object.assign(fresh().story, a.story || {}), sbb = Object.assign(fresh().story, b.story || {});
+  out.story = {intro: !!(sa.intro || sbb.intro), slut: !!(sa.slut || sbb.slut), kap: Object.assign({}, sa.kap, sbb.kap), spor: Object.assign({}, sa.spor, sbb.spor), laas: Object.assign({}, sa.laas, sbb.laas)};
+  out.owned = [...new Set((a.owned || []).concat(b.owned || []))];
+  return out;
+}
+let pushT = 0;
+function pushSoon() { clearTimeout(pushT); pushT = setTimeout(pushNow, 700); }
+function pushNow() {
+  clearTimeout(pushT); pushT = 0;
+  if (!S.token || !sb) return;
+  const p = progOf(SV); if (JSON.stringify(p).length > 19000) delete p.hist;
+  sb.rpc("rv_gem_fremskridt", {p_token: S.token, p_fremskridt: p}).then(r => { if (r.error) flash("Dit fremskridt blev ikke gemt på serveren – prøv igen senere"); }).catch(() => {});
+}
+
+/* ---------- hjælpere ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const rnd = n => Math.floor(Math.random() * n);
+const shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const SECTIONS = ["sLogin", "sMap", "sPlay", "sWrite", "sEnd", "sShop"];
+const show = id => { SECTIONS.forEach(s => $(s).hidden = s !== id); $("top").hidden = id === "sLogin"; window.scrollTo(0, 0); };
+let flashT = 0;
+function flash(t) { const f = $("flash"); f.textContent = t; f.style.opacity = 1; clearTimeout(flashT); flashT = setTimeout(() => f.style.opacity = 0, 1800); }
+function modal(html, then) { $("md").innerHTML = html; $("ov").hidden = false; const b = $("md").querySelector("[data-ok]"); if (b) { b.focus(); b.onclick = () => { $("ov").hidden = true; then && then(); }; } }
+const closeModal = () => { $("ov").hidden = true; };
+
+/* lyd (kan slås fra) */
+let AC = null;
+function beep(freqs, dur = .09, type = "triangle", vol = .12) {
+  if (!SV || !SV.sound) return;
+  try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); let t = AC.currentTime; for (const f of freqs) { const o = AC.createOscillator(), g = AC.createGain(); o.type = type; o.frequency.value = f; g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + dur); o.connect(g).connect(AC.destination); o.start(t); o.stop(t + dur); t += dur * .8; } } catch (e) {}
+}
+const SND = {klik: () => beep([660], .05, "sine", .06), ok: () => beep([523, 659, 784]), hm: () => beep([392, 349], .12, "sine", .07), coin: () => beep([988, 1319], .07, "square", .05), star: () => beep([523, 659, 784, 1047], .12)};
+
+/* ---------- avatar og butik ---------- */
+const LOOK = {
+  cap: {navn: "Kasket", items: [["blaa", "Blå", 0, "#2f6fd0"], ["roed", "Rød", 40, "#e2504c"], ["groen", "Grøn", 40, "#2f9e57"], ["sort", "Sort presse", 80, "#22252c"], ["guld", "Guld", 150, "#f2c230"]]},
+  glas: {navn: "Briller", items: [["ingen", "Ingen", 0], ["runde", "Runde", 60], ["sol", "Solbriller", 90], ["lup", "Detektivlup", 150]]},
+  kop: {navn: "Kaffekop", items: [["hvid", "Hvid", 0, "#ffffff"], ["gul", "Gul", 30, "#ffd84d"], ["lilla", "Lilla", 30, "#9b5de5"], ["sort", "Sort", 50, "#22252c"], ["regnbue", "Regnbue", 120, "url(#rb)"]]}
+};
+const TIP_PRIS = 25;
+function avatar(look, size) {
+  const L = look || SV.look, cap = (LOOK.cap.items.find(x => x[0] === L.cap) || LOOK.cap.items[0])[3], kop = (LOOK.kop.items.find(x => x[0] === L.kop) || LOOK.kop.items[0])[3];
+  const gl = L.glas === "runde" ? '<circle cx="25" cy="30" r="5" fill="none" stroke="#1d2b53" stroke-width="2"/><circle cx="39" cy="30" r="5" fill="none" stroke="#1d2b53" stroke-width="2"/><path d="M30 30h4" stroke="#1d2b53" stroke-width="2"/>'
+    : L.glas === "sol" ? '<rect x="19" y="26" width="11" height="7" rx="3" fill="#1d2b53"/><rect x="34" y="26" width="11" height="7" rx="3" fill="#1d2b53"/><path d="M30 29h4" stroke="#1d2b53" stroke-width="2"/>'
+    : L.glas === "lup" ? '<circle cx="39" cy="30" r="6" fill="rgba(180,220,255,.5)" stroke="#8a5a2a" stroke-width="2.5"/><path d="M43 35l6 7" stroke="#8a5a2a" stroke-width="3"/>' : '<circle cx="25" cy="30" r="2" fill="#1d2b53"/><circle cx="39" cy="30" r="2" fill="#1d2b53"/>';
+  return '<svg class="av" viewBox="0 0 64 64" width="' + (size || 44) + '" height="' + (size || 44) + '" aria-hidden="true"><defs><linearGradient id="rb"><stop offset="0" stop-color="#e2504c"/><stop offset=".5" stop-color="#ffd84d"/><stop offset="1" stop-color="#2f6fd0"/></linearGradient></defs>' +
+    '<circle cx="32" cy="34" r="17" fill="#f3c89a" stroke="#1d2b53" stroke-width="2.5"/><path d="M14 26c2-12 34-12 36 0z" fill="' + cap + '" stroke="#1d2b53" stroke-width="2.5"/><path d="M44 25h12" stroke="#1d2b53" stroke-width="4" stroke-linecap="round"/>' + gl +
+    '<path d="M26 41q6 4 12 0" fill="none" stroke="#1d2b53" stroke-width="2.5" stroke-linecap="round"/><rect x="46" y="44" width="11" height="13" rx="2" fill="' + kop + '" stroke="#1d2b53" stroke-width="2"/><path d="M57 47q4 3 0 6" fill="none" stroke="#1d2b53" stroke-width="2"/></svg>';
+}
+function hud() { $("coins").textContent = "🪙 " + SV.coins; $("avatar").innerHTML = avatar(); $("who").textContent = S.alias || "Gæst · " + SV.kl + ". klasse"; $("bSound").textContent = SV.sound ? "🔊" : "🔇"; $("bNote").hidden = !H; }
+function addCoins(n) { if (!n) return; SV.coins += n; save(); hud(); const c = $("coins"); c.classList.add("bump"); setTimeout(() => c.classList.remove("bump"), 250); SND.coin(); }
+let shopBack = "sMap";
+function openShop() {
+  if (!$("sShop").hidden) return;
+  shopBack = SECTIONS.find(s => !$(s).hidden) || "sMap"; if (shopBack === "sPlay" || shopBack === "sWrite") shopBack = "sMap";
+  renderShop(); show("sShop");
+}
+function renderShop() {
+  $("shAv").innerHTML = avatar(null, 90);
+  let h = "";
+  for (const [k, g] of Object.entries(LOOK)) {
+    h += '<div class="card"><h3>' + g.navn + '</h3><div class="shop">' + g.items.map(([id, n, p]) => { const own = SV.owned.includes(k + ":" + id) || p === 0, on = SV.look[k] === id;
+      return '<button data-k="' + k + '" data-id="' + id + '" class="' + (on ? "sel" : "") + '" ' + (!own && SV.coins < p ? "disabled" : "") + ">" + avatar(Object.assign({}, SV.look, {[k]: id}), 56) + "<b>" + esc(n) + "</b><small>" + (on ? "Valgt" : own ? "Vælg" : p + " mønter") + "</small></button>"; }).join("") + "</div></div>";
+  }
+  h += '<div class="card"><h3>Hjælp</h3><p class="sub">Viser ét mellemrum, hvor der SKAL stå noget (men ikke hvilket tegn). Brug knappen 💡 i en tekst.</p><div class="row" style="margin-top:8px"><button id="buyTip" ' + (SV.coins < TIP_PRIS ? "disabled" : "") + ">Køb hjælp · " + TIP_PRIS + " mønter</button><b>Du har " + SV.tips + "</b></div></div>";
+  $("shop").innerHTML = h;
+  $("shop").querySelectorAll("button[data-k]").forEach(b => b.onclick = () => {
+    const k = b.dataset.k, id = b.dataset.id, it = LOOK[k].items.find(x => x[0] === id), key = k + ":" + id;
+    if (!SV.owned.includes(key) && it[2] > 0) { if (SV.coins < it[2]) return; SV.coins -= it[2]; SV.owned.push(key); }
+    SV.look[k] = id; save(); hud(); renderShop(); SND.klik();
+  });
+  $("buyTip").onclick = () => { if (SV.coins < TIP_PRIS) return; SV.coins -= TIP_PRIS; SV.tips++; save(); hud(); renderShop(); };
+}
+$("bShop").onclick = openShop;
+$("shBack").onclick = () => { if (shopBack === "sMap") openMap(); else show(shopBack); };
+$("bSound").onclick = () => { SV.sound = !SV.sound; save(); hud(); };
+
+/* ---------- login ---------- */
+/* Tekstværkstedets eget Supabase-projekt – ikke Stavejagtens database */
+const SB_URL = "https://psrhvryccxezmukmoawk.supabase.co", SB_KEY = "sb_publishable_GOW9k3lqGGJWg9gghCJP-g_qmkE1zVO";
+let sb = null; try { sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, {auth: {persistSession: false}}) : null; } catch (e) { sb = null; }
+const S = {token: null, alias: null, srvLvl: {}};
+function startAs(key, kl, srv) {
+  LS = key; loadSV(); if (srv) SV = flet(SV, srv); if (kl) SV.kl = kl; save(); hud();
+  if (H && !SV.story.intro) { SV.story.intro = true; save(); modal('<span class="kunde">🕵️ ' + esc(H.titel || "Mysteriet") + '</span><h2>Skyggen er løs</h2><p>' + esc(H.intro) + '</p><p class="sub">Ret teksterne, find sporene, og skriv dem i din notesbog 📓.</p><div class="row" style="justify-content:flex-end"><button class="main" data-ok>Jeg tager sagen</button></div>', openMap); return; }
+  openMap();
+}
+$("g7").onclick = () => { S.token = null; S.alias = null; startAs("rv-gaest", 7); };
+$("g8").onclick = () => { S.token = null; S.alias = null; startAs("rv-gaest", 8); };
+$("fLogin").onsubmit = async e => {
+  e.preventDefault();
+  if (!sb) { $("le").textContent = "Ingen forbindelse til serveren. Spil som gæst."; return; }
+  $("le").textContent = "Logger ind …";
+  let r; try { r = await sb.rpc("student_login", {p_code: $("lc").value.trim(), p_alias: $("la").value.trim(), p_pin: $("lp").value.trim()}); } catch (err) { r = {error: {message: "Ingen forbindelse"}}; }
+  if (r.error) { $("le").textContent = String(r.error.message || "").replace(/^.*?: /, ""); return; }
+  const d = r.data; S.token = d.token; S.alias = d.alias; S.srvLvl = d.lvl || {};
+  $("le").textContent = "Henter dit fremskridt …";
+  let srv = null; try { const f = await sb.rpc("rv_hent_fremskridt", {p_token: d.token}); if (!f.error) srv = f.data; else flash("Kunne ikke hente dit fremskridt – du spiller videre fra denne computer"); } catch (err) { srv = null; }
+  $("le").textContent = ""; startAs("rv-" + d.alias, [7, 8, 9].includes(d.klassetrin) ? Math.min(8, d.klassetrin) : 8, srv);
+};
+$("bOut").onclick = () => { if (pushT) pushNow(); S.token = null; S.alias = null; stopTimer(); show("sLogin"); };
+
+/* ---------- niveau ---------- */
+const startLvl = b => SV.kl >= 8 && ["R1", "R2", "R3"].includes(b) ? 2 : 1;
+function lvl(b) { if (S.token) return S.srvLvl[b] || SV.lvl[b] || startLvl(b); return SV.lvl[b] || startLvl(b); }
+function localLevel(b, ok) {
+  const h = (SV.hist[b] = (SV.hist[b] || []).concat(ok ? 1 : 0).slice(-5)), cur = SV.lvl[b] || startLvl(b);
+  let msg = null;
+  if (h.length >= 5) { const n = h.reduce((a, x) => a + x, 0); if (n >= 4 && cur < 3) { SV.lvl[b] = cur + 1; msg = "op"; } else if (n <= 1 && cur > 1) { SV.lvl[b] = cur - 1; msg = "ned"; } if (msg) SV.hist[b] = []; }
+  if (!SV.lvl[b]) SV.lvl[b] = cur;
+  return msg;
+}
+function logAnswer(o, ok, secs, niveau) {
+  const msg = localLevel(o.bane, ok); save();
+  if (!S.token || !sb) { if (msg) levelMsg(o.bane, msg); return; }
+  sb.rpc("record_answer", {p_token: S.token, p_qid: o.id, p_bane: o.bane, p_niveau: niveau, p_correct: ok, p_secs: Math.round(secs || 0), p_context: o.delregel || ""}).then(r => {
+    if (r.error) { flash("Forbindelsen drillede – svaret blev ikke gemt"); return; }
+    const d = r.data || {};
+    if (d.lvl && (d.msg || !S.srvLvl[o.bane])) { S.srvLvl[o.bane] = d.lvl; }
+    if (d.msg) levelMsg(o.bane, d.msg);
+  }).catch(() => flash("Forbindelsen drillede – svaret blev ikke gemt"));
+}
+function levelMsg(b, msg) { flash(msg === "op" ? "⬆️ Niveau op i " + baneNavn(b) + "!" : "Niveau " + lvl(b) + " i " + baneNavn(b) + " – vi tager den lidt roligere"); hudPlay(); }
+const baneNavn = b => (BANER.find(x => x.b === b) || {}).navn || b;
+
+/* ---------- kortet ---------- */
+const starsOf = b => SV.stars[b] || 0;
+const starStr = n => "★".repeat(n) + "☆".repeat(3 - n);
+const kap = w => H ? H.kapitler.find(k => k.verden === VERDENER[w].navn) || H.kapitler[w] : null;
+function open(i) {
+  if (TEST && /[?&]alle=1/.test(location.search)) return true;
+  if (i === 0) return true;
+  if (starsOf(BANER[i - 1].b) < 1) return false;
+  if (H && i % 2 === 0) { const k = kap(BANER[i - 1].v); if (k && k.laas && !SV.story.laas[BANER[i - 1].v]) return false; }
+  return true;
+}
+function openMap() {
+  stopTimer(); hud();
+  const total = BANER.reduce((a, x) => a + starsOf(x.b), 0);
+  $("allStars").textContent = "⭐ " + total + " / 30";
+  $("mapSub").textContent = (S.alias ? "Logget ind som " + S.alias + ". Dine svar gemmes hos din lærer." : "Gæst – intet gemmes hos din lærer.") + " Få mindst én stjerne for at låse næste bane op.";
+  $("worlds").innerHTML = VERDENER.map((w, vi) => {
+    const bs = BANER.map((x, i) => ({x, i})).filter(o => o.x.v === vi), anyOpen = bs.some(o => open(o.i)), k = kap(vi);
+    const lockBtn = H && k && k.laas && starsOf(bs[1].x.b) > 0 && !SV.story.laas[vi] ? '<button class="main" data-laas="' + vi + '">🔐 Åbn låsen</button>' : "";
+    /* låst verden: navn og kapitel skjules (verden 2's navn er svaret på lås 1) */
+    if (!anyOpen) return '<div class="world lock"><div class="scene wl"><span class="ic">🔒</span><div><b>' + (vi + 1) + '. ???</b><span>Låst – åbnes af det forrige kapitel</span></div></div><div class="baner">' + bs.map(o => '<button class="bb" data-i="' + o.i + '" disabled><span><b>Bane ' + (o.i + 1) + '</b><small>???</small></span><span class="stars">🔒</span></button>').join("") + "</div></div>";
+    return '<div class="world"><div class="scene w' + vi + '"><span class="ic">' + w.ic + "</span><div><b>" + (vi + 1) + ". " + esc(w.navn) + "</b><span>" + esc(k ? k.titel : w.kunde) + (H && SV.story.laas[vi] ? " · 🔓 løst" : "") + "</span></div></div>" +
+      '<div class="baner">' + bs.map(o => '<button class="bb" data-i="' + o.i + '" ' + (open(o.i) ? "" : "disabled") + "><span><b>Bane " + (o.i + 1) + " · " + esc(o.x.navn) + "</b><small>Niveau " + lvl(o.x.b) + " · " + o.x.b + "</small></span><span class=\"stars\">" + (open(o.i) ? starStr(starsOf(o.x.b)) : "🔒") + "</span></button>").join("") + lockBtn + "</div></div>";
+  }).join("");
+  $("worlds").querySelectorAll("button[data-i]").forEach(b => b.onclick = () => startBane(+b.dataset.i));
+  $("worlds").querySelectorAll("button[data-laas]").forEach(b => b.onclick = () => lockQuiz(+b.dataset.laas, openMap));
+  if (H && SV.story.laas[4] && !SV.story.slut) finale();
+  show("sMap");
+}
+
+/* ---------- notesbog ---------- */
+$("bNote").onclick = () => {
+  if (!H) return;
+  const h = H.kapitler.map((k, vi) => { const sp = (k.spor || []).filter(s => SV.story.spor[s.id]);
+    return "<h3>" + esc(k.titel) + "</h3>" + (sp.length ? sp.map(s => '<div class="note"><p style="margin:0">' + esc(SV.story.spor[s.id].tekst) + '</p><p class="sub" style="margin:4px 0 0">🔎 ' + esc(SV.story.spor[s.id].svar) + "</p></div>").join("") : '<p class="sub">Ingen spor endnu.</p>') + (SV.story.laas[vi] ? '<p class="sub">🔓 Låsen er åbnet: <b>' + esc(k.laas.facit) + "</b></p>" : ""); }).join("");
+  modal('<span class="kunde">📓 Detektivens notesbog</span>' + h + '<div class="row" style="justify-content:flex-end;margin-top:10px"><button class="main" data-ok>Luk</button></div>');
+};
+
+/* ---------- bane ---------- */
+let R = null;
+function startBane(i) {
+  const x = BANER[i], k = kap(x.v);
+  const spor = k ? (k.spor || []).filter(s => s.bane === x.b).slice(0, 2) : [];
+  const slots = []; let si = 0;
+  const n = 8 + spor.length;
+  for (let p = 0; p < n; p++) { if (spor.length && (p === 2 || p === 6) && spor[si]) slots.push({spor: spor[si++]}); else slots.push({}); }
+  const bankPos = slots.map((s, p) => s.spor ? -1 : p).filter(p => p > 0);
+  const qpos = bankPos[1 + rnd(bankPos.length - 2)];
+  const fq = TEST && (location.search.match(/[?&]quest=(deadline|scoop|trykfejl)/) || [])[1];
+  slots[qpos].quest = fq || ["deadline", "scoop", "trykfejl"][rnd(3)];
+  R = {i, b: x.b, v: x.v, slots, pos: -1, right: 0, done: 0, coins: 0, replay: starsOf(x.b) > 0, results: []};
+  const W = VERDENER[x.v];
+  document.documentElement.style.setProperty("--acc", W.farve);
+  $("stage").className = "stage w" + x.v;
+  $("kunde").textContent = W.ic + " " + W.kunde;
+  const go = () => whyCard(x.b, true, next);
+  if (k && !SV.story.kap[x.v]) { SV.story.kap[x.v] = true; save(); show("sPlay"); hudPlay(); modal('<span class="kunde">' + W.ic + " Kapitel " + (x.v + 1) + "</span><h2>" + esc(k.titel) + "</h2><p>" + esc(k.intro) + '</p><div class="row" style="justify-content:flex-end"><button class="main" data-ok>Videre</button></div>', go); return; }
+  show("sPlay"); hudPlay(); go();
+}
+function whyCard(b, start, then) {
+  const h = HVORFOR[b];
+  modal('<span class="kunde">❓ Hvorfor-kort · ' + b + "</span><h2>" + esc(baneNavn(b)) + "</h2><p>" + esc(h[0]) + "</p><p>" + esc(h[1]) + '</p><div class="note"><b>Eksempel:</b> ' + esc(h[2]) + "</div>" +
+    (start ? '<p class="sub">' + (M.TYPE[b] === "vaelg" ? "Vælg den rigtige version." : M.TYPE[b] === "stort" ? "Klik på de ord, der skal have stort." : M.TYPE[b] === "afsnit" ? "Klik mellem to sætninger for at sætte et nyt afsnit." : "Klik i mellemrummet mellem to ord, og vælg tegnet.") + " Aflever, når du har arbejdet dig igennem teksten.</p>" : "") +
+    '<div class="row" style="justify-content:flex-end"><button class="main" data-ok>' + (start ? "Start banen" : "Tilbage til teksten") + "</button></div>", then);
+}
+$("bWhy").onclick = () => { if (R) whyCard(R.b, false); };
+$("bQuit").onclick = () => { if (!R) return openMap(); modal('<h3>Forlade banen?</h3><p>Du mister de tekster, du har lavet på denne bane.</p><div class="row" style="justify-content:flex-end"><button id="qNo">Bliv</button><button class="main" data-ok>Til kortet</button></div>', () => { R = null; openMap(); }); $("qNo").onclick = closeModal; };
+function hudPlay() {
+  if (!R) return;
+  $("hBane").textContent = "Bane " + (R.i + 1) + " · " + baneNavn(R.b); $("hLvl").textContent = "Niveau " + lvl(R.b);
+  $("dots").innerHTML = R.slots.map((s, p) => '<i class="' + (s.spor ? "spor " : "") + (p === R.pos ? "cur " : "") + (s.res === true ? "ok" : s.res === false ? "no" : "") + '" title="' + (s.spor ? "Spor" : "Tekst " + (p + 1)) + '"></i>').join("");
+}
+function pickTask(b, niveau) {
+  const pool = BANK.filter(o => o.bane === b && o.niveau === niveau);
+  const used = new Set(R.slots.map(s => s.o && s.o.id));
+  let c = pool.filter(o => !SV.seen.includes(o.id) && !used.has(o.id));
+  if (!c.length) { SV.seen = SV.seen.filter(id => !pool.some(o => o.id === id)); c = pool.filter(o => !used.has(o.id)); }
+  if (!c.length) c = BANK.filter(o => o.bane === b && !used.has(o.id));
+  const o = c[rnd(c.length)]; SV.seen.push(o.id); if (SV.seen.length > 400) SV.seen = SV.seen.slice(-400); save();
+  return o;
+}
+function next() {
+  R.pos++;
+  if (R.pos >= R.slots.length) return finishBane();
+  const s = R.slots[R.pos];
+  if (s.quest && !s.questDone) { s.questDone = true; R.pos--; return quest(s.quest, () => next()); }
+  if (s.spor) { let ty = s.spor.svar && s.spor.facit ? "vaelg" : M.TYPE[s.spor.bane]; if (ty === "vaelg" && !(s.spor.svar && s.spor.facit)) ty = "laes"; s.o = Object.assign({verden: VERDENER[R.v].navn}, s.spor, {type: ty}); s.isSpor = true; }
+  else { const niv = s.niveau || lvl(R.b); s.o = pickTask(R.b, niv); s.niveau = s.o.niveau; }
+  hudPlay(); play(s);
+}
+
+/* ---------- quests ---------- */
+function quest(kind, then) {
+  const s = R.slots[R.pos + 1];
+  if (kind === "deadline") return modal('<span class="kunde">⏱️ Quest: Deadline</span><h2>Avisen skal i trykken!</h2><p>Næste tekst skal være færdig på <b>40 sekunder</b>. Rigtigt i første forsøg = <b>dobbelt mønter</b>. Når tiden er gået, kan du stadig gøre teksten færdig.</p><div class="row" style="justify-content:flex-end"><button class="main" data-ok>Klar!</button></div>', () => { s.deadline = 40; s.mult = 2; then(); });
+  if (kind === "scoop") {
+    const l = lvl(R.b), easy = Math.max(1, l - 1), hard = Math.min(3, l + 1);
+    modal('<span class="kunde">📸 Quest: Scoop</span><h2>Vælg din historie</h2><p>Tag en let tekst, eller gå efter scoopet: en svær tekst giver <b>3× mønter</b>, hvis den er rigtig i første forsøg.</p><div class="row" style="justify-content:flex-end"><button id="scE">Let (niveau ' + easy + ')</button><button class="main" id="scH">Svær (niveau ' + hard + ") · 3×</button></div>");
+    $("scE").onclick = () => { s.niveau = easy; s.mult = 1; closeModal(); then(); };
+    $("scH").onclick = () => { s.niveau = hard; s.mult = 3; closeModal(); then(); };
+    return;
+  }
+  const t = M.trykfejl(BANK, R.b);
+  if (!t) return then();
+  modal('<span class="kunde">🔍 Quest: Trykfejl-jagt</span><h2>Find trykfejlen</h2><p>Én af sætningerne har en fejl i tegnene. Hvilken?</p><div class="cards" id="tf">' + t.svar.map((x, i) => '<button class="choice" data-i="' + i + '">' + esc(x) + "</button>").join("") + '</div><p id="tfOut"></p>');
+  let tries = 0;
+  $("tf").querySelectorAll("button").forEach(b => b.onclick = () => {
+    const ok = t.svar[+b.dataset.i] === t.facit; tries++;
+    if (ok) { b.classList.add("rt"); SND.ok(); const c = tries === 1 ? 8 : 3; addCoins(c); $("tfOut").innerHTML = "<b>Fundet! +" + c + ' mønter</b><div class="row" style="justify-content:flex-end"><button class="main" id="tfGo">Videre</button></div>'; $("tf").querySelectorAll("button").forEach(x => x.disabled = true); $("tfGo").onclick = () => { closeModal(); then(); }; }
+    else { b.classList.add("wr"); b.disabled = true; SND.hm(); $("tfOut").textContent = "Den sætning er faktisk rigtig. Prøv en af de andre."; }
+  });
+}
+
+/* ---------- én tekst ---------- */
+let T = null, timerI = 0;
+function stopTimer() { clearInterval(timerI); timerI = 0; $("timer").hidden = true; }
+function play(s) {
+  const o = s.o, m = M.parse(o, NAMES);
+  T = {s, o, m, ans: M.blank(m), phase: "work", tries: {}, t0: Date.now(), tip: -1, locked: null, vTries: 0, sys: null};
+  $("task").textContent = s.isSpor ? "🔎 Spor: ret teksten, og læs den godt – der kommer et spørgsmål bagefter." : o.type === "vaelg" ? o.opgave : o.type === "stort" ? "Klik på de ord, der skal have stort begyndelsesbogstav." : o.type === "afsnit" ? "Klik mellem sætningerne, hvor der skal begynde et nyt afsnit." : R.b === "R1" ? "Del teksten i sætninger: klik i mellemrummene og sæt punktum, ? eller !." : R.b === "R4" ? "Vælg først dit system: med eller uden startkomma. Sæt så komma – og hold systemet i hele teksten." : "Klik i mellemrummene, og sæt komma, hvor der skal være et.";
+  $("fb").innerHTML = "";
+  stopTimer();
+  if (s.deadline) { let left = s.deadline; $("timer").hidden = false; $("timer").textContent = "⏱️ " + left; timerI = setInterval(() => { left--; $("timer").textContent = "⏱️ " + Math.max(0, left); if (left <= 0) { stopTimer(); s.late = true; flash("Tiden er gået – gør teksten færdig i ro og mag"); } }, 1000); }
+  if (o.type === "vaelg") return playVaelg();
+  if (o.type === "laes") { T.phase = "done"; $("area").innerHTML = '<div class="txt">' + esc(M.plain(o, 1)) + "</div>"; $("ctl").innerHTML = '<button class="main" id="bNext">Til spørgsmålet →</button>'; $("bNext").onclick = afterText; return; }
+  render();
+}
+function render() {
+  const m = T.m, a = T.ans, fbMode = T.phase !== "work";
+  const gr = fbMode ? T.gr : null;
+  let h = "";
+  if (m.type === "klik") {
+    m.words.forEach((w, i) => {
+      h += '<span class="w">' + esc(M.shown(m, a, i));
+      const g = m.gaps[i];
+      if (g.click) {
+        const st = gr ? gr.res[i] : null, editable = !fbMode || (st && st !== "ok");
+        const cls = "gap" + (editable ? " c" : "") + (a[i] ? " set" : "") + (st === "ok" ? " st-ok" : st ? " st-bad" : "") + (T.tip === i ? " st-tip" : "") + (a[i] && /[.?!]/.test(a[i]) ? "" : " p");
+        h += '<button class="' + cls + '" data-g="' + i + '" aria-label="Mellemrum ' + (i + 1) + '"' + (editable ? "" : " tabindex=\"-1\"") + ">" + esc(a[i] || "") + "</button>";
+      }
+      h += "</span> ";
+    });
+  } else if (m.type === "stort") {
+    m.words.forEach((w, i) => {
+      const st = gr ? gr.res[i] : null, editable = !fbMode || (st && st !== "ok");
+      h += '<span class="w wb' + (a[i] ? " on" : "") + (st === "ok" ? " st-ok" : st ? " st-bad" : "") + (T.tip === i ? " st-tip" : "") + '" data-w="' + i + '" role="button" tabindex="' + (editable ? 0 : -1) + '">' + esc(M.shown(m, a, i)) + "</span> ";
+    });
+  } else {
+    m.words.forEach((w, i) => {
+      h += '<span class="w">' + esc(w.t) + "</span>";
+      const g = m.gaps[i];
+      if (g.click) {
+        const st = gr ? gr.res[i] : null, editable = !fbMode || (st && st !== "ok");
+        h += ' <button class="gap' + (editable ? " c" : "") + (a[i] ? " set" : "") + (st === "ok" ? " st-ok" : st ? " st-bad" : "") + (T.tip === i ? " st-tip" : "") + '" data-g="' + i + '" aria-label="Mellem sætning ' + (i + 1) + '">' + (a[i] ? "¶" : "·") + "</button>" + (a[i] ? '<span class="par"></span>' : " ");
+      } else h += " ";
+    });
+  }
+  const sysBox = m.type === "klik" && m.bane === "R4" ? '<div class="sysbox"><b>Dit system:</b><button data-sys="1" aria-pressed="' + (T.sys === 1) + '"' + (fbMode ? " disabled" : "") + '>Med startkomma</button><button data-sys="0" aria-pressed="' + (T.sys === 0) + '"' + (fbMode ? " disabled" : "") + ">Uden startkomma</button></div>" : "";
+  $("area").innerHTML = sysBox + '<div class="txt" id="txt">' + h + "</div>";
+  $("area").querySelectorAll(".sysbox button").forEach(b => b.onclick = () => { if (T.phase !== "work") return; T.sys = +b.dataset.sys; SND.klik(); render(); });
+  $("area").querySelectorAll(".gap.c").forEach(b => b.onclick = ev => { ev.stopPropagation(); clickGap(+b.dataset.g, b); });
+  $("area").querySelectorAll(".wb").forEach(b => { const f = () => clickWord(+b.dataset.w); b.onclick = f; b.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); f(); } }; });
+  controls();
+}
+function editable(i) { if (T.phase === "work") return true; const st = T.gr.res[i]; return st && st !== "ok"; }
+function clickWord(i) { if (!editable(i)) return; T.ans[i] = !T.ans[i]; SND.klik(); render(); }
+function clickGap(i, el) {
+  if (!editable(i)) return;
+  if (T.m.type === "afsnit") { T.ans[i] = !T.ans[i]; SND.klik(); render(); return; }
+  closeMenu();
+  const opts = M.menuFor(T.m.bane), why = T.phase !== "work" && T.gr.res[i] ? M.HVORFOR[T.gr.res[i]] : "";
+  const rt = T.phase !== "work" && (T.tries[i] || 0) >= 2 ? rightMark(i) : null;
+  const mn = document.createElement("div"); mn.className = "menu"; mn.id = "menu";
+  mn.innerHTML = (why ? "<p>" + esc(why) + (rt != null ? " Det rigtige er markeret – sæt det selv." : "") + "</p>" : "") + opts.map(([v, l]) => '<button data-v="' + esc(v) + '" class="' + (rt === v ? "rt" : "") + '">' + esc(l) + "</button>").join("");
+  /* smal skærm/touch: menuen ligger fast i bunden (dækker ikke teksten), og mellemrummet rulles op over den */
+  const sheet = document.documentElement.clientWidth < 700 || matchMedia("(pointer:coarse)").matches;
+  if (sheet) mn.classList.add("sheet");
+  document.body.appendChild(mn);
+  el.classList.add("st-tip");
+  if (sheet) {
+    const hgt = mn.offsetHeight; document.body.style.paddingBottom = (hgt + 20) + "px";
+    const r = el.getBoundingClientRect(); if (r.bottom > innerHeight - hgt - 16) window.scrollBy(0, r.bottom - (innerHeight - hgt - 16) + 8);
+  } else {
+    const r = el.getBoundingClientRect();
+    mn.style.left = Math.max(8, Math.min(window.scrollX + r.left - 20, window.scrollX + document.documentElement.clientWidth - mn.offsetWidth - 8)) + "px";
+    const below = r.bottom + 6 + mn.offsetHeight < innerHeight;
+    mn.style.top = (window.scrollY + (below ? r.bottom + 6 : r.top - mn.offsetHeight - 6)) + "px";
+  }
+  mn.querySelectorAll("button").forEach(b => b.onclick = ev => { ev.stopPropagation(); T.ans[i] = b.dataset.v; closeMenu(); SND.klik(); render(); const g = $("area").querySelector('[data-g="' + i + '"]'); if (g) g.focus(); });
+  const first = mn.querySelector("button"); if (first) first.focus();
+}
+function closeMenu() { const m = $("menu"); if (m) { m.remove(); document.body.style.paddingBottom = ""; document.querySelectorAll(".gap.st-tip").forEach(g => { if (!T || +g.dataset.g !== T.tip) g.classList.remove("st-tip"); }); } }
+document.addEventListener("click", e => { if (!e.target.closest("#menu")) closeMenu(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeMenu(); });
+/* det rigtige tegn (vises først efter anden fejl samme sted) */
+function rightMark(i) {
+  const g = T.m.gaps[i];
+  if (!g.opt) return g.req;
+  if (T.sys === 1 || T.sys === 0) return T.sys ? "," : "";
+  const op = T.m.gaps.map((x, k) => x.opt ? k : -1).filter(k => k >= 0), on = op.filter(k => T.ans[k] === ",").length;
+  return on * 2 > op.length ? "," : on * 2 < op.length ? "" : (T.ans[i] === "," ? "" : ",");
+}
+function controls() {
+  const g = M.grade(T.m, T.ans, T.sys);
+  let h = "";
+  if (T.phase === "work") {
+    const pct = Math.min(100, g.need ? Math.round(g.placed / g.need * 100) : 100);
+    h = '<div class="meter" title="Arbejd dig igennem teksten"><i style="width:' + pct + '%"></i></div>' +
+      (SV.tips > 0 ? '<button id="bTip" title="Brug én hjælp">💡 ' + SV.tips + "</button>" : "") +
+      '<button class="main" id="bAfl" ' + (g.unlocked ? "" : "disabled") + ">Aflever</button>" +
+      (g.unlocked ? "" : '<span class="sub" id="lockTxt">' + (!g.chosen ? "Vælg først dit system: med eller uden startkomma." : T.m.type === "afsnit" ? "Sæt mindst ét afsnit for at aflevere." : "Sæt mindst " + g.need + (T.m.type === "stort" ? " store bogstaver" : " tegn") + " for at aflevere.") + "</span>");
+  } else if (T.phase === "fix") {
+    h = '<button class="main" id="bFix">Tjek igen</button>';
+  } else {
+    h = '<button class="main" id="bNext">' + (T.s.isSpor ? "Til spørgsmålet →" : "Gå i tryk →") + "</button>";
+  }
+  $("ctl").innerHTML = h;
+  if ($("bAfl")) $("bAfl").onclick = submit;
+  if ($("bFix")) $("bFix").onclick = recheck;
+  if ($("bNext")) $("bNext").onclick = afterText;
+  if ($("bTip")) $("bTip").onclick = () => { const k = M.tip(T.m, T.ans, null, T.sys); if (k < 0) { flash("Du har sat noget alle de steder, hvor der skal stå noget"); return; } SV.tips--; save(); T.tip = k; render(); flash("💡 Her skal der stå noget"); };
+}
+function submit() {
+  const g = M.grade(T.m, T.ans, T.sys); if (!g.unlocked) return;
+  closeMenu(); T.tip = -1;
+  const secs = (Date.now() - T.t0) / 1000;
+  T.first = g.ok; T.gr = g;
+  firstResult(g.ok, secs);
+  if (g.ok) { T.phase = "done"; render(); $("fb").innerHTML = '<div class="fb good pop"><b>' + praise() + "</b> " + coinTxt() + "</div>"; return; }
+  T.phase = "fix";
+  g.res.forEach((r, i) => { if (r && r !== "ok") T.tries[i] = 1; });
+  render(); fbFix(g);
+}
+function fbFix(g) {
+  const n = g.res.filter(r => r && r !== "ok").length, okN = g.res.filter(r => r === "ok").length;
+  const kinds = [...new Set(g.res.filter(r => r && r !== "ok"))];
+  $("fb").innerHTML = '<div class="fb"><b>Næsten!</b> ' + (okN ? okN + " rigtige. " : "") + n + (n === 1 ? " sted skal" : " steder skal") + " rettes, før teksten går i tryk. Klik på de markerede." +
+    "<ol>" + kinds.map(k => "<li>" + esc(M.HVORFOR[k]) + "</li>").join("") + '</ol><p class="sub" style="margin-top:6px">' + esc(T.o.forklaring || "") + "</p></div>";
+}
+function recheck() {
+  const g = M.grade(T.m, T.ans, T.sys); closeMenu();
+  if (g.ok) { T.phase = "done"; T.gr = g; render(); SND.ok(); $("fb").innerHTML = '<div class="fb good pop"><b>Rettet! Teksten går i tryk.</b> <span class="sub">Point tæller kun første forsøg – men nu sidder reglen bedre.</span></div>'; return; }
+  g.res.forEach((r, i) => { if (r && r !== "ok") T.tries[i] = (T.tries[i] || 0) + 1; });
+  T.gr = g; SND.hm(); render(); fbFix(g);
+  const two = g.res.some((r, i) => r && r !== "ok" && T.tries[i] >= 2);
+  if (two) $("fb").querySelector(".fb").insertAdjacentHTML("beforeend", '<p style="margin:6px 0 0"><b>Tip:</b> Klik på et markeret sted igen – nu viser menuen det rigtige tegn, og du sætter det selv.</p>');
+}
+const praise = () => ["Perfekt!", "Skarpt rettet!", "Lige i skabet!", "Sådan!", "Redaktøren er glad!"][rnd(5)];
+function coinTxt() { return T.coinsGot ? '<span class="pill">🪙 +' + T.coinsGot + "</span>" : ""; }
+function firstResult(ok, secs) {
+  const s = T.s;
+  stopTimer();
+  if (s.isSpor) { s.res = ok; hudPlay(); if (ok) SND.ok(); else SND.hm(); return; }
+  s.res = ok; R.done++; if (ok) R.right++;
+  logAnswer(T.o, ok, secs, s.niveau || T.o.niveau);
+  if (ok) { let c = MULT[T.o.niveau] || 10; c *= s.late ? 1 : (s.mult || 1); T.coinsGot = c; R.coins += c; addCoins(c); SND.ok(); } else SND.hm();
+  hudPlay();
+}
+function afterText() {
+  const s = T.s;
+  if (s.isSpor) return sporQuiz(s.o, next);
+  next();
+}
+
+/* vælg-opgaver: tre kort */
+function playVaelg() {
+  const o = T.o; T.order = shuf(o.svar);
+  $("area").innerHTML = '<div class="cards" id="vc">' + T.order.map((x, i) => '<button class="choice" data-i="' + i + '">' + esc(x) + "</button>").join("") + "</div>";
+  $("ctl").innerHTML = "";
+  $("vc").querySelectorAll("button").forEach(b => b.onclick = () => pickV(b));
+}
+function pickV(b) {
+  if (T.phase === "done") return;
+  const ok = T.order[+b.dataset.i] === T.o.facit, secs = (Date.now() - T.t0) / 1000;
+  if (T.phase === "work") { T.phase = "fix"; firstResult(ok, secs); }
+  if (ok) {
+    T.phase = "done"; b.classList.add("rt"); $("vc").querySelectorAll("button").forEach(x => x.disabled = true);
+    $("fb").innerHTML = '<div class="fb good pop"><b>' + (T.vTries ? "Rigtigt – nu sidder den." : praise()) + "</b> " + (T.vTries ? "" : coinTxt()) + '<p class="sub" style="margin-top:6px">' + esc(T.o.forklaring || "") + "</p></div>";
+    if (T.vTries) SND.ok();
+    $("ctl").innerHTML = '<button class="main" id="bNext">' + (T.s.isSpor ? "Til spørgsmålet →" : "Videre →") + "</button>"; $("bNext").onclick = afterText; return;
+  }
+  T.vTries++; b.classList.add("wr"); b.disabled = true; if (T.vTries > 1 || T.phase !== "fix") SND.hm();
+  $("fb").innerHTML = '<div class="fb"><b>Ikke helt.</b> ' + esc(T.o.forklaring || "") + (T.vTries >= 2 ? " Den rigtige er markeret – vælg den." : " Prøv igen.") + "</div>";
+  if (T.vTries >= 2) $("vc").querySelectorAll("button").forEach(x => { if (T.order[+x.dataset.i] === T.o.facit) x.classList.add("show"); });
+}
+
+/* ---------- historien: spor, lås og slutning ---------- */
+function sporQuiz(o, then) {
+  const q = o.spoergsmaal; if (!q) return then();
+  const order = shuf(q.svar); let tries = 0;
+  const kind = {laes: "Læs på linjerne", mellem: "Læs mellem linjerne", fortolk: "Fortolk"}[q.type] || "Spor";
+  modal('<span class="kunde">🔎 ' + esc(kind) + "</span><h3>" + esc(q.opgave) + '</h3><div class="cards" id="sq">' + order.map((x, i) => '<button class="choice" data-i="' + i + '">' + esc(x) + "</button>").join("") + '</div><div id="sqOut"></div>');
+  $("sq").querySelectorAll("button").forEach(b => b.onclick = () => {
+    const ok = order[+b.dataset.i] === q.facit; tries++;
+    if (!ok) { b.classList.add("wr"); b.disabled = true; SND.hm(); $("sqOut").innerHTML = '<p class="note">💡 ' + esc(q.hint || "Læs teksten igen.") + "</p>"; return; }
+    b.classList.add("rt"); SND.ok(); $("sq").querySelectorAll("button").forEach(x => x.disabled = true);
+    const c = tries === 1 ? 5 : 2; addCoins(c);
+    SV.story.spor[o.id] = {tekst: o.tekst ? M.plain(o, 1) : o.facit || "", svar: q.facit}; save();
+    $("sqOut").innerHTML = "<p><b>Sporet er skrevet i din notesbog 📓</b> +" + c + " mønter</p>" + (q.forklaring ? '<p class="sub">' + esc(q.forklaring) + "</p>" : "") + '<div class="row" style="justify-content:flex-end"><button class="main" id="sqGo">Videre</button></div>';
+    $("sqGo").onclick = () => { closeModal(); then(); };
+  });
+}
+/* Låsen: eleven skriver koden (ord/navn/tal) ud fra sporene. Tolerant for store/små bogstaver og én tastefejl.
+   Efter 2 forkerte: hint. Efter 4: første bogstav og længde. Ingen multiple choice – låsen kan ikke gættes. */
+function lockQuiz(vi, then) {
+  const k = kap(vi); if (!k || !k.laas) return then();
+  const L = k.laas, koder = L.kode && L.kode.length ? L.kode : [L.facit]; let tries = 0;
+  const sp = (k.spor || []).filter(s => SV.story.spor[s.id]).map(s => '<div class="note" style="font-size:15px"><p style="margin:0">' + esc(SV.story.spor[s.id].tekst) + '</p><p class="sub" style="margin:4px 0 0">🔎 ' + esc(SV.story.spor[s.id].svar) + "</p></div>").join("");
+  modal('<span class="kunde">🔐 Låsen · ' + esc(k.titel) + "</span><h3>" + esc(L.opgave) + "</h3>" + (sp ? '<p class="sub">Dine spor fra notesbogen:</p>' + sp : '<p class="sub">Du har ingen spor i notesbogen endnu.</p>') +
+    '<form id="lqF" class="row" style="margin-top:10px"><label style="flex:1">Kode<input id="lqIn" autocomplete="off" spellcheck="false" maxlength="40"></label><button class="main">Prøv koden</button></form><div id="lqOut"></div>' +
+    '<div class="row" style="justify-content:flex-end;margin-top:8px"><button id="lqBack">Tilbage til kortet</button></div>');
+  setTimeout(() => $("lqIn") && $("lqIn").focus(), 30);
+  $("lqBack").onclick = () => { closeModal(); openMap(); };
+  $("lqF").onsubmit = e => {
+    e.preventDefault();
+    const v = $("lqIn").value; if (!v.trim()) return;
+    if (!M.kodeOK(v, koder, (L.svar || []).filter(x => x !== L.facit))) {
+      tries++; SND.hm();
+      const ex = koder[0], pat = ex.split("").map((c, n) => n === 0 ? c.toUpperCase() : /\s/.test(c) ? "  " : "_").join(" ");
+      $("lqOut").innerHTML = '<p class="note">Låsen sidder fast. ' + (tries >= 2 ? "💡 " + esc(L.hint || "Læs sporene igen.") : "Læs sporene igen, og kombinér dem.") + (tries >= 4 ? '<br>Koden ser sådan ud: <b style="letter-spacing:2px">' + esc(pat) + "</b>" : "") + "</p>";
+      $("lqIn").select(); return;
+    }
+    SV.story.laas[vi] = true; save(); if (S.token) pushNow(); SND.star(); addCoins(tries === 0 ? 10 : 3);
+    $("lqF").remove(); $("lqBack").remove();
+    $("lqOut").innerHTML = '<p class="pop"><b>🔓 Låsen er åben! Koden var: ' + esc(L.facit) + "</b></p>" + (k.slut ? "<p>" + esc(k.slut) + "</p>" : "") + '<div class="row" style="justify-content:flex-end"><button class="main" id="lqGo">Videre</button></div>';
+    $("lqGo").onclick = () => { closeModal(); then(); };
+  };
+}
+function finale() {
+  SV.story.slut = true; save();
+  const last = H.kapitler[H.kapitler.length - 1];
+  modal('<span class="kunde">🕵️ Sagen er opklaret</span><h2>Skyggen er afsløret!</h2><p>' + esc(last.slut || "") + '</p><p>Byens tekster giver mening igen – takket være dig.</p><div class="row" style="justify-content:flex-end"><button class="main" data-ok>Tilbage til byen</button></div>');
+}
+
+/* ---------- slut på banen: Din tur → stjerner ---------- */
+function finishBane() {
+  stopTimer();
+  const doEnd = () => endScreen();
+  if (DINTUR === "fra") return doEnd();
+  writeTask(R.b, doEnd);
+}
+function endScreen() {
+  const r = R.right, st = r >= 8 ? 3 : r >= 7 ? 2 : r >= 5 ? 1 : 0, before = starsOf(R.b);
+  if (st > before) { SV.stars[R.b] = st; save(); }
+  if (S.token) pushNow();
+  $("eTitle").textContent = st ? ["", "Godt arbejde!", "Flot!", "Fejlfrit!"][st] : "Øv dig lidt mere";
+  $("eStars").innerHTML = [0, 1, 2].map(k => '<span class="' + (k < st ? "on" : "") + '" style="animation-delay:' + (k * .25) + 's">' + (k < st ? "★" : "☆") + "</span>").join("");
+  $("eTxt").innerHTML = "<b>" + r + " af 8</b> rigtige i første forsøg · 🪙 " + R.coins + " mønter på banen.<br>" + (st ? (st > before && R.i < 9 && before === 0 ? "Næste bane er låst op! " : "") + (st < 3 ? "Få " + (st === 1 ? 7 : 8) + " rigtige for " + (st + 1) + " stjerner." : "") : "Du skal have 5 rigtige for en stjerne. Prøv igen – du får nye tekster.");
+  if (st) SND.star();
+  const i = R.i, b = BANER[i], k = kap(b.v), needLock = H && k && k.laas && i % 2 === 1 && st > 0 && !SV.story.laas[b.v];
+  $("eNext").hidden = !needLock && (i >= 9 || !open(i + 1));
+  $("eNext").textContent = needLock ? "🔐 Åbn kapitlets lås →" : "Næste bane →";
+  $("eNext").onclick = () => { if (needLock) return lockQuiz(b.v, () => { if (b.v === 4) { openMap(); } else if (open(i + 1)) startBane(i + 1); else openMap(); }); startBane(i + 1); };
+  $("eMap").onclick = () => openMap();
+  R = null;
+  show("sEnd");
+}
+
+/* ---------- Din tur med tekstretter ---------- */
+let WT = null;
+function writeTask(b, then) {
+  let [txt, min, regler] = SKRIV[b];
+  if (DINTUR === "kort") min = Math.max(1, Math.ceil(min / 2));
+  const vi = BANER.find(x => x.b === b).v;
+  WT = {b, min, regler, then, marks: {}, checked: false, txt};
+  $("wKunde").textContent = VERDENER[vi].ic + " " + VERDENER[vi].kunde + " · Din tur";
+  $("wTitle").textContent = /^Verdensopgave/.test(txt) ? "Verdensopgave" : "Din tur";
+  $("wTask").textContent = txt.replace(/^Verdensopgave: /, "") + (DINTUR === "kort" ? " (Kort version: mindst " + min + (min === 1 ? " sætning" : " sætninger") + ".)" : "");
+  $("wNamesL").hidden = !/R7/.test(regler); $("wNames").value = "";
+  $("wText").value = ""; $("wOut").innerHTML = ""; $("wErr").textContent = "";
+  $("wSkip").hidden = !R.replay;
+  show("sWrite"); setTimeout(() => $("wText").focus(), 30);
+}
+$("wSkip").onclick = () => { const t = WT.then; WT = null; t(); };
+$("wText").oninput = () => { if (WT && WT.checked) { WT.checked = false; $("wOut").innerHTML = '<p class="sub">Du har ændret teksten – tryk "Tjek min tekst" igen.</p>'; } };
+const mkKey = (t, m) => m["spørgsmål"] + "|" + t.slice(m.start, m.slut).toLowerCase();
+$("wCheck").onclick = () => {
+  const t = $("wText").value, words = (t.toLowerCase().match(/\p{L}+/gu) || []), sents = M.saetninger(t);
+  const ns = WT.min + (WT.min === 1 ? " sætning" : " sætninger");
+  if (M.volapyk(t)) { $("wErr").textContent = "Det ligner ikke rigtige sætninger endnu. Skriv om opgaven med dine egne ord."; return; }
+  if (new Set(words).size < WT.min * 3) { $("wErr").textContent = "Skriv lidt mere: opgaven kræver mindst " + ns + "."; return; }
+  if (sents < WT.min) { $("wErr").textContent = "Opgaven kræver mindst " + ns + ". Har du sat et tegn efter hver sætning?"; return; }
+  if (words.length / Math.max(1, sents) < 4) { $("wErr").textContent = "Dine sætninger er meget korte. Skriv hele sætninger med mindst 4 ord i hver."; return; }
+  const kilder = [SKRIV[WT.b][0]].concat(HVORFOR[WT.b], BANK.filter(o => o.bane === WT.b || BANER.find(x => x.b === o.bane).v === BANER.find(x => x.b === WT.b).v).map(o => o.tekst ? M.plain(o, 1) : (o.facit || "") + " " + (o.opgave || "")));
+  if (M.kopi(t, kilder) >= 0.5) { $("wErr").textContent = "Det meste af teksten står allerede i opgaven eller spillet. Skriv med dine egne ord."; return; }
+  $("wErr").textContent = "";
+  const navne = $("wNames").value.split(",").map(x => x.trim()).filter(Boolean);
+  const cur = M.tekstretter(t, WT.regler, navne);
+  const keys = new Set(cur.map(m => mkKey(t, m)));
+  for (const [k, v] of Object.entries(WT.marks)) if (!keys.has(k) && v.valg !== "rigtigt") v.valg = "rettet";
+  cur.forEach(m => { const k = mkKey(t, m); if (!WT.marks[k]) WT.marks[k] = {start: m.start, slut: m.slut, "spørgsmål": m["spørgsmål"], ord: t.slice(m.start, m.slut), valg: null, sikker: !!m.sikker}; else Object.assign(WT.marks[k], {start: m.start, slut: m.slut}); });
+  WT.cur = cur; WT.text = t; WT.checked = true;
+  renderMarks();
+};
+function renderMarks() {
+  const t = WT.text, cur = WT.cur;
+  let h = "", p = 0;
+  cur.forEach((m, n) => { const v = WT.marks[mkKey(t, m)]; h += esc(t.slice(p, m.start)) + '<mark class="rv' + (v.valg === "rigtigt" ? " ok" : "") + '">' + esc(t.slice(m.start, m.slut)) + "<sup>" + (n + 1) + "</sup></mark>"; p = m.slut; });
+  h += esc(t.slice(p));
+  const open = cur.filter(m => WT.marks[mkKey(t, m)].valg !== "rigtigt");
+  let out = '<div class="txt" style="font-size:19px;line-height:1.8;white-space:pre-wrap;margin-top:14px">' + h + "</div>";
+  out += cur.length ? '<p class="sub" style="margin-top:10px">Tekstretteren er en hjælper, ikke en dommer – den kan tage fejl. Tag stilling til hver gul markering: ret i teksten ovenfor, eller tryk "Det er rigtigt". Markeringer med ✏️ handler om stort begyndelsesbogstav eller tegnet til sidst – dem skal du rette.</p>' : '<p class="fb good" style="margin-top:12px"><b>Tekstretteren har ingen spørgsmål.</b> Læs selv teksten igennem én gang til – den fanger ikke alt.</p>';
+  out += cur.map((m, n) => { const v = WT.marks[mkKey(t, m)]; return '<div class="mk' + (v.valg === "rigtigt" ? " ok" : "") + '"><b>' + (n + 1) + ".</b> " + esc(m["spørgsmål"]) + ' <span class="sub">(“' + esc(t.slice(m.start, m.slut)) + '”)</span><div class="row" style="margin-top:6px">' + (v.valg === "rigtigt" ? "<span>✔ Du har sagt, det er rigtigt</span>" : m.sikker ? '<button data-fix="' + n + '">✏️ Ret det i teksten</button>' : '<button data-fix="' + n + '">Jeg retter det</button><button data-ok="' + n + '">Det er rigtigt</button>') + "</div></div>"; }).join("");
+  out += '<div class="row" style="margin-top:12px;justify-content:flex-end"><button class="main" id="wSave" ' + (open.length ? "disabled" : "") + ">Gem og fortsæt</button></div>" + (open.length ? '<p class="sub" style="text-align:right">Tag stilling til ' + open.length + (open.length === 1 ? " markering" : " markeringer") + " mere.</p>" : "");
+  $("wOut").innerHTML = out;
+  $("wOut").querySelectorAll("button[data-ok]").forEach(b => b.onclick = () => { WT.marks[mkKey(t, cur[+b.dataset.ok])].valg = "rigtigt"; renderMarks(); });
+  $("wOut").querySelectorAll("button[data-fix]").forEach(b => b.onclick = () => { const m = cur[+b.dataset.fix], ta = $("wText"); ta.focus(); ta.setSelectionRange(m.start, m.slut); });
+  if ($("wSave")) $("wSave").onclick = saveWrite;
+}
+function saveWrite() {
+  const marks = Object.values(WT.marks).map(v => ({start: v.start, slut: v.slut, "spørgsmål": v["spørgsmål"], ord: v.ord, valg: v.valg || "rettet", sikker: !!v.sikker}));
+  addCoins(5 + (Object.values(WT.marks).some(v => v.valg !== "rigtigt" && !v.sikker) ? 5 : 0));   /* +5 kun for at rette et regelspørgsmål – aldrig flere mønter for flere markeringer */
+  if (S.token && sb) sb.rpc("rv_gem_tekst", {p_token: S.token, p_bane: WT.b, p_opgave: WT.txt, p_tekst: WT.text, p_markeringer: marks}).then(r => { if (r.error) flash("Teksten blev ikke gemt hos læreren"); else flash("Teksten er sendt til din lærer ✓"); }).catch(() => flash("Teksten blev ikke gemt hos læreren"));
+  const t = WT.then; WT = null; t();
+}
+
+/* ---------- start ---------- */
+const NAMES = M.names(BANK.concat(H ? H.kapitler.flatMap(k => k.spor || []).filter(s => s.tekst) : []));
+loadSV(); hud();
+show("sLogin");
+/*TEST*/
+if (TEST) window.__rv = {
+  get T() { return T; }, get R() { return R; }, get SV() { return SV; }, S, M, BANK, H,
+  facit: sys => M.facit(T.m, sys == null ? 1 : sys),
+  set(a) { T.ans = a.slice(); render(); },
+  startBane, openMap,
+  vaelgFacit: () => T.order.indexOf(T.o.facit),
+  sys(k) { const b = document.querySelector('.sysbox button[data-sys="' + k + '"]'); if (b) b.click(); }
+};
+/*/TEST*/
+}
+</script>
+</body>
+</html>
