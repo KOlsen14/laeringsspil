@@ -128,7 +128,7 @@
     "afsloerer": "Nederst på referatet har nogen skrevet med rød kuglepen: Næste nat slukker jeg tegnene der, hvor byens nyheder bliver til."
    },
    "dintur": {
-    "npc": "Træner Hansen",
+    "npc": "Assistenttræner Bo",
     "ramme": "Skriv en besked til holdet om næste træning, så ingen står det forkerte sted. Skriv mindst to sætninger. Mindst én af dem skal have og, men, for eller så mellem to hele sætninger.",
     "bane": "R2",
     "min_saetninger": 2
@@ -269,17 +269,21 @@
    "stortekst": {
     "sted": "Trykkeriet",
     "titel": "Forsiden: Natløbet samlede byen",
-    "intro": "Her er morgenens forside, trykt uden et eneste komma. Ret den i to runder: først kommaet efter ledsætningen, så startkommaet, hvor du selv vælger system.",
+    "intro": "Her er morgenens forside, trykt uden et eneste komma. Ret den i én runde: komma efter ledsætningen – og vælg selv system for startkomma foran at.",
     "tekst": "Da klokken slog tolv i nat, startede byens første natløb ved hallen. Selvom det var koldt, mødte over to hundrede løbere op med pandelamper. Pedellen Viggo stod ved målstregen hele natten. Når en løber kom i mål, råbte han navnet højt. Hvis en løber frøs, gav Viggo ham en kop varm kakao. Den sidste løber kom i mål klokken fire. Da solen stod op, var alle løberne kommet sikkert hjem. Arrangørerne siger(,) at løbet bliver gentaget næste år. De håber(,) at endnu flere vil være med. Mens byen sov, gik løberne gennem mørke gader og tomme parker. Mange fortæller(,) at det var den bedste nat i hele året.",
     "runder": [
-     "R3",
-     "R4"
+     "R3"
     ],
     "forklaringer": {
-     "R3": "Står en ledsætning først, sættes komma, hvor helsætningen fortsætter. Se efter da, selvom, hvis, når og mens.",
-     "R4": "Komma foran at er valgfrit. Vælg med eller uden startkomma, og hold det samme system på hele forsiden."
+     "R3": "Står en ledsætning først, sættes komma, hvor helsætningen fortsætter (da, selvom, hvis, når, mens). Komma foran at er valgfrit: vælg med eller uden startkomma, og hold samme system på hele forsiden."
     },
-    "afsloerer": "Nederst på forsiden står en ekstra linje skrevet med rød kuglepen: Den, der passede på jeres tegn, har stadig sin nøgle."
+    "afsloerer": "Nederst på forsiden står en ekstra linje skrevet med rød kuglepen: Den, der passede på jeres tegn, har stadig sin nøgle.",
+    "runde_regler": {
+     "R3": [
+      "R3",
+      "R4"
+     ]
+    }
    },
    "dintur": {
     "npc": "Redaktøren",
@@ -295,7 +299,9 @@
      "Korrekturlæseren",
      "Korrektur",
      "Korrekturlæser på avisen",
-     "Avisens korrekturlæser"
+     "Avisens korrekturlæser",
+     "Korrekturlæserinde",
+     "Korrekturlæserinden"
     ],
     "facit": "Korrekturlæser på avisen",
     "hint": "Døren blev åbnet med en nøgle. Hvem har et alibi, hvem har ingen nøgle, og hvem beholdt sin nøgle?",
@@ -460,7 +466,7 @@
     "afsloerer": "Bents rettelser i margenen står med blyant som altid. Men uglen i hjørnet er tegnet med rød kuglepen."
    },
    "dintur": {
-    "npc": "Forfatteren Holm",
+    "npc": "Lektor Sofie",
     "ramme": "Fortsæt scenen i fyrtårnet med tre til fire sætninger. Brug én opremsning, og lad Mira tale til Jonas eller Bob med navn.",
     "bane": "R5",
     "min_saetninger": 3
@@ -599,7 +605,7 @@
     "sted": "Plakatvæggen",
     "titel": "Maltes opslag til hele byen",
     "intro": "Malte Storm har svaret Natugle med et langt opslag, men det står i én lang klump uden store bogstaver. Ret det i to runder.",
-    "tekst": "Det har været en mærkelig uge i Havnstrup. Opslag på byens app har mistet deres tegn, og folk har misforstået hinanden over hele byen. Min søster Liv troede(,) at hendes træning var aflyst. Hun sad derhjemme(,) mens holdet ventede på hende. ¶ På fredag sender jeg live fra studiet ved havnen som altid. Ida fra avisen kommer forbi, og vi skal tale om tekster uden tegn. Asta fra fodboldklubben er også med. Skriv jeres spørgsmål i chatten. ¶ Til sidst har jeg en besked til den(,) der står bag det hele. Du er velkommen i studiet. Vi lover at lytte til dig. (¶) Hilsen Malte Storm.",
+    "tekst": "Det har været en mærkelig uge i Havnstrup. Opslag på byens app har mistet deres tegn, og folk har misforstået hinanden over hele byen. Min søster Liv troede(,) at hendes træning var aflyst. Hun sad derhjemme(,) mens holdet ventede på hende. ¶ På fredag sender jeg live fra studiet ved havnen som altid. Ida fra avisen kommer forbi, og vi skal tale om tekster uden tegn. Asta fra fodboldklubben er også med. Skriv jeres spørgsmål i chatten. ¶ Til sidst har jeg en besked til den(,) der står bag det hele. Du er velkommen i studiet. Vi lover at lytte til dig. (¶) Hilsen Malte Storm",
     "runder": [
      "R7",
      "R8"
@@ -611,7 +617,7 @@
     "afsloerer": "Under Maltes opslag har Natugle skrevet en kommentar: Vi ses, når den røde lampe lyser."
    },
    "dintur": {
-    "npc": "Liv",
+    "npc": "Livs veninde Noor",
     "ramme": "Skriv et opslag til Feedet, der advarer byen mod Natugle. Skriv fire til seks sætninger fordelt på to afsnit. Nævn mindst én person og én by med navn.",
     "bane": "R8",
     "min_saetninger": 4
@@ -755,7 +761,7 @@
     "sted": "Teleprompteren",
     "titel": "Skyggens manus",
     "intro": "Nogen har skiftet Maltes manus ud på teleprompteren, og teksten mangler alle tegn. Ret den i fire runder, før Malte læser den højt.",
-    "tekst": "Nu har hele byen mærket(,) hvad der sker uden tegn. Beskeder blev misforstået, og et fodboldhold stod det forkerte sted. Avisen var svær at læse, og Holms nye gyserhistorie mistede sin uhygge. Jeg er ked af besværet. Jeg gjorde det ikke for sjov. ¶ I mange år rettede jeg tegnene i Havnstrups avis. Da avisen købte et program, mistede jeg mit job. Programmet finder stavefejl, men det forstår ikke kommaer. Ingen på redaktionen sagde noget. ¶ I sidste uge fjernede jeg tegnene i hele byen. Hvis byen savnede dem, ville jeg stoppe igen. Byen savnede dem hurtigt. En ung tekstretter begyndte endda at rette det hele. ¶ Nu træder jeg frem i lyset. Jeg sidder tættere på dig(,) end du tror.",
+    "tekst": "Nu har hele byen mærket(,) hvad der sker uden tegn. Beskeder blev misforstået, og et fodboldhold stod det forkerte sted. Avisen var svær at læse, og Holms nye gyserhistorie mistede sin uhygge. (¶) Jeg er ked af besværet. Jeg gjorde det ikke for sjov. ¶ I mange år rettede jeg tegnene i Havnstrups avis. Da avisen købte et program, mistede jeg mit job. Programmet finder stavefejl, men det forstår ikke kommaer. Ingen på redaktionen sagde noget. ¶ I sidste uge fjernede jeg tegnene i hele byen. Hvis byen savnede dem, ville jeg stoppe igen. Byen savnede dem hurtigt. En ung tekstretter begyndte endda at rette det hele. ¶ Nu træder jeg frem i lyset. Jeg sidder tættere på dig(,) end du tror.",
     "runder": [
      "R1",
      "R2",
@@ -786,24 +792,24 @@
     "afsloerer": "Under manuset står en lille ugle og to bogstaver skrevet med rød kuglepen: E og V."
    },
    "dintur": {
-    "npc": "Ellen Vinter",
-    "ramme": "Ellen Vinter spørger, om du vil være byens nye tekstretter. Skriv dit svar til hende i fire til seks sætninger fordelt på to afsnit. Fortæl, hvorfor tegnene betyder noget. Brug mindst én gang fordi.",
+    "npc": "Den gamle dame ved kaffebordet",
+    "ramme": "Den gamle dame ved kaffebordet spørger, om du vil være byens nye tekstretter. Skriv dit svar til hende i fire til seks sætninger fordelt på to afsnit. Fortæl, hvorfor tegnene betyder noget. Brug mindst én gang fordi.",
     "bane": "R8",
     "min_saetninger": 4
    },
    "laas_sted": "Den røde lampe",
    "laas": {
-    "opgave": "Hvem er Skyggen? Kombinér alle sporene, og skriv hendes navn som kode.",
+    "opgave": "Hvem er Skyggen – og hvordan hænger hun sammen med Asta? Kombinér sporene, og skriv Skyggens navn som kode.",
     "kode": [
      "Ellen Vinter",
      "Ellen",
      "Vinter",
-     "Mormor",
      "Astas mormor",
-     "Kioskdamen"
+     "Mormor Ellen",
+     "Ellen Vinter Astas mormor"
     ],
     "facit": "Ellen Vinter",
-    "hint": "Hvem har et alibi? Og hvem er Astas mormor, kioskdamen med den røde kuglepen?",
+    "hint": "Hvem havde en rød kuglepen hele vejen igennem? Kioskdamen, Astas mormor … Hvad hedder hun?",
     "svar": [
      "Ellen Vinter",
      "Malte Storm",

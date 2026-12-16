@@ -1,6 +1,6 @@
 # Rapport – Tekstværkstedet v2 (byen Havnstrup) · 16.12.2026
 
-Status: bygget og testet mod mock-Supabase. **Ikke committet eller pushet.** Live-siden `redaktionen/index.html` er stadig v1-betaen (git-versionen er genskabt).
+Status: v2 ligger som prøveversion på `redaktionen/v2/` (commit 247b561 af lead). Rettelserne efter `REVIEW_V2.md` er **ikke committet**. v2 er bygget med `python3 build.py` (ikke `--live`), og `redaktionen/index.html` (v1) er urørt.
 
 ## Hvad der er lavet i denne runde
 Den forrige byggeagent havde lavet det meste: by, missioner, runder og build-validering. Jeg har vurderet arbejdet som sundt og bygget videre. Rettelser:
@@ -13,8 +13,26 @@ Den forrige byggeagent havde lavet det meste: by, missioner, runder og build-val
 7. **Teksterne kan læses som tekst.** Instruktionen er én kort linje; rundens forklaring og regel 1-noten står under "❓ Reglen". Tomme mellemrum er smalle (7–9 px) og uden kant. De bliver en tydelig boks ved hover/fokus, når der er sat et tegn, eller ved bedømmelse; på touch har de en svag prikket understregning. Linjeafstanden er 1,8 (før 2,25). Det gælder både den store tekst og de små opgaver.
 8. **record_answer på den rigtige server er gennemlæst** (kun en læsende `pg_get_functiondef`-forespørgsel; intet skrevet, og SQL'en står ikke i README). `p_qid` er `text` og gemmes som `left(p_qid, 20)`. Banen tjekkes mod R1–R10, og `p_context` gemmes som `left(…, 30)`. `answers` har ingen CHECK-begrænsning på qid. "ST-K1-R1" (8 tegn) og "stor tekst R2+R3" (16 tegn) bliver derfor accepteret uforkortet.
 
+## Rettelser efter REVIEW_V2 (16.12)
+| Hul | Rettelse | Bevis (test) |
+|---|---|---|
+| 1 | "!" er fjernet fra R1-menuen (intet/punktum/?), og instruktionen siger "punktum eller ?". | unit: R1-menuen har ikke "!"; ingen R1-opgave, intet spor og ingen stor tekst kræver "!" |
+| 3 | Ret til kan ikke klikkes igennem. Kun tegn, eleven selv har sat forkert, markeres med rødt, og grønt vises først, når teksten er rettet. Manglende tegn meldes som et antal pr. linje ("Der mangler 1 tegn i linje 1"). Står over halvdelen af elevens tegn forkert, markeres intet ("Læs teksten højt …"). Menuen viser aldrig det rigtige tegn; efter to forsøg samme sted viser den reglen. Det gælder også R7 og R8. | Playwright: reviewerens rute ("." i 8 mellemrum) markerer ingen tomme mellemrum og intet grønt; ét forkert tegn markeres, det manglende meldes kun som antal; to forsøg giver "Reglen:" uden svar; 150 tilfældige klik løser ikke K1's store tekst |
+| 2 | K2 er én samlet runde, R3+R4, med systemvalg (`runde_regler`, strengt system når runden omfatter R4). `build.py` afviser to runder med samme slags tegn. | unit: hver runde har sin egen slags tegn; en senere runde fjerner aldrig tegn, som en tidligere runde har rettet (tælles pr. kvarter); K2 kræver systemvalg og godkender begge systemer. Playwright: K2 har én runde med systemvalg |
+| 4 | Din tur-personen i K5 hedder "Den gamle dame ved kaffebordet", og rammen nævner ikke navnet. Låsen spørger: "Hvem er Skyggen – og hvordan hænger hun sammen med Asta?" Koderne er Ellen Vinter, Ellen, Vinter, Astas mormor, Mormor Ellen og "Ellen Vinter Astas mormor". Kun lås-, NPC- og ramme-felterne i `verden.json` og lås-feltet i `historie.json` er ændret. Sporet S5-3 står uændret. | unit: K5's personer røber ikke navnet, og låsen kræver sammenkobling (Asta) |
+| 5 | Instruktionen står i en hvid "pille" i alle kvarterer. `names()` tager kun ord med stort midt i en sætning (ikke efter kolon, anførselstegn, ¶ eller {RV}), som aldrig står med lille et andet sted og ikke er stopord. Personernes egennavne og navnekoden i låsen er kendte navne (`navnesaet`). | unit: Jeg, Ingen, Hvem, Nu, Kom, Der, Bliv, Gå, Ser, Vil, Kære, Huset, Røde, Redaktøren og Træner er ikke navne; Ellen, Vinter og Liv er. Playwright: hvid baggrund på instruktionen i alle 5 runder i K3 og K5 |
+| 8 | Stederne har navneskilte på kortet. Der er 3 lokkesteder pr. kvarter (før 1), og et forkert besøg koster 1 mønt. | unit: alle pladser kan nås; ingen gåde nævner stedets navn. Skiltene er kun set på skærmbilledet |
+| 9 | Sporopgaver logges med qid = sporets id og bane = sporets regel (uden mønter). | Playwright logget ind: qid S1-1, bane R1 |
+| 10 | Din tur kræver mindst ét nøgleord fra rammen (samme første 5 bogstaver). Ellers står der "Handler din tekst om opgaven? … fx med ordene: …". | unit: "Min hund hedder Fido …" afvises i K1; en tekst om træningen godkendes; alle rammer har mindst 3 nøgleord |
+| 11 | `(¶)` (valgfrit afsnit) før "Jeg er ked af besværet." i K5. | 5 kvarterer spillet igennem |
+| 12 | Din tur-personerne har egne navne: Assistenttræner Bo, Lektor Sofie og Livs veninde Noor. | unit: ingen to personer med samme navn i samme kvarter |
+| 13 | Mellemrummenes trykflade på touch er mindst 24×24 px, men de fylder visuelt som smalle mellemrum (negativ margen). | Playwright mobil: 24×24 |
+| 14 | K4's lokkested Opslagssøjlen er omdøbt til Cykelstativet. | – |
+| 15 | Fokus står på det første mellemrum (eller valg), når en opgave åbner. | Playwright: fokus i teksten |
+| 16 | Gæster i 7. og 8. kl. gemmer hver for sig (`rv-gaest-7`/`-8`). "Hilsen Malte Storm" står uden punktum. "korrekturlæserinde" godkendes ved K2-låsen. | – |
+
 ## Påstande, som en test beviser
-Unit-testen (`node test/test_motor.js`) har 3.941 tjek, og der er 0 fejl. Playwright-testen (`node test/test_v2.js`) har 89 tjek. Den er kørt 3 gange med 0 fejl i hver kørsel (efter rettelserne 16.12).
+Unit-testen (`node test/test_motor.js`) har 3.968 tjek, og der er 0 fejl. Playwright-testen (`node test/test_v2.js`) har 100 tjek. Den er kørt 3 gange med 0 fejl i hver kørsel (efter review-rettelserne 16.12).
 
 **Motor (unit-test)**
 - **Regel 1:**
@@ -33,7 +51,7 @@ Unit-testen (`node test/test_motor.js`) har 3.941 tjek, og der er 0 fejl. Playwr
 - **Kvarter 1 spillet helt igennem:** ankomst, 6 steder (4 spor med læsespørgsmål, hvor et forkert svar giver hint), stor tekst i 2 runder, Din tur med tekstretter og lås (2 forkerte koder, så den rigtige). Porten åbner, og Avisen bliver synlig. Spilleren går gennem porten med piletasten.
 - **Regel 1 i brugerfladen:** Punktum ved ét valgfrit sted godkendes i første forsøg. Runde 2 viser "Strandby. Men", og kommaet dér er ikke et mellemrum.
 - **Læsbarhed (K1, 1280 px):** instruktionen er én linje (28 px). 117 tomme mellemrum er højst 9 px brede og uden kant. Linjeafstanden er 1,8. Et sat tegn står i en tydelig boks. "❓ Reglen" viser rundens forklaring og regel 1.
-- **Alle 5 kvarterer** er spillet igennem som gæst til finalen. Alle 11 runder har den rigtige qid. Regel 2 virker i brugerfladen: forklaringen står under ❓ Reglen. Regel 3 virker også: Aflever er låst, til replikkerne er valgt.
+- **Alle 5 kvarterer** er spillet igennem som gæst til finalen. Alle 10 runder har den rigtige qid (K2 har nu én samlet runde). Regel 2 virker i brugerfladen: forklaringen står under ❓ Reglen. Regel 3 virker også: Aflever er låst, til replikkerne er valgt.
 - **Doven elev:**
   - Lås, stor tekst og Din tur kan ikke åbnes før tid.
   - Et forkert sted giver ingen opgave, og der kommer først et hint efter 2 forkerte besøg (i gåden og i notesbogen). Ingen gåde nævner stedets navn.
@@ -58,6 +76,13 @@ Billederne ligger i `test/skaermbilleder/`: `1_byen.png`, `2_sted.png`, `3_stor_
 Min vurdering er, at byen virker indbydende for en 13-årig: klare farver, fodboldbane, tydelige "?" og gåden nederst. Men figurerne er enkle, og opgaverne er tekstkort uden meget liv. Den store tekst (117 mellemrum i K1) læses nu som en almindelig tekst med én linjes instruktion (nyt `3_stor_tekst.png`). Den er stadig lang – en "boss".
 
 ## Kendte svagheder (ikke bevist eller ikke løst)
+- **Hul 7 (uddybende ledsætninger markeret som valgfrit startkomma)** ligger i `godkendt_*.json`, som en anden agent retter. Det er ikke rørt her.
+- **Hul 16:**
+  - "Undersøg"-knappen ligger stadig over den nederste del af kortet.
+  - Facit kan stadig dekodes, og localStorage kan stadig ændres.
+  - Gæster i samme klasse deler stadig fremskridt på en fælles pc.
+- **Skiltene på kortet** kan dækkes af minikortet øverst til højre. Lokkestederne har ikoner (skilt, bænk, dør, opslagstavle), der ikke passer specielt til navnet.
+- **Nøgleordstjekket i Din tur** er bevidst simpelt. En elev kan skrive ét nøgleord ind i en tekst om noget andet.
 - **Regel 1 er bevidst mild.** Den godkender også punktum, hvor det er tvivlsomt ("træt. Men glad."). Det er lead-beslutningen; læreren bør vide det.
 - **Navne, der kun står først i sætninger** i alle tekster, vises med lille i R1.
 - **Elevens valg om startkomma** i en komma-runde føres ikke videre: senere runder viser altid komma.

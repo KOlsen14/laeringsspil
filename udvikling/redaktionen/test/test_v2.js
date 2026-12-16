@@ -61,6 +61,11 @@ async function undersoeg(page, id, how) {
 
 /* løs det, der står på skærmen, til eleven er tilbage i byen. hooks: {runde(page, s), skriv(page)} */
 const TXT_K1 = "Træningen er flyttet til mandag klokken fem, og vi mødes ved klubhuset. Husk jeres støvler og en flaske vand. Vi spiller kamp bagefter, men det slutter inden mørket.";
+const TXT_KV = [null,
+  "Vi beklager over for læserne, at forsiden kom uden komma i nat. Da trykkeriet stod stille, forsvandt alle tegn. Her er vores rettelse til læserne.",
+  "Mira gik op ad trappen i fyrtårnet med lygten, kompasset og tovet. Jonas, kom nu herop, råbte hun. Bob gøede nede i mørket.",
+  null,
+  "Ja, jeg vil gerne være byens nye tekstretter. Tegnene betyder noget, fordi de viser, hvor en tanke slutter.\n\nUden tegn misforstår folk hinanden. Derfor vil jeg passe godt på dem hver dag."];
 const TXT_LANG = "Pas på Natugle, der skriver falske opslag om byen. Hun har snydt mange folk i Havnstrup i denne uge.\n\nMin ven Karla fra Vejle fik også en mærkelig besked. Hun troede først på den, men så ringede hun til mig. Del dette opslag med alle, du kender.";
 async function loesAlt(page, hooks, stats) {
   hooks = hooks || {}; stats = stats || {};
@@ -93,7 +98,7 @@ async function loesAlt(page, hooks, stats) {
       await page.waitForTimeout(20); continue;
     }
     if (s.sec === "sPlay" && s.phase === "done") { await page.click("#bNext"); await page.waitForTimeout(30); continue; }
-    if (s.sec === "sWrite") { if (hooks.skriv) await hooks.skriv(page); else await skriv(page, (await page.evaluate(() => window.__rv.KV.findIndex(K => K.dintur.ramme === document.getElementById("wTask").textContent))) === 0 ? TXT_K1 : TXT_LANG); continue; }
+    if (s.sec === "sWrite") { if (hooks.skriv) await hooks.skriv(page); else { const kv = await page.evaluate(() => window.__rv.KV.findIndex(K => document.getElementById("wTask").textContent.startsWith(K.dintur.ramme))); await skriv(page, kv === 0 ? TXT_K1 : TXT_KV[kv] || TXT_LANG); } continue; }
     if (s.sec === "sWorld") return "by";
     await page.waitForTimeout(40);
   }
@@ -152,7 +157,7 @@ async function spilKvarter(page, vi, hooks, stats) {
         if (R.r === 0) {
           ok(R.id === "ST-K1-R1" && R.b === "R1", "stor tekst runde 1 = R1 (qid ST-K1-R1)");
           if (!r1Set) { r1Set = true; await page.waitForTimeout(2300); await page.screenshot({path: path.join(SHOTS, "3_stor_tekst.png")});
-            const lay = await page.evaluate(() => { const t = document.getElementById("task"), gs = [...document.querySelectorAll("#txt .gap.c")], txt = document.getElementById("txt"); const lh = parseFloat(getComputedStyle(txt).lineHeight) / parseFloat(getComputedStyle(txt).fontSize);
+            const lay = await page.evaluate(() => { const t = document.getElementById("task"), gs = [...document.querySelectorAll("#txt .gap.c")].filter(g => g !== document.activeElement), txt = document.getElementById("txt"); const lh = parseFloat(getComputedStyle(txt).lineHeight) / parseFloat(getComputedStyle(txt).fontSize);
               return {h: t.getBoundingClientRect().height, lh: parseFloat(getComputedStyle(t).lineHeight), n: gs.length, maxW: Math.max(...gs.map(g => g.getBoundingClientRect().width)), border: getComputedStyle(gs[0]).borderTopColor, lhRel: lh}; });
             ok(lay.h <= lay.lh * 1.5, "stor tekst: instruktionen er én linje (" + Math.round(lay.h) + " px)");
             ok(lay.maxW <= 14 && /rgba\(0, 0, 0, 0\)|transparent/.test(lay.border), "stor tekst: " + lay.n + " tomme mellemrum er smalle og uden boks (maks. " + lay.maxW.toFixed(0) + " px)");
@@ -218,6 +223,8 @@ async function spilKvarter(page, vi, hooks, stats) {
     const hooks = {runde: async page => {
       const o = await page.evaluate(() => ({id: window.__rv.T.o.id, bane: window.__rv.T.o.bane, d: window.__rv.T.o.delregel, task: document.getElementById("task").textContent, rv: window.__rv.T.rvList.length, phs: window.__rv.T.m.words ? window.__rv.T.m.words.filter((w, i) => /^\{RV\d+\}$/.test(w.base) && !window.__rv.T.m.gaps[i].click).length : 0}));
       seen.runder.push(o.id); seen.rv += o.phs;
+      if (/^ST-K[35]-/.test(o.id)) { const bg = await page.$eval("#task", e => getComputedStyle(e).backgroundColor); seen.kontrast = (seen.kontrast || 0) + (/^rgba?\(255, 255, 255/.test(bg) ? 1 : 0); }
+      if (o.id === "ST-K2-R3") seen.k2 = await page.evaluate(() => !!document.querySelector(".sysbox") && window.__rv.T.m.strict);
       if (o.id === "ST-K5-R2") { await page.click("#bWhy"); const kort = (await st(page)).md; await okModal(page);
         seen.r2r3 = o.bane === "R2" && o.d === "stor tekst R2+R3" && o.task.includes("Komma mellem helsætninger + Komma efter ledsætning") && kort.includes("Runde 2 af 4") && kort.includes("Komma efter en ledsætning"); }
       if (o.rv) { const b = await page.$("#bAfl"); seen.laastUdenRv = b && await b.isDisabled(); }
@@ -226,7 +233,9 @@ async function spilKvarter(page, vi, hooks, stats) {
       if (vi) { ok(await page.evaluate(vi => window.__rv.objs().filter(o => o.vi === vi).every(o => !o.skjult), vi), "kvarter " + (vi + 1) + " er åbent"); }
       ok(await spilKvarter(page, vi, hooks, {}), "kvarter " + (vi + 1) + " (" + (await page.evaluate(vi => window.__rv.KV[vi].navn, vi)) + ") spillet igennem");
     }
-    ok(seen.runder.join(",") === "ST-K1-R1,ST-K1-R2,ST-K2-R3,ST-K2-R4,ST-K3-R5,ST-K4-R7,ST-K4-R8,ST-K5-R1,ST-K5-R2,ST-K5-R7,ST-K5-R8", "alle runder i de store tekster: " + seen.runder.join(","));
+    ok(seen.runder.join(",") === "ST-K1-R1,ST-K1-R2,ST-K2-R3,ST-K3-R5,ST-K4-R7,ST-K4-R8,ST-K5-R1,ST-K5-R2,ST-K5-R7,ST-K5-R8", "alle runder i de store tekster: " + seen.runder.join(","));
+    ok(seen.k2, "K2: én samlet runde R3+R4 med systemvalg (ingen runde 2, der fjerner runde 1's kommaer)");
+    ok(seen.kontrast === 5, "instruktionslinjen står på hvid baggrund i K3 og K5 (kontrast)");
     ok(seen.r2r3, "regel 2: Studiets runde 2 dækker R2+R3, logges som R2 og viser rundens forklaring (under ❓ Reglen)");
     ok(seen.rv === 2 && seen.laastUdenRv, "regel 3: {RV1}/{RV2} er replikvalg i teksten (ikke mellemrum); Aflever er låst, til de er valgt");
     ok(await page.evaluate(() => window.__rv.SV.story.slut), "finalen: Skyggen er afsløret");
@@ -278,6 +287,42 @@ async function spilKvarter(page, vi, hooks, stats) {
     await page.mouse.click(box.x + fl.x, box.y + fl.y); await page.waitForTimeout(700);
     ok((await pos(page)).x < 23 && /ikke komme|kan ikke/.test(await page.$eval("#flash", e => e.textContent)), "klik bag porten: siger at man ikke kan komme derhen");
     ok(await page.evaluate(() => window.__rv.objs().filter(o => o.vi === 1).every(o => o.skjult)), "kvarter 2 er stadig skjult");
+    await page.close();
+  }
+  { /* doven rute i den store tekst: feedback må ikke kunne klikkes igennem */
+    const page = await newPage(browser, GAME + "?test=1");
+    await page.click("#g8"); await okModal(page); await okModal(page);
+    ok(await page.evaluate(() => window.__rv.klarTilStor(0)) === "st", "testkrog: K1 klar til den store tekst");
+    await undersoeg(page, "st:0", "E"); await okModal(page); await page.waitForTimeout(60);
+    ok(await page.evaluate(() => document.activeElement && document.activeElement.classList.contains("gap")), "fokus står i teksten, når opgaven åbner");
+    /* reviewerens rute: "." i de første 8 mellemrum → Aflever */
+    await page.evaluate(() => { const r = window.__rv, a = r.T.m.gaps.map(() => ""); for (let i = 0; i < 8; i++) a[i] = "."; r.set(a); }); await page.click("#bAfl"); await page.waitForTimeout(40);
+    const fb1 = await page.evaluate(() => ({bad: [...document.querySelectorAll("#txt .gap.st-bad")].map(g => +g.dataset.g), tom: [...document.querySelectorAll("#txt .gap.st-bad")].filter(g => !g.textContent.trim()).length, ok: document.querySelectorAll("#txt .gap.st-ok").length, txt: document.getElementById("fb").innerText}));
+    ok(fb1.tom === 0 && fb1.ok === 0 && fb1.bad.every(i => i < 8), "ret til: kun elevens egne forkerte tegn markeres – ingen tomme mellemrum, intet grønt (" + fb1.bad.length + " røde)");
+    ok(/mangler \d+ tegn i linje \d/.test(fb1.txt) || /Mange af dine tegn/.test(fb1.txt), "manglende tegn meldes som et antal pr. linje");
+    /* næsten rigtigt med ét forkert tegn: kun det markeres; to forsøg samme sted → menuen viser REGLEN, aldrig det rigtige tegn */
+    const forkert = await page.evaluate(() => { const r = window.__rv, f = r.facit(0), i = r.T.m.gaps.findIndex((g, k) => g.click && !g.req && !g.opt && k > 3); f[i] = "?"; const j = r.T.m.gaps.findIndex((g, k) => g.req && !g.opt); f[j] = ""; r.set(f); return [i, j]; });
+    await page.click("#bFix"); await page.waitForTimeout(40);
+    const fb2 = await page.evaluate(() => ({bad: [...document.querySelectorAll("#txt .gap.st-bad")].map(g => +g.dataset.g), txt: document.getElementById("fb").innerText}));
+    ok(fb2.bad.length === 1 && fb2.bad[0] === forkert[0] && /mangler 1 tegn i linje 1/.test(fb2.txt), "ét forkert tegn markeres rødt; det manglende meldes kun som 'der mangler 1 tegn i linje 1'");
+    await page.click("#bFix"); await page.waitForTimeout(40);
+    await page.click('#txt .gap[data-g="' + forkert[0] + '"]'); await page.waitForTimeout(40);
+    const mn = await page.evaluate(() => ({p: (document.querySelector("#menu p") || {}).textContent || "", rt: document.querySelectorAll("#menu .rt").length}));
+    ok(mn.rt === 0 && /Reglen:/.test(mn.p), "efter to forsøg samme sted: hint om reglen, intet markeret svar i menuen");
+    await page.keyboard.press("Escape");
+    /* start forfra på opgaven til tilfældige klik */
+    await page.evaluate(() => { const r = window.__rv; r.T.phase = "work"; r.set(r.T.m.gaps.map(() => "")); });
+    /* tilfældige klik: 150 klik må ikke løse K1's store tekst */
+    let klik = 0;
+    const tilf = n => Math.floor(Math.random() * n);
+    while (klik < 150 && (await st(page)).phase !== "done") {
+      const knap = await page.$("#bAfl:not([disabled])") || await page.$("#bFix");
+      if (knap && Math.random() < .15) { await knap.click(); klik++; continue; }
+      const gaps = await page.$$("#txt .gap.c"); if (!gaps.length) break;
+      await gaps[tilf(gaps.length)].click(); klik++;
+      const valg = await page.$$("#menu button"); if (valg.length) { await valg[tilf(valg.length)].click(); klik++; }
+    }
+    ok((await st(page)).phase !== "done", "150 tilfældige klik løser ikke K1's store tekst (" + klik + " klik)");
     await page.close();
   }
   { /* elevversionen: ?test=1 virker ikke */
@@ -340,6 +385,7 @@ async function spilKvarter(page, vi, hooks, stats) {
     ok((await st(page)).sec === "sPlay" && await page.evaluate(() => document.documentElement.scrollWidth) <= 390, "opgaven på 390 px uden vandret rulning");
     await page.tap("#area .gap.c"); await page.waitForTimeout(60);
     ok(await page.$eval("#menu", m => m.classList.contains("sheet") && m.getBoundingClientRect().bottom <= innerHeight + 1), "tegnmenuen ligger i bunden af skærmen");
+    { const r = await page.$eval("#area .gap.c:not(.set)", g => { const b = g.getBoundingClientRect(); return [b.width, b.height]; }); ok(r[0] >= 24 && r[1] >= 24, "touch: mellemrummets trykflade er mindst 24×24 px (" + r.map(Math.round).join("×") + ")"); }
     await page.close();
   }
 
@@ -355,6 +401,7 @@ async function spilKvarter(page, vi, hooks, stats) {
     const calls = await page.evaluate(() => window.__mock.calls);
     const ra = calls.filter(c => c[0] === "record_answer").map(c => c[1]);
     ok(ra.some(a => a.p_qid === "ST-K1-R1" && a.p_bane === "R1") && ra.some(a => a.p_qid === "ST-K1-R2" && a.p_bane === "R2"), "store tekst logget: qid ST-K1-R1 (bane R1) og ST-K1-R2 (bane R2)");
+    ok(ra.some(a => a.p_qid === "S1-1" && a.p_bane === "R1"), "sporopgaver logges til læreren (qid S1-1, bane R1)");
     ok(ra.length >= 4 && ra.every(a => /^R([1-9]|10)$/.test(a.p_bane) && a.p_context), "alle svar har bane R1–R10 og delregel (" + ra.length + " svar)");
     const gt = calls.filter(c => c[0] === "rv_gem_tekst");
     ok(gt.length === 1 && gt[0][1].p_bane === "R2" && Array.isArray(gt[0][1].p_markeringer), "Din tur gemt hos læreren (rv_gem_tekst, R2)");

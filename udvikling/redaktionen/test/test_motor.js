@@ -176,7 +176,7 @@ ok(M.saetninger("Vi kom på en 2. plads i turneringen. Kampen er lørdag den 3. 
   const KV = VERDEN.kvarterer;
   const H = fs.existsSync(path.join(BANK, "historie.json")) ? JSON.parse(fs.readFileSync(path.join(BANK, "historie.json"), "utf8")) : {kapitler: []};
   /* samme navnesæt som spillet bygger (spil_skabelon.html → NAMES) */
-  const NM = M.names([{tekst: "x " + KV.flatMap(K => [K.ankomst.npc, (K.dintur || {}).npc]).filter(Boolean).map(n => n.split(" ").length > 1 ? n.split(" ").slice(1).join(" ") : n).join(" x ")}].concat(bank, KV.map(K => ({tekst: K.stortekst.tekst})), KV.flatMap(K => (K.stortekst.replikvalg || []).map(r => ({tekst: r.facit})))));
+  const NM = M.navnesaet(bank.filter(o => !/^S\d/.test(o.id)), KV, H);
   const vis = (m, a) => m.words.map((w, i) => M.shown(m, a, i) + (m.type === "klik" ? (a[i] || "") : "")).join(" ");
   let v2 = 0;
   /* REGEL 1: R1-runde før komma-runde – ved komma foran og/men/eller/for/så mellem to helsætninger er både intet og punktum rigtigt */
@@ -251,7 +251,32 @@ ok(M.saetninger("Vi kom på en 2. plads i turneringen. Kampen er lørdag den 3. 
       ok(/^\p{Lu}/u.test(blank[0]), K.id + ": første ord vises med stort"); });
   }
   ok(["Asta", "Viggo", "Noah", "Strandby", "Mira", "Jonas", "Bob", "Hansen"].filter(n => KV.some(K => K.stortekst.tekst.includes(n) || K.ankomst.npc.includes(n))).every(n => NM.has(n)), "regel 3: navne fra de store tekster og personerne er i navnesættet");
-  ok(!["Lørdag", "Halvdelen", "Ingen", "Til", "Vi"].some(n => NM.has(n)), "regel 3: sætningsbegyndelser er IKKE navne");
+  { const ikke = ["Lørdag", "Halvdelen", "Ingen", "Til", "Vi", "Jeg", "Hvem", "Nu", "Kom", "Der", "Bliv", "Gå", "Ser", "Vil", "Kære", "Huset", "Røde", "Redaktøren", "Træner"].filter(n => NM.has(n));
+    ok(!ikke.length, "navne: sætningsbegyndelser/titler er IKKE navne (fandt " + ikke.join(",") + ")"); ok(NM.has("Ellen") && NM.has("Vinter") && NM.has("Liv"), "navne: kendte navne (Ellen Vinter, Liv) er med"); }
+  /* hul 1: intet "!" i R1-menuen, og ingen R1-opgave kræver "!" */
+  ok(!M.MENU.R1.some(x => x[0] === "!"), "R1-menuen har ikke '!'");
+  { let n = 0; for (const o of bank.filter(o => o.bane === "R1" && o.tekst)) { const m = M.parse(o, NM); n += m.gaps.filter(g => g.req === "!").length; }
+    for (const K of KV) K.stortekst.runder.forEach((b, r) => { if (b === "R1") n += M.parse(M.rundeOpgave(K, r, []), NM).gaps.filter(g => g.req === "!").length; });
+    ok(n === 0, "ingen R1-opgave, spor eller stor tekst kræver '!' (" + n + ")"); }
+  /* hul 2: en senere runde fjerner aldrig tegn, som en tidligere runde har rettet */
+  for (const K of KV) {
+    const st = K.stortekst, full = st.tekst.split(/\s+/), kats = st.runder.map(b => M.KAT[b]);
+    ok(new Set(kats).size === kats.length, K.id + ": hver runde har sin egen slags tegn (" + st.runder.join(",") + ")");
+    const krav = {E: full.filter(t => /[.?!]["»”]?$/.test(t)).length, C: full.filter(t => /,$/.test(t) && !/\(,\)$/.test(t)).length};
+    st.runder.forEach((b, r) => { const t = M.rundeOpgave(K, r, []).tekst.split(" ");
+      for (let q = 0; q < r; q++) { const kq = kats[q]; if (!(kq in krav)) continue;
+        const har = kq === "E" ? t.filter(x => /[.?!]["»”]?$/.test(x)).length : t.filter(x => /,$/.test(x) && !/\(,\)$/.test(x)).length;
+        ok(har >= krav[kq], K.id + " runde " + (r + 1) + ": tegnene fra runde " + (q + 1) + " (" + st.runder[q] + ") står stadig (" + har + "/" + krav[kq] + ")"); } });
+  }
+  { const K2 = KV.find(K => K.id === "K2"), o = M.rundeOpgave(K2, 0, []), m = M.parse(o, NM);
+    ok(K2.stortekst.runder.length === 1 && o.regler.join("+") === "R3+R4" && m.strict && o.bane === "R3", "K2: én samlet runde R3+R4 med systemvalg, logges som R3");
+    ok(!M.grade(m, M.facit(m, 1), null).unlocked && M.grade(m, M.facit(m, 1), 1).ok && M.grade(m, M.facit(m, 0), 0).ok, "K2: Aflever kræver systemvalg; begge systemer godkendes"); }
+  /* hul 10: Din tur skal handle om rammens emne */
+  { const K1 = KV[0].dintur.ramme; ok(!M.omEmnet("Min hund hedder Fido, og den er meget sød. Jeg kan godt lide pizza med ost.", K1) && M.omEmnet("Træningen er flyttet til mandag, og holdet mødes klokken fem.", K1), "Din tur: tekst om noget andet afvises, tekst om emnet godkendes");
+    ok(KV.every(K => M.noegleord(K.dintur.ramme).length >= 3), "Din tur: hver ramme har mindst 3 nøgleord"); }
+  /* hul 12 og 4: ingen dobbelte navne i samme kvarter, og finalens navn står ikke på K5's personer før låsen */
+  ok(KV.every(K => K.ankomst.npc !== K.dintur.npc), "ingen to personer med samme navn i samme kvarter");
+  { const K5 = KV[4]; ok(!/Vinter|Ellen/.test(K5.dintur.npc + " " + K5.dintur.ramme + " " + K5.ankomst.npc) && /Asta/.test(K5.laas.opgave), "K5: Din tur-personen røber ikke navnet; låsen kræver sammenkobling (Asta)"); }
   console.log("v2-regler:", v2, "tjek af de store tekster");
 
   /* byens kort: alle steder kan nås, når kvarterets egne porte er åbne – og en lukket port spærrer */

@@ -122,6 +122,9 @@ def tjek_verden(v, bank, spor):
                     fejl.append(f"{kid}/{s.get('id')}: mangler {f}")
         st = k.get("stortekst") or {}
         runder = st.get("runder") or []
+        kats = [KAT.get(b) for b in runder]
+        if len(kats) != len(set(kats)):
+            fejl.append(f"{kid}: to runder med samme slags tegn ({runder}) – en senere runde ville fjerne tegn, som en tidligere runde har rettet. Brug én runde + runde_regler")
         if "R8" in runder and runder[-1] != "R8":
             fejl.append(f"{kid}: R8 (afsnit) skal være sidste runde i den store tekst")
         for r, b in enumerate(runder):

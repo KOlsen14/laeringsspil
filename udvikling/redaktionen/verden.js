@@ -7,11 +7,11 @@
 const CW = 24, CH = 18, W = 72, H = 36;   /* kvarter = 24×18 felter (inkl. kant), by = 3×2 kvarterer */
 /* Kortets tegn (inderst 22×16 pr. kvarter):
    . jord  , jord 2 (bane/plads/gravsted)  = vej  B hus  T træ  ~ vand  o pynt (fast)
-   a–h steder (opslagstavle, seddel …)  N ankomst-person  D Din tur-person  S stor tekst  P øvehjørne  L lås (kun K5)  @ start  g mål (K1) */
+   a–h, i, j steder/lokkesteder (opslagstavle, seddel …)  N ankomst-person  D Din tur-person  S stor tekst  P øvehjørne  L lås (kun K5)  @ start  g mål (K1) */
 const KORT = {
   K1: [
     "TT.....o.......T..T.TT",
-    "T.BBBBB.......o......T",
+    "T.BBBBB......jo......T",
     "..BBBBB...,,,,,,,,,,..",
     "..BBBBB.bg,,,,,,,,,,g.",
     "...S..a...,,,,,,,,,,c.",
@@ -20,7 +20,7 @@ const KORT = {
     "======================",
     "======================",
     ".....d.........e....o.",
-    ".BBB.....BBBB.........",
+    ".BBB.....BBBB.......i.",
     ".BBB..P..BBBBf...T..T.",
     ".BBB.....BBBB.........",
     "...h.......D....T....T",
@@ -32,7 +32,7 @@ const KORT = {
     "BBBBBB..a..BBBBB..BBBB",
     "..S.......,,,,b,......",
     "o.....,,,,,,,,,,,,c..o",
-    "N.....,,,,,o,,,,,,....",
+    "N....j,,,,,o,,,,,,....",
     "......,,,,,,,,,,,,....",
     "======================",
     "======================",
@@ -41,17 +41,17 @@ const KORT = {
     ".BBBB.P.BBBBBB...BBBB.",
     ".BBBB...BBBBBB.f.BBBB.",
     "....h....D............",
-    "..o....o.....o....o...",
+    "..o....o.....o....o.i.",
     "T..o..T....T..o...T..T"],
   K3: [
     "TTTBBBBBB..T..BBBBB.TT",
     "T..BBBBBB.....BBBBB..T",
     "...BBBBBB..a..BBBBB...",
-    "....S..........h....o.",
+    "....S..........h..i.o.",
     "N.....,,,,,,,,......T.",
     "......,o,o,o,,..b.....",
     "T.....,,,,,,,,......T.",
-    "==========......c.....",
+    "==========j.....c.....",
     "==========.....o......",
     ".....d....==.........T",
     ".BBBB.....==..BBBBB...",
@@ -67,8 +67,8 @@ const KORT = {
     "..S.......==.....N....",
     "......,,,,,,,,,,......",
     "..o...,,,~~~~,,,...o..",
-    "......,,,~~~~c,,......",
-    "==========,,,,,,......",
+    ".....j,,,~~~~c,,......",
+    "==========,,,,,,....i.",
     "==========,,,,,,......",
     "..d.......,,,,,,.....o",
     ".BBBB..........BBBBB..",
@@ -81,7 +81,7 @@ const KORT = {
     "BBBBBBB....BBBBBB..o..",
     "BBBBBBB....BBBBBB.....",
     "BBBBBBB..a.BBBBBB..b..",
-    "...S.................N",
+    "...S..........j......N",
     "o.......,,,,,,,......o",
     "........,,,L,,,.......",
     "..c.....,,,,,,,.......",
@@ -92,7 +92,7 @@ const KORT = {
     ".BBBBB.P.BBBBB...BBBB.",
     ".BBBBB...BBBBB.f.BBBB.",
     "...h.........D........",
-    "o.....o.....o.......o.",
+    "o.....o.....o......io.",
     "TT..T.....T......T..TT"]
 };
 /* placering i byen (kolonne, række) og porte mellem kvartererne (låsen i kvarter vi åbner porten) */
@@ -107,15 +107,15 @@ const PORTE = [
 /* Steder: hvilken plads (a–h) på kortet passer til stedets navn i verden.json ("Målet" står ved målet osv.).
    Ukendte navne får første ledige plads; verden.json kan også give "plads":"b". _lokke = navn på den ledige plads (ingen opgave). */
 const PLADSER = {
-  K1: {Materialerummet: "a", Pedelkontoret: "d", Kiosken: "f", "Omklædningsrummet": "h", "Udskiftningsbænken": "c", "Målet": "b", _lokke: {e: "Cykelstativet"}},
-  K2: {Telefonbordet: "a", Vagtstuen: "h", Sportsredaktionen: "c", Arkivet: "f", Kantinen: "e", "Redaktørens kontor": "b", _lokke: {d: "Busskuret"}},
-  K3: {Postkassen: "d", Skrivebordet: "a", Bogreolen: "h", Trappen: "b", Pejsestuen: "f", "Kælderen": "e", _lokke: {c: "Lygtepælen"}},
-  K4: {Busstoppestedet: "a", Mobilmasten: "b", Skateparken: "d", Springvandet: "c", "Caféen": "e", "Storskærmen": "f", _lokke: {h: "Opslagssøjlen"}},
-  K5: {Garderoben: "h", Studiebordet: "c", "Chatskærmen": "b", Lydpulten: "d", "Døren": "a", Kaffebordet: "f", _lokke: {e: "Kabeltromlen"}}
+  K1: {Materialerummet: "a", Pedelkontoret: "d", Kiosken: "f", "Omklædningsrummet": "h", "Udskiftningsbænken": "c", "Målet": "b", _lokke: {e: "Cykelstativet", i: "Flagstangen", j: "Parkeringspladsen"}},
+  K2: {Telefonbordet: "a", Vagtstuen: "h", Sportsredaktionen: "c", Arkivet: "f", Kantinen: "e", "Redaktørens kontor": "b", _lokke: {d: "Busskuret", i: "Cykelparkeringen", j: "Blomsterbedet"}},
+  K3: {Postkassen: "d", Skrivebordet: "a", Bogreolen: "h", Trappen: "b", Pejsestuen: "f", "Kælderen": "e", _lokke: {c: "Lygtepælen", i: "Brønden", j: "Havelågen"}},
+  K4: {Busstoppestedet: "a", Mobilmasten: "b", Skateparken: "d", Springvandet: "c", "Caféen": "e", "Storskærmen": "f", _lokke: {h: "Cykelstativet", i: "Apoteket", j: "Blomsterbutikken"}},
+  K5: {Garderoben: "h", Studiebordet: "c", "Chatskærmen": "b", Lydpulten: "d", "Døren": "a", Kaffebordet: "f", _lokke: {e: "Kabeltromlen", i: "Fotolampen", j: "Plantekrukken"}}
 };
 /* steder → pladser for ét kvarter: {stedId: slot}, plus lokkepladser [{slot, navn}] */
 function placer(wd, kv, vi) {
-  const fri = wd.slots.filter(s => s.vi === vi && /[a-fh]/.test(s.ch)), P = PLADSER[ORDEN[vi]] || {}, brugt = new Set(), res = {};
+  const fri = wd.slots.filter(s => s.vi === vi && /[a-fhij]/.test(s.ch)), P = PLADSER[ORDEN[vi]] || {}, brugt = new Set(), res = {};
   for (const st of kv.steder || []) { const ch = st.plads || P[st.navn]; const s = ch && fri.find(x => x.ch === ch && !brugt.has(x)); if (s) { brugt.add(s); res[st.id] = s; } }
   for (const st of kv.steder || []) { if (res[st.id]) continue; const s = fri.find(x => !brugt.has(x)); if (s) { brugt.add(s); res[st.id] = s; } }
   const lokke = fri.filter(s => !brugt.has(s)).map(s => ({slot: s, navn: (P._lokke || {})[s.ch] || "Et stille hjørne"}));
@@ -129,7 +129,7 @@ const TEMA = {
   K4: {navn: "Feedet", jord: ["#ffd9e8", "#ffd1e3"], jord2: ["#bdf0ff", "#b0e9fb"], vej: ["#ffffff", "#f6f1fa"], kant: "neon", hus: [["#ffffff", "#ff5fa2"], ["#f1eaff", "#7b5cff"], ["#eafff7", "#19c2a0"]], pynt: "hjerte", nat: 0},
   K5: {navn: "Studiet", jord: ["#2b2d3a", "#282a36"], jord2: ["#b3262e", "#a82229"], vej: ["#3a3d4d", "#353848"], kant: "hegn", hus: [["#1e1f2b", "#e23b3b"], ["#24263a", "#ffd84d"], ["#1b1c27", "#5fb8ff"]], pynt: "projektor", nat: .12}
 };
-const BLOK = new Set(["B", "T", "~", "o", "g", "#", "S", "P", "L", "N", "D", "a", "b", "c", "d", "e", "f", "h", "H"]);
+const BLOK = new Set(["B", "T", "~", "o", "g", "#", "S", "P", "L", "N", "D", "a", "b", "c", "d", "e", "f", "h", "i", "j", "H"]);
 
 function lav() {
   const tile = new Array(W * H).fill("H"), dist = new Int8Array(W * H).fill(-1);
@@ -143,7 +143,7 @@ function lav() {
       if (x === 0 || y === 0 || x === CW - 1 || y === CH - 1) { tile[i] = "#"; continue; }
       let c = rows[y - 1][x - 1];
       if (c === "@") { spawn = {x: gx + .5, y: gy + .5}; c = "."; }
-      if (/[a-fhNDSPL]/.test(c)) slots.push({k: id, vi, ch: c, x: gx, y: gy});
+      if (/[a-fhijNDSPL]/.test(c)) slots.push({k: id, vi, ch: c, x: gx, y: gy});
       tile[i] = c;
     }
   }
@@ -361,6 +361,12 @@ function etiket(c, txt, px, py, T) {
   c.fillStyle = INK; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(txt, px, py - T * .35); c.textAlign = "start"; c.textBaseline = "alphabetic";
 }
 
+/* lille navneskilt under et sted, så gåden kan løses på kortet */
+function skilt(c, txt, px, py, T) {
+  c.font = "800 " + Math.max(10, T * .25 | 0) + "px Nunito,sans-serif"; const w = c.measureText(txt).width + 8, h = Math.max(13, T * .34);
+  c.fillStyle = "rgba(255,255,255,.88)"; rr(c, px - w / 2, py - h / 2, w, h, 4); c.fill(); c.lineWidth = 1; c.strokeStyle = "rgba(20,32,43,.5)"; c.stroke();
+  c.fillStyle = INK; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(txt, px, py + .5); c.textAlign = "start"; c.textBaseline = "alphabetic";
+}
 /* v = {cam:{x,y} (i felter, midt i billedet), T (px pr. felt), w, h (canvas-px), t (sek.), aabent[], synlig[vi], objs[], spiller, maal:{x,y}|null, naer:obj|null} */
 function tegn(c, wd, v) {
   const T = v.T, t = v.t;
@@ -407,6 +413,7 @@ function tegn(c, wd, v) {
   }
   /* markører og navne øverst */
   for (const o of v.objs) { if (!v.synlig[o.vi]) continue; if (o.marker) markor(c, (o.x + .5) * T, (o.y + .5) * T, T, o.marker, t + o.x, o.mfarve); }
+  for (const o of v.objs) { if (!v.synlig[o.vi] || !o.skilt || o === v.naer) continue; skilt(c, o.label, (o.x + .5) * T, (o.y + 1) * T + T * .12, T); }
   if (v.naer && v.naer.label) etiket(c, v.naer.label, (v.naer.x + .5) * T, (v.naer.y + .5) * T - (v.naer.marker ? T * .7 : 0), T);
   /* nat-tone i gyserkvarteret */
   const vh = kvarterVed(wd, sp.x, sp.y); if (vh >= 0 && TEMA[ORDEN[vh]].nat) { c.restore(); c.save(); c.fillStyle = "rgba(20,10,40," + TEMA[ORDEN[vh]].nat * .6 + ")"; c.fillRect(0, 0, v.w, v.h); const gx = v.w / 2 + (sp.x - v.cam.x) * T, gy = v.h / 2 + (sp.y - v.cam.y) * T; const g = c.createRadialGradient(gx, gy, T, gx, gy, T * 6); g.addColorStop(0, "rgba(255,220,150,.18)"); g.addColorStop(1, "rgba(255,220,150,0)"); c.fillStyle = g; c.fillRect(0, 0, v.w, v.h); }

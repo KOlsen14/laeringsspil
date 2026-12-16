@@ -225,8 +225,8 @@
   "niveau": 3,
   "type": "klik",
   "verden": "Avisen",
-  "tekst": "Den nye cykelsti(,) der åbnede i går, er allerede populær. Borgmesteren klippede snoren over, og bagefter fik alle kage. Han lovede(,) at der kommer flere stier.",
-  "forklaring": "Efter den indskudte ledsætning skal der komma. Foran og skal der også komma, fordi en ny sætning begynder. Startkomma er valgfrit, men konsekvent.",
+  "tekst": "Byens nye cykelsti, der åbnede i går, er allerede populær. Borgmesteren klippede snoren over, og bagefter fik alle kage. Han lovede(,) at der kommer flere stier.",
+  "forklaring": "Der-sætningen uddyber cykelstien og får komma på begge sider. Foran og med ny sætning skal der komma. Foran at er kommaet valgfrit.",
   "delregel": "indskudt-ledsætning"
  },
  {
@@ -265,7 +265,7 @@
   "niveau": 3,
   "type": "klik",
   "verden": "Avisen",
-  "tekst": "Fordi det har regnet hele ugen, er fodboldbanen lukket. Kampen(,) som skulle have været spillet i dag, er flyttet til næste lørdag.",
+  "tekst": "Fordi det har regnet hele ugen, er fodboldbanen lukket. Alle kampe(,) som skulle have været spillet i dag, er flyttet til næste lørdag.",
   "forklaring": "Komma efter en ledsætning er påkrævet, når sætningen fortsætter. Komma foran indskuddet er valgfrit.",
   "delregel": "slutkomma+startkomma"
  },
@@ -275,8 +275,8 @@
   "niveau": 3,
   "type": "klik",
   "verden": "Avisen",
-  "tekst": "Avisen har fået en ny tegner(,) som laver striber om en sur måge. Mågen(,) der hedder Gert, stjæler pommes frites fra turister. Mange læsere skriver(,) at de griner hver morgen.",
-  "forklaring": "Indskudte ledsætninger skal lukkes med komma. Kommaet foran ledsætninger er valgfrit, men konsekvent.",
+  "tekst": "Avisen har fået en ny tegner(,) som laver striber om en sur måge. Mågen, der hedder Gert, stjæler pommes frites fra turister. Mange læsere skriver(,) at de griner hver morgen.",
+  "forklaring": "Der-sætningen uddyber mågen og får komma på begge sider. Foran som og at er kommaet valgfrit, men konsekvent.",
   "delregel": "indskudt-ledsætning"
  },
  {
@@ -285,8 +285,8 @@
   "niveau": 3,
   "type": "klik",
   "verden": "Avisen",
-  "tekst": "Efter at skolen fik nye computere, er der kommet ro i timerne. Lærerne siger(,) at eleverne arbejder bedre. Eleverne mener derimod(,) at det skyldes de nye stole(,) som er meget blødere.",
-  "forklaring": "Efter at starter en ledsætning, som skal have komma efter. De andre ledsætninger kan få komma foran.",
+  "tekst": "Efter at skolen fik nye computere, er der kommet ro i timerne. Lærerne siger(,) at eleverne arbejder bedre. Eleverne mener derimod(,) at det skyldes de nye stole, som er meget blødere.",
+  "forklaring": "Efter at-ledsætningen først skal der komma. Som-sætningen uddyber stolene og skal have komma. Foran at er kommaet valgfrit.",
   "delregel": "slutkomma+startkomma"
  },
  {
@@ -295,8 +295,8 @@
   "niveau": 3,
   "type": "klik",
   "verden": "Avisen",
-  "tekst": "Da journalisten ringede på, åbnede en gammel mand døren. Han fortalte(,) at han havde boet i huset hele sit liv. Huset(,) som er over hundrede år gammelt, skal nu sælges.",
-  "forklaring": "Ledsætning først og indskudt ledsætning kræver komma efter. Foran ledsætningerne er kommaet valgfrit.",
+  "tekst": "Da journalisten ringede på, åbnede en gammel mand døren. Han fortalte(,) at han havde boet i huset hele sit liv. Huset, som er over hundrede år gammelt, skal nu sælges.",
+  "forklaring": "Ledsætningen først kræver komma efter. Som-sætningen uddyber huset og får komma på begge sider. Foran at er kommaet valgfrit.",
   "delregel": "indskudt-ledsætning"
  },
  {

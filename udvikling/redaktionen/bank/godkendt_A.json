@@ -825,8 +825,8 @@
   "niveau": 3,
   "type": "klik",
   "verden": "Avisen",
-  "tekst": "Om festivalen bliver aflyst, afgøres i morgen. Arrangøren(,) der har haft travlt hele ugen, håber på bedre vejr. Billetterne refunderes(,) hvis det bliver nødvendigt.",
-  "forklaring": "Ledsætninger først og indskudte ledsætninger skal afsluttes med komma. Komma foran er valgfrit.",
+  "tekst": "Om festivalen bliver aflyst, afgøres i morgen. Arrangøren, der har haft travlt hele ugen, håber på bedre vejr. Billetterne refunderes(,) hvis det bliver nødvendigt.",
+  "forklaring": "Ledsætninger først og indskudte skal afsluttes med komma. Der uddyber arrangøren og skal have komma foran. Foran hvis er det valgfrit.",
   "delregel": "indskudt-ledsætning"
  },
  {
@@ -855,8 +855,8 @@
   "niveau": 3,
   "type": "klik",
   "verden": "Avisen",
-  "tekst": "Selvom eleverne havde øvet sig i måneder, var de nervøse før premieren. Forestillingen(,) som handler om en tidsrejse, blev en stor succes. Hvis du vil se den, spilles den igen på fredag.",
-  "forklaring": "Ledsætninger først og midt i sætningen afsluttes med komma. Kommaet foran er valgfrit.",
+  "tekst": "Selvom eleverne havde øvet sig i måneder, var de nervøse før premieren. Forestillingen, som handler om en tidsrejse, blev en stor succes. Hvis du vil se den, spilles den igen på fredag.",
+  "forklaring": "Ledsætninger først og midt i sætningen afsluttes med komma. Som-sætningen uddyber forestillingen, så den skal også have komma foran.",
   "delregel": "indskudt-ledsætning"
  },
  {
@@ -865,7 +865,7 @@
   "niveau": 3,
   "type": "klik",
   "verden": "Avisen",
-  "tekst": "Den gamle mølle(,) hvor byens børn plejede at lege, skal rives ned. Mange borgere er kede af det. Hvis der kommer nok underskrifter, vil byrådet tage sagen op igen.",
+  "tekst": "Den mølle(,) hvor byens børn plejede at lege, skal rives ned. Mange borgere er kede af det. Hvis der kommer nok underskrifter, vil byrådet tage sagen op igen.",
   "forklaring": "En indskudt ledsætning med hvor skal have komma efter sig. Det samme gælder en ledsætning først.",
   "delregel": "indskudt-ledsætning"
  },
@@ -885,8 +885,8 @@
   "niveau": 3,
   "type": "klik",
   "verden": "Avisen",
-  "tekst": "Hvad den nye butik kommer til at hedde, ved ingen endnu. Butikken(,) som åbner i næste måned, skal sælge brugt tøj. Ejeren lover(,) at priserne bliver lave.",
-  "forklaring": "En ledsætning med hvad kan stå først. Den og den indskudte ledsætning skal have komma efter.",
+  "tekst": "Hvad den nye butik kommer til at hedde, ved ingen endnu. Butikken, som åbner i næste måned, skal sælge brugt tøj. Ejeren lover(,) at priserne bliver lave.",
+  "forklaring": "Ledsætningen med hvad står først og skal have komma efter. Som-sætningen uddyber butikken og får komma på begge sider.",
   "delregel": "ledsætning-først-hv"
  },
  {
@@ -895,8 +895,8 @@
   "niveau": 3,
   "type": "klik",
   "verden": "Avisen",
-  "tekst": "Mens alle så på fyrværkeriet, sneg en ræv sig ind på pladsen. Ræven(,) som tydeligvis var sulten, stjal en pølse fra grillen. Om den kommer igen næste år, må tiden vise.",
-  "forklaring": "Tre ledsætninger skal afsluttes med komma: to står først, én er indskudt.",
+  "tekst": "Mens alle så på fyrværkeriet, sneg en ræv sig ind på pladsen. Ræven, som tydeligvis var sulten, stjal en pølse fra grillen. Om den kommer igen næste år, må tiden vise.",
+  "forklaring": "Tre ledsætninger skal afsluttes med komma. Som-sætningen uddyber ræven, så den får komma på begge sider.",
   "delregel": "indskudt-ledsætning"
  }
 ]

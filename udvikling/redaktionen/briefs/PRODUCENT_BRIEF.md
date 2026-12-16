@@ -16,6 +16,7 @@ Start med en hurtig ekspertorientering: søg kilder om området (dsn.dk, sproget
 - `forklaring`: ≤ 25 ord, til eleven, forklarer reglen for netop denne tekst uden at afsløre hvert enkelt sted ordret. `delregel`: kort kode, fx "hovedsætning-og", "slutkomma-da", "tiltale", "opremsning", "spørgsmål", "replik-efter", "navn-by", "afsnit-tid".
 - Vælg-opgaver (R6, R9, R10): `opgave` = situationen + spørgsmålet; tre svar, præcis ét rigtigt; de forkerte er typiske elevfejl, ikke tåbelige. R6 bruger kun anførselstegn `"` og mønstrene i VIDEN.md §4.
 - R1: Intet ja/nej-spørgsmål efterfulgt af en befaling eller "så" (*Har du tid? Så ring.*) – det kan også skrives som én betingelsessætning med komma og giver to rigtige løsninger. Ingen befalinger, hvor både punktum og udråbstegn er rigtigt.
+- Uddybende ledsætninger (efter navne og efter bestemte navneord, der gentager noget kendt: "en ræv … Ræven, der …") har OBLIGATORISK komma foran – skriv ",", ikke "(,)". `(,)` kun foran nødvendige ledsætninger ("en pige(,) der …", "alle(,) som …"). Kan sætningen læses begge veje, så omskriv den.
 - Ingen gentagelse af samme tekstidé eller samme nøglesætning i banen.
 
 ## Når du er færdig

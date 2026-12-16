@@ -6,7 +6,8 @@
 const TYPE = {R1: "klik", R2: "klik", R3: "klik", R4: "klik", R5: "klik", R6: "vaelg", R7: "stort", R8: "afsnit", R9: "vaelg", R10: "vaelg"};
 /* Valg i den lille menu pr. bane (værdi, etiket) */
 const MENU = {
-  R1: [["", "intet"], [".", "punktum"], ["?", "?"], ["!", "!"]],
+  /* intet "!" i R1: ingen opgave kræver det, og "!" efter en bydeform må ikke dømmes forkert (REVIEW_V2 hul 1) */
+  R1: [["", "intet"], [".", "punktum"], ["?", "?"]],
   R2: [["", "intet"], [",", "komma"]]
 };
 const menuFor = b => MENU[b] || MENU.R2;
@@ -19,24 +20,42 @@ const core = w => w.replace(/\(,\)|[^\p{L}]/gu, "");
 /* {RV1} = indlejret replikvalg i en stor tekst (ikke et mellemrum) */
 const PH = /^\{RV\d+\}$/;
 
-/* Navne i hele banken: ord med stort, der ikke står først i en sætning.
-   Bruges i R1, så "Asta" ikke vises som "asta", når punktummet foran er fjernet. */
-function names(bank) {
-  const s = new Set();
+/* Navne: ord med stort MIDT i en sætning (ikke efter . ? ! : anførselstegn, ¶ eller {RV}), som aldrig står med
+   lille et andet sted i teksterne og ikke er et stopord – plus en kendt navneliste (kendte).
+   Bruges i R1, så "Asta" ikke vises som "asta", mens "Jeg", "Ingen", "Hvem", "Nu" … ikke røber en sætningsgrænse. */
+const STOP = new Set(("jeg du han hun vi i de den det der man hvem hvad hvor hvorfor hvordan hvornår hvis når da nu ingen intet alle " +
+  "kom gå bliv se ser vil kan skal må er var har og men eller for så at som om kære hej tak ja nej her derfor bagefter pludselig").split(" "));
+function names(bank, kendte) {
+  const cand = new Set(), lav = new Set();
   for (const o of bank || []) {
-    if (!o.tekst) continue;
+    if (!o || !o.tekst) continue;
     let start = true;
-    for (const t of o.tekst.split(/\s+/)) {
-      if (t === "¶" || t === "(¶)" || !t) { continue; }
+    for (const t of String(o.tekst).split(/\s+/)) {
+      if (t === "¶" || t === "(¶)" || !t) { start = true; continue; }
       if (PH.test(t)) { start = true; continue; }
       const c = core(t);
-      if (!start && isUp(firstLetter(t)) && c.length > 1 && c !== "I") s.add(c);
-      start = END.test(t.replace(/\(,\)$/, "").replace(/["»«]$/, ""));
+      if (c && !isUp(c[0])) lav.add(c.toLowerCase());
+      if (/^["»«“”]/.test(t)) start = true;
+      if (!start && c && isUp(firstLetter(t)) && c.length > 1 && c !== "I") cand.add(c);
+      start = /[.?!:]["»«”]?$/.test(t.replace(/\(,\)$/, "").replace(/\(\.\)$/, "."));
     }
   }
+  const s = new Set();
+  for (const c of cand) if (!lav.has(c.toLowerCase()) && !STOP.has(c.toLowerCase())) s.add(c);
+  for (const k of kendte || []) if (k && isUp(firstLetter(k))) s.add(core(k));
   return s;
 }
-
+/* Navnesættet for hele spillet: bank + spor + store tekster + replikvalg; kendte = personers egennavne
+   (ord med stort i personnavne, der ikke er titler – "Træner Hansen" → Hansen) */
+function navnesaet(bank, KV, H) {
+  const spor = H && H.kapitler ? H.kapitler.flatMap(k => k.spor || []).filter(s => s.tekst) : [];
+  const alle = (bank || []).concat(spor, (KV || []).map(K => ({tekst: K.stortekst.tekst})), (KV || []).flatMap(K => (K.stortekst.replikvalg || []).map(r => ({tekst: r.facit}))), (bank || []).filter(o => o.facit).map(o => ({tekst: o.facit})));
+  const titel = /^(træner|assistenttræner|praktikanten|redaktøren|forfatteren|lektor|pedellen|den|livs|veninde)$/i;
+  /* låsekoder, der er et fuldt navn (to ord med stort, fx "Ellen Vinter"), er også kendte navne */
+  const laasNavne = (KV || []).map(K => (K.laas || {}).facit).filter(f => f && f.split(" ").length >= 2 && f.split(" ").every(w => isUp(firstLetter(w))));
+  const kendte = (KV || []).flatMap(K => [K.ankomst.npc, (K.dintur || {}).npc]).concat(laasNavne).filter(Boolean).flatMap(n => n.split(" ")).filter(w => isUp(firstLetter(w)) && !titel.test(w));
+  return names(alle, kendte);
+}
 /* parse(opgave, navne) → model. Modellen kender facit; brugerfladen viser kun model.words[i].base/vis(). */
 function parse(o, nm) {
   const bane = o.bane, type = o.type || TYPE[bane];
@@ -72,7 +91,9 @@ function parse(o, nm) {
     prevEnd = bane === "R1" ? !!req && !opt : END.test(w);
   });
   const needed = gaps.filter(g => g.click && !g.opt && g.req).length;
-  return {type, bane, id: o.id, words, gaps, needed};
+  /* streng systemvalg (startkomma), når runden/opgaven omfatter R4 */
+  const strict = bane === "R4" || (o.regler || []).includes("R4");
+  return {type, bane, id: o.id, words, gaps, needed, strict};
 }
 const blank = m => m.type === "klik" ? m.gaps.map(() => "") : m.type === "vaelg" ? null : m.words.map(() => false);
 
@@ -98,7 +119,7 @@ function facit(m, sys) {
    Andre baner: et valgfrit (,) er rigtigt både med og uden (R3 straffer ikke blandet). */
 function grade(m, ans, sys) {
   const res = [];
-  const strict = m.bane === "R4";
+  const strict = !!m.strict || m.bane === "R4";
   let placed = 0;
   if (m.type === "klik") {
     const opts = [];
@@ -378,6 +399,22 @@ function kodeOK(svar, koder, afledere) {
   return (koder || []).some(k => { const kt = toks(k); return kt.length && inside(vt, kt); });
 }
 
+/* Din tur skal handle om rammens emne (REVIEW_V2 hul 10): mindst ét nøgleord fra rammen (samme ordstamme = de første 5 bogstaver).
+   Nøgleord = ord på mindst 4 bogstaver, der ikke er instruktionsord eller småord. Simpelt og venligt – det spørger, dømmer ikke. */
+const INSTR = new Set(("skriv skrive mindst sætning sætninger afsnit fordelt eller mellem hele brug bruge nævn navn navne gang opgave kort tekst " +
+  "fire seks tre to fem dine dit din hende ham jeres fortæl fortsæt hvorfor betyder noget skal have begynde lade tale andre spørger være svar " +
+  "ingen næste står sted mindst hvor hvad hvem selvom hvis eller også bare meget nogle til med om fra den det der som at for men og så " +
+  "eller ét én en et dig mig jer hans hendes deres vores alle hver uden person byen byens fordi gamle dame mens efter").split(" "));
+function noegleord(ramme) {
+  const w = String(ramme || "").toLowerCase().match(/\p{L}+/gu) || [];
+  return [...new Set(w.filter(x => x.length >= 4 && !INSTR.has(x)))];
+}
+function omEmnet(tekst, ramme) {
+  const k = noegleord(ramme); if (!k.length) return true;
+  const st = x => x.slice(0, Math.min(5, x.length));
+  const mine = new Set((String(tekst || "").toLowerCase().match(/\p{L}+/gu) || []).filter(x => x.length >= 4).map(st));
+  return k.some(x => mine.has(st(x)));
+}
 /* Andel af elevens ord-tripler (trigrammer), der findes i kilderne (opgavetekst, eksempler, banktekster). 0–1. */
 function kopi(tekst, kilder) {
   const tri = x => { const w = String(x || "").toLowerCase().match(/[\p{L}\p{N}]+/gu) || []; const o = []; for (let i = 0; i + 2 < w.length; i++) o.push(w[i] + " " + w[i + 1] + " " + w[i + 2]); return o; };
@@ -386,6 +423,6 @@ function kopi(tekst, kilder) {
   return mine.filter(x => src.has(x)).length / mine.length;
 }
 
-const API = {rundeOpgave, rundeTekst, rundeValg, kommaFoerBindeord, KAT, PH, volapyk, kodeOK, kopi, saetninger, TYPE, MENU, menuFor, names, parse, blank, shown, facit, grade, HVORFOR, tip, plain, trykfejl, tekstretter, upFirst, lowFirst};
+const API = {noegleord, omEmnet, navnesaet, rundeOpgave, rundeTekst, rundeValg, kommaFoerBindeord, KAT, PH, volapyk, kodeOK, kopi, saetninger, TYPE, MENU, menuFor, names, parse, blank, shown, facit, grade, HVORFOR, tip, plain, trykfejl, tekstretter, upFirst, lowFirst};
 if (typeof module !== "undefined" && module.exports) module.exports = API; else root.MOTOR = API;
 })(typeof window !== "undefined" ? window : this);

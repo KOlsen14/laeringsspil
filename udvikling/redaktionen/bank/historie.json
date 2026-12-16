@@ -550,17 +550,17 @@
     }
    ],
    "laas": {
-    "opgave": "Hvem er Skyggen? Kombinér alle sporene, og skriv hendes navn som kode.",
+    "opgave": "Hvem er Skyggen – og hvordan hænger hun sammen med Asta? Kombinér sporene, og skriv Skyggens navn som kode.",
     "kode": [
      "Ellen Vinter",
      "Ellen",
      "Vinter",
-     "Mormor",
      "Astas mormor",
-     "Kioskdamen"
+     "Mormor Ellen",
+     "Ellen Vinter Astas mormor"
     ],
     "facit": "Ellen Vinter",
-    "hint": "Hvem har et alibi? Og hvem er Astas mormor, kioskdamen med den røde kuglepen?",
+    "hint": "Hvem havde en rød kuglepen hele vejen igennem? Kioskdamen, Astas mormor … Hvad hedder hun?",
     "svar": [
      "Ellen Vinter",
      "Malte Storm",

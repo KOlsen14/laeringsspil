@@ -43,6 +43,7 @@ textarea{min-height:160px;line-height:1.6;resize:vertical}
 .dots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--edge);display:inline-block;background:var(--paper)}
 .dots i.ok{background:#4cc985}.dots i.no{background:#ffb48a}.dots i.cur{box-shadow:0 0 0 3px #ffd84d}.dots i.spor{border-style:dashed}
 .stage{border-radius:18px;padding:14px;border:3px solid var(--edge);margin-bottom:16px}
+#task{display:inline-block;background:rgba(255,255,255,.95);color:#1d2b53;border:2px solid var(--edge);border-radius:10px;padding:4px 10px}
 .kunde{display:inline-block;font-weight:900;font-size:14px;background:var(--paper);border:2px solid var(--edge);border-radius:999px;padding:2px 10px;margin-bottom:8px}
 .txt{font-size:21px;line-height:1.8;background:var(--paper);border:3px solid var(--edge);border-radius:14px;padding:16px 18px;word-wrap:break-word}
 .txt .w{white-space:nowrap}
@@ -54,7 +55,8 @@ textarea{min-height:160px;line-height:1.6;resize:vertical}
 .gap.set{color:#1c5d99;background:light-dark(#e6f0ff,#1c2a44);border-color:light-dark(#9cc0f0,#3a5a8c);border-style:solid;min-width:18px}
 .gap.p{font-size:18px}
 .gap:not(.c){border-color:transparent}
-@media (pointer:coarse){.gap{min-width:16px;border-bottom:2px dotted color-mix(in srgb,var(--muted) 35%,transparent)}.gap.set,.gap.st-ok,.gap.st-bad{min-width:22px}}
+/* touch: trykfladen er mindst 24 px (WCAG 2.5.8), men fylder visuelt som et smalt mellemrum (negativ margen) */
+@media (pointer:coarse){.gap{min-width:24px;min-height:24px;margin:0 -7px;position:relative;z-index:1;background:radial-gradient(circle at 50% 88%,color-mix(in srgb,var(--muted) 55%,transparent) 1.5px,transparent 2px)}.gap.c:hover,.gap.c:focus-visible,.gap.c.st-tip{min-width:24px}.gap.set,.gap.st-ok,.gap.st-bad{margin:0 1px}}
 .sysbox{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 10px}
 .sysbox button[aria-pressed=true]{background:#ffd84d;color:#1d2b53}
 .menu.sheet{position:fixed;left:0;right:0;bottom:0;max-width:none;border-radius:16px 16px 0 0;justify-content:center;padding:10px 10px calc(10px + env(safe-area-inset-bottom))}
@@ -384,8 +386,8 @@ function startAs(key, kl, srv) {
   enterWorld();
   if (!kst(0).ank) ankomst(0);
 }
-$("g7").onclick = () => { S.token = null; S.alias = null; startAs("rv-gaest", 7); };
-$("g8").onclick = () => { S.token = null; S.alias = null; startAs("rv-gaest", 8); };
+$("g7").onclick = () => { S.token = null; S.alias = null; startAs("rv-gaest-7", 7); };
+$("g8").onclick = () => { S.token = null; S.alias = null; startAs("rv-gaest-8", 8); };
 $("fLogin").onsubmit = async e => {
   e.preventDefault();
   if (!sb) { $("le").textContent = "Ingen forbindelse til serveren. Spil som gæst."; return; }
@@ -474,9 +476,9 @@ function objs() {
     const k = kst(vi), m = maal(vi), on = synlig(vi), P = PLAC[vi];
     const slot = ch => WD.slots.find(s => s.vi === vi && s.ch === ch);
     const npc = slot("N"); if (npc) out.push({type: "npc", vi, x: npc.x, y: npc.y, ting: "person", farve: "#e2504c", hat: "#1d2b53", label: K.ankomst.npc, marker: m && m.type === "npc" ? "!" : null});
-    kaede(vi).forEach(st => { const s = P.res[st.id]; if (!s) return; out.push({type: "sted", vi, x: s.x, y: s.y, ting: st.ting, sted: st, farve: "#5fb8ff", label: st.navn, marker: k.fundet[st.id] ? "✓" : k.ank ? "?" : null}); });
-    P.lokke.forEach(l => out.push({type: "lokke", vi, x: l.slot.x, y: l.slot.y, ting: "seddel", ch: l.slot.ch, label: l.navn, marker: k.ank && !k.set[l.slot.ch] && m && m.type === "sted" ? "?" : null}));
-    const S0 = slot("S"); if (S0) out.push({type: "st", vi, x: S0.x, y: S0.y, ting: "stortekst", label: K.stortekst.sted || K.stortekst.titel, marker: m && m.type === "st" ? "!" : k.stDone ? "✓" : null});
+    kaede(vi).forEach(st => { const s = P.res[st.id]; if (!s) return; out.push({type: "sted", vi, x: s.x, y: s.y, ting: st.ting, sted: st, farve: "#5fb8ff", label: st.navn, skilt: true, marker: k.fundet[st.id] ? "✓" : k.ank ? "?" : null}); });
+    P.lokke.forEach(l => out.push({type: "lokke", vi, x: l.slot.x, y: l.slot.y, ting: {e: "skilt", d: "bænk", c: "skilt", h: "bænk", i: "dør", j: "opslagstavle"}[l.slot.ch] || "skilt", ch: l.slot.ch, label: l.navn, skilt: true, marker: k.ank && !k.set[l.slot.ch] && m && m.type === "sted" ? "?" : null}));
+    const S0 = slot("S"); if (S0) out.push({type: "st", vi, x: S0.x, y: S0.y, ting: "stortekst", label: K.stortekst.sted || K.stortekst.titel, skilt: true, marker: m && m.type === "st" ? "!" : k.stDone ? "✓" : null});
     const D0 = slot("D"); if (D0 && K.dintur) out.push({type: "dintur", vi, x: D0.x, y: D0.y, ting: "person", farve: "#9b5de5", hat: "#ffd84d", label: K.dintur.npc, marker: m && m.type === "dintur" ? "!" : null});
     const P0 = slot("P"); if (P0) out.push({type: "oeve", vi, x: P0.x, y: P0.y, ting: "oeve", label: "Øvehjørnet", marker: null});
     if (vi < 4) { const f = WD.porte[vi].felter.find(([x, y]) => WD.dist[y * V.W + x] === vi); out.push({type: "laas", vi, x: f[0], y: f[1], ting: "port", label: laasSted(vi), marker: m && m.type === "laas" ? "!" : null}); }
@@ -639,6 +641,8 @@ function forkertBesoeg(vi, o) {
   if (m && m.type === "sted") {
     const k = kst(vi), id = m.sted.id; k.forkert[id] = (k.forkert[id] || 0) + 1; save(); updateGaade();
     if (k.forkert[id] === 2) { ekstra = '<p class="note">📓 Din notesbog har fået et <b>hint</b> til gåden.</p>'; flash("📓 Notesbogen har fået et hint"); }
+    /* et forkert besøg koster 1 mønt, så det ikke er gratis at gætte (REVIEW_V2 hul 8) */
+    if (SV.coins > 0) { SV.coins--; save(); hud(); ekstra += '<p class="sub">🪙 −1 mønt for et forkert besøg.</p>'; }
   }
   modal('<span class="kunde">' + esc(TING_IC[o.ting] || "🔎") + " " + esc(o.label) + "</span><p>Her er ikke noget nyt lige nu. Det passer ikke med gåden.</p>" + (g && g.maal ? '<div class="note"><b>Gåden:</b> ' + esc(g.txt) + "</div>" : "") + ekstra + btnRow('<button class="main" data-ok>Læs videre</button>'));
 }
@@ -755,15 +759,21 @@ function play(s) {
   T = {s, o, m, ans: M.blank(m), phase: "work", tries: {}, t0: Date.now(), tip: -1, locked: null, vTries: 0, sys: null, rv: {}, rvList: (s.rv || []).filter(x => String(o.tekst).includes("{" + x.id + "}"))};
   const b = o.bane;
   /* instruktionen er én kort linje – detaljer (rundens forklaring, regel 1) står under "❓ Reglen" */
-  const instr = o.type === "vaelg" ? o.opgave : o.type === "stort" ? "Klik på de ord, der skal have stort." : o.type === "afsnit" ? "Klik mellem sætningerne, hvor et nyt afsnit begynder." : b === "R1" ? "Klik i mellemrummene, og sæt punktum, ? eller !" : b === "R4" ? "Vælg system, og sæt komma." : "Klik i mellemrummene, og sæt komma.";
+  const instr = o.type === "vaelg" ? o.opgave : o.type === "stort" ? "Klik på de ord, der skal have stort." : o.type === "afsnit" ? "Klik mellem sætningerne, hvor et nyt afsnit begynder." : b === "R1" ? "Klik i mellemrummene, og sæt punktum eller ?" : m.strict ? "Vælg system, og sæt komma." : "Klik i mellemrummene, og sæt komma.";
   $("task").textContent = s.isSpor ? "🔎 Spor: " + instr + " Der kommer et spørgsmål bagefter." : s.st ? R.runde.regler.map(baneNavn).join(" + ") + ": " + instr + (T.rvList.length ? " Vælg også replikkerne 💬." : "") : instr;
   $("fb").innerHTML = "";
   if (o.type === "vaelg") return playVaelg();
   render();
+  /* fokus på teksten med det samme (tastatur): første mellemrum/ord/valg (REVIEW_V2 hul 15) */
+  const f = $("area").querySelector(".sysbox button, .gap.c, .wb, button.rv"); if (f) try { f.focus({preventScroll: true}); } catch (e) {}
 }
+/* Feedback, der ikke kan klikkes igennem (REVIEW_V2 hul 3): i ret til-fasen markeres KUN tegn, eleven selv har sat
+   forkert/i overskud. Manglende tegn meldes som et antal pr. linje. Grønt vises først, når teksten er rettet. */
+const SAT_FORKERT = new Set(["ekstra", "forkert", "splejs", "sys-ekstra", "stort-ekstra", "afsnit-ekstra", "system"]);
+const MANGLER = new Set(["mangler", "sys-mangler", "stort-mangler", "afsnit-mangler"]);
+function stOf(i) { if (T.phase === "work" || !T.gr) return null; if (T.phase === "done") return T.gr.res[i] === "ok" ? "ok" : null; return T.marks && T.marks.has(i) ? T.gr.res[i] : null; }
 function render() {
   const m = T.m, a = T.ans, fbMode = T.phase !== "work";
-  const gr = fbMode ? T.gr : null;
   let h = "";
   if (m.type === "klik") {
     m.words.forEach((w, i) => {
@@ -772,7 +782,7 @@ function render() {
       h += '<span class="w">' + esc(M.shown(m, a, i));
       const g = m.gaps[i];
       if (g.click) {
-        const st = gr ? gr.res[i] : null, editable = !fbMode || (st && st !== "ok");
+        const st = stOf(i), editable = T.phase !== "done";
         const cls = "gap" + (editable ? " c" : "") + (a[i] ? " set" : "") + (st === "ok" ? " st-ok" : st ? " st-bad" : "") + (T.tip === i ? " st-tip" : "") + (a[i] && /[.?!]/.test(a[i]) ? "" : " p");
         h += '<button class="' + cls + '" data-g="' + i + '" aria-label="Mellemrum ' + (i + 1) + '"' + (editable ? "" : " tabindex=\"-1\"") + ">" + esc(a[i] || "") + "</button>";
       }
@@ -780,7 +790,7 @@ function render() {
     });
   } else if (m.type === "stort") {
     m.words.forEach((w, i) => {
-      const st = gr ? gr.res[i] : null, editable = !fbMode || (st && st !== "ok");
+      const st = stOf(i), editable = T.phase !== "done";
       h += '<span class="w wb' + (a[i] ? " on" : "") + (st === "ok" ? " st-ok" : st ? " st-bad" : "") + (T.tip === i ? " st-tip" : "") + '" data-w="' + i + '" role="button" tabindex="' + (editable ? 0 : -1) + '">' + esc(M.shown(m, a, i)) + "</span> ";
     });
   } else {
@@ -788,12 +798,12 @@ function render() {
       h += '<span class="w">' + esc(w.t) + "</span>";
       const g = m.gaps[i];
       if (g.click) {
-        const st = gr ? gr.res[i] : null, editable = !fbMode || (st && st !== "ok");
+        const st = stOf(i), editable = T.phase !== "done";
         h += ' <button class="gap' + (editable ? " c" : "") + (a[i] ? " set" : "") + (st === "ok" ? " st-ok" : st ? " st-bad" : "") + (T.tip === i ? " st-tip" : "") + '" data-g="' + i + '" aria-label="Mellem sætning ' + (i + 1) + '">' + (a[i] ? "¶" : "·") + "</button>" + (a[i] ? '<span class="par"></span>' : " ");
       } else h += " ";
     });
   }
-  const sysBox = m.type === "klik" && m.bane === "R4" ? '<div class="sysbox"><b>Dit system:</b><button data-sys="1" aria-pressed="' + (T.sys === 1) + '"' + (fbMode ? " disabled" : "") + '>Med startkomma</button><button data-sys="0" aria-pressed="' + (T.sys === 0) + '"' + (fbMode ? " disabled" : "") + ">Uden startkomma</button></div>" : "";
+  const sysBox = m.type === "klik" && m.strict ? '<div class="sysbox"><b>Dit system:</b><button data-sys="1" aria-pressed="' + (T.sys === 1) + '"' + (fbMode ? " disabled" : "") + '>Med startkomma</button><button data-sys="0" aria-pressed="' + (T.sys === 0) + '"' + (fbMode ? " disabled" : "") + ">Uden startkomma</button></div>" : "";
   $("area").innerHTML = sysBox + '<div class="txt" id="txt">' + h + "</div>";
   $("area").querySelectorAll(".sysbox button").forEach(b => b.onclick = () => { if (T.phase !== "work") return; T.sys = +b.dataset.sys; SND.klik(); render(); });
   $("area").querySelectorAll(".gap.c").forEach(b => b.onclick = ev => { ev.stopPropagation(); clickGap(+b.dataset.g, b); });
@@ -816,16 +826,17 @@ function replikValg(id) {
     $("rvGo").onclick = () => { $("ov").hidden = true; render(); };
   });
 }
-function editable(i) { if (T.phase === "work") return true; const st = T.gr.res[i]; return st && st !== "ok"; }
+function editable(i) { return T.phase !== "done"; }
 function clickWord(i) { if (!editable(i)) return; T.ans[i] = !T.ans[i]; SND.klik(); render(); }
 function clickGap(i, el) {
   if (!editable(i)) return;
   if (T.m.type === "afsnit") { T.ans[i] = !T.ans[i]; SND.klik(); render(); return; }
   closeMenu();
-  const opts = M.menuFor(T.m.bane), why = T.phase !== "work" && T.gr.res[i] ? M.HVORFOR[T.gr.res[i]] : "";
-  const rt = T.phase !== "work" && (T.tries[i] || 0) >= 2 ? rightMark(i) : null;
+  const opts = M.menuFor(T.m.bane), mk = T.phase === "fix" && T.marks && T.marks.has(i);
+  /* menuen afslører aldrig det rigtige tegn – efter to forsøg samme sted kommer et hint om REGLEN */
+  const why = mk ? M.HVORFOR[T.gr.res[i]] + ((T.tries[i] || 0) >= 2 ? " Reglen: " + (HVORFOR[R ? R.b : T.m.bane] || HVORFOR[T.m.bane] || [""])[0] : "") : "";
   const mn = document.createElement("div"); mn.className = "menu"; mn.id = "menu";
-  mn.innerHTML = (why ? "<p>" + esc(why) + (rt != null ? " Det rigtige er markeret – sæt det selv." : "") + "</p>" : "") + opts.map(([v, l]) => '<button data-v="' + esc(v) + '" class="' + (rt === v ? "rt" : "") + '">' + esc(l) + "</button>").join("");
+  mn.innerHTML = (why ? "<p>" + esc(why) + "</p>" : "") + opts.map(([v, l]) => '<button data-v="' + esc(v) + '">' + esc(l) + "</button>").join("");
   /* smal skærm/touch: menuen ligger fast i bunden (dækker ikke teksten), og mellemrummet rulles op over den */
   const sheet = document.documentElement.clientWidth < 700 || matchMedia("(pointer:coarse)").matches;
   if (sheet) mn.classList.add("sheet");
@@ -849,15 +860,6 @@ function closeMenu() { const m = $("menu"); if (m) { m.remove(); LAYERS.forEach(
 document.addEventListener("click", e => { if (!e.target.closest("#menu")) closeMenu(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeMenu(); });
 $("sPlay").addEventListener("scroll", closeMenu);
-/* det rigtige tegn (vises først efter anden fejl samme sted) */
-function rightMark(i) {
-  const g = T.m.gaps[i];
-  if (!g.opt) return g.req;
-  if (g.req === ".") return T.ans[i] === "." ? "." : "";
-  if (T.sys === 1 || T.sys === 0) return T.sys ? "," : "";
-  const op = T.m.gaps.map((x, k) => x.opt ? k : -1).filter(k => k >= 0), on = op.filter(k => T.ans[k] === ",").length;
-  return on * 2 > op.length ? "," : on * 2 < op.length ? "" : (T.ans[i] === "," ? "" : ",");
-}
 function controls() {
   const g = M.grade(T.m, T.ans, T.sys);
   const rvMangler = T.rvList.filter(x => !T.rv[x.id]).length;
@@ -880,6 +882,16 @@ function controls() {
   if ($("bNext")) $("bNext").onclick = afterText;
   if ($("bTip")) $("bTip").onclick = () => { const k = M.tip(T.m, T.ans, null, T.sys); if (k < 0) { flash("Du har sat noget alle de steder, hvor der skal stå noget"); return; } SV.tips--; save(); T.tip = k; render(); flash("💡 Her skal der stå noget"); };
 }
+function vurder(g) {
+  const sat = i => T.m.type === "klik" ? !!T.ans[i] : !!T.ans[i];
+  const placed = g.res.map((r, i) => i).filter(i => sat(i)).length;
+  const bad = g.res.map((r, i) => SAT_FORKERT.has(r) && (sat(i) || r === "system") ? i : -1).filter(i => i >= 0);
+  const miss = g.res.map((r, i) => MANGLER.has(r) ? i : -1).filter(i => i >= 0);
+  /* står over halvdelen af elevens tegn forkert, markeres intet – så gæt overalt afslører ikke facit */
+  T.blind = bad.length * 2 > Math.max(1, placed);
+  T.marks = new Set(T.blind ? [] : bad);
+  T.miss = miss;
+}
 function submit() {
   const g = M.grade(T.m, T.ans, T.sys); if (!g.unlocked || T.rvList.some(x => !T.rv[x.id])) return;
   closeMenu(); T.tip = -1;
@@ -887,29 +899,45 @@ function submit() {
   T.first = g.ok; T.gr = g;
   firstResult(g.ok, secs);
   if (g.ok) { T.phase = "done"; render(); $("fb").innerHTML = '<div class="fb good pop"><b>' + praise() + "</b> " + coinTxt() + "</div>"; return; }
-  T.phase = "fix";
-  g.res.forEach((r, i) => { if (r && r !== "ok") T.tries[i] = 1; });
+  T.phase = "fix"; vurder(g);
+  T.marks.forEach(i => T.tries[i] = 1);
   render(); fbFix(g);
 }
+/* manglende tegn som antal pr. linje (linjerne, som teksten står på skærmen) */
+function manglerTekst() {
+  if (!T.miss || !T.miss.length) return "";
+  const sel = T.m.type === "stort" ? "[data-w]" : "[data-g]", els = [...$("area").querySelectorAll(sel)];
+  const tops = [...new Set(els.map(e => Math.round(e.getBoundingClientRect().top / 6)))].sort((x, y) => x - y);
+  const linje = i => { const e = $("area").querySelector(sel.replace("]", '="' + i + '"]')); return e ? tops.indexOf(Math.round(e.getBoundingClientRect().top / 6)) + 1 : 0; };
+  const pr = {}; T.miss.forEach(i => { const l = linje(i); pr[l] = (pr[l] || 0) + 1; });
+  const hvad = T.m.type === "stort" ? n => n + (n === 1 ? " ord mangler stort begyndelsesbogstav" : " ord mangler stort begyndelsesbogstav") : T.m.type === "afsnit" ? n => n + (n === 1 ? " afsnit mangler" : " afsnit mangler") : n => "der mangler " + n + " tegn";
+  const dele = Object.keys(pr).map(Number).sort((x, y) => x - y).map(l => hvad(pr[l]) + " i linje " + l);
+  const t = dele.length > 1 ? dele.slice(0, -1).join(", ") + " og " + dele[dele.length - 1] : dele[0];
+  return t[0].toUpperCase() + t.slice(1) + ".";
+}
 function fbFix(g) {
-  const n = g.res.filter(r => r && r !== "ok").length, okN = g.res.filter(r => r === "ok").length;
-  const kinds = [...new Set(g.res.filter(r => r && r !== "ok"))];
-  $("fb").innerHTML = '<div class="fb"><b>Næsten!</b> ' + (okN ? okN + " rigtige. " : "") + n + (n === 1 ? " sted skal" : " steder skal") + " rettes, før teksten går i tryk. Klik på de markerede." +
-    "<ol>" + kinds.map(k => "<li>" + esc(M.HVORFOR[k]) + "</li>").join("") + '</ol><p class="sub" style="margin-top:6px">' + esc(T.o.forklaring || "") + "</p></div>";
+  const n = T.marks.size, mt = manglerTekst();
+  const kinds = [...new Set([...T.marks].map(i => g.res[i]))];
+  $("fb").innerHTML = '<div class="fb"><b>Ikke helt endnu.</b> ' +
+    (T.blind ? "Mange af dine tegn står forkert. Læs teksten højt for dig selv, og ret, hvor du hører en pause – så markerer vi de forkerte." :
+      (n ? n + (n === 1 ? " af dine tegn står" : " af dine tegn står") + " forkert – de er markeret med rødt. " : "")) +
+    (mt && !T.blind ? " " + esc(mt) : "") +
+    (kinds.length && !T.blind ? "<ol>" + kinds.map(k => "<li>" + esc(M.HVORFOR[k]) + "</li>").join("") + "</ol>" : "") + '<p class="sub" style="margin-top:6px">Brug ❓ Reglen, hvis du er i tvivl.</p></div>';
 }
 function recheck() {
   const g = M.grade(T.m, T.ans, T.sys); closeMenu();
   if (g.ok) { T.phase = "done"; T.gr = g; render(); SND.ok(); $("fb").innerHTML = '<div class="fb good pop"><b>Rettet! Teksten går i tryk.</b> <span class="sub">Point tæller kun første forsøg – men nu sidder reglen bedre.</span></div>'; return; }
-  g.res.forEach((r, i) => { if (r && r !== "ok") T.tries[i] = (T.tries[i] || 0) + 1; });
-  T.gr = g; SND.hm(); render(); fbFix(g);
-  const two = g.res.some((r, i) => r && r !== "ok" && T.tries[i] >= 2);
-  if (two) $("fb").querySelector(".fb").insertAdjacentHTML("beforeend", '<p style="margin:6px 0 0"><b>Tip:</b> Klik på et markeret sted igen – nu viser menuen det rigtige tegn, og du sætter det selv.</p>');
+  T.gr = g; vurder(g);
+  T.marks.forEach(i => T.tries[i] = (T.tries[i] || 0) + 1);
+  SND.hm(); render(); fbFix(g);
+  if ([...T.marks].some(i => T.tries[i] >= 2)) $("fb").querySelector(".fb").insertAdjacentHTML("beforeend", '<p style="margin:6px 0 0"><b>Tip:</b> Klik på et rødt sted igen – nu står reglen i menuen.</p>');
 }
 const praise = () => ["Perfekt!", "Skarpt rettet!", "Lige i skabet!", "Sådan!", "Redaktøren er glad!"][rnd(5)];
 function coinTxt() { return T.coinsGot ? '<span class="pill">🪙 +' + T.coinsGot + "</span>" : ""; }
 function firstResult(ok, secs) {
   const s = T.s;
-  if (s.isSpor) { if (ok) SND.ok(); else SND.hm(); return; }
+  /* spor logges også til læreren (qid = sporets id, bane = sporets regel) – uden mønter (dem giver spørgsmålet) */
+  if (s.isSpor) { if (T.o.bane && /^R([1-9]|10)$/.test(T.o.bane)) logAnswer({id: T.o.id, bane: T.o.bane, delregel: T.o.delregel || "spor"}, ok, secs, 2); if (ok) SND.ok(); else SND.hm(); return; }
   logAnswer(T.o, ok, secs, s.niveau || T.o.niveau);
   if (ok) { const c = s.st ? 10 : MULT[T.o.niveau] || 10; T.coinsGot = c; addCoins(c); SND.ok(); } else SND.hm();
 }
@@ -927,6 +955,7 @@ function playVaelg() {
   $("area").innerHTML = '<div class="cards" id="vc">' + T.order.map((x, i) => '<button class="choice" data-i="' + i + '">' + esc(x) + "</button>").join("") + "</div>";
   $("ctl").innerHTML = "";
   $("vc").querySelectorAll("button").forEach(b => b.onclick = () => pickV(b));
+  try { $("vc").querySelector("button").focus({preventScroll: true}); } catch (e) {}
 }
 function pickV(b) {
   if (T.phase === "done") return;
@@ -1051,6 +1080,7 @@ $("wCheck").onclick = () => {
   const K = KV[WT.vi];
   const kilder = [WT.txt].concat(HVORFOR[WT.b] || [], BANK.filter(o => K.baner.includes(o.bane)).map(o => o.tekst ? M.plain(o, 1) : (o.facit || "") + " " + (o.opgave || "")), [M.plain({tekst: K.stortekst.tekst}, 1)]);
   if (M.kopi(t, kilder) >= 0.5) { $("wErr").textContent = "Det meste af teksten står allerede i opgaven eller spillet. Skriv med dine egne ord."; return; }
+  if (!M.omEmnet(t, KV[WT.vi].dintur.ramme)) { $("wErr").textContent = "Handler din tekst om opgaven? Skriv om det, opgaven beder om – fx med ordene: " + M.noegleord(KV[WT.vi].dintur.ramme).slice(0, 3).join(", ") + "."; return; }
   $("wErr").textContent = "";
   const navne = $("wNames").value.split(",").map(x => x.trim()).filter(Boolean);
   const cur = M.tekstretter(t, WT.regler, navne);
@@ -1083,8 +1113,8 @@ function saveWrite() {
 }
 
 /* ---------- start ---------- */
-/* navne (ord med stort, der ikke står efter et slut-tegn) fra banken, sporene, de store tekster og replikvalgene */
-const NAMES = M.names([{tekst: "x " + KV.flatMap(K => [K.ankomst.npc, (K.dintur || {}).npc]).filter(Boolean).map(n => n.split(" ").length > 1 ? n.split(" ").slice(1).join(" ") : n).join(" x ")}].concat(BANK,H ? H.kapitler.flatMap(k => k.spor || []).filter(s => s.tekst) : [], KV.map(K => ({tekst: K.stortekst.tekst})), KV.flatMap(K => (K.stortekst.replikvalg || []).map(r => ({tekst: r.facit}))), BANK.filter(o => o.facit).map(o => ({tekst: o.facit}))));
+/* navne: ord med stort midt i en sætning, som aldrig står med lille, + personernes egennavne (motor.js navnesaet) */
+const NAMES = M.navnesaet(BANK, KV, H);
 loadSV(); hud();
 show("sLogin");
 if (!KV.length) { $("le").textContent = "Byen mangler (verden.json). Spørg din lærer."; }
@@ -1104,7 +1134,9 @@ if (TEST) window.__rv = {
   pos: () => ({x: G.p.x, y: G.p.y}),
   /* skærmkoordinat (i canvas) for et felt – til klik-test */
   skaerm(x, y) { const c = cam(); return {x: (x + .5 - c.x) * G.T + G.w / 2, y: (y + .5 - c.y) * G.T + G.h / 2}; },
-  fast: (x, y) => V.fast(WD, x, y, aabent())
+  fast: (x, y) => V.fast(WD, x, y, aabent()),
+  /* spring de små opgaver over i et kvarter (kun test): alle ledetråde fundet, så den store tekst er næste mål */
+  klarTilStor(vi) { const k = kst(vi); k.ank = true; kaede(vi).forEach(st => k.fundet[st.id] = true); save(); updateGaade(); const m = maal(vi); return m && m.type; }
 };
 /*/TEST*/
 }
