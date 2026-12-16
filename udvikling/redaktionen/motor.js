@@ -16,6 +16,8 @@ const upFirst = w => { const i = w.search(/\p{L}/u); return i < 0 ? w : w.slice(
 const lowFirst = w => { const i = w.search(/\p{L}/u); return i < 0 ? w : w.slice(0, i) + w[i].toLowerCase() + w.slice(i + 1); };
 const firstLetter = w => { const m = w.match(/\p{L}/u); return m ? m[0] : ""; };
 const core = w => w.replace(/\(,\)|[^\p{L}]/gu, "");
+/* {RV1} = indlejret replikvalg i en stor tekst (ikke et mellemrum) */
+const PH = /^\{RV\d+\}$/;
 
 /* Navne i hele banken: ord med stort, der ikke står først i en sætning.
    Bruges i R1, så "Asta" ikke vises som "asta", når punktummet foran er fjernet. */
@@ -26,6 +28,7 @@ function names(bank) {
     let start = true;
     for (const t of o.tekst.split(/\s+/)) {
       if (t === "¶" || t === "(¶)" || !t) { continue; }
+      if (PH.test(t)) { start = true; continue; }
       const c = core(t);
       if (!start && isUp(firstLetter(t)) && c.length > 1 && c !== "I") s.add(c);
       start = END.test(t.replace(/\(,\)$/, "").replace(/["»«]$/, ""));
@@ -59,14 +62,14 @@ function parse(o, nm) {
   let prevEnd = true;
   toks.forEach((t, i) => {
     let w = t, req = "", opt = false;
-    if (bane === "R1") { const m = w.match(/^(.*?)([.?!])$/); if (m) { w = m[1]; req = m[2]; } }
+    if (bane === "R1") { if (/\(\.\)$/.test(w)) { w = w.slice(0, -3); req = "."; opt = true; } else { const m = w.match(/^(.*?)([.?!])$/); if (m) { w = m[1]; req = m[2]; } } }
     else if (/\(,\)$/.test(w)) { w = w.slice(0, -3); req = ","; opt = true; }
     else if (/,$/.test(w)) { w = w.slice(0, -1); req = ","; }
     const low = bane === "R1" && i > 0 && prevEnd && !(nm && nm.has(core(w)));
     words.push({base: low ? lowFirst(w) : w, lowered: low});
     const fixedEnd = /[.?!:;]$/.test(w);
-    gaps.push({req, opt, click: bane === "R1" ? true : (i < toks.length - 1 && !fixedEnd)});
-    prevEnd = bane === "R1" ? !!req : END.test(w);
+    gaps.push({req, opt, click: bane === "R1" ? true : (i < toks.length - 1 && !fixedEnd && !PH.test(w))});
+    prevEnd = bane === "R1" ? !!req && !opt : END.test(w);
   });
   const needed = gaps.filter(g => g.click && !g.opt && g.req).length;
   return {type, bane, id: o.id, words, gaps, needed};
@@ -83,7 +86,7 @@ function shown(m, ans, i) {
 
 /* Facit – system 1 = med startkomma, 0 = uden */
 function facit(m, sys) {
-  if (m.type === "klik") return m.gaps.map(g => g.opt ? (sys === 0 ? "" : ",") : g.req);
+  if (m.type === "klik") return m.gaps.map(g => g.opt ? (sys === 0 ? "" : g.req) : g.req);
   if (m.type === "stort") return m.words.map(w => w.req);
   if (m.type === "afsnit") return m.gaps.map(g => g.req);
   return null;
@@ -110,7 +113,7 @@ function grade(m, ans, sys) {
       else if (a === "," && /[.?!]/.test(g.req)) res.push("splejs");
       else res.push("forkert");
     });
-    const on = opts.filter(i => ans[i] === ","), off = opts.filter(i => !ans[i]), bad = opts.filter(i => ans[i] && ans[i] !== ",");
+    const on = opts.filter(i => ans[i] && ans[i] === m.gaps[i].req), off = opts.filter(i => !ans[i]), bad = opts.filter(i => ans[i] && ans[i] !== m.gaps[i].req);
     bad.forEach(i => res[i] = "forkert");
     if (strict && (sys === 1 || sys === 0)) { on.forEach(i => res[i] = sys ? "ok" : "sys-ekstra"); off.forEach(i => res[i] = sys ? "sys-mangler" : null); }
     else if (strict && on.length && off.length) { (on.length <= off.length ? on : off).forEach(i => res[i] = "system"); (on.length <= off.length ? off : on).forEach(i => res[i] = res[i] || null); }
@@ -150,6 +153,52 @@ function tip(m, ans, rnd, sys) {
 function plain(o, sys) {
   return String(o.tekst).replace(/\s*\(¶\)\s*|\s*¶\s*/g, " ").replace(/\(,\)/g, sys ? "," : "").replace(/\s+/g, " ").trim();
 }
+
+/* ---------- Stor tekst: korrekturrunder ----------
+   Kategorier: E = . ? ! (R1), C = komma (R2–R5), K = store bogstaver (R7), P = afsnit (R8).
+   Runde r: tidligere runders tegn står rettet, senere runders fjernes, den aktuelle er opgaven.
+   R1 før en komma-runde: hvert komma foran og/men/eller/for/så bliver "(.)" =
+   både intet og punktum er rigtigt. valg = indeks (i hele teksten) hvor eleven valgte punktum:
+   dér står punktum + stort bogstav i de næste runder, og kommaet udgår af komma-runden. */
+const KAT = {R1: "E", R2: "C", R3: "C", R4: "C", R5: "C", R7: "K", R8: "P"};
+const BINDE = /^(og|men|eller|for|så)$/i;
+/* Regel 1 (mild): i en R1-runde før en komma-runde godkendes BÅDE intet og punktum ved hvert mellemrum,
+   hvor det endelige tegn er komma foran og/men/eller/for/så – uden at gætte på, om det er to helsætninger.
+   Hellere for mild end at dømme et forsvarligt punktum forkert. */
+const ren = w => String(w || "").replace(/\(,\)|\(\.\)/g, "").replace(/[^\p{L}]/gu, "").toLowerCase();
+const kommaFoerBindeord = (full, i) => /,$/.test(full[i]) && !/\(,\)$/.test(full[i]) && BINDE.test(ren(full[i + 1]));
+function rundeTekst(st, r, valg) {
+  const runder = st.runder, cur = runder[r], kat = KAT[cur];
+  const later = new Set(runder.slice(r + 1).map(b => KAT[b]));
+  const r1 = runder.indexOf("R1"), vs = new Set(r1 >= 0 && r > r1 ? (valg || []) : []);
+  const full = String(st.tekst).trim().split(/\s+/);
+  const toks = [], idx = [];
+  full.forEach((t0, i) => {
+    let t = t0;
+    if ((t === "¶" || t === "(¶)") && cur !== "R8") return;
+    /* et ord, der kommer efter elevens valgfrie punktum, får stort bogstav (står rettet) */
+    let prev = i - 1; while (prev >= 0 && (full[prev] === "¶" || full[prev] === "(¶)")) prev--;
+    const efterValg = prev >= 0 && vs.has(prev);
+    if (vs.has(i)) t = t.replace(/(\(,\)|,)$/, "") + ".";   /* elevens punktum står rettet; kommaet udgår af komma-runden */
+    else if (later.has("C") && kat !== "C") {
+      const optP = cur === "R1" && kommaFoerBindeord(full, i);
+      t = t.replace(/(\(,\)|,)$/, "") + (optP ? "(.)" : "");
+    } else if (kat !== "C") t = t.replace(/\(,\)$/, ",");
+    if (efterValg) t = upFirst(t);
+    toks.push(t); idx.push(i);
+  });
+  return {tekst: toks.join(" "), idx};
+}
+/* Runde r i kvarterets store tekst som opgave. runde_regler (fx {"R2": ["R2","R3"]}): én runde kan dække flere regler.
+   Svaret logges som rundens FØRSTE regel (bane), qid = "ST-K1-R1"; forklaringen er rundens egen. */
+function rundeOpgave(K, r, valg) {
+  const st = K.stortekst, b = st.runder[r], d = rundeTekst(st, r, valg);
+  const regler = ((st.runde_regler || {})[b] || [b]).slice();
+  return {id: "ST-" + K.id + "-" + regler[0], bane: regler[0], type: TYPE[b], tekst: d.tekst, idx: d.idx, regler,
+    forklaring: (st.forklaringer || {})[b] || "", delregel: "stor tekst " + regler.join("+")};
+}
+/* Hvilke valgfrie punktummer eleven satte i R1-runden → indeks i hele teksten */
+function rundeValg(m, ans, idx) { const out = []; m.gaps.forEach((g, i) => { if (g.opt && g.req === "." && ans[i] === ".") out.push(idx[i]); }); return out; }
 
 /* ---------- Trykfejl-jagt: tre korte sætninger, én med fejl ---------- */
 const TF_KILDE = {R6: "R1", R8: "R1", R9: "R2", R10: "R5"};
@@ -337,6 +386,6 @@ function kopi(tekst, kilder) {
   return mine.filter(x => src.has(x)).length / mine.length;
 }
 
-const API = {volapyk, kodeOK, kopi, saetninger, TYPE, MENU, menuFor, names, parse, blank, shown, facit, grade, HVORFOR, tip, plain, trykfejl, tekstretter, upFirst, lowFirst};
+const API = {rundeOpgave, rundeTekst, rundeValg, kommaFoerBindeord, KAT, PH, volapyk, kodeOK, kopi, saetninger, TYPE, MENU, menuFor, names, parse, blank, shown, facit, grade, HVORFOR, tip, plain, trykfejl, tekstretter, upFirst, lowFirst};
 if (typeof module !== "undefined" && module.exports) module.exports = API; else root.MOTOR = API;
 })(typeof window !== "undefined" ? window : this);

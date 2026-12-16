@@ -27,7 +27,8 @@ Normen er Dansk Sprognævns Retskrivningsordbogen (RO, 5. udg. 2024) og "Komma �
 ### 3.3 Foran ledsætning (startkomma, R4) – valgfrit
 - Det er valgfrit at sætte startkomma: *Jeg tror(,) at hun kommer.* Man skal bruge samme princip i hele teksten (DSN basisregler). Sprognævnets anbefaling af at undlade startkomma bortfaldt med RO 5. udg. (nov. 2024).
 - Spillet: begge systemer godkendes, men eleven skal være konsekvent i hele uddraget. Blandes systemerne, er svaret forkert ("Vælg ét system og hold det").
-- I indskudte ledsætninger (*Bilen(,) som stod der, var rød*) er kommaet foran valgfrit og kommaet efter obligatorisk. De må bruges på R3/R4 niveau 3, markeret præcis sådan.
+- Undtagelse: Uddybende (parentetiske) ledsætninger efter navne og andre entydige ord har komma på BEGGE sider, og kommaet foran er obligatorisk: *Pedellen Viggo, som har passet hallen i tyve år, kom for sent.* (DSN, Komma – basisreglerne 2025). `(,)` bruges kun foran nødvendige (afgrænsende) ledsætninger.
+- I indskudte nødvendige ledsætninger (*Bilen(,) som stod der, var rød*) er kommaet foran valgfrit og kommaet efter obligatorisk. De må bruges på R3/R4 niveau 3, markeret præcis sådan.
 - UNDGÅ i hele banken: sætningsknuder (*Det er den bog(,) jeg tror(,) han læste*) og ledsætninger uden indleder, hvor eleven ikke kan se grænsen.
 ### 3.4 Opremsning (R5) – obligatorisk
 - Komma mellem led i opremsning, hvor der kunne have stået *og/eller*: *Vi skal bruge mel, sukker, æg og smør.* Intet komma foran det sidste *og*.

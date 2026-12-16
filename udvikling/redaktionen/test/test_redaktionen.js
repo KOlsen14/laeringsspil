@@ -1,4 +1,5 @@
-/* Playwright-test af Tekstværkstedet (elevspil + lærerside) mod mock-Supabase.
+/* v1-TEST (banekortet). Skabelonen er nu v2 (byen Havnstrup) – brug test/test_v2.js. Denne fil passer kun til v1-skabelonen i git (commit 32cb55f).
+   Playwright-test af Tekstværkstedet (elevspil + lærerside) mod mock-Supabase.
    Kør fra udvikling/redaktionen:  node test/test_redaktionen.js
    Bygger først spillet (build.py) og kører unit-testen af motoren. */
 const {chromium} = require("playwright");

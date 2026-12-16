@@ -1,0 +1,815 @@
+{
+ "kvarterer": [
+  {
+   "id": "K1",
+   "navn": "Sportsklubben",
+   "baner": [
+    "R1",
+    "R2"
+   ],
+   "steder_navne": [
+    "Indgangen",
+    "Materialerummet",
+    "Pedelkontoret",
+    "Kiosken",
+    "Omklædningsrummet",
+    "Udskiftningsbænken",
+    "Målet",
+    "Tavlen",
+    "Porten til havnen"
+   ],
+   "ankomst": {
+    "npc": "Træner Hansen",
+    "sted": "Indgangen",
+    "replik": "Godt, du kom! Nogen har fjernet alle tegn fra opslaget på vores tavle, og lørdagens kamp endte i kaos. Viggo og Asta har fundet spor rundt omkring i klubben.",
+    "gaade": "Start der, hvor boldene sover om natten, og hvor kegler og net venter på næste træning.",
+    "naeste": "K1-1",
+    "hint": "Boldene ligger ikke ude på banen om natten. Hvor bliver udstyret gemt?"
+   },
+   "steder": [
+    {
+     "id": "K1-1",
+     "ting": "seddel",
+     "navn": "Materialerummet",
+     "foer": "På døren til materialerummet hænger en seddel om oprydning efter træning. Alle tegn er væk.",
+     "opgave": {
+      "kilde": "bank",
+      "bane": "R1"
+     },
+     "ledetraad": "Låsen til materialerummet er hel. Den, der var her, havde en nøgle.",
+     "gaade": "Én person låser klubben af hver aften og skriver alt ned, han ser. Find det lille rum, hvor han har sine nøgler og sin logbog.",
+     "naeste": "K1-2",
+     "hint": "Hvem passer bygningen og har alle nøglerne? Viggo er pedel."
+    },
+    {
+     "id": "K1-2",
+     "ting": "person",
+     "navn": "Pedelkontoret",
+     "foer": "Pedellen Viggo viser dig sin logbog. Skyggen har også været her: tegnene er væk.",
+     "opgave": {
+      "kilde": "spor",
+      "id": "S1-1"
+     },
+     "ledetraad": "Kioskdamens røde kuglepen forsvandt fra skuffen om natten.",
+     "gaade": "Viggo lagde noget i en skuffe, og næste morgen var den tom. Gå hen og se efter i skuffen selv.",
+     "naeste": "K1-3",
+     "hint": "Læs logbogen igen. Skuffen sidder under kassen. Hvor i klubben står der en kasse?"
+    },
+    {
+     "id": "K1-3",
+     "ting": "seddel",
+     "navn": "Kiosken",
+     "foer": "Skuffen under kassen er ikke tom længere. Der ligger en seddel uden tegn.",
+     "opgave": {
+      "kilde": "spor",
+      "id": "S1-2"
+     },
+     "ledetraad": "Skyggens næste mål vågner tidligt hver morgen. Skyggen har en gammel nøgle til stedet.",
+     "gaade": "Hvor tager spillerne støvler på før kampen og skyller mudderet af bagefter? Der hænger et opslag på væggen.",
+     "naeste": "K1-4",
+     "hint": "Tænk på bruser, håndklæder og bænke fyldt med tøj."
+    },
+    {
+     "id": "K1-4",
+     "ting": "opslagstavle",
+     "navn": "Omklædningsrummet",
+     "foer": "På væggen hænger et opslag fra træneren til holdet. Kommaerne mangler.",
+     "opgave": {
+      "kilde": "bank",
+      "bane": "R2"
+     },
+     "ledetraad": "På bænken ligger en strikket hue. Asta siger, at den er hendes mormors.",
+     "gaade": "Under kampen har træneren en fast plads. Hun sidder sammen med dem, der venter på at komme ind på banen.",
+     "naeste": "K1-5",
+     "hint": "Hvor sidder reserverne, mens de andre spiller?"
+    },
+    {
+     "id": "K1-5",
+     "ting": "bænk",
+     "navn": "Udskiftningsbænken",
+     "foer": "Under bænken ligger trænerens notesbog. Hun har skrevet om opslaget på tavlen.",
+     "opgave": {
+      "kilde": "spor",
+      "id": "S1-3"
+     },
+     "ledetraad": "Stavefejlen på tavlen var rettet med rød kuglepen. Skyggen går op i at skrive rigtigt.",
+     "gaade": "Asta bliver på banen, til lyset går ud. Hun øver skud, og hver gang hun rammer, ender bolden samme sted. Gå derhen.",
+     "naeste": "K1-6",
+     "hint": "Hvor ender bolden, når man scorer?"
+    },
+    {
+     "id": "K1-6",
+     "ting": "person",
+     "navn": "Målet",
+     "foer": "Asta står ved målet med sin telefon. Hun sendte en besked til træneren lørdag aften, men tegnene forsvandt.",
+     "opgave": {
+      "kilde": "spor",
+      "id": "S1-4"
+     },
+     "ledetraad": "En mørk skikkelse løb forbi klubhuset. Bagefter duftede der af blæk og nyt papir.",
+     "gaade": "Det hele begyndte med et opslag uden tegn. Gå tilbage til det sted, hvor klubbens nyheder hænger for alle, og hvor Skyggen skrev sit navn.",
+     "naeste": "ST",
+     "hint": "Hvor hang opslaget, som ingen kunne læse? Under det stod der kun ét ord."
+    }
+   ],
+   "stortekst": {
+    "sted": "Tavlen",
+    "titel": "Referat: Lørdagens kamp mod Strandby",
+    "intro": "Træner Hansen skrev et referat af lørdagens kamp, og Viggo satte det op på tavlen. Nu er alle tegn væk igen. Ret referatet i to runder.",
+    "tekst": "Lørdag skulle vi spille mod Strandby, men kampen blev et stort rod. Halvdelen af holdet ventede ved hallen, og resten stod nede på stranden. Ingen kunne læse opslaget på tavlen, for alle tegn var væk. Jeg ringede rundt i en halv time. Til sidst kom alle frem til banen, men da var det næsten mørkt. Vi spillede alligevel, og det blev en vild kamp. Strandby scorede to gange i første halvleg. Hvem vendte kampen? Det gjorde Asta med to flotte mål. I sidste minut ramte Noah overliggeren, så kampen endte uafgjort. Efter kampen var kiosken lukket, og ingen fik saft eller boller. Viggo satte referatet op på tavlen søndag morgen. Om aftenen var alle tegn væk igen.",
+    "runder": [
+     "R1",
+     "R2"
+    ],
+    "forklaringer": {
+     "R1": "Referatet består af mange korte sætninger. Sæt punktum, hvor en sætning slutter, og spørgsmålstegn efter det direkte spørgsmål.",
+     "R2": "Når og, men, for eller så binder to hele sætninger sammen, skal der komma foran bindeordet."
+    },
+    "afsloerer": "Nederst på referatet har nogen skrevet med rød kuglepen: Næste nat slukker jeg tegnene der, hvor byens nyheder bliver til."
+   },
+   "dintur": {
+    "npc": "Træner Hansen",
+    "ramme": "Skriv en besked til holdet om næste træning, så ingen står det forkerte sted. Skriv mindst to sætninger. Mindst én af dem skal have og, men, for eller så mellem to hele sætninger.",
+    "bane": "R2",
+    "min_saetninger": 2
+   },
+   "laas_sted": "Porten til havnen",
+   "laas": {
+    "opgave": "Hvor slår Skyggen til næste gang? Kombinér sporene, og skriv stedet som kode.",
+    "kode": [
+     "Avisen",
+     "Avis",
+     "Avisens trykkeri",
+     "Trykkeri",
+     "Trykkeriet",
+     "Redaktionen",
+     "Aviskontoret"
+    ],
+    "facit": "Avisen",
+    "hint": "Hvilket sted går i gang tidligt hver morgen OG dufter af blæk og nyt papir?",
+    "svar": [
+     "Biblioteket",
+     "Avisen",
+     "Svømmehallen"
+    ]
+   }
+  },
+  {
+   "id": "K2",
+   "navn": "Avisen",
+   "baner": [
+    "R3",
+    "R4"
+   ],
+   "steder_navne": [
+    "Hovedindgangen",
+    "Telefonbordet",
+    "Vagtstuen",
+    "Sportsredaktionen",
+    "Arkivet",
+    "Kantinen",
+    "Redaktørens kontor",
+    "Trykkeriet",
+    "Broen"
+   ],
+   "ankomst": {
+    "npc": "Praktikanten Ida",
+    "sted": "Hovedindgangen",
+    "replik": "Velkommen på avisen. Morgenens avis var fyldt med sætninger uden komma, og redaktøren er rasende. Pas på: Alle med adgang til trykkeriet er mistænkte.",
+    "gaade": "Læserne har ringet hele formiddagen for at klage. Start der, hvor deres opkald bliver taget imod og skrevet ned.",
+    "naeste": "K2-1",
+    "hint": "Hvor sidder den, der tager telefonen, når læserne ringer?"
+   },
+   "steder": [
+    {
+     "id": "K2-1",
+     "ting": "telefon",
+     "navn": "Telefonbordet",
+     "foer": "Ved telefonbordet ligger en besked fra en vred læser. Kommaerne er væk.",
+     "opgave": {
+      "kilde": "bank",
+      "bane": "R3"
+     },
+     "ledetraad": "Læserne klager kun over avisen fra i nat. Gårsdagens avis var helt fin.",
+     "gaade": "Nogen var inde i bygningen i nat. Find den, der går runder, mens alle andre sover.",
+     "naeste": "K2-2",
+     "hint": "Hvem passer på huset om natten? Se efter vagtens lille rum."
+    },
+    {
+     "id": "K2-2",
+     "ting": "seddel",
+     "navn": "Vagtstuen",
+     "foer": "Nattevagten har skrevet en rapport om natten. Skyggen har fjernet kommaerne.",
+     "opgave": {
+      "kilde": "spor",
+      "id": "S2-1"
+     },
+     "ledetraad": "Døren til trykkeriet gik op klokken fire. Alarmen hylede ikke, så døren blev åbnet med en nøgle.",
+     "gaade": "Byens natløb sluttede klokken fire. De journalister, der skriver om løb og kampe, var med hele natten. Find deres skriveborde.",
+     "naeste": "K2-3",
+     "hint": "Et natløb er sport. Hvor sidder de journalister, der skriver om sport?"
+    },
+    {
+     "id": "K2-3",
+     "ting": "seddel",
+     "navn": "Sportsredaktionen",
+     "foer": "På sportsredaktionen ligger noter om, hvem der kan have åbnet døren.",
+     "opgave": {
+      "kilde": "spor",
+      "id": "S2-2"
+     },
+     "ledetraad": "Viggo stod ved målstregen klokken fire. Praktikanten Ida har ingen nøgle.",
+     "gaade": "Ida er ny og har kun været her i tre uger. Gå derhen, hvor avisens gamle numre fra før hendes tid ligger stablet.",
+     "naeste": "K2-4",
+     "hint": "Hvor gemmer en avis alle de aviser, den har trykt før?"
+    },
+    {
+     "id": "K2-4",
+     "ting": "skilt",
+     "navn": "Arkivet",
+     "foer": "På reolen i arkivet hænger en seddel om lån af gamle aviser. Vælg et system for startkomma.",
+     "opgave": {
+      "kilde": "bank",
+      "bane": "R4"
+     },
+     "ledetraad": "I en avis fra sidste forår står en lille notits: Avisens korrekturlæser stopper efter mange år.",
+     "gaade": "Ida holder pause, når klokken bliver tolv. Hun spiser sin madpakke sammen med de andre ansatte. Find hende der.",
+     "naeste": "K2-5",
+     "hint": "Hvor spiser de ansatte frokost?"
+    },
+    {
+     "id": "K2-5",
+     "ting": "person",
+     "navn": "Kantinen",
+     "foer": "Ida sidder med sin madpakke og fortæller om avisen. Du skriver med, men tegnene forsvinder.",
+     "opgave": {
+      "kilde": "spor",
+      "id": "S2-3"
+     },
+     "ledetraad": "Avisen fyrede sin korrekturlæser sidste forår. Nu retter et program teksterne.",
+     "gaade": "Hvem på avisen bestemmer, hvem der bliver ansat og fyret? Gå til den rasende chef, og bed om at se listen over nøgler.",
+     "naeste": "K2-6",
+     "hint": "Chefen på en avis kaldes redaktøren."
+    },
+    {
+     "id": "K2-6",
+     "ting": "dør",
+     "navn": "Redaktørens kontor",
+     "foer": "Redaktøren lægger listen over nøgler på bordet og sukker.",
+     "opgave": {
+      "kilde": "spor",
+      "id": "S2-4"
+     },
+     "ledetraad": "Korrekturlæseren afleverede aldrig sin nøgle til trykkeriet.",
+     "gaade": "Korrekturlæseren beholdt sin nøgle til ét bestemt sted. Det er der, avisen bliver til papir hver nat. Gå derhen.",
+     "naeste": "ST",
+     "hint": "Hvor bliver avisen trykt?"
+    }
+   ],
+   "stortekst": {
+    "sted": "Trykkeriet",
+    "titel": "Forsiden: Natløbet samlede byen",
+    "intro": "Her er morgenens forside, trykt uden et eneste komma. Ret den i to runder: først kommaet efter ledsætningen, så startkommaet, hvor du selv vælger system.",
+    "tekst": "Da klokken slog tolv i nat, startede byens første natløb ved hallen. Selvom det var koldt, mødte over to hundrede løbere op med pandelamper. Pedellen Viggo(,) som har passet hallen i tyve år, stod ved målstregen hele natten. Hvis en løber frøs, gav Viggo ham en kop varm kakao. Den sidste løber kom i mål klokken fire. Da solen stod op, var alle løberne kommet sikkert hjem. Arrangørerne siger(,) at løbet bliver gentaget næste år. De håber(,) at endnu flere vil være med. Mens byen sov, gik løberne gennem mørke gader og tomme parker. Mange fortæller(,) at det var den bedste nat i hele året.",
+    "runder": [
+     "R3",
+     "R4"
+    ],
+    "forklaringer": {
+     "R3": "Står en ledsætning først, sættes komma, hvor helsætningen fortsætter. En ledsætning skudt ind midt i sætningen får også komma efter sig.",
+     "R4": "Komma foran at og som er valgfrit. Vælg med eller uden startkomma, og hold det samme system på hele forsiden."
+    },
+    "afsloerer": "Nederst på forsiden står en ekstra linje skrevet med rød kuglepen: Den, der passede på jeres tegn, har stadig sin nøgle."
+   },
+   "dintur": {
+    "npc": "Redaktøren",
+    "ramme": "Skriv en kort rettelse til læserne om natten uden komma. Skriv tre til fire sætninger. Mindst én sætning skal begynde med Da, Hvis eller Selvom.",
+    "bane": "R3",
+    "min_saetninger": 3
+   },
+   "laas_sted": "Broen",
+   "laas": {
+    "opgave": "Sporene peger på et bestemt job. Hvilket job har Skyggen haft? Skriv jobbet som kode.",
+    "kode": [
+     "Korrekturlæser",
+     "Korrekturlæseren",
+     "Korrektur",
+     "Korrekturlæser på avisen",
+     "Avisens korrekturlæser"
+    ],
+    "facit": "Korrekturlæser på avisen",
+    "hint": "Døren blev åbnet med en nøgle. Hvem har et alibi, hvem har ingen nøgle, og hvem beholdt sin nøgle?",
+    "svar": [
+     "Pedel i hallen",
+     "Praktikant på avisen",
+     "Korrekturlæser på avisen"
+    ]
+   }
+  },
+  {
+   "id": "K3",
+   "navn": "Gyserforlaget",
+   "baner": [
+    "R5",
+    "R6"
+   ],
+   "steder_navne": [
+    "Lågen",
+    "Postkassen",
+    "Skrivebordet",
+    "Bogreolen",
+    "Trappen",
+    "Pejsestuen",
+    "Kælderen",
+    "Tårnværelset",
+    "Den gamle låge"
+   ],
+   "ankomst": {
+    "npc": "Forfatteren Holm",
+    "sted": "Lågen",
+    "replik": "Kom indenfor, men pas på trinene. Mit nye manuskript er kommet tilbage uden et eneste tegn, og der er små tegninger i margenen.",
+    "gaade": "Manuskriptet kom ikke med bud. Det lå i den, der står ved hegnet og spiser breve hver dag.",
+    "naeste": "K3-1",
+    "hint": "Hvad står ude ved hegnet og får breve ind gennem en sprække?"
+   },
+   "steder": [
+    {
+     "id": "K3-1",
+     "ting": "seddel",
+     "navn": "Postkassen",
+     "foer": "I postkassen ligger endnu et brev til Holm. Kommaerne er væk.",
+     "opgave": {
+      "kilde": "bank",
+      "bane": "R5"
+     },
+     "ledetraad": "Manuskriptet kom med posten uden afsender. Adressen på konvolutten er skrevet med rød kuglepen.",
+     "gaade": "Holm skriver sine historier om natten ved levende lys. Gå derhen, hvor stearinlyset står, og papiret ligger i bunker.",
+     "naeste": "K3-2",
+     "hint": "Hvor sidder en forfatter, når han skriver?"
+    },
+    {
+     "id": "K3-2",
+     "ting": "seddel",
+     "navn": "Skrivebordet",
+     "foer": "På skrivebordet ligger en besked fra Holm til dig.",
+     "opgave": {
+      "kilde": "spor",
+      "id": "S3-1"
+     },
+     "ledetraad": "Skyggen har tegnet en lille ugle med rød kuglepen i hjørnet af hver side.",
+     "gaade": "Uglen minder Holm om noget. Svaret gemmer sig i hans gamle bøger. Gå derhen, hvor de står i lange, støvede rækker.",
+     "naeste": "K3-3",
+     "hint": "Hvor står bøgerne i et hus?"
+    },
+    {
+     "id": "K3-3",
+     "ting": "person",
+     "navn": "Bogreolen",
+     "foer": "Holm trækker en gammel bog ud af reolen og bladrer i den.",
+     "opgave": {
+      "kilde": "spor",
+      "id": "S3-2"
+     },
+     "ledetraad": "Kun to har rettet Holms bøger: redaktøren Bent og en korrekturlæser fra avisen. Det var korrekturlæseren, der tegnede ugler.",
+     "gaade": "Bent har lagt sine rettelser et sted, der knirker. Hvert trin siger en lyd, når man går op mod tårnet.",
+     "naeste": "K3-4",
+     "hint": "Hvad knirker under fødderne, når man går op?"
+    },
+    {
+     "id": "K3-4",
+     "ting": "seddel",
+     "navn": "Trappen",
+     "foer": "På et trin ligger en side med dialog fra Bent. Hvilken version af replikken er rigtig?",
+     "opgave": {
+      "kilde": "bank",
+      "bane": "R6"
+     },
+     "ledetraad": "Bent har skrevet sine rettelser med blyant. Holm siger, at Bent kun retter med blyant.",
+     "gaade": "Holm fryser, når han læser gys. Find ham der, hvor ilden knitrer, og brændet ligger klar.",
+     "naeste": "K3-5",
+     "hint": "Hvor i huset tænder man op med brænde?"
+    },
+    {
+     "id": "K3-5",
+     "ting": "person",
+     "navn": "Pejsestuen",
+     "foer": "Holm sidder ved pejsen og kigger på uglerne i margenen.",
+     "opgave": {
+      "kilde": "spor",
+      "id": "S3-3"
+     },
+     "ledetraad": "Holm kan næsten ikke tro, at korrekturlæseren ville ødelægge hans tekster.",
+     "gaade": "Den sidste side af manuskriptet faldt ud, da Holm bar kassen ind. Den ligger under jorden, hvor syltetøjet står på hylderne.",
+     "naeste": "K3-6",
+     "hint": "Hvilket rum ligger under jorden?"
+    },
+    {
+     "id": "K3-6",
+     "ting": "seddel",
+     "navn": "Kælderen",
+     "foer": "På den sidste side har Skyggen skrevet en note til Holm.",
+     "opgave": {
+      "kilde": "spor",
+      "id": "S3-4"
+     },
+     "ledetraad": "Skyggen vil slukke lyset på alle byens telefoner. Ord uden tegn er svære at forstå.",
+     "gaade": "Resten af kapitlet ligger højest oppe i huset, hvor man kan se hele byen gennem et rundt vindue.",
+     "naeste": "ST",
+     "hint": "Gå så højt op i huset, som du kan komme."
+    }
+   ],
+   "stortekst": {
+    "sted": "Tårnværelset",
+    "titel": "Kapitel tretten: Kisten i fyrtårnet",
+    "intro": "Holm læser højt fra sit nye kapitel. Sæt kommaerne, og vælg den rigtige version af hver replik undervejs.",
+    "tekst": "Mira, Jonas og hunden Bob gik op ad den smalle trappe i fyrtårnet. Væggene var våde, kolde og dækket af grønt mos. Øverst oppe stod en gammel kiste med et skilt på låget. Der stod: Kære gæst, luk mig aldrig op. {RV1} Jonas, Miras storebror, tog et skridt tilbage. Mira løftede alligevel låget. Inde i kisten lå et tov, en lygte, et kompas og en rusten nøgle. Pludselig gik lyset ud. Bob knurrede, gøede og løb ned ad trappen. {RV2} Nede fra mørket lød en svag stemme. Den kaldte på Mira, Jonas og Bob en efter en. Nej, det kunne ikke passe. Stemmen kendte deres navne. Mira, den modige af dem, tog lygten og tændte den.",
+    "runder": [
+     "R5"
+    ],
+    "forklaringer": {
+     "R5": "Komma mellem led i en opremsning, men ikke foran og. Komma efter tiltale og svarord og på begge sider af en forklarende tilføjelse."
+    },
+    "replikvalg": [
+     {
+      "id": "RV1",
+      "bane": "R6",
+      "opgave": "Mira lægger hånden på kisten. Hvilken version af replikken er rigtig?",
+      "svar": [
+       "\"Den har ventet på os.\" hviskede Mira.",
+       "\"Den har ventet på os,\" hviskede Mira.",
+       "\"Den har ventet på os,\" Hviskede Mira."
+      ],
+      "facit": "\"Den har ventet på os,\" hviskede Mira.",
+      "forklaring": "Replikkens punktum bliver til komma, når den anførende sætning følger efter. Den begynder med lille bogstav.",
+      "delregel": "replik-efter"
+     },
+     {
+      "id": "RV2",
+      "bane": "R6",
+      "opgave": "Bob forsvinder ned ad trappen, og Jonas råber efter ham. Hvilken version af replikken er rigtig?",
+      "svar": [
+       "\"Bob kom tilbage!\" råbte Jonas.",
+       "\"Bob, kom tilbage!\" Råbte Jonas.",
+       "\"Bob, kom tilbage!\" råbte Jonas."
+      ],
+      "facit": "\"Bob, kom tilbage!\" råbte Jonas.",
+      "forklaring": "Udråbstegnet i replikken bevares, og råbte skrives med lille. Bob får komma, fordi Jonas taler til ham.",
+      "delregel": "replik-udråb+tiltale"
+     }
+    ],
+    "afsloerer": "I margenen har Bent skrevet med blyant: Spændende kapitel! Men uglen i hjørnet er tegnet med rød kuglepen."
+   },
+   "dintur": {
+    "npc": "Forfatteren Holm",
+    "ramme": "Fortsæt scenen i fyrtårnet med tre til fire sætninger. Brug én opremsning, og lad Mira tale til Jonas eller Bob med navn.",
+    "bane": "R5",
+    "min_saetninger": 3
+   },
+   "laas_sted": "Den gamle låge",
+   "laas": {
+    "opgave": "To personer har rettet Holms bøger. Hvem af dem kan IKKE være Skyggen? Skriv navnet som kode.",
+    "kode": [
+     "Bent",
+     "Redaktøren",
+     "Holms redaktør",
+     "Redaktør"
+    ],
+    "facit": "Bent",
+    "hint": "Skyggen tegner ugler. Hvem af de to tegnede ugler i margenen – og hvem er så den anden?",
+    "svar": [
+     "Bent",
+     "Holm",
+     "Ida"
+    ]
+   }
+  },
+  {
+   "id": "K4",
+   "navn": "Feedet",
+   "baner": [
+    "R7",
+    "R8"
+   ],
+   "steder_navne": [
+    "Torvet",
+    "Busstoppestedet",
+    "Mobilmasten",
+    "Skateparken",
+    "Springvandet",
+    "Caféen",
+    "Storskærmen",
+    "Plakatvæggen",
+    "Havnebroen"
+   ],
+   "ankomst": {
+    "npc": "Liv",
+    "sted": "Torvet",
+    "replik": "Hej, jeg er Liv, Maltes søster. Byens app Feedet er gået amok. Opslag står uden store bogstaver og uden afsnit, og en profil med en ugle liker det hele.",
+    "gaade": "Start der, hvor folk står og kigger på telefonen, mens de venter på at komme med.",
+    "naeste": "K4-1",
+    "hint": "Hvad venter man på ved et skilt med en køreplan?"
+   },
+   "steder": [
+    {
+     "id": "K4-1",
+     "ting": "skilt",
+     "navn": "Busstoppestedet",
+     "foer": "På skærmen ved stoppestedet kører opslag fra Feedet. Alle store bogstaver er væk.",
+     "opgave": {
+      "kilde": "bank",
+      "bane": "R7"
+     },
+     "ledetraad": "Under alle de ødelagte opslag står det samme like: en lille tegnet ugle.",
+     "gaade": "Uglen liker alt meget tidligt om morgenen. Find det høje tårn, der sender alle beskeder ud over byen.",
+     "naeste": "K4-2",
+     "hint": "Hvad sørger for, at telefonerne har forbindelse?"
+    },
+    {
+     "id": "K4-2",
+     "ting": "skilt",
+     "navn": "Mobilmasten",
+     "foer": "Ved foden af masten blinker en skærm med de nyeste profiler på Feedet.",
+     "opgave": {
+      "kilde": "spor",
+      "id": "S4-1"
+     },
+     "ledetraad": "Profilen Natugle skriver kun klokken fem om morgenen.",
+     "gaade": "Malte Storm filmer sine videoer der, hvor hjul skraber mod beton, og ramperne går op og ned.",
+     "naeste": "K4-3",
+     "hint": "Hvor kører man på skateboard?"
+    },
+    {
+     "id": "K4-3",
+     "ting": "seddel",
+     "navn": "Skateparken",
+     "foer": "En fan har sat et opslag om Malte Storm op på rampen.",
+     "opgave": {
+      "kilde": "spor",
+      "id": "S4-2"
+     },
+     "ledetraad": "Malte sender live fra studiet hver fredag klokken tolv. Han står ikke op før klokken elleve.",
+     "gaade": "Folk sætter sig der, hvor vandet hopper op i luften, og læser opslag på bænkene rundt om.",
+     "naeste": "K4-4",
+     "hint": "Hvor på torvet sprøjter vandet op?"
+    },
+    {
+     "id": "K4-4",
+     "ting": "bænk",
+     "navn": "Springvandet",
+     "foer": "På bænken ved springvandet ligger en telefon med et langt opslag uden afsnit.",
+     "opgave": {
+      "kilde": "bank",
+      "bane": "R8"
+     },
+     "ledetraad": "Telefonen er Astas. Hun har glemt den, mens hun hentede en varm kakao.",
+     "gaade": "Telefonens ejer er gået indenfor og har bestilt noget varmt at drikke. Find hende.",
+     "naeste": "K4-5",
+     "hint": "Hvor kan man købe kakao og sidde med sin computer?"
+    },
+    {
+     "id": "K4-5",
+     "ting": "person",
+     "navn": "Caféen",
+     "foer": "Asta viser dig sin blog fra i går. Afsnittene er forsvundet.",
+     "opgave": {
+      "kilde": "spor",
+      "id": "S4-3"
+     },
+     "ledetraad": "Mormor tegner ugler med rød kuglepen. Hun smiler bare, når Asta spørger om Natugle.",
+     "gaade": "Natugles nyeste opslag er så stort, at hele torvet kan læse det. Gå derhen, hvor ingen behøver en telefon for at se det.",
+     "naeste": "K4-6",
+     "hint": "Hvilken skærm er større end alle telefoner?"
+    },
+    {
+     "id": "K4-6",
+     "ting": "skilt",
+     "navn": "Storskærmen",
+     "foer": "På storskærmen lyser Natugles nyeste opslag. Afsnittene mangler.",
+     "opgave": {
+      "kilde": "spor",
+      "id": "S4-4"
+     },
+     "ledetraad": "Natugle vil træde frem i studiet på fredag, mens Malte sender live.",
+     "gaade": "Malte svarer Natugle med et langt opslag. Han har printet det og sat det op der, hvor koncerter og film bliver reklameret med store plakater.",
+     "naeste": "ST",
+     "hint": "Hvor hænger plakaterne i byen?"
+    }
+   ],
+   "stortekst": {
+    "sted": "Plakatvæggen",
+    "titel": "Maltes opslag til hele byen",
+    "intro": "Malte Storm har svaret Natugle med et langt opslag, men det står i én lang klump uden store bogstaver. Ret det i to runder.",
+    "tekst": "Det har været en mærkelig uge i Havnstrup. Opslag på Feedet har mistet deres tegn, og folk har misforstået hinanden over hele byen. Min søster Liv troede(,) at hendes træning var aflyst. Hun sad derhjemme(,) mens holdet ventede på hende. ¶ På fredag sender jeg live fra studiet ved havnen som altid. Ida fra avisen kommer forbi, og vi skal tale om tekster uden tegn. Asta fra fodboldklubben er også med. Skriv jeres spørgsmål i chatten. ¶ Til sidst har jeg en besked til den(,) der står bag det hele. Du er velkommen i studiet. Vi lover at lytte til dig. (¶) Hilsen Malte Storm.",
+    "runder": [
+     "R7",
+     "R8"
+    ],
+    "forklaringer": {
+     "R7": "Stort bogstav først i hver sætning og i navne på personer, byer og apps. Ugedage skrives med lille.",
+     "R8": "Nyt afsnit, når opslaget skifter tid eller emne. Opslaget har tre dele. Hilsenen må gerne stå for sig."
+    },
+    "afsloerer": "Under Maltes opslag har Natugle skrevet en kommentar: Vi ses, når den røde lampe lyser."
+   },
+   "dintur": {
+    "npc": "Liv",
+    "ramme": "Skriv et opslag til Feedet, der advarer byen mod Natugle. Skriv fire til seks sætninger fordelt på to afsnit. Nævn mindst én person og én by med navn.",
+    "bane": "R8",
+    "min_saetninger": 4
+   },
+   "laas_sted": "Havnebroen",
+   "laas": {
+    "opgave": "Hvad er klokken, når Skyggen træder frem i studiet? Kombinér sporene, og skriv klokkeslættet som kode.",
+    "kode": [
+     "Tolv",
+     "12",
+     "Klokken tolv",
+     "Klokken 12",
+     "Kl 12",
+     "Kl. 12",
+     "Fredag klokken tolv",
+     "Fredag kl. 12",
+     "Middag"
+    ],
+    "facit": "Fredag klokken tolv i studiet",
+    "hint": "Natugle kommer, mens Malte sender live. Hvornår sender Malte live?",
+    "svar": [
+     "Fredag klokken fem i studiet",
+     "Fredag klokken tolv i studiet",
+     "Lørdag klokken tolv i klubhuset"
+    ]
+   }
+  },
+  {
+   "id": "K5",
+   "navn": "Studiet",
+   "baner": [
+    "R9",
+    "R10"
+   ],
+   "steder_navne": [
+    "Gangen",
+    "Garderoben",
+    "Studiebordet",
+    "Chatskærmen",
+    "Lydpulten",
+    "Døren",
+    "Kaffebordet",
+    "Teleprompteren",
+    "Den røde lampe"
+   ],
+   "ankomst": {
+    "npc": "Malte Storm",
+    "sted": "Gangen",
+    "replik": "Velkommen i studiet. Vi går live om lidt. Der ligger et brev, som ingen har set nogen lægge, og Asta mener, at Skyggen er på vej.",
+    "gaade": "Før man kommer på skærmen, skal man have pudder på næsen og en ren trøje på. Start der.",
+    "naeste": "K5-1",
+    "hint": "Hvor gør man sig klar, og hvor hænger tøjet?"
+   },
+   "steder": [
+    {
+     "id": "K5-1",
+     "ting": "seddel",
+     "navn": "Garderoben",
+     "foer": "På spejlet i garderoben sidder en huskeseddel til Malte. Sætningerne skal sættes rigtigt sammen.",
+     "opgave": {
+      "kilde": "bank",
+      "bane": "R9"
+     },
+     "ledetraad": "På spejlet hænger et gammelt avisudklip: Avisens nye program skal rette alle tekster.",
+     "gaade": "Brevet ligger mellem kaffekopperne der, hvor Asta og Ida sidder og venter på at blive interviewet.",
+     "naeste": "K5-2",
+     "hint": "Hvor sidder gæsterne i et studie, når de bliver interviewet?"
+    },
+    {
+     "id": "K5-2",
+     "ting": "seddel",
+     "navn": "Studiebordet",
+     "foer": "Mellem kopperne ligger brevet. To korte sætninger til sidst skal samles til én.",
+     "opgave": {
+      "kilde": "spor",
+      "id": "S5-1"
+     },
+     "ledetraad": "Skyggen mistede sit job, fordi et program skulle rette byens tekster. Hun vil vise, at tegnene betyder noget.",
+     "gaade": "Seerne skriver hele tiden til Malte. Find skærmen, hvor deres beskeder ruller op, mens han er live.",
+     "naeste": "K5-3",
+     "hint": "Hvor kan man læse chatten under udsendelsen?"
+    },
+    {
+     "id": "K5-3",
+     "ting": "telefon",
+     "navn": "Chatskærmen",
+     "foer": "Malte har selv skrevet en besked i chatten. Den er én lang kædesætning.",
+     "opgave": {
+      "kilde": "spor",
+      "id": "S5-2"
+     },
+     "ledetraad": "Malte, Ida og Maltes søster var sammen hele natten. Ingen af dem har rørt appen.",
+     "gaade": "Teknikeren sidder ved et bord fyldt med knapper og skydere og skruer op og ned for lyden. Gå derhen.",
+     "naeste": "K5-4",
+     "hint": "Hvor styrer man lyden i et studie?"
+    },
+    {
+     "id": "K5-4",
+     "ting": "seddel",
+     "navn": "Lydpulten",
+     "foer": "På lydpulten ligger en seddel fra teknikeren. Her ændrer tegnene, hvad der står.",
+     "opgave": {
+      "kilde": "bank",
+      "bane": "R10"
+     },
+     "ledetraad": "Teknikeren hviskede: Nogen er lige kommet ind ude fra gangen. Jeg hørte noget knirke.",
+     "gaade": "Lyt til teknikeren. Gå derhen, hvor man kommer ind fra gangen.",
+     "naeste": "K5-5",
+     "hint": "Hvad knirker, når nogen kommer ind i et rum?"
+    },
+    {
+     "id": "K5-5",
+     "ting": "dør",
+     "navn": "Døren",
+     "foer": "Døren går op. En ældre dame står i døråbningen, og Asta rejser sig.",
+     "opgave": {
+      "kilde": "spor",
+      "id": "S5-3"
+     },
+     "ledetraad": "Den ældre dame er Astas mormor. Hun hedder Ellen Vinter.",
+     "gaade": "Ellen har taget noget varmt med fra klubbens kiosk. Hun stiller det på det lille bord i hjørnet, hvor kanden og kopperne står.",
+     "naeste": "K5-6",
+     "hint": "Hvor i studiet står kaffen?"
+    },
+    {
+     "id": "K5-6",
+     "ting": "person",
+     "navn": "Kaffebordet",
+     "foer": "Ellen Vinter står ved kaffebordet. Asta kigger på hende og tøver.",
+     "opgave": {
+      "kilde": "spor",
+      "id": "S5-4"
+     },
+     "ledetraad": "Ellen Vinter har en rød kuglepen bag øret og kaffe fra klubbens kiosk.",
+     "gaade": "Malte læser sin tekst fra en skærm foran kameraet, så han kan se seerne i øjnene. Nogen har skiftet hans tekst ud. Gå derhen.",
+     "naeste": "ST",
+     "hint": "Hvor står den tekst, som værten læser højt?"
+    }
+   ],
+   "stortekst": {
+    "sted": "Teleprompteren",
+    "titel": "Skyggens manus",
+    "intro": "Nogen har skiftet Maltes manus ud på teleprompteren, og teksten mangler alle tegn. Ret den i fire runder, før Malte læser den højt.",
+    "tekst": "Nu har hele byen mærket(,) hvad der sker uden tegn. Beskeder blev misforstået, og et fodboldhold stod det forkerte sted. Avisen var svær at læse, og Holms gyserbog mistede sin uhygge. Jeg er ked af besværet. Jeg gjorde det ikke for sjov. ¶ I mange år rettede jeg tegnene i Havnstrups avis. Da avisen købte et program, mistede jeg mit job. Programmet finder stavefejl, men det forstår ikke kommaer. Ingen på redaktionen sagde noget. ¶ Derfor fjernede jeg tegnene i en hel uge. Hvis ingen savnede dem, ville jeg stoppe igen. Byen savnede dem alligevel. En ung tekstretter begyndte endda at rette det hele. ¶ Nu træder jeg frem i lyset. Jeg sidder tættere på dig(,) end du tror.",
+    "runder": [
+     "R1",
+     "R2",
+     "R7",
+     "R8"
+    ],
+    "runde_regler": {
+     "R1": [
+      "R1"
+     ],
+     "R2": [
+      "R2",
+      "R3"
+     ],
+     "R7": [
+      "R7"
+     ],
+     "R8": [
+      "R8"
+     ]
+    },
+    "forklaringer": {
+     "R1": "Manuset består af mange sætninger. Sæt punktum, hvor en sætning slutter, og et nyt begynder.",
+     "R2": "Komma foran og og men mellem to hele sætninger. Komma efter en ledsætning, der står først. Startkomma er valgfrit.",
+     "R7": "Stort bogstav først i hver sætning og i navne på personer og byer. Ordet jeg skrives med lille.",
+     "R8": "Nyt afsnit, når manuset skifter tid. Se efter ord, der fortæller, hvornår noget sker."
+    },
+    "afsloerer": "Under manuset står en lille ugle og to bogstaver skrevet med rød kuglepen: E og V."
+   },
+   "dintur": {
+    "npc": "Ellen Vinter",
+    "ramme": "Ellen Vinter spørger, om du vil være byens nye tekstretter. Skriv dit svar til hende i fire til seks sætninger fordelt på to afsnit. Fortæl, hvorfor tegnene betyder noget. Brug mindst én gang fordi.",
+    "bane": "R8",
+    "min_saetninger": 4
+   },
+   "laas_sted": "Den røde lampe",
+   "laas": {
+    "opgave": "Hvem er Skyggen? Kombinér alle sporene, og skriv hendes navn som kode.",
+    "kode": [
+     "Ellen Vinter",
+     "Ellen",
+     "Vinter",
+     "Mormor",
+     "Astas mormor",
+     "Kioskdamen"
+    ],
+    "facit": "Ellen Vinter",
+    "hint": "Hvem har et alibi? Og hvem er Astas mormor, kioskdamen med den røde kuglepen?",
+    "svar": [
+     "Ellen Vinter",
+     "Malte Storm",
+     "Ida fra avisen"
+    ]
+   }
+  }
+ ]
+}

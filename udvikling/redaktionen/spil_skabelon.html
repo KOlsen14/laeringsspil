@@ -31,17 +31,6 @@ textarea{min-height:160px;line-height:1.6;resize:vertical}
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
 .pill{display:inline-flex;align-items:center;gap:6px;background:var(--paper);border:3px solid var(--edge);border-radius:999px;padding:4px 12px;font-weight:900}
 .coins{transition:transform .2s}.coins.bump{transform:scale(1.25)}
-/* kort */
-.worlds{display:grid;gap:16px}
-.world{border:3px solid var(--edge);border-radius:18px;box-shadow:5px 5px 0 var(--edge);overflow:hidden;background:var(--paper)}
-.world .scene{min-height:96px;padding:14px 16px;color:#fff;display:flex;align-items:center;gap:14px;text-shadow:0 2px 0 rgba(0,0,0,.35)}
-.world .scene .ic{font-size:44px;filter:drop-shadow(0 3px 0 rgba(0,0,0,.25))}
-.world .scene b{font:400 32px/1 "Patrick Hand",cursive;display:block}
-.world .baner{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;padding:12px}
-.world.lock{filter:grayscale(.8);opacity:.75}
-.world .scene.wl{background:repeating-linear-gradient(45deg,#8a93a6 0 12px,#7c8598 12px 24px)}
-.bb{display:flex;justify-content:space-between;align-items:center;text-align:left;gap:8px;width:100%}
-.bb small{display:block;font-weight:600;color:var(--muted)}
 .stars{letter-spacing:2px;white-space:nowrap}
 .w0{background:radial-gradient(circle at 50% 50%,transparent 36px,rgba(255,255,255,.4) 37px 39px,transparent 40px),linear-gradient(90deg,transparent calc(50% - 1px),rgba(255,255,255,.4) 0 calc(50% + 1px),transparent 0),repeating-linear-gradient(90deg,#2f9e57 0 40px,#2a8f4e 40px 80px)}
 .w1{background:linear-gradient(90deg,transparent 31%,#c9c2b1 31% 32%,transparent 32% 65%,#c9c2b1 65% 66%,transparent 66%),repeating-linear-gradient(0deg,#d8d2c3 0 2px,transparent 2px 10px),#f1ece0;color:#1d2b53!important;text-shadow:none!important}
@@ -55,21 +44,23 @@ textarea{min-height:160px;line-height:1.6;resize:vertical}
 .dots i.ok{background:#4cc985}.dots i.no{background:#ffb48a}.dots i.cur{box-shadow:0 0 0 3px #ffd84d}.dots i.spor{border-style:dashed}
 .stage{border-radius:18px;padding:14px;border:3px solid var(--edge);margin-bottom:16px}
 .kunde{display:inline-block;font-weight:900;font-size:14px;background:var(--paper);border:2px solid var(--edge);border-radius:999px;padding:2px 10px;margin-bottom:8px}
-.txt{font-size:22px;line-height:2.25;background:var(--paper);border:3px solid var(--edge);border-radius:14px;padding:16px 18px;word-wrap:break-word}
+.txt{font-size:21px;line-height:1.8;background:var(--paper);border:3px solid var(--edge);border-radius:14px;padding:16px 18px;word-wrap:break-word}
 .txt .w{white-space:nowrap}
 .txt .w.wb{cursor:pointer;border-radius:6px;padding:0 2px;border-bottom:2px dotted var(--muted)}
 .txt .w.wb.on{background:var(--soft)}
-.gap{display:inline-block;min-width:22px;min-height:0;height:34px;vertical-align:middle;padding:0 3px;margin:0 2px;border:2px dotted color-mix(in srgb,var(--muted) 45%,transparent);border-radius:8px;background:transparent;font:900 24px/22px Nunito,sans-serif;color:var(--ink)}
-.gap.c{cursor:pointer}.gap.c:hover,.gap.c:focus-visible{border-color:var(--muted);background:var(--soft);outline:none}
-.gap.set{color:#1c5d99;background:light-dark(#e6f0ff,#1c2a44);border-color:light-dark(#9cc0f0,#3a5a8c);border-style:solid;min-width:22px}
+/* mellemrum: diskrete og smalle, så teksten kan læses som tekst – en tydelig boks først ved hover/fokus, når der er sat et tegn, eller ved bedømmelse */
+.gap{display:inline-block;min-width:7px;min-height:0;height:1.25em;vertical-align:-.18em;padding:0 1px;margin:0;border:2px solid transparent;border-radius:6px;background:transparent;font:900 22px/1 Nunito,sans-serif;color:var(--ink);transition:min-width .12s,background .12s}
+.gap.c{cursor:pointer}.gap.c:hover,.gap.c:focus-visible,.gap.c.st-tip{min-width:20px;border-color:var(--muted);border-style:dotted;background:var(--soft);outline:none}
+.gap.set{color:#1c5d99;background:light-dark(#e6f0ff,#1c2a44);border-color:light-dark(#9cc0f0,#3a5a8c);border-style:solid;min-width:18px}
 .gap.p{font-size:18px}
 .gap:not(.c){border-color:transparent}
-@media (pointer:coarse){.gap{min-width:30px;height:40px}}
+@media (pointer:coarse){.gap{min-width:16px;border-bottom:2px dotted color-mix(in srgb,var(--muted) 35%,transparent)}.gap.set,.gap.st-ok,.gap.st-bad{min-width:22px}}
 .sysbox{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 10px}
 .sysbox button[aria-pressed=true]{background:#ffd84d;color:#1d2b53}
 .menu.sheet{position:fixed;left:0;right:0;bottom:0;max-width:none;border-radius:16px 16px 0 0;justify-content:center;padding:10px 10px calc(10px + env(safe-area-inset-bottom))}
 .menu.sheet button{min-width:64px;min-height:48px}
 .st-ok{background:var(--okbg)!important;border-color:var(--ok)!important;border-style:solid!important;color:var(--ok)!important}
+.gap.st-ok,.gap.st-bad{min-width:18px}
 .st-bad{background:var(--badbg)!important;border-color:var(--bad)!important;border-style:solid!important;animation:wob .4s}
 .st-tip{box-shadow:0 0 0 4px #ffd84d}
 .gap .gh{opacity:.5}
@@ -109,20 +100,50 @@ mark.rv.ok{background:#c9f0d6}
 .shop button{display:grid;gap:4px;justify-items:center;font-size:14px}
 .shop button.sel{background:#ffd84d;color:#1d2b53}
 .note{border-left:6px solid #ffd84d;padding:6px 12px;margin:8px 0;background:var(--soft);border-radius:0 10px 10px 0}
-@media (max-width:600px){.txt{font-size:19px;line-height:2.2;padding:12px}body{font-size:17px}}
+@media (max-width:600px){.txt{font-size:19px;line-height:1.9;padding:12px}body{font-size:17px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* byen */
+.whud{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:8px}
+.whud .row{gap:6px}
+.cvwrap{position:relative;border:3px solid var(--edge);border-radius:18px;box-shadow:5px 5px 0 var(--edge);overflow:hidden;background:#3787c6}
+#cv{display:block;width:100%;height:min(66vh,600px);min-height:340px;touch-action:none;cursor:pointer;outline:none}
+#cv:focus-visible{box-shadow:inset 0 0 0 4px #ffd84d}
+.prompt{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:5;max-width:calc(100% - 24px)}
+.prompt button{background:#ffd84d;color:#1d2b53;font-size:17px;min-height:48px;box-shadow:3px 3px 0 #1d2b53;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.cvbtn{position:absolute;top:10px;left:10px;z-index:5;display:flex;gap:6px;flex-wrap:wrap}
+.cvbtn button{min-height:44px;padding:6px 12px;background:rgba(255,255,255,.95);color:#1d2b53;border-color:#1d2b53}
+.kvpill{background:#fff;color:#1d2b53;border:3px solid #1d2b53;border-radius:999px;padding:4px 12px;font-weight:900;font-size:15px}
+.gaade{margin-top:12px;display:flex;gap:12px;align-items:flex-start;background:var(--paper);border:3px solid var(--edge);border-radius:14px;padding:10px 14px;box-shadow:4px 4px 0 var(--edge)}
+.gaade .ic{font-size:28px;line-height:1;flex:0 0 36px;width:36px;text-align:center;overflow:hidden}
+.gaade p{margin:0}
+.gaade small{display:block;color:var(--muted);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.styr{color:var(--muted);font-size:14px;margin:8px 2px 0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* opgaver som lag oven på byen */
+.layer{position:fixed;inset:0;z-index:30;overflow:auto;background:rgba(10,16,30,.6);padding:16px 16px 40px;overscroll-behavior:contain}
+.layer>.card,.layer>.lbox{max-width:900px;margin:0 auto}
+.lbox{background:var(--bg);border:3px solid var(--edge);border-radius:18px;box-shadow:5px 5px 0 var(--edge);padding:14px}
+body.lag{overflow:hidden}
+.rv{display:inline-block;font:800 17px/1.3 Nunito,sans-serif;padding:4px 10px;margin:0 2px;border-radius:10px;border:3px dashed #9b5de5;background:light-dark(#f1e8ff,#2a1f3d);color:var(--ink);min-height:40px;white-space:normal;text-align:left;vertical-align:middle}
+.rv.ok{border-style:solid;border-color:var(--ok);background:var(--okbg)}
+.ph{display:inline-block;padding:0 8px;border-radius:8px;background:var(--soft);color:var(--muted);font-size:16px}
+.clue{display:flex;gap:8px;align-items:flex-start}
+.clue b{white-space:nowrap}
+.kvh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px;border-bottom:2px solid var(--soft);padding-bottom:4px}
+.kvh h3{margin:0}
+@media (max-width:600px){#cv{height:56vh;min-height:300px}.cvbtn{gap:4px}.cvbtn button,.cvbtn .kvpill{min-height:40px;padding:4px 8px;font-size:14px}.gaade{padding:8px 10px}.whud .pill{font-size:14px}.layer{padding:8px 8px 40px}.lbox{padding:10px}h2{font-size:28px}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="top" id="top" hidden>
     <div class="row"><span id="avatar"></span><b id="who"></b></div>
-    <div class="row"><span class="pill coins" id="coins">🪙 0</span><button class="ghost" id="bSound" title="Lyd til/fra">🔊</button><button class="ghost" id="bNote" hidden>📓 Notesbog</button><button class="ghost" id="bShop">🛒 Butik</button><button class="ghost" id="bOut">Log ud</button></div>
+    <div class="row"><span class="pill coins" id="coins">🪙 0</span><button class="ghost" id="bSound" title="Lyd til/fra">🔊</button><button class="ghost" id="bShop">🛒 Butik</button><button class="ghost" id="bOut">Log ud</button></div>
   </div>
 
   <section id="sLogin">
     <h1><span class="hl">Tekstværkstedet</span></h1>
-    <p class="sub" style="margin-bottom:18px">Nogen fjerner tegnene i byens tekster. Du er tekstretter – sæt punktum, komma og store bogstaver, så beskederne giver mening igen.</p>
+    <p class="sub" style="margin-bottom:18px">Nogen fjerner tegnene i Havnstrups tekster. Du er tekstretter og detektiv – gå rundt i byen, find ledetrådene, og sæt punktum, komma og store bogstaver, så beskederne giver mening igen.</p>
     <div class="card" style="max-width:520px">
       <h3>Log ind</h3>
       <p class="sub" style="margin-bottom:8px">Brug Tekstværkstedets klassekode fra din lærer – ikke koden fra Stavejagten.</p>
@@ -141,14 +162,27 @@ mark.rv.ok{background:#c9f0d6}
     </div>
   </section>
 
-  <section id="sMap" hidden>
-    <div class="row sp" style="margin-bottom:10px"><h2 style="margin:0">Byens kort</h2><span class="pill" id="allStars">⭐ 0 / 30</span></div>
-    <p class="sub" id="mapSub" style="margin-bottom:14px"></p>
-    <div class="worlds" id="worlds"></div>
+  <section id="sWorld" hidden>
+    <div class="cvwrap" id="cvwrap">
+      <canvas id="cv" tabindex="0" aria-label="Byen Havnstrup set oppefra. Gå med piletasterne eller WASD, eller klik på et sted for at gå derhen. Undersøg med E, Enter eller mellemrum." aria-describedby="gaade"></canvas>
+      <div class="cvbtn"><span class="kvpill" id="kvNavn">Havnstrup</span><button id="bNote" title="Notesbog (N)">📓 Notesbog</button><button id="bMini" title="Kort over byen (M)" aria-pressed="false">🗺️ Kort</button><button id="bHelp" title="Sådan spiller du">❔</button></div>
+      <div class="prompt" id="prompt" hidden><button id="bAct"></button></div>
+    </div>
+    <div class="gaade" id="gaade" role="status"><span class="ic" id="gIc">🕵️</span><div><small id="gTit">Gåden</small><p id="gTxt"></p></div></div>
+    <p class="styr" id="styr">Gå: piletaster eller WASD – eller klik/tryk der, hvor du vil hen. Undersøg: E, Enter eller mellemrum. 📓 N · 🗺️ M</p>
+    <div class="sr" id="sr" aria-live="polite"></div>
   </section>
 
-  <section id="sPlay" hidden>
-    <div class="hud"><div class="row"><button class="ghost" id="bQuit" title="Tilbage til kortet">←</button><b id="hBane"></b><span class="pill" id="hLvl"></span></div><div class="dots" id="dots"></div><div class="row"><span class="timer" id="timer" hidden></span><button class="ghost" id="bWhy" title="Hvorfor-kort">❓ Reglen</button></div></div>
+  <section id="sShop" hidden>
+    <div class="row sp"><h2>Butikken</h2><button id="shBack">← Tilbage til byen</button></div>
+    <div class="card"><div class="row"><span id="shAv"></span><p class="sub">Køb med mønter. Mønter får du for rigtige tekster (niveau 1/2/3 = 5/8/10), spor, den store tekst, låse, øvehjørnet og Din tur.</p></div></div>
+    <div id="shop"></div>
+  </section>
+</div>
+
+<section id="sPlay" class="layer" hidden>
+  <div class="lbox">
+    <div class="hud"><div class="row"><button class="ghost" id="bQuit" title="Tilbage til byen">← Byen</button><b id="hBane"></b><span class="pill" id="hLvl"></span></div><div class="dots" id="dots"></div><div class="row"><button class="ghost" id="bWhy" title="Hvorfor-kort">❓ Reglen</button></div></div>
     <div class="stage" id="stage">
       <span class="kunde" id="kunde"></span>
       <p id="task" style="font-weight:800;margin:0 0 8px"></p>
@@ -156,36 +190,21 @@ mark.rv.ok{background:#c9f0d6}
       <div class="ctl" id="ctl"></div>
       <div id="fb"></div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="sWrite" hidden>
-    <div class="card">
-      <span class="kunde" id="wKunde">✍️ Din tur</span>
-      <h3 id="wTitle">Din tur</h3>
-      <p id="wTask" style="font-weight:700"></p>
-      <label id="wNamesL" hidden>Navne i din tekst (skriv dem med komma imellem)<input id="wNames" autocomplete="off"></label>
-      <label style="margin-top:10px">Din tekst<textarea id="wText" spellcheck="false"></textarea></label>
-      <p class="err" id="wErr"></p>
-      <div class="row"><button class="main" id="wCheck">Tjek min tekst</button><button id="wSkip" hidden>Spring over</button></div>
-      <div id="wOut"></div>
-    </div>
-  </section>
-
-  <section id="sEnd" hidden>
-    <div class="card" style="text-align:center">
-      <h2 id="eTitle"></h2>
-      <div class="bigstars" id="eStars"></div>
-      <p id="eTxt"></p>
-      <div class="row" style="justify-content:center;margin-top:10px"><button id="eMap">Til kortet</button><button class="main" id="eNext">Næste bane →</button></div>
-    </div>
-  </section>
-
-  <section id="sShop" hidden>
-    <div class="row sp"><h2>Butikken</h2><button id="shBack">← Tilbage</button></div>
-    <div class="card"><div class="row"><span id="shAv"></span><p class="sub">Køb med mønter. Mønter får du for rigtige tekster (niveau 1/2/3 = 5/8/10), quests, spor og Din tur.</p></div></div>
-    <div id="shop"></div>
-  </section>
-</div>
+<section id="sWrite" class="layer" hidden>
+  <div class="card">
+    <span class="kunde" id="wKunde">✍️ Din tur</span>
+    <h3 id="wTitle">Din tur</h3>
+    <p id="wTask" style="font-weight:700"></p>
+    <label id="wNamesL" hidden>Navne i din tekst (skriv dem med komma imellem)<input id="wNames" autocomplete="off"></label>
+    <label style="margin-top:10px">Din tekst<textarea id="wText" spellcheck="false"></textarea></label>
+    <p class="err" id="wErr"></p>
+    <div class="row"><button class="main" id="wCheck">Tjek min tekst</button><button id="wBack">← Byen</button></div>
+    <div id="wOut"></div>
+  </div>
+</section>
 <div id="ov" hidden><div class="card" id="md"></div></div>
 <div class="flash" id="flash" style="opacity:0"></div>
 
@@ -194,29 +213,33 @@ mark.rv.ok{background:#c9f0d6}
 /*MOTOR*/
 </script>
 <script>
+/*VERDEN*/
+</script>
+<script>
 {
 "use strict";
 /* ---------- data (indsat af build.py, kodet så facit ikke står i kildeteksten) ---------- */
 const RAW = "__DATA__";
 function decode(s) {
-  if (!s || s[0] === "[") return {bank: [], historie: null};
+  if (!s || s[0] === "[") return {bank: [], historie: null, verden: null};
   const b = atob(s), k = "tekstvaerksted", u = new Uint8Array(b.length);
   for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i) ^ k.charCodeAt(i % k.length);
   return JSON.parse(new TextDecoder().decode(u));
 }
-const D = decode(RAW), M = window.MOTOR;
+const D = decode(RAW), M = window.MOTOR, V = window.VERDEN;
 const BANK = D.bank || [], H = D.historie && D.historie.kapitler && D.historie.kapitler.length ? D.historie : null;
+const KV = (D.verden && D.verden.kvarterer) || [];
 const TEST = /*TEST*/ /[?&]test=1/.test(location.search) || /*/TEST*/ false;
-/* Din tur er altid til for eleverne. URL-parameteren dintur (fra/kort) virker KUN i testversionen (lærerstyring pr. klasse er et åbent punkt) */
+/* Din tur er altid til for eleverne. URL-parameteren dintur (fra/kort) virker KUN i testversionen */
 const DINTUR = /*TEST*/ (TEST && (location.search.match(/[?&]dintur=(fra|kort)/) || [])[1]) || /*/TEST*/ "til";
 
-/* ---------- verdener, baner, hvorfor-kort og Din tur ---------- */
+/* ---------- kvarterer, regler, hvorfor-kort ---------- */
 const VERDENER = [
-  {navn: "Sportsklubben", ic: "⚽", farve: "#2f9e57", kunde: "Klubbens opslagstavle"},
-  {navn: "Avisen", ic: "📰", farve: "#3a5a8c", kunde: "Nyhedsdesken"},
-  {navn: "Gyserforlaget", ic: "🕯️", farve: "#5b3480", kunde: "Gyserforfatteren"},
-  {navn: "Feedet", ic: "📱", farve: "#d6407f", kunde: "Gruppechatten"},
-  {navn: "Studiet", ic: "🎙️", farve: "#c2362f", kunde: "On air"}
+  {navn: "Sportsklubben", ic: "⚽", farve: "#2f9e57", kunde: "Klubben"},
+  {navn: "Avisen", ic: "📰", farve: "#3a5a8c", kunde: "Avisen"},
+  {navn: "Gyserforlaget", ic: "🕯️", farve: "#5b3480", kunde: "Gyserforlaget"},
+  {navn: "Feedet", ic: "📱", farve: "#d6407f", kunde: "Feedet"},
+  {navn: "Studiet", ic: "🎙️", farve: "#c2362f", kunde: "Studiet"}
 ];
 const BANER = [
   {b: "R1", navn: "Sætningsgrænser", v: 0}, {b: "R2", navn: "Komma mellem helsætninger", v: 0},
@@ -237,39 +260,41 @@ const HVORFOR = {
   R9: ["Sæt korte sætninger sammen med et bindeord, eller del en lang kædesætning op.", "Tegnene skal passe, og betydningen må ikke ændre sig.", "Vi optog hele aftenen. Lyden var dårlig. → Vi optog hele aftenen, men lyden var dårlig."],
   R10: ["Et lille tegn kan ændre, hvad teksten betyder.", "Komma kan vise, om man taler TIL en person eller OM en person.", "Vi spiser, mormor. · Vi spiser mormor."]
 };
-/* Din tur: [opgave, min. antal sætninger, regler til tekstretteren]. Anden bane i en verden = verdensopgave, der samler begge baners regler. */
-const SKRIV = {
-  R1: ["Klubben har fået en ny boldmaskine. Skriv 2 sætninger til opslagstavlen om den. Husk tegnet til sidst i hver sætning.", 2, "R1"],
-  R2: ["Verdensopgave: Skriv et kampreferat til klubbens hjemmeside på 5–6 sætninger. Bind mindst to hele sætninger sammen med og eller men – og husk punktum mellem sætningerne.", 5, "R1+R2"],
-  R3: ["Skriv en nyhed på 3–4 sætninger om en kat, der sad fast i et træ. Mindst to sætninger skal begynde med Da, Når eller Hvis.", 3, "R3"],
-  R4: ["Verdensopgave: Skriv en nyhed på 5–6 sætninger om en vild aften i byen. Begynd mindst én sætning med Da eller Når, og lad to personer udtale sig med 'siger at' eller 'tror at' – med eller uden startkomma, men ens.", 5, "R3+R4"],
-  R5: ["Skriv 3–4 sætninger til bagsiden af en gyserbog. Lav en opremsning af mindst tre uhyggelige ting, og tal direkte til læseren (Pas på, kære læser).", 3, "R5"],
-  R6: ["Verdensopgave: Skriv starten på en gyserhistorie på 5–6 sætninger. Brug en opremsning og mindst to replikker – én med 'sagde' før og én med 'spurgte' efter.", 5, "R5+R6"],
-  R7: ["Skriv 4–6 sætninger i to afsnit til gruppechatten om en tur. Nævn mindst to personer, en by og en ugedag. Skriv navnene i feltet ovenover også.", 4, "R7+R8"],
-  R8: ["Verdensopgave: Skriv et blogindlæg på 5–6 sætninger i to afsnit: først om morgenen, så om aftenen. Nævn navne og en by. Tryk Enter to gange mellem afsnittene.", 5, "R7+R8"],
-  R9: ["Skriv et youtubemanus på 4–6 sætninger i to afsnit. Byg mindst én sætning med fordi, når eller men.", 4, "R9+R8"],
-  R10: ["Verdensopgave: Skriv den sidste nyhed om Skyggen på 5–6 sætninger i to afsnit. Tal direkte til seerne mindst én gang, og brug en replik.", 5, "R10+R6+R8"]
-};
-const MULT = [0, 5, 8, 10];   /* mønter pr. rigtig tekst (niveau 1/2/3): en god bane ≈ én ting i butikken */
+/* tekstretterens regler til Din tur pr. bane */
+const REGLER = {R1: "R1", R2: "R1+R2", R3: "R3", R4: "R3+R4", R5: "R5", R6: "R5+R6", R7: "R7+R8", R8: "R7+R8", R9: "R9+R8", R10: "R10+R6+R8"};
+const MULT = [0, 5, 8, 10];   /* mønter pr. rigtig tekst (niveau 1/2/3) */
+const TING_IC = {opslagstavle: "📌", seddel: "📄", "bænk": "🪑", skilt: "🪧", "dør": "🚪", telefon: "📱", person: "🧑"};
 
 /* ---------- lagring (kun i browseren; alt i try/catch) ---------- */
 let LS = "rv-gaest", SV;
-const fresh = () => ({coins: 0, stars: {}, lvl: {}, hist: {}, seen: [], tips: 0, kl: 8, sound: true, look: {cap: "blaa", glas: "ingen", kop: "hvid"}, owned: ["blaa", "ingen", "hvid"], story: {intro: false, kap: {}, spor: {}, laas: {}, slut: false}});
-function loadSV() { let s = null; try { s = JSON.parse(localStorage.getItem(LS) || "null"); } catch (e) { s = null; } SV = Object.assign(fresh(), s || {}); SV.story = Object.assign(fresh().story, SV.story || {}); }
-function save() { try { localStorage.setItem(LS, JSON.stringify(SV)); } catch (e) {} if (typeof S !== "undefined" && S.token) pushSoon(); }
+const freshBy = () => ({pos: null, k: {}});
+const fresh = () => ({coins: 0, stars: {}, lvl: {}, hist: {}, seen: [], tips: 0, kl: 8, sound: true, look: {cap: "blaa", glas: "ingen", kop: "hvid"}, owned: ["blaa", "ingen", "hvid"], story: {intro: false, kap: {}, spor: {}, laas: {}, slut: false}, by: freshBy()});
+function loadSV() { let s = null; try { s = JSON.parse(localStorage.getItem(LS) || "null"); } catch (e) { s = null; } SV = Object.assign(fresh(), s || {}); SV.story = Object.assign(fresh().story, SV.story || {}); SV.by = Object.assign(freshBy(), SV.by || {}); }
+function saveLocal() { try { localStorage.setItem(LS, JSON.stringify(SV)); } catch (e) {} }
+function save() { saveLocal(); if (typeof S !== "undefined" && S.token) pushSoon(); OBJ = null; }
 /* ---------- fremskridt på serveren (kun loggede ind; gæster bruger localStorage) ---------- */
-const PROG_KEYS = ["coins", "stars", "lvl", "hist", "tips", "kl", "sound", "look", "owned", "story"];
+const PROG_KEYS = ["coins", "stars", "lvl", "hist", "tips", "kl", "sound", "look", "owned", "story", "by"];
 function progOf(o) { const p = {}; PROG_KEYS.forEach(k => { if (o[k] != null) p[k] = o[k]; }); return p; }
-const totStars = o => Object.values((o && o.stars) || {}).reduce((a, x) => a + (+x || 0), 0);
-/* flet lokalt og server: flest stjerner pr. bane; historien lægges sammen; resten fra den med flest stjerner (lige: flest mønter) */
+/* hvor langt er eleven nået: låse vægter mest, så fundne steder og runder */
+const point = o => { const b = (o && o.by && o.by.k) || {}; let n = Object.values((o && o.story && o.story.laas) || {}).filter(Boolean).length * 100; for (const k of Object.values(b)) n += Object.keys(k.fundet || {}).length * 3 + (k.st || 0) * 2 + (k.dt ? 2 : 0) + (k.ank ? 1 : 0); return n; };
+function fletK(a, b) {
+  a = a || {}; b = b || {};
+  const vg = (a.st || 0) >= (b.st || 0) ? a : b;
+  const f = {}; for (const k of new Set(Object.keys(a.forkert || {}).concat(Object.keys(b.forkert || {})))) f[k] = Math.max(+(a.forkert || {})[k] || 0, +(b.forkert || {})[k] || 0);
+  return {ank: !!(a.ank || b.ank), fundet: Object.assign({}, a.fundet, b.fundet), forkert: f, set: Object.assign({}, a.set, b.set), st: Math.max(a.st || 0, b.st || 0), valg: vg.valg || [], stDone: !!(a.stDone || b.stDone), dt: !!(a.dt || b.dt)};
+}
+/* flet lokalt og server: fundne steder, runder og låse lægges sammen; resten fra den, der er nået længst (lige: flest mønter) */
 function flet(lok, srv) {
   if (!srv || typeof srv !== "object" || !Object.keys(srv).length) return lok;
   const a = Object.assign(fresh(), lok), b = Object.assign(fresh(), srv);
-  const win = totStars(b) > totStars(a) || (totStars(b) === totStars(a) && (b.coins || 0) > (a.coins || 0)) ? b : a;
+  const win = point(b) > point(a) || (point(b) === point(a) && (b.coins || 0) > (a.coins || 0)) ? b : a;
   const out = Object.assign(fresh(), win, {seen: a.seen || []});
   out.stars = {}; for (const k of new Set(Object.keys(a.stars || {}).concat(Object.keys(b.stars || {})))) out.stars[k] = Math.max(+(a.stars || {})[k] || 0, +(b.stars || {})[k] || 0);
   const sa = Object.assign(fresh().story, a.story || {}), sbb = Object.assign(fresh().story, b.story || {});
   out.story = {intro: !!(sa.intro || sbb.intro), slut: !!(sa.slut || sbb.slut), kap: Object.assign({}, sa.kap, sbb.kap), spor: Object.assign({}, sa.spor, sbb.spor), laas: Object.assign({}, sa.laas, sbb.laas)};
+  const ba = Object.assign(freshBy(), a.by || {}), bb = Object.assign(freshBy(), b.by || {});
+  out.by = {pos: (win === b ? bb.pos : ba.pos) || ba.pos || bb.pos, k: {}};
+  for (const id of new Set(Object.keys(ba.k).concat(Object.keys(bb.k)))) out.by.k[id] = fletK(ba.k[id], bb.k[id]);
   out.owned = [...new Set((a.owned || []).concat(b.owned || []))];
   return out;
 }
@@ -287,12 +312,18 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
 const rnd = n => Math.floor(Math.random() * n);
 const shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const SECTIONS = ["sLogin", "sMap", "sPlay", "sWrite", "sEnd", "sShop"];
-const show = id => { SECTIONS.forEach(s => $(s).hidden = s !== id); $("top").hidden = id === "sLogin"; window.scrollTo(0, 0); };
+const SECTIONS = ["sLogin", "sWorld", "sShop"], LAYERS = ["sPlay", "sWrite"];
+function show(id) {
+  if (LAYERS.includes(id)) { LAYERS.forEach(s => $(s).hidden = s !== id); document.body.classList.add("lag"); $(id).scrollTop = 0; return; }
+  LAYERS.forEach(s => $(s).hidden = true); document.body.classList.remove("lag");
+  SECTIONS.forEach(s => $(s).hidden = s !== id); $("top").hidden = id === "sLogin"; window.scrollTo(0, 0);
+}
+const layerOpen = () => LAYERS.some(s => !$(s).hidden);
 let flashT = 0;
-function flash(t) { const f = $("flash"); f.textContent = t; f.style.opacity = 1; clearTimeout(flashT); flashT = setTimeout(() => f.style.opacity = 0, 1800); }
-function modal(html, then) { $("md").innerHTML = html; $("ov").hidden = false; const b = $("md").querySelector("[data-ok]"); if (b) { b.focus(); b.onclick = () => { $("ov").hidden = true; then && then(); }; } }
-const closeModal = () => { $("ov").hidden = true; };
+function flash(t) { const f = $("flash"); f.textContent = t; f.style.opacity = 1; clearTimeout(flashT); flashT = setTimeout(() => f.style.opacity = 0, 2200); }
+function modal(html, then) { $("md").innerHTML = html; $("ov").hidden = false; const b = $("md").querySelector("[data-ok]"); if (b) { b.focus(); b.onclick = () => { $("ov").hidden = true; then && then(); if ($("ov").hidden && !layerOpen()) focusWorld(); }; } }
+const closeModal = () => { $("ov").hidden = true; if (!layerOpen()) focusWorld(); };
+const btnRow = h => '<div class="row" style="justify-content:flex-end;margin-top:10px">' + h + "</div>";
 
 /* lyd (kan slås fra) */
 let AC = null;
@@ -300,7 +331,7 @@ function beep(freqs, dur = .09, type = "triangle", vol = .12) {
   if (!SV || !SV.sound) return;
   try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); let t = AC.currentTime; for (const f of freqs) { const o = AC.createOscillator(), g = AC.createGain(); o.type = type; o.frequency.value = f; g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + dur); o.connect(g).connect(AC.destination); o.start(t); o.stop(t + dur); t += dur * .8; } } catch (e) {}
 }
-const SND = {klik: () => beep([660], .05, "sine", .06), ok: () => beep([523, 659, 784]), hm: () => beep([392, 349], .12, "sine", .07), coin: () => beep([988, 1319], .07, "square", .05), star: () => beep([523, 659, 784, 1047], .12)};
+const SND = {klik: () => beep([660], .05, "sine", .06), ok: () => beep([523, 659, 784]), hm: () => beep([392, 349], .12, "sine", .07), coin: () => beep([988, 1319], .07, "square", .05), star: () => beep([523, 659, 784, 1047], .12), port: () => beep([392, 523, 659, 784, 1047], .1)};
 
 /* ---------- avatar og butik ---------- */
 const LOOK = {
@@ -318,14 +349,9 @@ function avatar(look, size) {
     '<circle cx="32" cy="34" r="17" fill="#f3c89a" stroke="#1d2b53" stroke-width="2.5"/><path d="M14 26c2-12 34-12 36 0z" fill="' + cap + '" stroke="#1d2b53" stroke-width="2.5"/><path d="M44 25h12" stroke="#1d2b53" stroke-width="4" stroke-linecap="round"/>' + gl +
     '<path d="M26 41q6 4 12 0" fill="none" stroke="#1d2b53" stroke-width="2.5" stroke-linecap="round"/><rect x="46" y="44" width="11" height="13" rx="2" fill="' + kop + '" stroke="#1d2b53" stroke-width="2"/><path d="M57 47q4 3 0 6" fill="none" stroke="#1d2b53" stroke-width="2"/></svg>';
 }
-function hud() { $("coins").textContent = "🪙 " + SV.coins; $("avatar").innerHTML = avatar(); $("who").textContent = S.alias || "Gæst · " + SV.kl + ". klasse"; $("bSound").textContent = SV.sound ? "🔊" : "🔇"; $("bNote").hidden = !H; }
+function hud() { $("coins").textContent = "🪙 " + SV.coins; $("avatar").innerHTML = avatar(); $("who").textContent = S.alias || "Gæst · " + SV.kl + ". klasse"; $("bSound").textContent = SV.sound ? "🔊" : "🔇"; }
 function addCoins(n) { if (!n) return; SV.coins += n; save(); hud(); const c = $("coins"); c.classList.add("bump"); setTimeout(() => c.classList.remove("bump"), 250); SND.coin(); }
-let shopBack = "sMap";
-function openShop() {
-  if (!$("sShop").hidden) return;
-  shopBack = SECTIONS.find(s => !$(s).hidden) || "sMap"; if (shopBack === "sPlay" || shopBack === "sWrite") shopBack = "sMap";
-  renderShop(); show("sShop");
-}
+function openShop() { if (!$("sShop").hidden || layerOpen()) return; renderShop(); show("sShop"); }
 function renderShop() {
   $("shAv").innerHTML = avatar(null, 90);
   let h = "";
@@ -343,7 +369,7 @@ function renderShop() {
   $("buyTip").onclick = () => { if (SV.coins < TIP_PRIS) return; SV.coins -= TIP_PRIS; SV.tips++; save(); hud(); renderShop(); };
 }
 $("bShop").onclick = openShop;
-$("shBack").onclick = () => { if (shopBack === "sMap") openMap(); else show(shopBack); };
+$("shBack").onclick = () => enterWorld();
 $("bSound").onclick = () => { SV.sound = !SV.sound; save(); hud(); };
 
 /* ---------- login ---------- */
@@ -353,8 +379,10 @@ let sb = null; try { sb = window.supabase ? window.supabase.createClient(SB_URL,
 const S = {token: null, alias: null, srvLvl: {}};
 function startAs(key, kl, srv) {
   LS = key; loadSV(); if (srv) SV = flet(SV, srv); if (kl) SV.kl = kl; save(); hud();
-  if (H && !SV.story.intro) { SV.story.intro = true; save(); modal('<span class="kunde">🕵️ ' + esc(H.titel || "Mysteriet") + '</span><h2>Skyggen er løs</h2><p>' + esc(H.intro) + '</p><p class="sub">Ret teksterne, find sporene, og skriv dem i din notesbog 📓.</p><div class="row" style="justify-content:flex-end"><button class="main" data-ok>Jeg tager sagen</button></div>', openMap); return; }
-  openMap();
+  placeSpiller();
+  if (H && !SV.story.intro) { SV.story.intro = true; save(); enterWorld(); modal('<span class="kunde">🕵️ ' + esc(H.titel || "Mysteriet") + '</span><h2>Velkommen til Havnstrup</h2><p>' + esc(H.intro) + '</p><p class="sub">Gå rundt i byen, løs gåderne, og skriv ledetrådene i din notesbog 📓. Gå med piletasterne eller WASD – eller klik/tryk der, hvor du vil hen.</p>' + btnRow('<button class="main" data-ok>Jeg tager sagen</button>'), () => { if (!kst(0).ank) ankomst(0); }); return; }
+  enterWorld();
+  if (!kst(0).ank) ankomst(0);
 }
 $("g7").onclick = () => { S.token = null; S.alias = null; startAs("rv-gaest", 7); };
 $("g8").onclick = () => { S.token = null; S.alias = null; startAs("rv-gaest", 8); };
@@ -369,7 +397,7 @@ $("fLogin").onsubmit = async e => {
   let srv = null; try { const f = await sb.rpc("rv_hent_fremskridt", {p_token: d.token}); if (!f.error) srv = f.data; else flash("Kunne ikke hente dit fremskridt – du spiller videre fra denne computer"); } catch (err) { srv = null; }
   $("le").textContent = ""; startAs("rv-" + d.alias, [7, 8, 9].includes(d.klassetrin) ? Math.min(8, d.klassetrin) : 8, srv);
 };
-$("bOut").onclick = () => { if (pushT) pushNow(); S.token = null; S.alias = null; stopTimer(); show("sLogin"); };
+$("bOut").onclick = () => { if (SV) { SV.by.pos = {x: G.p.x, y: G.p.y}; saveLocal(); } if (pushT || S.token) pushNow(); S.token = null; S.alias = null; G.on = false; show("sLogin"); };
 
 /* ---------- niveau ---------- */
 const startLvl = b => SV.kl >= 8 && ["R1", "R2", "R3"].includes(b) ? 2 : 1;
@@ -394,131 +422,343 @@ function logAnswer(o, ok, secs, niveau) {
 function levelMsg(b, msg) { flash(msg === "op" ? "⬆️ Niveau op i " + baneNavn(b) + "!" : "Niveau " + lvl(b) + " i " + baneNavn(b) + " – vi tager den lidt roligere"); hudPlay(); }
 const baneNavn = b => (BANER.find(x => x.b === b) || {}).navn || b;
 
-/* ---------- kortet ---------- */
-const starsOf = b => SV.stars[b] || 0;
-const starStr = n => "★".repeat(n) + "☆".repeat(3 - n);
-const kap = w => H ? H.kapitler.find(k => k.verden === VERDENER[w].navn) || H.kapitler[w] : null;
-function open(i) {
-  if (TEST && /[?&]alle=1/.test(location.search)) return true;
-  if (i === 0) return true;
-  if (starsOf(BANER[i - 1].b) < 1) return false;
-  if (H && i % 2 === 0) { const k = kap(BANER[i - 1].v); if (k && k.laas && !SV.story.laas[BANER[i - 1].v]) return false; }
-  return true;
+/* ======================================================================
+   BYEN HAVNSTRUP – missioner pr. kvarter
+   ankomst (NPC + gåde) → steder i kæde (opgave → ledetråd → ny gåde) → stor tekst (runder) → Din tur → lås → port
+   ====================================================================== */
+const WD = V.lav();
+const PLAC = KV.map((k, vi) => V.placer(WD, k, vi));
+const SPOR = {}; if (H) H.kapitler.forEach(k => (k.spor || []).forEach(s => SPOR[s.id] = s));
+const kap = vi => H ? H.kapitler.find(k => k.verden === (KV[vi] || VERDENER[vi]).navn) || H.kapitler[vi] : null;
+function kst(vi) { const id = KV[vi] ? KV[vi].id : "K" + (vi + 1); SV.by.k[id] = Object.assign({ank: false, fundet: {}, forkert: {}, set: {}, st: 0, valg: [], stDone: false, dt: false}, SV.by.k[id] || {}); return SV.by.k[id]; }
+const synlig = vi => vi === 0 || !!SV.story.laas[vi - 1];
+const aabent = () => [0, 1, 2, 3, 4].map(i => !!SV.story.laas[i]);
+/* kæden af steder: ankomst.naeste → sted.naeste … → "ST" */
+function kaede(vi) {
+  const K = KV[vi], by = {}, out = []; (K.steder || []).forEach(s => by[s.id] = s);
+  let id = (K.ankomst || {}).naeste || ((K.steder || [])[0] || {}).id;
+  while (id && by[id] && !out.includes(by[id])) { out.push(by[id]); id = by[id].naeste; }
+  (K.steder || []).forEach(s => { if (!out.includes(s)) out.push(s); });
+  return out;
 }
-function openMap() {
-  stopTimer(); hud();
-  const total = BANER.reduce((a, x) => a + starsOf(x.b), 0);
-  $("allStars").textContent = "⭐ " + total + " / 30";
-  $("mapSub").textContent = (S.alias ? "Logget ind som " + S.alias + ". Dine svar gemmes hos din lærer." : "Gæst – intet gemmes hos din lærer.") + " Få mindst én stjerne for at låse næste bane op.";
-  $("worlds").innerHTML = VERDENER.map((w, vi) => {
-    const bs = BANER.map((x, i) => ({x, i})).filter(o => o.x.v === vi), anyOpen = bs.some(o => open(o.i)), k = kap(vi);
-    const lockBtn = H && k && k.laas && starsOf(bs[1].x.b) > 0 && !SV.story.laas[vi] ? '<button class="main" data-laas="' + vi + '">🔐 Åbn låsen</button>' : "";
-    /* låst verden: navn og kapitel skjules (verden 2's navn er svaret på lås 1) */
-    if (!anyOpen) return '<div class="world lock"><div class="scene wl"><span class="ic">🔒</span><div><b>' + (vi + 1) + '. ???</b><span>Låst – åbnes af det forrige kapitel</span></div></div><div class="baner">' + bs.map(o => '<button class="bb" data-i="' + o.i + '" disabled><span><b>Bane ' + (o.i + 1) + '</b><small>???</small></span><span class="stars">🔒</span></button>').join("") + "</div></div>";
-    return '<div class="world"><div class="scene w' + vi + '"><span class="ic">' + w.ic + "</span><div><b>" + (vi + 1) + ". " + esc(w.navn) + "</b><span>" + esc(k ? k.titel : w.kunde) + (H && SV.story.laas[vi] ? " · 🔓 løst" : "") + "</span></div></div>" +
-      '<div class="baner">' + bs.map(o => '<button class="bb" data-i="' + o.i + '" ' + (open(o.i) ? "" : "disabled") + "><span><b>Bane " + (o.i + 1) + " · " + esc(o.x.navn) + "</b><small>Niveau " + lvl(o.x.b) + " · " + o.x.b + "</small></span><span class=\"stars\">" + (open(o.i) ? starStr(starsOf(o.x.b)) : "🔒") + "</span></button>").join("") + lockBtn + "</div></div>";
-  }).join("");
-  $("worlds").querySelectorAll("button[data-i]").forEach(b => b.onclick = () => startBane(+b.dataset.i));
-  $("worlds").querySelectorAll("button[data-laas]").forEach(b => b.onclick = () => lockQuiz(+b.dataset.laas, openMap));
-  if (H && SV.story.laas[4] && !SV.story.slut) finale();
-  show("sMap");
+/* hvad skal eleven nu i kvarteret? */
+function maal(vi) {
+  if (!KV[vi]) return null;
+  const k = kst(vi);
+  if (!k.ank) return {type: "npc"};
+  const ch = kaede(vi), i = ch.findIndex(s => !k.fundet[s.id]);
+  if (i >= 0) return {type: "sted", sted: ch[i], i};
+  if (!k.stDone) return {type: "st", i: ch.length};
+  if (!k.dt && DINTUR !== "fra") return {type: "dintur"};
+  if (!SV.story.laas[vi]) return {type: "laas"};
+  return null;
+}
+const laasSted = vi => KV[vi].laas_sted || (vi < 4 ? "Porten" : "Låsen");
+/* den gåde, der peger på det næste mål, og hintet til den */
+function gaade(vi) {
+  const m = maal(vi), K = KV[vi]; if (!m) return null;
+  if (m.type === "npc") return {txt: "Tal med " + K.ankomst.npc + " – personen med ! over hovedet.", ic: "❗"};
+  if (m.type === "sted" || m.type === "st") { const ch = kaede(vi), p = m.i === 0 ? K.ankomst : ch[m.i - 1]; return {txt: p.gaade, hint: p.hint, ic: "🕵️", maal: m}; }
+  if (m.type === "dintur") return {txt: K.dintur.npc + " har en opgave til dig. Find personen med !", ic: "✍️"};
+  return {txt: "Du har alle ledetråde. Gå til " + laasSted(vi).toLowerCase() + " (!), og åbn låsen med en kode.", ic: "🔐"};
+}
+const maalId = m => m.type === "sted" ? m.sted.id : m.type;
+
+/* ---------- objekter i byen (bygges, når fremskridtet ændrer sig) ---------- */
+let OBJ = null;
+function objs() {
+  if (OBJ) return OBJ;
+  const out = [];
+  KV.forEach((K, vi) => {
+    if (vi > 4) return;
+    const k = kst(vi), m = maal(vi), on = synlig(vi), P = PLAC[vi];
+    const slot = ch => WD.slots.find(s => s.vi === vi && s.ch === ch);
+    const npc = slot("N"); if (npc) out.push({type: "npc", vi, x: npc.x, y: npc.y, ting: "person", farve: "#e2504c", hat: "#1d2b53", label: K.ankomst.npc, marker: m && m.type === "npc" ? "!" : null});
+    kaede(vi).forEach(st => { const s = P.res[st.id]; if (!s) return; out.push({type: "sted", vi, x: s.x, y: s.y, ting: st.ting, sted: st, farve: "#5fb8ff", label: st.navn, marker: k.fundet[st.id] ? "✓" : k.ank ? "?" : null}); });
+    P.lokke.forEach(l => out.push({type: "lokke", vi, x: l.slot.x, y: l.slot.y, ting: "seddel", ch: l.slot.ch, label: l.navn, marker: k.ank && !k.set[l.slot.ch] && m && m.type === "sted" ? "?" : null}));
+    const S0 = slot("S"); if (S0) out.push({type: "st", vi, x: S0.x, y: S0.y, ting: "stortekst", label: K.stortekst.sted || K.stortekst.titel, marker: m && m.type === "st" ? "!" : k.stDone ? "✓" : null});
+    const D0 = slot("D"); if (D0 && K.dintur) out.push({type: "dintur", vi, x: D0.x, y: D0.y, ting: "person", farve: "#9b5de5", hat: "#ffd84d", label: K.dintur.npc, marker: m && m.type === "dintur" ? "!" : null});
+    const P0 = slot("P"); if (P0) out.push({type: "oeve", vi, x: P0.x, y: P0.y, ting: "oeve", label: "Øvehjørnet", marker: null});
+    if (vi < 4) { const f = WD.porte[vi].felter.find(([x, y]) => WD.dist[y * V.W + x] === vi); out.push({type: "laas", vi, x: f[0], y: f[1], ting: "port", label: laasSted(vi), marker: m && m.type === "laas" ? "!" : null}); }
+    else { const L0 = slot("L"); if (L0) out.push({type: "laas", vi, x: L0.x, y: L0.y, ting: "mikrofon", label: laasSted(vi), marker: m && m.type === "laas" ? "!" : SV.story.laas[vi] ? "✓" : null}); }
+    if (!on) out.forEach(o => { if (o.vi === vi) o.skjult = true; });
+  });
+  return (OBJ = out);
 }
 
-/* ---------- notesbog ---------- */
-$("bNote").onclick = () => {
-  if (!H) return;
-  const h = H.kapitler.map((k, vi) => { const sp = (k.spor || []).filter(s => SV.story.spor[s.id]);
-    return "<h3>" + esc(k.titel) + "</h3>" + (sp.length ? sp.map(s => '<div class="note"><p style="margin:0">' + esc(SV.story.spor[s.id].tekst) + '</p><p class="sub" style="margin:4px 0 0">🔎 ' + esc(SV.story.spor[s.id].svar) + "</p></div>").join("") : '<p class="sub">Ingen spor endnu.</p>') + (SV.story.laas[vi] ? '<p class="sub">🔓 Låsen er åbnet: <b>' + esc(k.laas.facit) + "</b></p>" : ""); }).join("");
-  modal('<span class="kunde">📓 Detektivens notesbog</span>' + h + '<div class="row" style="justify-content:flex-end;margin-top:10px"><button class="main" data-ok>Luk</button></div>');
+/* ---------- spilleren, kamera, input ---------- */
+const G = {p: {x: 3.5, y: 7.5}, path: [], goal: null, keys: {}, on: false, t: 0, last: 0, naer: null, mini: false, kv: -1, moved: 0, raf: 0, T: 40, w: 0, h: 0};
+function placeSpiller() {
+  const p = SV.by.pos, ab = aabent();
+  if (p && isFinite(p.x) && isFinite(p.y) && !V.fast(WD, Math.floor(p.x), Math.floor(p.y), ab) && V.kvarterVed(WD, p.x, p.y) >= 0 && synlig(V.kvarterVed(WD, p.x, p.y))) G.p = {x: p.x, y: p.y};
+  else G.p = {x: WD.spawn.x, y: WD.spawn.y};
+  G.path = []; G.goal = null; G.kv = V.kvarterVed(WD, G.p.x, G.p.y); OBJ = null;
+}
+function enterWorld() {
+  show("sWorld"); G.on = true; resize(); updateGaade(); G.mini = G.w >= 700 ? (SV.by.mini !== false) : !!SV.by.mini; $("bMini").setAttribute("aria-pressed", G.mini);
+  if (!G.raf) G.raf = requestAnimationFrame(loop);
+  focusWorld();
+}
+function focusWorld() { if (G.on && !$("sWorld").hidden && $("ov").hidden && !layerOpen()) { try { $("cv").focus({preventScroll: true}); } catch (e) {} } }
+const cv = $("cv"), cx = cv.getContext("2d");
+function resize() {
+  const r = cv.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
+  G.w = Math.max(200, Math.round(r.width)); G.h = Math.max(200, Math.round(r.height));
+  cv.width = Math.round(G.w * dpr); cv.height = Math.round(G.h * dpr); cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  G.T = Math.max(30, Math.min(48, Math.round(G.w / (G.w < 600 ? 11 : 19))));
+}
+window.addEventListener("resize", () => { if (G.on) resize(); });
+const active = () => G.on && !$("sWorld").hidden && $("ov").hidden && !layerOpen();
+const KEYMAP = {ArrowUp: "u", ArrowDown: "d", ArrowLeft: "l", ArrowRight: "r", w: "u", s: "d", a: "l", d: "r", W: "u", S: "d", A: "l", D: "r"};
+window.addEventListener("keydown", e => {
+  if (!active() || e.ctrlKey || e.metaKey || e.altKey) return;
+  const tg = e.target && e.target.tagName; if (tg === "INPUT" || tg === "TEXTAREA") return;
+  if (tg === "BUTTON" && (e.key === "Enter" || e.key === " ")) return;
+  if (KEYMAP[e.key]) { G.keys[KEYMAP[e.key]] = true; G.path = []; G.goal = null; e.preventDefault(); return; }
+  if (e.key === "e" || e.key === "E" || e.key === "Enter" || e.key === " ") { e.preventDefault(); if (G.naer) interact(G.naer); return; }
+  if (e.key === "n" || e.key === "N") { e.preventDefault(); notesbog(); return; }
+  if (e.key === "m" || e.key === "M") { e.preventDefault(); toggleMini(); }
+});
+window.addEventListener("keyup", e => { if (KEYMAP[e.key]) G.keys[KEYMAP[e.key]] = false; });
+window.addEventListener("blur", () => { G.keys = {}; });
+function toggleMini() { G.mini = !G.mini; SV.by.mini = G.mini; saveLocal(); $("bMini").setAttribute("aria-pressed", G.mini); }
+$("bMini").onclick = toggleMini;
+const cam = () => {
+  const hw = G.w / 2 / G.T, hh = G.h / 2 / G.T;
+  return {x: V.W > hw * 2 ? Math.max(hw, Math.min(V.W - hw, G.p.x)) : V.W / 2, y: V.H > hh * 2 ? Math.max(hh, Math.min(V.H - hh, G.p.y)) : V.H / 2};
 };
+let MINI = null;
+cv.addEventListener("pointerdown", e => {
+  if (!active()) return;
+  const r = cv.getBoundingClientRect(), ex = e.clientX - r.left, ey = e.clientY - r.top;
+  if (G.mini && MINI && ex >= MINI.ox - 4 && ey <= MINI.oy + V.H * MINI.s + 4) return;
+  const c = cam(), wx = (ex - G.w / 2) / G.T + c.x, wy = (ey - G.h / 2) / G.T + c.y;
+  gaaTil(Math.floor(wx), Math.floor(wy));
+  e.preventDefault(); focusWorld();
+});
+/* klik/tryk: gå til et felt – eller hen til en ting og undersøg den */
+function gaaTil(tx, ty) {
+  const ab = aabent(), fra = [Math.floor(G.p.x), Math.floor(G.p.y)];
+  const o = objs().find(o => o.x === tx && o.y === ty && !o.skjult);
+  let til = [tx, ty];
+  if (V.fast(WD, tx, ty, ab)) { const n = V.nabo(WD, ab, tx, ty, fra); if (!n) { flash(o ? "Du kan ikke komme derhen endnu" : "Der kan du ikke gå"); return; } til = n; }
+  const p = V.sti(WD, ab, fra, til);
+  if (!p) { flash("Der kan du ikke komme hen endnu – porten er låst"); return; }
+  G.path = p; G.goal = o || null; G.keys = {};
+  if (!p.length && o) interact(o);
+}
+const dist = (o, p) => Math.hypot(o.x + .5 - p.x, o.y + .5 - p.y);
+function loop(ts) {
+  G.raf = requestAnimationFrame(loop);
+  const dt = Math.min(.05, (ts - (G.last || ts)) / 1000); G.last = ts;
+  if (!G.on || $("sWorld").hidden) return;
+  G.t += dt;
+  if (active()) step(dt);
+  draw();
+}
+const SPEED = 5;
+function step(dt) {
+  const ab = aabent(); let dx = 0, dy = 0;
+  if (G.keys.l) dx--; if (G.keys.r) dx++; if (G.keys.u) dy--; if (G.keys.d) dy++;
+  G.p.gaar = false;
+  if (dx || dy) { const n = Math.hypot(dx, dy); V.flyt(WD, ab, G.p, dx / n * SPEED * dt, dy / n * SPEED * dt); G.p.gaar = true; G.moved += dt; }
+  else if (G.path.length) {
+    const [nx, ny] = G.path[0], tx = nx + .5, ty = ny + .5, ddx = tx - G.p.x, ddy = ty - G.p.y, d = Math.hypot(ddx, ddy), s = SPEED * dt;
+    if (d <= s) { G.p.x = tx; G.p.y = ty; G.path.shift(); } else { G.p.x += ddx / d * s; G.p.y += ddy / d * s; }
+    G.p.gaar = true; G.moved += dt;
+    if (!G.path.length && G.goal) { const o = G.goal; G.goal = null; if (dist(o, G.p) < 1.6) interact(o); }
+  }
+  /* nærmeste ting */
+  let best = null, bd = 1.4;
+  for (const o of objs()) { if (o.skjult) continue; const d = dist(o, G.p); if (d < bd) { bd = d; best = o; } }
+  if (best !== G.naer) {
+    G.naer = best;
+    $("prompt").hidden = !best;
+    if (best) { $("bAct").textContent = (best.type === "npc" || best.type === "dintur" ? "💬 Tal med " : best.type === "oeve" ? "✎ Gå ind i " : best.type === "laas" ? "🔐 " : "🔎 Undersøg: ") + best.label + " (E)"; $("sr").textContent = "Du står ved " + best.label + ". Tryk E for at undersøge."; }
+  }
+  /* nyt kvarter */
+  const kv = V.kvarterVed(WD, G.p.x, G.p.y);
+  if (kv !== G.kv && kv >= 0) { G.kv = kv; updateGaade(); if (KV[kv] && synlig(kv)) { flash((VERDENER[kv] || {}).ic + " " + KV[kv].navn); if (!kst(kv).ank) $("sr").textContent = "Nyt kvarter: " + KV[kv].navn + ". Tal med " + KV[kv].ankomst.npc + "."; } }
+  if (G.moved > 2) { G.moved = 0; SV.by.pos = {x: +G.p.x.toFixed(2), y: +G.p.y.toFixed(2)}; saveLocal(); }
+}
+$("bAct").onclick = () => { if (G.naer) interact(G.naer); };
+function draw() {
+  const c = cam(), look = SV.look, capC = (LOOK.cap.items.find(x => x[0] === look.cap) || LOOK.cap.items[0])[3];
+  const ob = objs(), syn = [0, 1, 2, 3, 4].map(synlig);
+  V.tegn(cx, WD, {cam: c, T: G.T, w: G.w, h: G.h, t: G.t, aabent: aabent(), synlig: syn, objs: ob.filter(o => !o.skjult), spiller: {x: G.p.x, y: G.p.y, gaar: G.p.gaar, kasket: capC, glas: look.glas, jakke: "#d9a066"}, maal: G.path.length ? {x: G.path[G.path.length - 1][0], y: G.path[G.path.length - 1][1]} : null, naer: G.naer});
+  if (G.mini) { const mw = Math.min(G.w * .42, 252), s = mw / V.W; MINI = V.minikort(cx, WD, {x: G.w - mw - 12, y: 12 + (G.w < 600 ? 50 : 0), w: mw, h: V.H * s}, {synlig: syn, aabent: aabent(), objs: ob.filter(o => !o.skjult), spiller: G.p}); }
+}
+function updateGaade() {
+  OBJ = null;
+  const vi = Math.max(0, G.kv), K = KV[vi];
+  $("kvNavn").textContent = K && synlig(vi) ? (VERDENER[vi] || {}).ic + " " + K.navn : "Havnstrup";
+  /* gåden: det kvarter, eleven står i – eller det første uløste */
+  let gv = vi; if (!maal(gv)) { const f = KV.findIndex((_, i) => synlig(i) && maal(i)); if (f >= 0) gv = f; }
+  const g = KV[gv] ? gaade(gv) : null;
+  if (!g) { $("gIc").textContent = "🏆"; $("gTit").textContent = "Sagen er opklaret"; $("gTxt").textContent = "Byens tekster giver mening igen. Øvehjørnerne er stadig åbne."; return; }
+  const k = kst(gv), n = g.maal && g.maal.type === "sted" ? k.forkert[g.maal.sted.id] || 0 : 0;
+  $("gIc").textContent = g.ic; $("gTit").textContent = (gv !== vi ? KV[gv].navn + " · " : "") + (g.maal ? "Gåden" : "Næste skridt");
+  $("gTxt").textContent = g.txt + (n >= 2 && g.hint ? "  💡 Hint: " + g.hint : "");
+}
 
-/* ---------- bane ---------- */
+/* ---------- når eleven undersøger noget ---------- */
+function interact(o) {
+  if (!active() || o.skjult) return;
+  G.keys = {}; G.path = []; G.goal = null;
+  SND.klik();
+  const vi = o.vi, k = kst(vi), K = KV[vi], m = maal(vi);
+  if (o.type === "npc") return ankomst(vi);
+  if (o.type === "oeve") return oevehjoerne(vi);
+  if (!k.ank) return modal('<span class="kunde">' + esc((VERDENER[vi] || {}).ic) + " " + esc(o.label) + "</span><p>Tal først med <b>" + esc(K.ankomst.npc) + "</b> (!). Personen ved, hvor du skal begynde.</p>" + btnRow('<button class="main" data-ok>OK</button>'));
+  if (o.type === "sted") {
+    if (k.fundet[o.sted.id]) return modal('<span class="kunde">' + esc(TING_IC[o.ting] || "🔎") + " " + esc(o.label) + '</span><p>Her har du allerede været.</p><div class="note"><b>Ledetråd:</b> ' + esc(o.sted.ledetraad) + "</div>" + btnRow('<button class="main" data-ok>OK</button>'));
+    if (m && m.type === "sted" && m.sted.id === o.sted.id) return startSted(vi, o.sted);
+    return forkertBesoeg(vi, o);
+  }
+  if (o.type === "lokke") { k.set[o.ch] = true; save(); return forkertBesoeg(vi, o); }
+  if (o.type === "st") {
+    if (k.stDone) return modal('<span class="kunde">📜 ' + esc(o.label) + "</span><h3>" + esc(K.stortekst.titel) + '</h3><p>Teksten er rettet.</p><div class="note"><b>Afsløret:</b> ' + esc(K.stortekst.afsloerer) + "</div>" + btnRow('<button class="main" data-ok>OK</button>'));
+    if (m && m.type === "st") return startStor(vi);
+    const n = kaede(vi).filter(s => !k.fundet[s.id]).length;
+    return modal('<span class="kunde">📜 ' + esc(o.label) + "</span><h3>" + esc(K.stortekst.titel) + "</h3><p>Teksten er helt ulæselig. Find først de sidste <b>" + n + "</b> " + (n === 1 ? "ledetråd" : "ledetråde") + " i kvarteret – så kan du rette den.</p>" + btnRow('<button class="main" data-ok>OK</button>'));
+  }
+  if (o.type === "dintur") {
+    if (m && m.type === "dintur") return dinTur(vi);
+    return modal('<span class="kunde">💬 ' + esc(o.label) + "</span><p>" + (k.dt ? "Tak for din tekst! Nu mangler du kun låsen." : "Hej! Kom tilbage, når du har rettet " + esc((K.stortekst.sted || "den store tekst").toLowerCase()) + ". Så har jeg en skriveopgave til dig.") + "</p>" + btnRow('<button class="main" data-ok>OK</button>'));
+  }
+  if (o.type === "laas") {
+    if (SV.story.laas[vi]) return modal('<span class="kunde">🔓 ' + esc(o.label) + "</span><p>Låsen er åben. Koden var <b>" + esc(laasFor(vi).facit) + "</b>.</p>" + btnRow('<button class="main" data-ok>OK</button>'));
+    if (m && m.type === "laas") return lockQuiz(vi, () => afterLock(vi));
+    const mangler = !k.stDone ? "Find alle ledetrådene, og ret " + (K.stortekst.sted || "den store tekst").toLowerCase() + " først." : "Tal først med " + K.dintur.npc + " (!).";
+    return modal('<span class="kunde">🔒 ' + esc(o.label) + "</span><p>Låsen kræver en kode, og den kan du først finde, når kvarterets sag er løst. " + esc(mangler) + "</p>" + btnRow('<button class="main" data-ok>OK</button>'));
+  }
+}
+function forkertBesoeg(vi, o) {
+  const m = maal(vi), g = gaade(vi);
+  let ekstra = "";
+  if (m && m.type === "sted") {
+    const k = kst(vi), id = m.sted.id; k.forkert[id] = (k.forkert[id] || 0) + 1; save(); updateGaade();
+    if (k.forkert[id] === 2) { ekstra = '<p class="note">📓 Din notesbog har fået et <b>hint</b> til gåden.</p>'; flash("📓 Notesbogen har fået et hint"); }
+  }
+  modal('<span class="kunde">' + esc(TING_IC[o.ting] || "🔎") + " " + esc(o.label) + "</span><p>Her er ikke noget nyt lige nu. Det passer ikke med gåden.</p>" + (g && g.maal ? '<div class="note"><b>Gåden:</b> ' + esc(g.txt) + "</div>" : "") + ekstra + btnRow('<button class="main" data-ok>Læs videre</button>'));
+}
+function ankomst(vi) {
+  const K = KV[vi], k = kst(vi);
+  const first = !k.ank;
+  k.ank = true; save(); updateGaade();
+  const g = gaade(vi);
+  modal('<span class="kunde">💬 ' + esc(K.ankomst.npc) + " · " + esc(K.navn) + "</span><h2>" + esc(K.ankomst.npc) + "</h2><p>" + esc(K.ankomst.replik) + "</p>" + (g ? '<div class="note"><b>' + (g.maal ? "Gåden" : "Næste skridt") + ":</b> " + esc(g.txt) + "</div>" : "") + (first ? '<p class="sub">Gåden står også under kortet. Gå hen til det sted, gåden beskriver, og undersøg det. Der står ? over alt, man kan undersøge – men kun ét sted passer.</p>' : "") + btnRow('<button class="main" data-ok>' + (first ? "Jeg går i gang" : "OK") + "</button>"));
+}
+
+/* ---------- små opgaver på et sted ---------- */
 let R = null;
-function startBane(i) {
-  const x = BANER[i], k = kap(x.v);
-  const spor = k ? (k.spor || []).filter(s => s.bane === x.b).slice(0, 2) : [];
-  const slots = []; let si = 0;
-  const n = 8 + spor.length;
-  for (let p = 0; p < n; p++) { if (spor.length && (p === 2 || p === 6) && spor[si]) slots.push({spor: spor[si++]}); else slots.push({}); }
-  const bankPos = slots.map((s, p) => s.spor ? -1 : p).filter(p => p > 0);
-  const qpos = bankPos[1 + rnd(bankPos.length - 2)];
-  const fq = TEST && (location.search.match(/[?&]quest=(deadline|scoop|trykfejl)/) || [])[1];
-  slots[qpos].quest = fq || ["deadline", "scoop", "trykfejl"][rnd(3)];
-  R = {i, b: x.b, v: x.v, slots, pos: -1, right: 0, done: 0, coins: 0, replay: starsOf(x.b) > 0, results: []};
-  const W = VERDENER[x.v];
-  document.documentElement.style.setProperty("--acc", W.farve);
-  $("stage").className = "stage w" + x.v;
-  $("kunde").textContent = W.ic + " " + W.kunde;
-  const go = () => whyCard(x.b, true, next);
-  if (k && !SV.story.kap[x.v]) { SV.story.kap[x.v] = true; save(); show("sPlay"); hudPlay(); modal('<span class="kunde">' + W.ic + " Kapitel " + (x.v + 1) + "</span><h2>" + esc(k.titel) + "</h2><p>" + esc(k.intro) + '</p><div class="row" style="justify-content:flex-end"><button class="main" data-ok>Videre</button></div>', go); return; }
-  show("sPlay"); hudPlay(); go();
+function startSted(vi, st) {
+  const op = st.opgave || {};
+  modal('<span class="kunde">' + esc(TING_IC[st.ting] || "🔎") + " " + esc(st.navn) + "</span><h3>" + esc(st.navn) + "</h3><p>" + esc(st.foer) + "</p>" + btnRow('<button id="stNo">Senere</button><button class="main" data-ok>Ret teksten</button>'), () => {
+    let s;
+    if (op.kilde === "spor" && SPOR[op.id]) { const sp = SPOR[op.id]; let ty = sp.svar && sp.facit ? "vaelg" : M.TYPE[sp.bane]; s = {o: Object.assign({}, sp, {type: ty}), isSpor: true}; }
+    else { const b = op.bane || KV[vi].baner[0]; const o = pickTask(b, lvl(b)); s = {o, niveau: o.niveau}; }
+    R = {b: s.o.bane, v: vi, titel: st.navn, kunde: (TING_IC[st.ting] || "🔎") + " " + st.navn, job: {kind: "sted", done: () => stedLoest(vi, st)}};
+    openTask(s);
+  });
+  $("stNo").onclick = closeModal;
 }
-function whyCard(b, start, then) {
-  const h = HVORFOR[b];
-  modal('<span class="kunde">❓ Hvorfor-kort · ' + b + "</span><h2>" + esc(baneNavn(b)) + "</h2><p>" + esc(h[0]) + "</p><p>" + esc(h[1]) + '</p><div class="note"><b>Eksempel:</b> ' + esc(h[2]) + "</div>" +
-    (start ? '<p class="sub">' + (M.TYPE[b] === "vaelg" ? "Vælg den rigtige version." : M.TYPE[b] === "stort" ? "Klik på de ord, der skal have stort." : M.TYPE[b] === "afsnit" ? "Klik mellem to sætninger for at sætte et nyt afsnit." : "Klik i mellemrummet mellem to ord, og vælg tegnet.") + " Aflever, når du har arbejdet dig igennem teksten.</p>" : "") +
-    '<div class="row" style="justify-content:flex-end"><button class="main" data-ok>' + (start ? "Start banen" : "Tilbage til teksten") + "</button></div>", then);
-}
-$("bWhy").onclick = () => { if (R) whyCard(R.b, false); };
-$("bQuit").onclick = () => { if (!R) return openMap(); modal('<h3>Forlade banen?</h3><p>Du mister de tekster, du har lavet på denne bane.</p><div class="row" style="justify-content:flex-end"><button id="qNo">Bliv</button><button class="main" data-ok>Til kortet</button></div>', () => { R = null; openMap(); }); $("qNo").onclick = closeModal; };
-function hudPlay() {
-  if (!R) return;
-  $("hBane").textContent = "Bane " + (R.i + 1) + " · " + baneNavn(R.b); $("hLvl").textContent = "Niveau " + lvl(R.b);
-  $("dots").innerHTML = R.slots.map((s, p) => '<i class="' + (s.spor ? "spor " : "") + (p === R.pos ? "cur " : "") + (s.res === true ? "ok" : s.res === false ? "no" : "") + '" title="' + (s.spor ? "Spor" : "Tekst " + (p + 1)) + '"></i>').join("");
+function stedLoest(vi, st) {
+  const k = kst(vi); k.fundet[st.id] = true; save(); updateGaade();
+  SND.star();
+  const g = gaade(vi);
+  modal('<span class="kunde">📓 Ny ledetråd</span><h3>' + esc(st.navn) + '</h3><div class="note"><b>Ledetråd:</b> ' + esc(st.ledetraad) + "</div>" + (g ? '<div class="note" style="border-color:#9b5de5"><b>' + (g.maal ? "Ny gåde" : "Næste skridt") + ":</b> " + esc(g.txt) + "</div>" : "") + btnRow('<button class="main" data-ok>Videre</button>'));
 }
 function pickTask(b, niveau) {
   const pool = BANK.filter(o => o.bane === b && o.niveau === niveau);
-  const used = new Set(R.slots.map(s => s.o && s.o.id));
-  let c = pool.filter(o => !SV.seen.includes(o.id) && !used.has(o.id));
-  if (!c.length) { SV.seen = SV.seen.filter(id => !pool.some(o => o.id === id)); c = pool.filter(o => !used.has(o.id)); }
-  if (!c.length) c = BANK.filter(o => o.bane === b && !used.has(o.id));
+  let c = pool.filter(o => !SV.seen.includes(o.id));
+  if (!c.length) { SV.seen = SV.seen.filter(id => !pool.some(o => o.id === id)); c = pool.slice(); }
+  if (!c.length) c = BANK.filter(o => o.bane === b);
   const o = c[rnd(c.length)]; SV.seen.push(o.id); if (SV.seen.length > 400) SV.seen = SV.seen.slice(-400); save();
   return o;
 }
-function next() {
-  R.pos++;
-  if (R.pos >= R.slots.length) return finishBane();
-  const s = R.slots[R.pos];
-  if (s.quest && !s.questDone) { s.questDone = true; R.pos--; return quest(s.quest, () => next()); }
-  if (s.spor) { let ty = s.spor.svar && s.spor.facit ? "vaelg" : M.TYPE[s.spor.bane]; if (ty === "vaelg" && !(s.spor.svar && s.spor.facit)) ty = "laes"; s.o = Object.assign({verden: VERDENER[R.v].navn}, s.spor, {type: ty}); s.isSpor = true; }
-  else { const niv = s.niveau || lvl(R.b); s.o = pickTask(R.b, niv); s.niveau = s.o.niveau; }
-  hudPlay(); play(s);
-}
 
-/* ---------- quests ---------- */
-function quest(kind, then) {
-  const s = R.slots[R.pos + 1];
-  if (kind === "deadline") return modal('<span class="kunde">⏱️ Quest: Deadline</span><h2>Avisen skal i trykken!</h2><p>Næste tekst skal være færdig på <b>40 sekunder</b>. Rigtigt i første forsøg = <b>dobbelt mønter</b>. Når tiden er gået, kan du stadig gøre teksten færdig.</p><div class="row" style="justify-content:flex-end"><button class="main" data-ok>Klar!</button></div>', () => { s.deadline = 40; s.mult = 2; then(); });
-  if (kind === "scoop") {
-    const l = lvl(R.b), easy = Math.max(1, l - 1), hard = Math.min(3, l + 1);
-    modal('<span class="kunde">📸 Quest: Scoop</span><h2>Vælg din historie</h2><p>Tag en let tekst, eller gå efter scoopet: en svær tekst giver <b>3× mønter</b>, hvis den er rigtig i første forsøg.</p><div class="row" style="justify-content:flex-end"><button id="scE">Let (niveau ' + easy + ')</button><button class="main" id="scH">Svær (niveau ' + hard + ") · 3×</button></div>");
-    $("scE").onclick = () => { s.niveau = easy; s.mult = 1; closeModal(); then(); };
-    $("scH").onclick = () => { s.niveau = hard; s.mult = 3; closeModal(); then(); };
-    return;
-  }
-  const t = M.trykfejl(BANK, R.b);
-  if (!t) return then();
-  modal('<span class="kunde">🔍 Quest: Trykfejl-jagt</span><h2>Find trykfejlen</h2><p>Én af sætningerne har en fejl i tegnene. Hvilken?</p><div class="cards" id="tf">' + t.svar.map((x, i) => '<button class="choice" data-i="' + i + '">' + esc(x) + "</button>").join("") + '</div><p id="tfOut"></p>');
+/* ---------- øvehjørnet: flere bankopgaver for mønter ---------- */
+function oevehjoerne(vi) {
+  const K = KV[vi];
+  modal('<span class="kunde">✎ Øvehjørnet · ' + esc(K.navn) + '</span><h3>Øv dig – og tjen mønter</h3><p>Vælg en regel. Rigtigt i første forsøg giver mønter (niveau 1/2/3 = 5/8/10).</p><div class="cards" id="oeB">' + K.baner.map(b => '<button class="choice" data-b="' + b + '"><b>' + esc(baneNavn(b)) + '</b> <span class="sub">· niveau ' + lvl(b) + "</span></button>").join("") + '<button class="choice" data-b="tf"><b>Trykfejl-jagt</b> <span class="sub">· find sætningen med fejl</span></button></div>' + btnRow('<button data-ok>Tilbage til byen</button>'));
+  $("oeB").querySelectorAll("button").forEach(x => x.onclick = () => {
+    const b = x.dataset.b; closeModal();
+    if (b === "tf") return trykfejl(vi);
+    const o = pickTask(b, lvl(b));
+    R = {b, v: vi, titel: "Øvehjørnet · " + baneNavn(b), kunde: "✎ Øvehjørnet", job: {kind: "oeve", done: () => oevehjoerne(vi)}};
+    openTask({o, niveau: o.niveau});
+  });
+}
+function trykfejl(vi) {
+  const b = KV[vi].baner[rnd(KV[vi].baner.length)], t = M.trykfejl(BANK, b);
+  if (!t) return oevehjoerne(vi);
+  modal('<span class="kunde">🔍 Trykfejl-jagt</span><h2>Find trykfejlen</h2><p>Én af sætningerne har en fejl i tegnene. Hvilken?</p><div class="cards" id="tf">' + t.svar.map((x, i) => '<button class="choice" data-i="' + i + '">' + esc(x) + "</button>").join("") + '</div><p id="tfOut"></p>');
   let tries = 0;
-  $("tf").querySelectorAll("button").forEach(b => b.onclick = () => {
-    const ok = t.svar[+b.dataset.i] === t.facit; tries++;
-    if (ok) { b.classList.add("rt"); SND.ok(); const c = tries === 1 ? 8 : 3; addCoins(c); $("tfOut").innerHTML = "<b>Fundet! +" + c + ' mønter</b><div class="row" style="justify-content:flex-end"><button class="main" id="tfGo">Videre</button></div>'; $("tf").querySelectorAll("button").forEach(x => x.disabled = true); $("tfGo").onclick = () => { closeModal(); then(); }; }
-    else { b.classList.add("wr"); b.disabled = true; SND.hm(); $("tfOut").textContent = "Den sætning er faktisk rigtig. Prøv en af de andre."; }
+  $("tf").querySelectorAll("button").forEach(x => x.onclick = () => {
+    const ok = t.svar[+x.dataset.i] === t.facit; tries++;
+    if (ok) { x.classList.add("rt"); SND.ok(); const c = tries === 1 ? 8 : 3; addCoins(c); $("tfOut").innerHTML = "<b>Fundet! +" + c + " mønter</b>" + btnRow('<button id="tfBy">Tilbage til byen</button><button class="main" id="tfGo">Øv mere</button>'); $("tf").querySelectorAll("button").forEach(y => y.disabled = true); $("tfGo").onclick = () => oevehjoerne(vi); $("tfBy").onclick = closeModal; }
+    else { x.classList.add("wr"); x.disabled = true; SND.hm(); $("tfOut").textContent = "Den sætning er faktisk rigtig. Prøv en af de andre."; }
   });
 }
 
+/* ---------- den store tekst: korrekturrunder ---------- */
+function startStor(vi) {
+  const K = KV[vi], st = K.stortekst, k = kst(vi);
+  const go = () => playRunde(vi);
+  if (k.st === 0) return modal('<span class="kunde">📜 ' + esc(st.sted || "Den store tekst") + "</span><h2>" + esc(st.titel) + "</h2><p>" + esc(st.intro) + '</p><p class="sub">Du retter teksten i ' + st.runder.length + " runder – én regel ad gangen. Tegnene fra de tidligere runder står rettet.</p>" + btnRow('<button id="stNo">Senere</button><button class="main" data-ok>Start runde 1</button>'), go) || ($("stNo").onclick = closeModal);
+  go();
+}
+function playRunde(vi) {
+  const K = KV[vi], st = K.stortekst, k = kst(vi), r = k.st, b = st.runder[r];
+  const o = M.rundeOpgave(K, r, k.valg), regler = o.regler;
+  R = {b: o.bane, v: vi, titel: st.titel, kunde: "📜 " + (st.sted || "Den store tekst"), runde: {r, n: st.runder.length, idx: o.idx, regler}, job: {kind: "st", done: () => rundeKlar(vi)}};
+  openTask({o, st: true, niveau: 2, rv: (st.replikvalg || [])});
+}
+function rundeKlar(vi) {
+  const K = KV[vi], st = K.stortekst, k = kst(vi);
+  if (k.st >= st.runder.length) return;
+  k.st++; save();
+  if (k.st < st.runder.length) { SND.star(); return modal('<span class="kunde">📜 ' + esc(st.sted || "") + "</span><h2>Runde " + k.st + " er klaret!</h2><p>Næste runde: <b>" + esc(baneNavn(st.runder[k.st])) + "</b>. Tegnene fra runde " + k.st + " står nu rettet.</p>" + btnRow('<button id="stNo">Senere</button><button class="main" data-ok>Start runde ' + (k.st + 1) + "</button>"), () => playRunde(vi)) || ($("stNo").onclick = closeModal); }
+  k.stDone = true; save(); updateGaade(); SND.star();
+  const g = gaade(vi);
+  modal('<span class="kunde">📜 ' + esc(st.titel) + '</span><h2>Teksten er rettet!</h2><p>Nu kan du læse den – og den afslører noget:</p><div class="note"><b>Afsløret:</b> ' + esc(st.afsloerer) + "</div>" + (g ? '<div class="note" style="border-color:#9b5de5"><b>Næste skridt:</b> ' + esc(g.txt) + "</div>" : "") + btnRow('<button class="main" data-ok>Videre</button>'));
+}
+
+/* ---------- opgave-laget (genbrug af v1's opgave-UI) ---------- */
+function openTask(s) {
+  const W0 = VERDENER[R.v] || VERDENER[0];
+  document.documentElement.style.setProperty("--acc", W0.farve);
+  $("stage").className = "stage w" + R.v;
+  $("kunde").textContent = R.kunde;
+  show("sPlay"); hudPlay(); play(s);
+}
+function closeTask() { closeMenu(); show("sWorld"); G.keys = {}; G.last = 0; focusWorld(); }
+$("bWhy").onclick = () => { if (R) whyCard(R.b); };
+$("bQuit").onclick = () => { if (!R) return closeTask(); modal('<h3>Tilbage til byen?</h3><p>Opgaven er ikke løst endnu. Du kan komme tilbage og prøve igen.</p>' + btnRow('<button id="qNo">Bliv</button><button class="main" data-ok>Til byen</button>'), () => { R = null; T = null; closeTask(); }); $("qNo").onclick = () => { $("ov").hidden = true; }; };
+function whyCard(b) {
+  const h = HVORFOR[b] || ["", "", ""];
+  /* i den store tekst: rundens egen forklaring øverst, så instruktionen kan være kort */
+  const rd = R && R.runde && T && T.s.st ? '<div class="note" style="border-color:#9b5de5"><b>Runde ' + (R.runde.r + 1) + " af " + R.runde.n + ":</b> " + esc(T.o.forklaring || "") + (R.runde.r ? " Tegnene fra de tidligere runder står rettet." : "") + (T.m.bane === "R1" && T.m.gaps && T.m.gaps.some(g => g.opt) ? " Foran og, men, eller, for og så er både punktum og intet rigtigt – du vælger." : "") + "</div>" : "";
+  modal('<span class="kunde">❓ Reglen · ' + esc((R && R.runde ? R.runde.regler : [b]).join(" + ")) + "</span><h2>" + esc(baneNavn(b)) + "</h2>" + rd + "<p>" + esc(h[0]) + "</p><p>" + esc(h[1]) + '</p><div class="note"><b>Eksempel:</b> ' + esc(h[2]) + "</div>" + btnRow('<button class="main" data-ok>Tilbage til teksten</button>'));
+}
+function hudPlay() {
+  if (!R) return;
+  $("hBane").textContent = R.titel; $("hLvl").textContent = R.runde ? "Runde " + (R.runde.r + 1) + " af " + R.runde.n : "Niveau " + lvl(R.b);
+  $("dots").innerHTML = R.runde ? Array.from({length: R.runde.n}, (_, i) => '<i class="' + (i < R.runde.r ? "ok " : "") + (i === R.runde.r ? "cur" : "") + '" title="Runde ' + (i + 1) + '"></i>').join("") : "";
+}
+
 /* ---------- én tekst ---------- */
-let T = null, timerI = 0;
-function stopTimer() { clearInterval(timerI); timerI = 0; $("timer").hidden = true; }
+let T = null;
 function play(s) {
   const o = s.o, m = M.parse(o, NAMES);
-  T = {s, o, m, ans: M.blank(m), phase: "work", tries: {}, t0: Date.now(), tip: -1, locked: null, vTries: 0, sys: null};
-  $("task").textContent = s.isSpor ? "🔎 Spor: ret teksten, og læs den godt – der kommer et spørgsmål bagefter." : o.type === "vaelg" ? o.opgave : o.type === "stort" ? "Klik på de ord, der skal have stort begyndelsesbogstav." : o.type === "afsnit" ? "Klik mellem sætningerne, hvor der skal begynde et nyt afsnit." : R.b === "R1" ? "Del teksten i sætninger: klik i mellemrummene og sæt punktum, ? eller !." : R.b === "R4" ? "Vælg først dit system: med eller uden startkomma. Sæt så komma – og hold systemet i hele teksten." : "Klik i mellemrummene, og sæt komma, hvor der skal være et.";
+  T = {s, o, m, ans: M.blank(m), phase: "work", tries: {}, t0: Date.now(), tip: -1, locked: null, vTries: 0, sys: null, rv: {}, rvList: (s.rv || []).filter(x => String(o.tekst).includes("{" + x.id + "}"))};
+  const b = o.bane;
+  /* instruktionen er én kort linje – detaljer (rundens forklaring, regel 1) står under "❓ Reglen" */
+  const instr = o.type === "vaelg" ? o.opgave : o.type === "stort" ? "Klik på de ord, der skal have stort." : o.type === "afsnit" ? "Klik mellem sætningerne, hvor et nyt afsnit begynder." : b === "R1" ? "Klik i mellemrummene, og sæt punktum, ? eller !" : b === "R4" ? "Vælg system, og sæt komma." : "Klik i mellemrummene, og sæt komma.";
+  $("task").textContent = s.isSpor ? "🔎 Spor: " + instr + " Der kommer et spørgsmål bagefter." : s.st ? R.runde.regler.map(baneNavn).join(" + ") + ": " + instr + (T.rvList.length ? " Vælg også replikkerne 💬." : "") : instr;
   $("fb").innerHTML = "";
-  stopTimer();
-  if (s.deadline) { let left = s.deadline; $("timer").hidden = false; $("timer").textContent = "⏱️ " + left; timerI = setInterval(() => { left--; $("timer").textContent = "⏱️ " + Math.max(0, left); if (left <= 0) { stopTimer(); s.late = true; flash("Tiden er gået – gør teksten færdig i ro og mag"); } }, 1000); }
   if (o.type === "vaelg") return playVaelg();
-  if (o.type === "laes") { T.phase = "done"; $("area").innerHTML = '<div class="txt">' + esc(M.plain(o, 1)) + "</div>"; $("ctl").innerHTML = '<button class="main" id="bNext">Til spørgsmålet →</button>'; $("bNext").onclick = afterText; return; }
   render();
 }
 function render() {
@@ -527,6 +767,8 @@ function render() {
   let h = "";
   if (m.type === "klik") {
     m.words.forEach((w, i) => {
+      const ph = w.base.match(/^\{(RV\d+)\}$/);
+      if (ph) { const rv = T.rvList.find(x => x.id === ph[1]); h += rv ? '<button class="rv' + (T.rv[rv.id] ? " ok" : "") + '" data-rv="' + rv.id + '">' + (T.rv[rv.id] ? esc(rv.facit) : "💬 Vælg replikken") + "</button> " : '<span class="ph">💬</span> '; return; }
       h += '<span class="w">' + esc(M.shown(m, a, i));
       const g = m.gaps[i];
       if (g.click) {
@@ -556,7 +798,23 @@ function render() {
   $("area").querySelectorAll(".sysbox button").forEach(b => b.onclick = () => { if (T.phase !== "work") return; T.sys = +b.dataset.sys; SND.klik(); render(); });
   $("area").querySelectorAll(".gap.c").forEach(b => b.onclick = ev => { ev.stopPropagation(); clickGap(+b.dataset.g, b); });
   $("area").querySelectorAll(".wb").forEach(b => { const f = () => clickWord(+b.dataset.w); b.onclick = f; b.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); f(); } }; });
+  $("area").querySelectorAll("button[data-rv]").forEach(b => b.onclick = ev => { ev.stopPropagation(); replikValg(b.dataset.rv); });
   controls();
+}
+/* indlejret replikvalg i den store tekst (K3): vælg den rigtige version – logges som R6 */
+function replikValg(id) {
+  const rv = T.rvList.find(x => x.id === id); if (!rv || T.rv[id]) return;
+  const order = shuf(rv.svar); let tries = 0; const t0 = Date.now();
+  modal('<span class="kunde">💬 Replikvalg</span><h3>' + esc(rv.opgave) + '</h3><div class="cards" id="rvc">' + order.map((x, i) => '<button class="choice" data-i="' + i + '">' + esc(x) + "</button>").join("") + '</div><div id="rvOut"></div>');
+  $("rvc").querySelectorAll("button").forEach(b => b.onclick = () => {
+    const ok = order[+b.dataset.i] === rv.facit; tries++;
+    if (tries === 1) { logAnswer({id: R.runde ? "ST-" + KV[R.v].id + "-" + id : id, bane: rv.bane || "R6", delregel: rv.delregel || "replik"}, ok, (Date.now() - t0) / 1000, 2); if (ok) addCoins(3); }
+    if (!ok) { b.classList.add("wr"); b.disabled = true; SND.hm(); $("rvOut").innerHTML = '<p class="note">' + esc(rv.forklaring || "Prøv igen.") + (tries >= 2 ? " Den rigtige er markeret." : "") + "</p>"; if (tries >= 2) $("rvc").querySelectorAll("button").forEach(x => { if (order[+x.dataset.i] === rv.facit) x.classList.add("show"); }); return; }
+    b.classList.add("rt"); SND.ok(); $("rvc").querySelectorAll("button").forEach(x => x.disabled = true);
+    T.rv[id] = true;
+    $("rvOut").innerHTML = '<p><b>Rigtigt!</b> ' + esc(rv.forklaring || "") + "</p>" + btnRow('<button class="main" id="rvGo">Tilbage til teksten</button>');
+    $("rvGo").onclick = () => { $("ov").hidden = true; render(); };
+  });
 }
 function editable(i) { if (T.phase === "work") return true; const st = T.gr.res[i]; return st && st !== "ok"; }
 function clickWord(i) { if (!editable(i)) return; T.ans[i] = !T.ans[i]; SND.klik(); render(); }
@@ -573,42 +831,48 @@ function clickGap(i, el) {
   if (sheet) mn.classList.add("sheet");
   document.body.appendChild(mn);
   el.classList.add("st-tip");
+  const lag = el.closest(".layer");
   if (sheet) {
-    const hgt = mn.offsetHeight; document.body.style.paddingBottom = (hgt + 20) + "px";
-    const r = el.getBoundingClientRect(); if (r.bottom > innerHeight - hgt - 16) window.scrollBy(0, r.bottom - (innerHeight - hgt - 16) + 8);
+    const hgt = mn.offsetHeight; if (lag) lag.style.paddingBottom = (hgt + 30) + "px";
+    const r = el.getBoundingClientRect(); if (r.bottom > innerHeight - hgt - 16) (lag || window).scrollBy(0, r.bottom - (innerHeight - hgt - 16) + 8);
   } else {
     const r = el.getBoundingClientRect();
-    mn.style.left = Math.max(8, Math.min(window.scrollX + r.left - 20, window.scrollX + document.documentElement.clientWidth - mn.offsetWidth - 8)) + "px";
+    mn.style.position = "fixed";
+    mn.style.left = Math.max(8, Math.min(r.left - 20, document.documentElement.clientWidth - mn.offsetWidth - 8)) + "px";
     const below = r.bottom + 6 + mn.offsetHeight < innerHeight;
-    mn.style.top = (window.scrollY + (below ? r.bottom + 6 : r.top - mn.offsetHeight - 6)) + "px";
+    mn.style.top = (below ? r.bottom + 6 : r.top - mn.offsetHeight - 6) + "px";
   }
   mn.querySelectorAll("button").forEach(b => b.onclick = ev => { ev.stopPropagation(); T.ans[i] = b.dataset.v; closeMenu(); SND.klik(); render(); const g = $("area").querySelector('[data-g="' + i + '"]'); if (g) g.focus(); });
   const first = mn.querySelector("button"); if (first) first.focus();
 }
-function closeMenu() { const m = $("menu"); if (m) { m.remove(); document.body.style.paddingBottom = ""; document.querySelectorAll(".gap.st-tip").forEach(g => { if (!T || +g.dataset.g !== T.tip) g.classList.remove("st-tip"); }); } }
+function closeMenu() { const m = $("menu"); if (m) { m.remove(); LAYERS.forEach(l => $(l).style.paddingBottom = ""); document.querySelectorAll(".gap.st-tip").forEach(g => { if (!T || +g.dataset.g !== T.tip) g.classList.remove("st-tip"); }); } }
 document.addEventListener("click", e => { if (!e.target.closest("#menu")) closeMenu(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeMenu(); });
+$("sPlay").addEventListener("scroll", closeMenu);
 /* det rigtige tegn (vises først efter anden fejl samme sted) */
 function rightMark(i) {
   const g = T.m.gaps[i];
   if (!g.opt) return g.req;
+  if (g.req === ".") return T.ans[i] === "." ? "." : "";
   if (T.sys === 1 || T.sys === 0) return T.sys ? "," : "";
   const op = T.m.gaps.map((x, k) => x.opt ? k : -1).filter(k => k >= 0), on = op.filter(k => T.ans[k] === ",").length;
   return on * 2 > op.length ? "," : on * 2 < op.length ? "" : (T.ans[i] === "," ? "" : ",");
 }
 function controls() {
   const g = M.grade(T.m, T.ans, T.sys);
+  const rvMangler = T.rvList.filter(x => !T.rv[x.id]).length;
   let h = "";
   if (T.phase === "work") {
+    const unlocked = g.unlocked && !rvMangler;
     const pct = Math.min(100, g.need ? Math.round(g.placed / g.need * 100) : 100);
     h = '<div class="meter" title="Arbejd dig igennem teksten"><i style="width:' + pct + '%"></i></div>' +
       (SV.tips > 0 ? '<button id="bTip" title="Brug én hjælp">💡 ' + SV.tips + "</button>" : "") +
-      '<button class="main" id="bAfl" ' + (g.unlocked ? "" : "disabled") + ">Aflever</button>" +
-      (g.unlocked ? "" : '<span class="sub" id="lockTxt">' + (!g.chosen ? "Vælg først dit system: med eller uden startkomma." : T.m.type === "afsnit" ? "Sæt mindst ét afsnit for at aflevere." : "Sæt mindst " + g.need + (T.m.type === "stort" ? " store bogstaver" : " tegn") + " for at aflevere.") + "</span>");
+      '<button class="main" id="bAfl" ' + (unlocked ? "" : "disabled") + ">Aflever</button>" +
+      (unlocked ? "" : '<span class="sub" id="lockTxt">' + (!g.chosen ? "Vælg først dit system: med eller uden startkomma." : !g.unlocked ? (T.m.type === "afsnit" ? "Sæt mindst ét afsnit for at aflevere." : "Sæt mindst " + g.need + (T.m.type === "stort" ? " store bogstaver" : " tegn") + " for at aflevere.") : "Vælg først " + rvMangler + (rvMangler === 1 ? " replik" : " replikker") + " (💬).") + "</span>");
   } else if (T.phase === "fix") {
     h = '<button class="main" id="bFix">Tjek igen</button>';
   } else {
-    h = '<button class="main" id="bNext">' + (T.s.isSpor ? "Til spørgsmålet →" : "Gå i tryk →") + "</button>";
+    h = '<button class="main" id="bNext">' + (T.s.isSpor ? "Til spørgsmålet →" : T.s.st ? "Videre →" : "Gå i tryk →") + "</button>";
   }
   $("ctl").innerHTML = h;
   if ($("bAfl")) $("bAfl").onclick = submit;
@@ -617,7 +881,7 @@ function controls() {
   if ($("bTip")) $("bTip").onclick = () => { const k = M.tip(T.m, T.ans, null, T.sys); if (k < 0) { flash("Du har sat noget alle de steder, hvor der skal stå noget"); return; } SV.tips--; save(); T.tip = k; render(); flash("💡 Her skal der stå noget"); };
 }
 function submit() {
-  const g = M.grade(T.m, T.ans, T.sys); if (!g.unlocked) return;
+  const g = M.grade(T.m, T.ans, T.sys); if (!g.unlocked || T.rvList.some(x => !T.rv[x.id])) return;
   closeMenu(); T.tip = -1;
   const secs = (Date.now() - T.t0) / 1000;
   T.first = g.ok; T.gr = g;
@@ -645,17 +909,16 @@ const praise = () => ["Perfekt!", "Skarpt rettet!", "Lige i skabet!", "Sådan!",
 function coinTxt() { return T.coinsGot ? '<span class="pill">🪙 +' + T.coinsGot + "</span>" : ""; }
 function firstResult(ok, secs) {
   const s = T.s;
-  stopTimer();
-  if (s.isSpor) { s.res = ok; hudPlay(); if (ok) SND.ok(); else SND.hm(); return; }
-  s.res = ok; R.done++; if (ok) R.right++;
+  if (s.isSpor) { if (ok) SND.ok(); else SND.hm(); return; }
   logAnswer(T.o, ok, secs, s.niveau || T.o.niveau);
-  if (ok) { let c = MULT[T.o.niveau] || 10; c *= s.late ? 1 : (s.mult || 1); T.coinsGot = c; R.coins += c; addCoins(c); SND.ok(); } else SND.hm();
-  hudPlay();
+  if (ok) { const c = s.st ? 10 : MULT[T.o.niveau] || 10; T.coinsGot = c; addCoins(c); SND.ok(); } else SND.hm();
 }
 function afterText() {
-  const s = T.s;
-  if (s.isSpor) return sporQuiz(s.o, next);
-  next();
+  const s = T.s, job = R && R.job;
+  if (s.st && R.runde && T.m.bane === "R1") { const k = kst(R.v); k.valg = M.rundeValg(T.m, T.ans, R.runde.idx); save(); }
+  const end = () => { closeTask(); R = null; T = null; if (job) job.done(); };
+  if (s.isSpor) return sporQuiz(s.o, end);
+  end();
 }
 
 /* vælg-opgaver: tre kort */
@@ -692,82 +955,90 @@ function sporQuiz(o, then) {
     b.classList.add("rt"); SND.ok(); $("sq").querySelectorAll("button").forEach(x => x.disabled = true);
     const c = tries === 1 ? 5 : 2; addCoins(c);
     SV.story.spor[o.id] = {tekst: o.tekst ? M.plain(o, 1) : o.facit || "", svar: q.facit}; save();
-    $("sqOut").innerHTML = "<p><b>Sporet er skrevet i din notesbog 📓</b> +" + c + " mønter</p>" + (q.forklaring ? '<p class="sub">' + esc(q.forklaring) + "</p>" : "") + '<div class="row" style="justify-content:flex-end"><button class="main" id="sqGo">Videre</button></div>';
-    $("sqGo").onclick = () => { closeModal(); then(); };
+    $("sqOut").innerHTML = "<p><b>Rigtigt!</b> +" + c + " mønter</p>" + (q.forklaring ? '<p class="sub">' + esc(q.forklaring) + "</p>" : "") + btnRow('<button class="main" id="sqGo">Videre</button>');
+    $("sqGo").onclick = () => { $("ov").hidden = true; then(); };
   });
 }
-/* Låsen: eleven skriver koden (ord/navn/tal) ud fra sporene. Tolerant for store/små bogstaver og én tastefejl.
+const laasFor = vi => { const L = KV[vi] && KV[vi].laas; if (L && typeof L === "object" && (L.kode || L.facit)) return L; const k = kap(vi); return (k && k.laas) || {opgave: "Skriv koden.", kode: ["?"], facit: "?"}; };
+const ledetraade = vi => kaede(vi).filter(s => kst(vi).fundet[s.id]).map(s => s.ledetraad);
+/* Låsen: eleven skriver koden (ord/navn/tal) ud fra ledetrådene. Tolerant for store/små bogstaver og én tastefejl.
    Efter 2 forkerte: hint. Efter 4: første bogstav og længde. Ingen multiple choice – låsen kan ikke gættes. */
 function lockQuiz(vi, then) {
-  const k = kap(vi); if (!k || !k.laas) return then();
-  const L = k.laas, koder = L.kode && L.kode.length ? L.kode : [L.facit]; let tries = 0;
-  const sp = (k.spor || []).filter(s => SV.story.spor[s.id]).map(s => '<div class="note" style="font-size:15px"><p style="margin:0">' + esc(SV.story.spor[s.id].tekst) + '</p><p class="sub" style="margin:4px 0 0">🔎 ' + esc(SV.story.spor[s.id].svar) + "</p></div>").join("");
-  modal('<span class="kunde">🔐 Låsen · ' + esc(k.titel) + "</span><h3>" + esc(L.opgave) + "</h3>" + (sp ? '<p class="sub">Dine spor fra notesbogen:</p>' + sp : '<p class="sub">Du har ingen spor i notesbogen endnu.</p>') +
+  const L = laasFor(vi), K = KV[vi], koder = L.kode && L.kode.length ? L.kode : [L.facit]; let tries = 0;
+  const lt = ledetraade(vi).map(t => '<div class="note" style="font-size:15px">' + esc(t) + "</div>").join("") + (kst(vi).stDone ? '<div class="note" style="font-size:15px;border-color:#9b5de5"><b>Afsløret:</b> ' + esc(K.stortekst.afsloerer) + "</div>" : "");
+  modal('<span class="kunde">🔐 ' + esc(laasSted(vi)) + " · " + esc(K.navn) + "</span><h3>" + esc(L.opgave) + "</h3>" + (lt ? '<p class="sub">Dine ledetråde fra notesbogen:</p>' + lt : '<p class="sub">Du har ingen ledetråde endnu.</p>') +
     '<form id="lqF" class="row" style="margin-top:10px"><label style="flex:1">Kode<input id="lqIn" autocomplete="off" spellcheck="false" maxlength="40"></label><button class="main">Prøv koden</button></form><div id="lqOut"></div>' +
-    '<div class="row" style="justify-content:flex-end;margin-top:8px"><button id="lqBack">Tilbage til kortet</button></div>');
+    btnRow('<button id="lqBack">Tilbage til byen</button>'));
   setTimeout(() => $("lqIn") && $("lqIn").focus(), 30);
-  $("lqBack").onclick = () => { closeModal(); openMap(); };
+  $("lqBack").onclick = closeModal;
   $("lqF").onsubmit = e => {
     e.preventDefault();
     const v = $("lqIn").value; if (!v.trim()) return;
     if (!M.kodeOK(v, koder, (L.svar || []).filter(x => x !== L.facit))) {
       tries++; SND.hm();
       const ex = koder[0], pat = ex.split("").map((c, n) => n === 0 ? c.toUpperCase() : /\s/.test(c) ? "  " : "_").join(" ");
-      $("lqOut").innerHTML = '<p class="note">Låsen sidder fast. ' + (tries >= 2 ? "💡 " + esc(L.hint || "Læs sporene igen.") : "Læs sporene igen, og kombinér dem.") + (tries >= 4 ? '<br>Koden ser sådan ud: <b style="letter-spacing:2px">' + esc(pat) + "</b>" : "") + "</p>";
+      $("lqOut").innerHTML = '<p class="note">Låsen sidder fast. ' + (tries >= 2 ? "💡 " + esc(L.hint || "Læs ledetrådene igen.") : "Læs ledetrådene igen, og kombinér dem.") + (tries >= 4 ? '<br>Koden ser sådan ud: <b style="letter-spacing:2px">' + esc(pat) + "</b>" : "") + "</p>";
       $("lqIn").select(); return;
     }
-    SV.story.laas[vi] = true; save(); if (S.token) pushNow(); SND.star(); addCoins(tries === 0 ? 10 : 3);
+    SV.story.laas[vi] = true; save(); if (S.token) pushNow(); SND.port(); addCoins(tries === 0 ? 10 : 3);
+    const k = kap(vi);
     $("lqF").remove(); $("lqBack").remove();
-    $("lqOut").innerHTML = '<p class="pop"><b>🔓 Låsen er åben! Koden var: ' + esc(L.facit) + "</b></p>" + (k.slut ? "<p>" + esc(k.slut) + "</p>" : "") + '<div class="row" style="justify-content:flex-end"><button class="main" id="lqGo">Videre</button></div>';
+    $("lqOut").innerHTML = '<p class="pop"><b>🔓 Låsen er åben! Koden var: ' + esc(L.facit) + "</b></p>" + (k && k.slut ? "<p>" + esc(k.slut) + "</p>" : "") + btnRow('<button class="main" id="lqGo">Videre</button>');
     $("lqGo").onclick = () => { closeModal(); then(); };
   };
 }
+function afterLock(vi) {
+  OBJ = null; updateGaade();
+  if (vi >= 4 || !KV[vi + 1]) return finale();
+  flash("🔓 Porten er åben – et nyt kvarter venter!");
+  modal('<span class="kunde">🔓 ' + esc(laasSted(vi)) + "</span><h2>Porten er åben!</h2><p>Gå gennem porten til det næste kvarter. Der venter " + esc(KV[vi + 1].ankomst.npc) + " på dig (!).</p>" + btnRow('<button class="main" data-ok>Af sted</button>'));
+}
 function finale() {
   SV.story.slut = true; save();
-  const last = H.kapitler[H.kapitler.length - 1];
-  modal('<span class="kunde">🕵️ Sagen er opklaret</span><h2>Skyggen er afsløret!</h2><p>' + esc(last.slut || "") + '</p><p>Byens tekster giver mening igen – takket være dig.</p><div class="row" style="justify-content:flex-end"><button class="main" data-ok>Tilbage til byen</button></div>');
+  const last = H ? H.kapitler[H.kapitler.length - 1] : null;
+  modal('<span class="kunde">🕵️ Sagen er opklaret</span><h2>Skyggen er afsløret!</h2><p>' + esc((last && last.slut) || "") + '</p><p>Havnstrups tekster giver mening igen – takket være dig. Øvehjørnerne er stadig åbne, hvis du vil tjene flere mønter.</p>' + btnRow('<button class="main" data-ok>Tilbage til byen</button>'));
 }
 
-/* ---------- slut på banen: Din tur → stjerner ---------- */
-function finishBane() {
-  stopTimer();
-  const doEnd = () => endScreen();
-  if (DINTUR === "fra") return doEnd();
-  writeTask(R.b, doEnd);
+/* ---------- notesbog: gåde, hint, ledetråde ---------- */
+function notesbog() {
+  if (!active() && $("ov").hidden === false) return;
+  let h = "";
+  KV.forEach((K, vi) => {
+    if (!synlig(vi)) return;
+    const k = kst(vi), g = gaade(vi), ch = kaede(vi), n = ch.filter(s => k.fundet[s.id]).length;
+    h += '<div class="kvh"><h3>' + esc((VERDENER[vi] || {}).ic) + " " + esc(K.navn) + '</h3><span class="pill">' + (SV.story.laas[vi] ? "🔓 løst" : n + " / " + ch.length + " ledetråde") + "</span></div>";
+    if (g && !SV.story.laas[vi]) { const f = g.maal && g.maal.type === "sted" ? k.forkert[g.maal.sted.id] || 0 : 0; h += '<div class="note" style="border-color:#9b5de5"><b>' + (g.maal ? "Gåden" : "Næste skridt") + ":</b> " + esc(g.txt) + (f >= 2 && g.hint ? '<br><b>💡 Hint:</b> ' + esc(g.hint) : "") + "</div>"; }
+    h += ch.filter(s => k.fundet[s.id]).map(s => '<div class="note"><b>' + esc(s.navn) + ":</b> " + esc(s.ledetraad) + (s.opgave && s.opgave.kilde === "spor" && SV.story.spor[s.opgave.id] ? '<br><span class="sub">🔎 ' + esc(SV.story.spor[s.opgave.id].svar) + "</span>" : "") + "</div>").join("");
+    if (k.stDone) h += '<div class="note"><b>📜 ' + esc(K.stortekst.titel) + ":</b> " + esc(K.stortekst.afsloerer) + "</div>";
+    if (SV.story.laas[vi]) h += '<p class="sub">🔓 Koden var <b>' + esc(laasFor(vi).facit) + "</b></p>";
+  });
+  modal('<span class="kunde">📓 Detektivens notesbog</span>' + (h || '<p class="sub">Tom endnu.</p>') + btnRow('<button class="main" data-ok>Luk</button>'));
 }
-function endScreen() {
-  const r = R.right, st = r >= 8 ? 3 : r >= 7 ? 2 : r >= 5 ? 1 : 0, before = starsOf(R.b);
-  if (st > before) { SV.stars[R.b] = st; save(); }
-  if (S.token) pushNow();
-  $("eTitle").textContent = st ? ["", "Godt arbejde!", "Flot!", "Fejlfrit!"][st] : "Øv dig lidt mere";
-  $("eStars").innerHTML = [0, 1, 2].map(k => '<span class="' + (k < st ? "on" : "") + '" style="animation-delay:' + (k * .25) + 's">' + (k < st ? "★" : "☆") + "</span>").join("");
-  $("eTxt").innerHTML = "<b>" + r + " af 8</b> rigtige i første forsøg · 🪙 " + R.coins + " mønter på banen.<br>" + (st ? (st > before && R.i < 9 && before === 0 ? "Næste bane er låst op! " : "") + (st < 3 ? "Få " + (st === 1 ? 7 : 8) + " rigtige for " + (st + 1) + " stjerner." : "") : "Du skal have 5 rigtige for en stjerne. Prøv igen – du får nye tekster.");
-  if (st) SND.star();
-  const i = R.i, b = BANER[i], k = kap(b.v), needLock = H && k && k.laas && i % 2 === 1 && st > 0 && !SV.story.laas[b.v];
-  $("eNext").hidden = !needLock && (i >= 9 || !open(i + 1));
-  $("eNext").textContent = needLock ? "🔐 Åbn kapitlets lås →" : "Næste bane →";
-  $("eNext").onclick = () => { if (needLock) return lockQuiz(b.v, () => { if (b.v === 4) { openMap(); } else if (open(i + 1)) startBane(i + 1); else openMap(); }); startBane(i + 1); };
-  $("eMap").onclick = () => openMap();
-  R = null;
-  show("sEnd");
-}
+$("bNote").onclick = notesbog;
+$("bHelp").onclick = () => modal('<span class="kunde">❔ Sådan spiller du</span><h3>Detektiv i Havnstrup</h3><ul><li><b>Gå:</b> piletaster eller WASD – eller klik/tryk der, hvor du vil hen.</li><li><b>Undersøg:</b> gå hen til en ting med <b>?</b> eller en person med <b>!</b>, og tryk E, Enter, mellemrum eller den gule knap.</li><li><b>Gåden</b> under kortet fortæller, hvor du skal hen. Kun ét sted passer. Går du forkert to gange, får notesbogen et hint.</li><li><b>Ret teksten</b> på stedet → du får en ledetråd og en ny gåde.</li><li>Til sidst: <b>den store tekst</b>, <b>Din tur</b> og <b>låsen</b>, som åbner porten til næste kvarter.</li><li><b>Øvehjørnet</b> (ØV) giver ekstra opgaver og mønter.</li></ul>' + btnRow('<button class="main" data-ok>OK</button>'));
 
 /* ---------- Din tur med tekstretter ---------- */
 let WT = null;
-function writeTask(b, then) {
-  let [txt, min, regler] = SKRIV[b];
-  if (DINTUR === "kort") min = Math.max(1, Math.ceil(min / 2));
-  const vi = BANER.find(x => x.b === b).v;
-  WT = {b, min, regler, then, marks: {}, checked: false, txt};
-  $("wKunde").textContent = VERDENER[vi].ic + " " + VERDENER[vi].kunde + " · Din tur";
-  $("wTitle").textContent = /^Verdensopgave/.test(txt) ? "Verdensopgave" : "Din tur";
-  $("wTask").textContent = txt.replace(/^Verdensopgave: /, "") + (DINTUR === "kort" ? " (Kort version: mindst " + min + (min === 1 ? " sætning" : " sætninger") + ".)" : "");
-  $("wNamesL").hidden = !/R7/.test(regler); $("wNames").value = "";
-  $("wText").value = ""; $("wOut").innerHTML = ""; $("wErr").textContent = "";
-  $("wSkip").hidden = !R.replay;
-  show("sWrite"); setTimeout(() => $("wText").focus(), 30);
+function dinTur(vi) {
+  const K = KV[vi], dt = K.dintur, b = dt.bane || K.baner[1] || K.baner[0];
+  let min = dt.min_saetninger || 3; if (DINTUR === "kort") min = Math.max(1, Math.ceil(min / 2));
+  modal('<span class="kunde">💬 ' + esc(dt.npc) + "</span><h3>" + esc(dt.npc) + " har en opgave til dig</h3><p>" + esc(dt.ramme) + "</p>" + btnRow('<button id="stNo">Senere</button><button class="main" data-ok>Skriv nu</button>'), () => {
+    WT = {b, vi, min, regler: REGLER[b] || b, marks: {}, checked: false, txt: dt.ramme, then: () => dinTurKlar(vi)};
+    $("wKunde").textContent = "✍️ " + dt.npc + " · Din tur";
+    $("wTitle").textContent = "Din tur";
+    $("wTask").textContent = dt.ramme + (DINTUR === "kort" ? " (Kort version: mindst " + min + (min === 1 ? " sætning" : " sætninger") + ".)" : "");
+    $("wNamesL").hidden = !/R7/.test(WT.regler); $("wNames").value = "";
+    $("wText").value = ""; $("wOut").innerHTML = ""; $("wErr").textContent = "";
+    show("sWrite"); setTimeout(() => $("wText").focus(), 30);
+  });
+  $("stNo").onclick = closeModal;
 }
-$("wSkip").onclick = () => { const t = WT.then; WT = null; t(); };
+function dinTurKlar(vi) {
+  const k = kst(vi); k.dt = true; save(); updateGaade();
+  closeTask();
+  modal('<span class="kunde">💬 ' + esc(KV[vi].dintur.npc) + "</span><h3>Tak!</h3><p>Din tekst er gemt. Nu mangler du kun låsen: <b>" + esc(laasSted(vi)) + "</b> (!).</p>" + btnRow('<button class="main" data-ok>Videre</button>'));
+}
+$("wBack").onclick = () => { WT = null; closeTask(); };
 $("wText").oninput = () => { if (WT && WT.checked) { WT.checked = false; $("wOut").innerHTML = '<p class="sub">Du har ændret teksten – tryk "Tjek min tekst" igen.</p>'; } };
 const mkKey = (t, m) => m["spørgsmål"] + "|" + t.slice(m.start, m.slut).toLowerCase();
 $("wCheck").onclick = () => {
@@ -777,7 +1048,8 @@ $("wCheck").onclick = () => {
   if (new Set(words).size < WT.min * 3) { $("wErr").textContent = "Skriv lidt mere: opgaven kræver mindst " + ns + "."; return; }
   if (sents < WT.min) { $("wErr").textContent = "Opgaven kræver mindst " + ns + ". Har du sat et tegn efter hver sætning?"; return; }
   if (words.length / Math.max(1, sents) < 4) { $("wErr").textContent = "Dine sætninger er meget korte. Skriv hele sætninger med mindst 4 ord i hver."; return; }
-  const kilder = [SKRIV[WT.b][0]].concat(HVORFOR[WT.b], BANK.filter(o => o.bane === WT.b || BANER.find(x => x.b === o.bane).v === BANER.find(x => x.b === WT.b).v).map(o => o.tekst ? M.plain(o, 1) : (o.facit || "") + " " + (o.opgave || "")));
+  const K = KV[WT.vi];
+  const kilder = [WT.txt].concat(HVORFOR[WT.b] || [], BANK.filter(o => K.baner.includes(o.bane)).map(o => o.tekst ? M.plain(o, 1) : (o.facit || "") + " " + (o.opgave || "")), [M.plain({tekst: K.stortekst.tekst}, 1)]);
   if (M.kopi(t, kilder) >= 0.5) { $("wErr").textContent = "Det meste af teksten står allerede i opgaven eller spillet. Skriv med dine egne ord."; return; }
   $("wErr").textContent = "";
   const navne = $("wNames").value.split(",").map(x => x.trim()).filter(Boolean);
@@ -811,17 +1083,28 @@ function saveWrite() {
 }
 
 /* ---------- start ---------- */
-const NAMES = M.names(BANK.concat(H ? H.kapitler.flatMap(k => k.spor || []).filter(s => s.tekst) : []));
+/* navne (ord med stort, der ikke står efter et slut-tegn) fra banken, sporene, de store tekster og replikvalgene */
+const NAMES = M.names([{tekst: "x " + KV.flatMap(K => [K.ankomst.npc, (K.dintur || {}).npc]).filter(Boolean).map(n => n.split(" ").length > 1 ? n.split(" ").slice(1).join(" ") : n).join(" x ")}].concat(BANK,H ? H.kapitler.flatMap(k => k.spor || []).filter(s => s.tekst) : [], KV.map(K => ({tekst: K.stortekst.tekst})), KV.flatMap(K => (K.stortekst.replikvalg || []).map(r => ({tekst: r.facit}))), BANK.filter(o => o.facit).map(o => ({tekst: o.facit}))));
 loadSV(); hud();
 show("sLogin");
+if (!KV.length) { $("le").textContent = "Byen mangler (verden.json). Spørg din lærer."; }
 /*TEST*/
 if (TEST) window.__rv = {
-  get T() { return T; }, get R() { return R; }, get SV() { return SV; }, S, M, BANK, H,
+  get T() { return T; }, get R() { return R; }, get SV() { return SV; }, G, S, M, V, WD, KV, BANK, H, NAMES,
   facit: sys => M.facit(T.m, sys == null ? 1 : sys),
   set(a) { T.ans = a.slice(); render(); },
-  startBane, openMap,
   vaelgFacit: () => T.order.indexOf(T.o.facit),
-  sys(k) { const b = document.querySelector('.sysbox button[data-sys="' + k + '"]'); if (b) b.click(); }
+  sys(k) { const b = document.querySelector('.sysbox button[data-sys="' + k + '"]'); if (b) b.click(); },
+  objs: () => objs().map(o => ({type: o.type, vi: o.vi, x: o.x, y: o.y, id: o.sted ? o.sted.id : o.type + ":" + o.vi + (o.ch ? ":" + o.ch : ""), label: o.label, marker: o.marker, skjult: !!o.skjult})),
+  maal: vi => { const m = maal(vi); return m && (m.type === "sted" ? m.sted.id : m.type); },
+  gaade: vi => gaade(vi),
+  /* teleport: stil spilleren ved et sted (id = sted-id eller "npc:0", "st:0", "dintur:0", "oeve:0", "laas:0", "lokke:0:e") */
+  teleport(id) { const o = objs().find(o => (o.sted ? o.sted.id : o.type + ":" + o.vi + (o.ch ? ":" + o.ch : "")) === id); if (!o) return false; const n = V.nabo(WD, aabent(), o.x, o.y, null); G.p.x = n[0] + .5; G.p.y = n[1] + .5; G.path = []; G.naer = null; G.kv = -2; return true; },
+  naer: () => G.naer && (G.naer.sted ? G.naer.sted.id : G.naer.type + ":" + G.naer.vi),
+  pos: () => ({x: G.p.x, y: G.p.y}),
+  /* skærmkoordinat (i canvas) for et felt – til klik-test */
+  skaerm(x, y) { const c = cam(); return {x: (x + .5 - c.x) * G.T + G.w / 2, y: (y + .5 - c.y) * G.T + G.h / 2}; },
+  fast: (x, y) => V.fast(WD, x, y, aabent())
 };
 /*/TEST*/
 }

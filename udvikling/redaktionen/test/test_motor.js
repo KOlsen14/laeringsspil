@@ -169,6 +169,108 @@ ok(M.kodeOK("avisn", ["Avisen"]) && M.kodeOK("AVISEN", ["Avisen"]) && M.kodeOK("
 ok(!M.kodeOK("bageriet", ["Avisen"]) && !M.kodeOK("11", ["12"]) && !M.kodeOK("", ["Avisen"]), "kode: forkerte svar afvises");
 if (fs.existsSync(path.join(BANK, "historie.json"))) for (const k of JSON.parse(fs.readFileSync(path.join(BANK, "historie.json"), "utf8")).kapitler) ok(k.laas && Array.isArray(k.laas.kode) && k.laas.kode.length && k.laas.hint, "lås i " + k.verden + " har kode og hint");
 ok(M.saetninger("Vi kom på en 2. plads i turneringen. Kampen er lørdag den 3. juni, og billetten koster 50 kr. til alle.") === 2 && M.saetninger("Vi kom. Vi gik! Hvorfor?") === 3, "sætninger tælles uden ordenstal og forkortelser");
+/* ---------- v2: de tre regler i motoren (store tekster) + byens kort ---------- */
+{
+  const VP = path.join(BANK, "verden.json");
+  const VERDEN = JSON.parse(fs.readFileSync(fs.existsSync(VP) ? VP : path.join(__dirname, "eksempel_verden.json"), "utf8"));
+  const KV = VERDEN.kvarterer;
+  const H = fs.existsSync(path.join(BANK, "historie.json")) ? JSON.parse(fs.readFileSync(path.join(BANK, "historie.json"), "utf8")) : {kapitler: []};
+  /* samme navnesæt som spillet bygger (spil_skabelon.html → NAMES) */
+  const NM = M.names([{tekst: "x " + KV.flatMap(K => [K.ankomst.npc, (K.dintur || {}).npc]).filter(Boolean).map(n => n.split(" ").length > 1 ? n.split(" ").slice(1).join(" ") : n).join(" x ")}].concat(bank, KV.map(K => ({tekst: K.stortekst.tekst})), KV.flatMap(K => (K.stortekst.replikvalg || []).map(r => ({tekst: r.facit})))));
+  const vis = (m, a) => m.words.map((w, i) => M.shown(m, a, i) + (m.type === "klik" ? (a[i] || "") : "")).join(" ");
+  let v2 = 0;
+  /* REGEL 1: R1-runde før komma-runde – ved komma foran og/men/eller/for/så mellem to helsætninger er både intet og punktum rigtigt */
+  for (const K of KV) {
+    const st = K.stortekst, r1 = st.runder.indexOf("R1");
+    if (r1 < 0 || !st.runder.slice(r1 + 1).some(b => M.KAT[b] === "C")) continue;
+    const o = M.rundeOpgave(K, r1, []), m = M.parse(o, NM), f = M.facit(m, 0);
+    const opt = m.gaps.map((g, i) => g.opt ? i : -1).filter(i => i >= 0);
+    ok(opt.length >= 1, K.id + " regel 1: R1-runden har valgfrie punktummer foran bindeord");
+    ok(M.grade(m, f, null).ok, K.id + " regel 1: intet ved alle valgfrie = rigtigt");
+    const alle = f.slice(); opt.forEach(i => alle[i] = "."); ok(M.grade(m, alle, null).ok, K.id + " regel 1: punktum ved alle valgfrie = rigtigt");
+    opt.forEach(i => { const a = f.slice(); a[i] = "."; ok(M.grade(m, a, null).ok, K.id + " regel 1: punktum ved valgfrit nr. " + i + " = rigtigt");
+      const q = f.slice(); q[i] = "?"; ok(!M.grade(m, q, null).ok, K.id + " regel 1: ? ved valgfrit nr. " + i + " = forkert");
+      ok(/^\p{Ll}/u.test(m.words[i + 1].base) && /^\p{Lu}/u.test(M.shown(m, a, i + 1)), K.id + " regel 1: ordet efter elevens punktum vises med stort"); v2 += 3; });
+    m.gaps.forEach((g, i) => { if (g.click && g.req && !g.opt) { const a = alle.slice(); a[i] = ""; ok(!M.grade(m, a, null).ok, K.id + " regel 1: påkrævet punktum nr. " + i + " kan ikke undværes"); } });
+    ok(!M.grade(m, M.blank(m), null).unlocked, K.id + " regel 1: tom R1-runde er låst");
+    /* eleven vælger punktum ved det første valgfrie sted → står rettet i næste runde, og kommaet dér udgår */
+    const a = f.slice(); a[opt[0]] = ".";
+    const valg = M.rundeValg(m, a, o.idx), full = st.tekst.split(/\s+/);
+    ok(valg.length === 1 && /,$/.test(full[valg[0]]), K.id + " regel 1: rundeValg peger på kommaets ord i hele teksten");
+    for (let r = r1 + 1; r < st.runder.length; r++) {
+      const o2 = M.rundeOpgave(K, r, valg), m2 = M.parse(o2, NM), j = o2.idx.indexOf(valg[0]);
+      ok(/\.$/.test(o2.tekst.split(" ")[j]) && /^\p{Lu}/u.test(o2.tekst.split(" ")[j + 1]), K.id + " runde " + (r + 1) + ": elevens punktum + stort bogstav står rettet");
+      if (M.KAT[st.runder[r]] === "C") {
+        ok(!m2.gaps[j].click && !m2.gaps[j].req, K.id + " runde " + (r + 1) + ": kommaet ved elevens punktum udgår af komma-runden");
+        const n0 = M.parse(M.rundeOpgave(K, r, []), NM).gaps.filter(g => g.req === ",").length, n1 = m2.gaps.filter(g => g.req === ",").length;
+        ok(n1 === n0 - 1, K.id + " runde " + (r + 1) + ": ét komma færre i komma-runden (" + n0 + " → " + n1 + ")");
+        ok(M.grade(m2, M.facit(m2, 1), 1).ok, K.id + " runde " + (r + 1) + ": facit efter elevens valg er rigtigt");
+      }
+      v2 += 2;
+    }
+  }
+  /* regel 1 er generel og MILD: ALLE komma foran og/men/eller/for/så i ukendte tekster – også "træt, men glad" */
+  const syn = {id: "X", stortekst: {tekst: "Vi tabte kampen mod Søby, men vi grinede bagefter. Hun var træt, men glad. Det regnede, så vi blev inde. Da vi kom hjem, og maden var klar, spiste vi. Han løb hurtigt, for han var sent på den. Vi købte æbler, pærer og bananer.", runder: ["R1", "R2"]}};
+  { const o = M.rundeOpgave(syn, 0, []), w = o.tekst.split(" ");
+    const optAt = w.map((t, i) => /\(\.\)$/.test(t) ? t.replace("(.)", "") : null).filter(Boolean);
+    ok(JSON.stringify(optAt) === JSON.stringify(["Søby", "træt", "regnede", "hjem", "hurtigt"]), "regel 1 mild: valgfrit punktum ved alle komma foran bindeord (fik " + JSON.stringify(optAt) + ")");
+    ok(!o.tekst.includes(","), "regel 1: R1-runden viser ingen komma");
+    const m = M.parse(o, NM), f = M.facit(m, 0), opt = m.gaps.map((g, i) => g.opt ? i : -1).filter(i => i >= 0);
+    const a = f.slice(); opt.forEach(i => a[i] = "."); ok(M.grade(m, a, null).ok && M.grade(m, f, null).ok, "regel 1 mild: punktum overalt og intet overalt er begge rigtige");
+    const k = w.findIndex(t => t.startsWith("træt")), j = o.idx[k];
+    const valg = M.rundeValg(m, (() => { const b = f.slice(); b[k] = "."; return b; })(), o.idx);
+    const o2 = M.rundeOpgave(syn, 1, valg), w2 = o2.tekst.split(" "), m2 = M.parse(o2, NM), k2 = o2.idx.indexOf(j);
+    ok(w2[k2] === "træt." && w2[k2 + 1] === "Men" && !m2.gaps[k2].click, "regel 1: 'træt. Men glad' står rettet, og kommaet udgår af komma-runden");
+    ok(w.filter(t => /(æbler|pærer)/.test(t)).every(t => !/\(\.\)/.test(t)), "regel 1: komma i opremsning (ikke foran bindeord) giver intet valgfrit punktum");
+    v2 += 5; }
+  /* REGEL 2: runde_regler – én runde kan dække flere regler; logges som rundens første regel, viser rundens forklaring */
+  for (const K of KV) K.stortekst.runder.forEach((b, r) => {
+    const o = M.rundeOpgave(K, r, []), rr = (K.stortekst.runde_regler || {})[b];
+    ok(o.bane === (rr ? rr[0] : b) && o.id === "ST-" + K.id + "-" + o.bane, K.id + " regel 2: runde " + (r + 1) + " logges som " + o.bane + " med qid " + o.id);
+    ok(o.forklaring === (K.stortekst.forklaringer || {})[b] && o.forklaring, K.id + " regel 2: runde " + (r + 1) + " har sin egen forklaring");
+    if (rr) ok(o.regler.join("+") === rr.join("+") && o.delregel === "stor tekst " + rr.join("+"), K.id + " regel 2: runden dækker " + rr.join("+"));
+    const m = M.parse(o, NM); if (m.type !== "vaelg") { ok(m.needed >= 1 || m.type === "afsnit", K.id + " runde " + (r + 1) + ": mindst ét påkrævet tegn"); ok(M.grade(m, M.facit(m, 1), 1).ok, K.id + " runde " + (r + 1) + ": facit er rigtigt"); }
+    v2 += 2;
+  });
+  { const K = {id: "KX", stortekst: {tekst: "Når vi kommer, spiser vi. Jeg spiste, og hun sov.", runder: ["R2"], runde_regler: {R2: ["R2", "R3"]}, forklaringer: {R2: "Komma efter ledsætning og mellem helsætninger."}}};
+    const o = M.rundeOpgave(K, 0, []); ok(o.bane === "R2" && o.id === "ST-KX-R2" && o.regler.length === 2 && o.forklaring.startsWith("Komma efter"), "regel 2: R2+R3-runde logges som R2"); v2++; }
+  /* REGEL 3: {RV1}/{RV2} er indlejrede replikvalg (vælg-trin), ikke mellemrum; navne vises ikke med lille */
+  for (const K of KV) {
+    const st = K.stortekst, phs = (st.tekst.match(/\{RV\d+\}/g) || []);
+    for (const ph of phs) {
+      const rv = (st.replikvalg || []).find(x => "{" + x.id + "}" === ph);
+      ok(rv && rv.svar.includes(rv.facit) && new Set(rv.svar).size === rv.svar.length && rv.svar.length >= 2, K.id + " regel 3: " + ph + " har replikvalg med facit blandt svarene");
+      st.runder.forEach((b, r) => { const o = M.rundeOpgave(K, r, []), m = M.parse(o, NM); if (m.type !== "klik") return;
+        const j = m.words.findIndex(w => w.base === ph); ok(j >= 0 && !m.gaps[j].click, K.id + " regel 3: " + ph + " er ikke et mellemrum i runde " + (r + 1));
+        ok(j < 1 || !m.gaps[j - 1].req || m.gaps[j - 1].click, K.id + " regel 3: ordet før " + ph + " er uændret"); v2 += 2; });
+    }
+    /* navne: ord med stort i facit, der ikke står efter et slut-tegn → vises med stort i alle runder */
+    st.runder.forEach((b, r) => { const o = M.rundeOpgave(K, r, []), m = M.parse(o, NM); if (m.type !== "klik" || b !== "R1") return;
+      const blank = vis(m, M.blank(m)).split(" ");
+      o.tekst.split(" ").forEach((w, i) => { const c = w.replace(/\(\.\)|[^\p{L}]/gu, ""); if (NM.has(c)) { ok(/^\p{Lu}/u.test(blank[i].replace(/^[^\p{L}]+/u, "")), K.id + " regel 3: navnet " + c + " vises med stort i R1-runden"); v2++; } });
+      ok(/^\p{Lu}/u.test(blank[0]), K.id + ": første ord vises med stort"); });
+  }
+  ok(["Asta", "Viggo", "Noah", "Strandby", "Mira", "Jonas", "Bob", "Hansen"].filter(n => KV.some(K => K.stortekst.tekst.includes(n) || K.ankomst.npc.includes(n))).every(n => NM.has(n)), "regel 3: navne fra de store tekster og personerne er i navnesættet");
+  ok(!["Lørdag", "Halvdelen", "Ingen", "Til", "Vi"].some(n => NM.has(n)), "regel 3: sætningsbegyndelser er IKKE navne");
+  console.log("v2-regler:", v2, "tjek af de store tekster");
+
+  /* byens kort: alle steder kan nås, når kvarterets egne porte er åbne – og en lukket port spærrer */
+  const V = require("../verden.js"), WD = V.lav();
+  ok(WD.spawn && V.kvarterVed(WD, WD.spawn.x, WD.spawn.y) === 0, "kort: start i kvarter 1");
+  const start = [Math.floor(WD.spawn.x), Math.floor(WD.spawn.y)];
+  for (let vi = 0; vi < 5; vi++) {
+    const ab = [0, 1, 2, 3, 4].map(i => i < vi), P = V.placer(WD, KV[vi], vi);
+    ok(Object.keys(P.res).length === KV[vi].steder.length, KV[vi].id + ": alle " + KV[vi].steder.length + " steder har en plads på kortet");
+    const navne = Object.entries(P.res).filter(([id, s]) => (V.PLADSER[KV[vi].id] || {})[KV[vi].steder.find(x => x.id === id).navn] === s.ch).length;
+    ok(navne === KV[vi].steder.length, KV[vi].id + ": hvert sted står på den plads, der passer til navnet (" + navne + "/" + KV[vi].steder.length + ")");
+    for (const s of WD.slots.filter(s => s.vi === vi)) ok(V.nabo(WD, ab, s.x, s.y, start), KV[vi].id + ": " + s.ch + " (" + s.x + "," + s.y + ") kan nås");
+    if (vi < 4) { const luk = [0, 1, 2, 3, 4].map(i => i < vi), naeste = WD.slots.filter(s => s.vi === vi + 1); ok(naeste.every(s => !V.nabo(WD, luk, s.x, s.y, start)), KV[vi].id + ": porten spærrer for kvarter " + (vi + 2), "");
+      const fri = []; for (let y = 0; y < V.H; y++) for (let x = 0; x < V.W; x++) if (WD.dist[y * V.W + x] === vi + 1 && !V.fast(WD, x, y, luk)) fri.push([x, y]);
+      ok(fri.length > 50 && fri.every(f => !V.sti(WD, luk, start, f)), KV[vi].id + ": ingen vej uden om porten (" + fri.length + " frie felter i kvarter " + (vi + 2) + " er spærret)");
+      ok(fri.every(f => V.sti(WD, [0, 1, 2, 3, 4].map(i => i <= vi), start, f)), KV[vi].id + ": når porten er åben, kan hele kvarter " + (vi + 2) + " nås"); }
+  }
+  { const p = {x: WD.spawn.x, y: WD.spawn.y}; for (let k = 0; k < 400; k++) V.flyt(WD, [], p, 0, -.05); ok(!V.fast(WD, Math.floor(p.x), Math.floor(p.y - .3), []) && p.y > 1, "kollision: spilleren går ikke gennem kanten"); }
+}
 console.log("Tekstretter:", tr, "sætninger testet");
 console.log(fails ? fails + " fejl af " + checks + " tjek" : "OK – " + checks + " tjek");
 process.exit(fails ? 1 : 0);
