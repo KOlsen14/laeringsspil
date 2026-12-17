@@ -51,12 +51,14 @@ textarea{min-height:160px;line-height:1.6;resize:vertical}
 .txt .w.wb.on{background:var(--soft)}
 /* mellemrum: diskrete og smalle, så teksten kan læses som tekst – en tydelig boks først ved hover/fokus, når der er sat et tegn, eller ved bedømmelse */
 .gap{display:inline-block;min-width:7px;min-height:0;height:1.25em;vertical-align:-.18em;padding:0 1px;margin:0;border:2px solid transparent;border-radius:6px;background:transparent;font:900 22px/1 Nunito,sans-serif;color:var(--ink);transition:min-width .12s,background .12s}
-.gap.c{cursor:pointer}.gap.c:hover,.gap.c:focus-visible,.gap.c.st-tip{min-width:20px;border-color:var(--muted);border-style:dotted;background:var(--soft);outline:none}
+/* hover/fokus må ikke ændre bredden – ellers hopper mellemrummet til næste linje ved linjeskift, og klikket rammer forbi (REVIEW_HOLDKAMP hul 7) */
+.gap{min-width:9px}
+.gap.c{cursor:pointer}.gap.c:hover,.gap.c:focus-visible,.gap.c.st-tip{border-color:var(--muted);border-style:dotted;background:var(--soft);outline:none;box-shadow:0 0 0 3px var(--soft)}
 .gap.set{color:#1c5d99;background:light-dark(#e6f0ff,#1c2a44);border-color:light-dark(#9cc0f0,#3a5a8c);border-style:solid;min-width:18px}
 .gap.p{font-size:18px}
 .gap:not(.c){border-color:transparent}
 /* touch: trykfladen er mindst 24 px (WCAG 2.5.8), men fylder visuelt som et smalt mellemrum (negativ margen) */
-@media (pointer:coarse){.gap{min-width:24px;min-height:24px;margin:0 -7px;position:relative;z-index:1;background:radial-gradient(circle at 50% 88%,color-mix(in srgb,var(--muted) 55%,transparent) 1.5px,transparent 2px)}.gap.c:hover,.gap.c:focus-visible,.gap.c.st-tip{min-width:24px}.gap.set,.gap.st-ok,.gap.st-bad{margin:0 1px}}
+@media (pointer:coarse){.gap{min-width:24px;min-height:24px;margin:0 -7px;position:relative;z-index:1;background:radial-gradient(circle at 50% 88%,color-mix(in srgb,var(--muted) 55%,transparent) 1.5px,transparent 2px)}.gap.c:hover,.gap.c:focus-visible,.gap.c.st-tip{min-width:24px}.gap{min-width:24px}.gap.set,.gap.st-ok,.gap.st-bad{margin:0 1px}}
 .sysbox{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 10px}
 .sysbox button[aria-pressed=true]{background:#ffd84d;color:#1d2b53}
 .menu.sheet{position:fixed;left:0;right:0;bottom:0;max-width:none;border-radius:16px 16px 0 0;justify-content:center;padding:10px 10px calc(10px + env(safe-area-inset-bottom))}
@@ -395,11 +397,13 @@ $("fLogin").onsubmit = async e => {
   let r; try { r = await sb.rpc("student_login", {p_code: $("lc").value.trim(), p_alias: $("la").value.trim(), p_pin: $("lp").value.trim()}); } catch (err) { r = {error: {message: "Ingen forbindelse"}}; }
   if (r.error) { $("le").textContent = String(r.error.message || "").replace(/^.*?: /, ""); return; }
   const d = r.data; S.token = d.token; S.alias = d.alias; S.srvLvl = d.lvl || {};
+  /* Holdkampen (holdkamp/index.html) læser samme nøgle, så eleven kun logger ind én gang. Udløber efter 90 min (ca. en lektion), så næste elev på en fælles computer ikke arver login. */
+  try { localStorage.setItem("rv-token", JSON.stringify({token: d.token, alias: d.alias, klassetrin: d.klassetrin, udloeber: Date.now() + 90 * 60e3})); } catch (err) {}
   $("le").textContent = "Henter dit fremskridt …";
   let srv = null; try { const f = await sb.rpc("rv_hent_fremskridt", {p_token: d.token}); if (!f.error) srv = f.data; else flash("Kunne ikke hente dit fremskridt – du spiller videre fra denne computer"); } catch (err) { srv = null; }
   $("le").textContent = ""; startAs("rv-" + d.alias, [7, 8, 9].includes(d.klassetrin) ? Math.min(8, d.klassetrin) : 8, srv);
 };
-$("bOut").onclick = () => { if (SV) { SV.by.pos = {x: G.p.x, y: G.p.y}; saveLocal(); } if (pushT || S.token) pushNow(); S.token = null; S.alias = null; G.on = false; show("sLogin"); };
+$("bOut").onclick = () => { if (SV) { SV.by.pos = {x: G.p.x, y: G.p.y}; saveLocal(); } if (pushT || S.token) pushNow(); S.token = null; S.alias = null; try { localStorage.removeItem("rv-token"); sessionStorage.removeItem("rv-token"); } catch (e) {} G.on = false; show("sLogin"); };
 
 /* ---------- niveau ---------- */
 const startLvl = b => SV.kl >= 8 && ["R1", "R2", "R3"].includes(b) ? 2 : 1;

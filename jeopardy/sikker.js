@@ -55,6 +55,12 @@
         });
         kaede = job.catch(() => null);
         return job;
+      },
+      /* krypter en privat besked til én deltager (fx Holdkampens ledetråde) – kun den deltager kan læse den.
+         Kræver, at deltageren har meldt sig (aabn har set en gyldig besked fra id). */
+      async lukTil(id, obj) {
+        const e = nogler.get(id); if (!e) return null;
+        const l = await laas(e.key, obj); return { t: "lp", iv: l.iv, c: l.c };
       }
     };
   }
@@ -85,6 +91,11 @@
         return job;
       },
       /* krypter en besked til værten */
+      /* åbn en privat besked fra værten (lukTil) → objektet, eller null */
+      async aabnFra(p) {
+        if (!key || !p || p.t !== "lp" || typeof p.iv !== "string" || typeof p.c !== "string") return null;
+        try { return await aabn(key, p.iv, p.c); } catch (x) { return null; }
+      },
       async lukket(id, obj) { const l = await laas(key, Object.assign({}, obj, { id })); return { id, h: pub(j.dq), iv: l.iv, c: l.c }; }
     };
   }

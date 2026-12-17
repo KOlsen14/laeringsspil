@@ -1,0 +1,41 @@
+{
+ "elever": 30,
+ "join": {
+  "sek": 8.108,
+  "beskeder": 182,
+  "spids1s": 65
+ },
+ "lobbyRo": 17.8,
+ "start": {
+  "spids1s": 53,
+  "beskeder": 192
+ },
+ "runde": {
+  "gennemsnit": 20.9,
+  "spids1s": 67
+ },
+ "svartid": {
+  "n": 201,
+  "median": 195,
+  "p95": 286,
+  "max": 323
+ },
+ "vaertForsinkelse": {
+  "p50": 0,
+  "p99": 1,
+  "max": 4
+ },
+ "frakoblet": 0,
+ "hold": "4/4/4/4/4/4/3/3",
+ "fordeling": {
+  "hovedkanal (vært→alle)": 6.2,
+  "ind (elev→vært)": 9.8,
+  "privat (vært→elev)": 4.8
+ },
+ "rundeslut": {
+  "spids1s": 45,
+  "beskeder": 81
+ },
+ "aegteSerTavle": true,
+ "errs": []
+}

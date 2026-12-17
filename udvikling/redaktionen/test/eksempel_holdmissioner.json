@@ -1,0 +1,56 @@
+[
+  {"id": "H1-01", "niveau": 1, "regler": ["R1", "R2", "R7"], "titel": "Pokalen er væk",
+   "intro": "Klubbens pokal er forsvundet fra skabet. Fire vidner har skrevet en besked – men tegnene er faldet ud.",
+   "dele": [
+     {"bane": "R1", "tekst": "Jeg låste skabet klokken fem. Pokalen stod på øverste hylde. Hvem havde nøglen bagefter?", "ledetraad": "BAG", "forklaring": "Hver sætning er en hel tanke. Et spørgsmål slutter med spørgsmålstegn."},
+     {"bane": "R2", "tekst": "Træneren hentede de nye bolde i kælderen, og målmanden ryddede op i omklædningsrummet.", "ledetraad": "DEN", "forklaring": "Og binder to helsætninger sammen. Begge dele har grundled og udsagnsled, så der skal komma foran og."},
+     {"bane": "R7", "tekst": "I går så jeg Mikkel fra Vejle ved klubhuset. Han bar en stor taske.", "ledetraad": "GAMLE", "forklaring": "Navne på personer og byer skrives med stort. Det gør det første ord i en sætning også."},
+     {"bane": "R1", "tekst": "Pedellen fandt et spor i gangen. Var det fra en fodbold eller en pokal? Ingen ved det endnu.", "ledetraad": "BÆNK", "forklaring": "Et spørgsmål slutter med spørgsmålstegn. Næste sætning starter med stort bogstav."}
+   ],
+   "laas": {"opgave": "Hvor er pokalen gemt? Sæt jeres fire ledetråde sammen i delenes rækkefølge (del 1, 2, 3, 4).", "kode": ["bag den gamle bænk", "den gamle bænk"], "hint": "Det er et sted på fire ord. Del 1 er det første ord."}},
+  {"id": "H1-02", "niveau": 1, "regler": ["R1", "R2", "R7"], "titel": "Koncerten i aften",
+   "intro": "Om en time går bandet på scenen. Men nøglen til scenen er forsvundet.",
+   "dele": [
+     {"bane": "R2", "tekst": "Bandet øvede hele eftermiddagen i salen, men forsangeren havde mistet sin stemme.", "ledetraad": "UNDER", "forklaring": "Men binder to helsætninger sammen, så der skal komma foran men."},
+     {"bane": "R1", "tekst": "Nøglen til scenen er væk. Den hang på en krog ved døren. Hvem tog den?", "ledetraad": "DET", "forklaring": "Hver sætning er en hel tanke. Et spørgsmål slutter med spørgsmålstegn."},
+     {"bane": "R7", "tekst": "Lærer Hansen gik ud til parkeringspladsen. Der mødte hun Sara og Emil fra musikholdet.", "ledetraad": "RØDE", "forklaring": "Navne skrives med stort, og det samme gør det første ord i en sætning."},
+     {"bane": "R2", "tekst": "Sara kiggede længe i sin taske, og Emil ledte under det store trommesæt.", "ledetraad": "TÆPPE", "forklaring": "Og binder to helsætninger sammen. Begge dele har grundled og udsagnsled, så der skal komma."}
+   ],
+   "laas": {"opgave": "Hvor ligger nøglen? Sæt jeres fire ledetråde sammen i delenes rækkefølge.", "kode": ["under det røde tæppe", "det røde tæppe"], "hint": "Nøglen ligger under noget, man går på."}},
+  {"id": "H2-01", "niveau": 2, "regler": ["R3", "R4", "R5"], "titel": "Brevet i postkassen",
+   "intro": "Et mærkeligt brev ligger i postkassen. Det fører til en skat – hvis I kan læse det.",
+   "dele": [
+     {"bane": "R3", "tekst": "Da vi kom hjem fra skole, lå der et mærkeligt brev i postkassen. Hvis du åbner det, skal du læse det højt.", "ledetraad": "KISTEN", "forklaring": "Når sætningen begynder med en ledsætning (da, hvis), sættes der komma, hvor ledsætningen slutter."},
+     {"bane": "R4", "tekst": "Mor sagde(,) at brevet var fra en gammel ven, og hun troede(,) at han boede i Skagen.", "ledetraad": "LIGGER", "forklaring": "Komma foran og med en ny helsætning skal stå. Foran at er kommaet valgfrit – vælg ét system."},
+     {"bane": "R5", "tekst": "Brevet indeholdt et kort, en nøgle og et gammelt foto. Ja, fotoet viste vores eget hus.", "ledetraad": "UNDER", "forklaring": "Der er komma mellem leddene i en opremsning, men ikke foran og. Et svarord som ja får komma efter sig."},
+     {"bane": "R3", "tekst": "Selvom det var mørkt, gik vi ud i haven. Fordi kortet pegede mod det gamle træ, begyndte vi at grave.", "ledetraad": "ÆBLETRÆET", "forklaring": "Når sætningen begynder med en ledsætning (selvom, fordi), sættes der komma, hvor ledsætningen slutter."}
+   ],
+   "laas": {"opgave": "Hvor er skatten? Sæt jeres fire ledetråde sammen til en sætning i delenes rækkefølge.", "kode": ["kisten ligger under æbletræet", "under æbletræet"], "hint": "Det er en sætning på fire ord, der begynder med kisten."}},
+  {"id": "H2-02", "niveau": 2, "regler": ["R3", "R4", "R5"], "titel": "Den tavse radio",
+   "intro": "Alle ure og radioer i huset er gået i stå på samme tid. Nogen har været inde i huset.",
+   "dele": [
+     {"bane": "R4", "tekst": "Naboen fortalte(,) at radioen havde stået tavs i flere dage, og han spurgte(,) om vi havde hørt noget.", "ledetraad": "NØGLEN", "forklaring": "Komma foran og med en ny helsætning skal stå. Foran at og om er kommaet valgfrit – vælg ét system."},
+     {"bane": "R5", "tekst": "Line, kom lige herind. Radioen, lampen og uret er gået i stå på samme tid.", "ledetraad": "HÆNGER", "forklaring": "Når man taler direkte til en person, står navnet med komma. I en opremsning er der komma mellem leddene, men ikke foran og."},
+     {"bane": "R3", "tekst": "Når strømmen går, stopper uret klokken tolv. Men hvis nogen har slukket det, må de have haft en nøgle.", "ledetraad": "I", "forklaring": "Når en ledsætning (når, hvis) kommer først, sættes der komma, hvor den slutter."},
+     {"bane": "R5", "tekst": "Nej, vi har ikke set nogen. Vi fandt kun en lommelygte, en handske og et kort med et kryds.", "ledetraad": "KÆLDEREN", "forklaring": "Et svarord som nej får komma efter sig. I en opremsning er der komma mellem leddene, men ikke foran og."}
+   ],
+   "laas": {"opgave": "Hvor er nøglen til huset? Sæt jeres fire ledetråde sammen i delenes rækkefølge.", "kode": ["nøglen hænger i kælderen", "i kælderen"], "hint": "Det er en sætning på fire ord om et sted under huset."}},
+  {"id": "H3-01", "niveau": 3, "regler": ["R2", "R4", "R7", "R8"], "titel": "Avisens forsvundne forside",
+   "intro": "Forsiden til lørdagens avis er forsvundet. Nogen har sendt den væk med vilje.",
+   "dele": [
+     {"bane": "R8", "tekst": "Fredag aften forsvandt forsiden fra redaktionen. Ingen havde set noget. ¶ Lørdag morgen dukkede den op i Odense. Den lå i en postkasse ved banegården.", "ledetraad": "TRYKKERIET", "forklaring": "Der begynder et nyt afsnit, når tiden skifter – her fra fredag til lørdag."},
+     {"bane": "R7", "tekst": "Redaktør Nielsen ringede straks til sin søster Maja i Odense. Hun arbejder på Fyens Stiftstidende.", "ledetraad": "LUKKER", "forklaring": "Navne på personer, byer og aviser skrives med stort, og det samme gør det første ord i en sætning."},
+     {"bane": "R4", "tekst": "Maja mente(,) at forsiden var blevet sendt med vilje, men hun vidste ikke(,) hvem der havde gjort det.", "ledetraad": "KLOKKEN", "forklaring": "Komma foran men med en ny helsætning skal stå. Foran at og hvem er kommaet valgfrit – vælg ét system."},
+     {"bane": "R2", "tekst": "Forsiden var våd af regn, og nogen havde skrevet et ord med rød tusch.", "ledetraad": "NI", "forklaring": "Og binder to helsætninger sammen, så der skal komma foran og."}
+   ],
+   "laas": {"opgave": "Hvad stod der på forsiden? Sæt jeres fire ledetråde sammen i delenes rækkefølge.", "kode": ["trykkeriet lukker klokken ni", "klokken ni"], "hint": "Det er en besked om et tidspunkt."}},
+  {"id": "H3-02", "niveau": 3, "regler": ["R3", "R5", "R7", "R8"], "titel": "Skolens skjulte rum",
+   "intro": "Bag gymnastiksalen er der en dør, som ingen har åbnet i mange år.",
+   "dele": [
+     {"bane": "R3", "tekst": "Hvis man går ned ad trappen bag gymnastiksalen, kommer man til en gammel dør. Den er låst(,) selvom ingen bruger rummet.", "ledetraad": "BAG", "forklaring": "Når ledsætningen kommer først, sættes der komma, hvor den slutter. Kommaet foran selvom er valgfrit."},
+     {"bane": "R5", "tekst": "Ida, hør her. Bag døren står gamle borde, stole, globusser og kasser med bøger.", "ledetraad": "REOLEN", "forklaring": "Når man taler direkte til en person, står navnet med komma. I en opremsning er der komma mellem leddene, men ikke foran og."},
+     {"bane": "R7", "tekst": "Skolen blev bygget af arkitekten Karen Holm. Hun kom fra Svendborg og elskede hemmelige rum.", "ledetraad": "I", "forklaring": "Navne på personer og byer skrives med stort, og det samme gør det første ord i en sætning."},
+     {"bane": "R8", "tekst": "Til sidst fandt vi nøglen i en gammel kakkelovn. ¶ Næste dag åbnede vi døren sammen med pedellen. Rummet var fyldt med gamle skoleblade.", "ledetraad": "BIBLIOTEKET", "forklaring": "Der begynder et nyt afsnit, når tiden skifter – her til næste dag."}
+   ],
+   "laas": {"opgave": "Hvor er der endnu et skjult rum? Sæt jeres fire ledetråde sammen i delenes rækkefølge.", "kode": ["bag reolen i biblioteket", "reolen i biblioteket"], "hint": "Det er et sted på fire ord. Del 4 er rummet, hvor man låner bøger."}}
+]

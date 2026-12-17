@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Holdkamp · Tekstværkstedet</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9f0fa,#0d1320);--paper:light-dark(#fff,#18202f);--ink:light-dark(#1d2b53,#e6ecf8);--muted:light-dark(#55627f,#9fb0cf);--edge:light-dark(#1d2b53,#e6ecf8);--soft:light-dark(#eef2f8,#222c3e);--ok:light-dark(#1f8a4c,#4cc985);--okbg:light-dark(#d9f3e2,#173a28);--bad:light-dark(#c2552d,#ff9a6b);--badbg:light-dark(#ffe9dc,#3a2418)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 Nunito,system-ui,sans-serif;min-height:100vh}
+h1,h2,h3{font-family:"Patrick Hand",cursive;font-weight:400;margin:0 0 8px;line-height:1.1}
+h1{font-size:clamp(40px,7vw,62px)} h2{font-size:34px} h3{font-size:26px}
+.wrap{max-width:1000px;margin:0 auto;padding:18px 16px 60px}
+.card{background:var(--paper);border:3px solid var(--edge);border-radius:16px;box-shadow:5px 5px 0 var(--edge);padding:18px;margin-bottom:16px}
+.sub{color:var(--muted);font-size:15px;margin:0}
+button{font:800 16px/1.1 Nunito,sans-serif;border-radius:12px;border:3px solid var(--edge);background:var(--paper);color:var(--ink);padding:10px 16px;cursor:pointer;min-height:44px}
+button:hover:not(:disabled){transform:translateY(-1px)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.main{background:#ffd84d;color:#1d2b53}
+button.lille{font-size:14px;min-height:34px;padding:6px 10px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.sp{justify-content:space-between}
+label{display:grid;gap:4px;font-weight:800;font-size:15px}
+input{font:600 18px Nunito,sans-serif;padding:10px 12px;border:3px solid var(--edge);border-radius:12px;background:var(--paper);color:var(--ink);width:100%}
+.err{color:var(--bad);font-weight:800;min-height:1.3em;margin:6px 0 0}
+.hl{background:linear-gradient(transparent 55%,#ffd84d 55%);padding:0 6px}
+.note{border-left:6px solid #ffd84d;padding:6px 12px;margin:8px 0;background:var(--soft);border-radius:0 10px 10px 0}
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--paper);border:3px solid var(--edge);border-radius:999px;padding:4px 12px;font-weight:900}
+.hud{position:sticky;top:0;z-index:20;display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--bg);padding:8px 0 10px}
+.ur{font:900 26px Nunito,sans-serif}.ur.lav{color:var(--bad)}
+.faner{display:flex;gap:8px;margin:4px 0 12px}
+.faner button{flex:1;font-size:18px}
+.faner button[aria-selected=true]{background:#ffd84d;color:#1d2b53;box-shadow:3px 3px 0 var(--edge)}
+.status{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
+.status span{border:2px solid var(--edge);border-radius:999px;padding:2px 10px;font-weight:800;font-size:14px;background:var(--paper)}
+.status span.l{background:var(--okbg);border-color:var(--ok)}
+.ledetraad{display:inline-block;font:900 34px Nunito,sans-serif;letter-spacing:3px;background:#ffd84d;color:#1d2b53;border:3px solid #1d2b53;border-radius:14px;padding:6px 18px;margin:6px 0}
+.txt{font-size:21px;line-height:1.8;background:var(--paper);border:3px solid var(--edge);border-radius:14px;padding:16px 18px;word-wrap:break-word}
+.txt .w{white-space:nowrap}
+.txt .w.wb{cursor:pointer;border-radius:6px;padding:0 2px;border-bottom:2px dotted var(--muted)}
+.txt .w.wb.on{background:var(--soft)}
+.gap{display:inline-block;min-width:7px;height:1.25em;vertical-align:-.18em;padding:0 1px;margin:0;border:2px solid transparent;border-radius:6px;background:transparent;font:900 22px/1 Nunito,sans-serif;color:var(--ink);min-height:0}
+/* hover/fokus må ikke ændre bredden (ellers hopper mellemrummet til næste linje, og klikket rammer forbi) */
+.gap{min-width:9px}
+.gap.c{cursor:pointer}.gap.c:hover,.gap.c:focus-visible,.gap.c.st-tip{border-color:var(--muted);border-style:dotted;background:var(--soft);outline:none;box-shadow:0 0 0 3px var(--soft)}
+.gap.set{color:#1c5d99;background:light-dark(#e6f0ff,#1c2a44);border-color:light-dark(#9cc0f0,#3a5a8c);border-style:solid;min-width:18px}
+.gap.p{font-size:18px}
+@media (pointer:coarse){.gap{min-width:24px;min-height:24px;margin:0 -7px;position:relative;z-index:1}.gap.set,.gap.st-ok,.gap.st-bad{margin:0 1px}}
+.st-ok{background:var(--okbg)!important;border-color:var(--ok)!important;border-style:solid!important;color:var(--ok)!important}
+.st-bad{background:var(--badbg)!important;border-color:var(--bad)!important;border-style:solid!important}
+.par{display:block;height:10px}
+.sysbox{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 10px}
+.sysbox button[aria-pressed=true]{background:#ffd84d;color:#1d2b53}
+.menu{position:fixed;z-index:40;background:var(--paper);border:3px solid var(--edge);border-radius:14px;box-shadow:4px 4px 0 var(--edge);padding:8px;display:flex;gap:6px;flex-wrap:wrap;max-width:min(360px,92vw)}
+.menu button{min-height:40px;padding:6px 12px}
+.ctl{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.meter{flex:1;min-width:140px;height:14px;border:2px solid var(--edge);border-radius:8px;overflow:hidden;background:var(--paper)}
+.meter i{display:block;height:100%;background:#4cc985;transition:width .25s}
+.fb{margin-top:10px;padding:10px 14px;border-radius:12px;border:2px solid var(--edge);background:var(--paper)}
+.fb.good{background:var(--okbg)}
+.instr{display:inline-block;background:var(--soft);border:2px solid var(--edge);border-radius:10px;padding:4px 10px;margin-bottom:8px;font-weight:700}
+.stor{font:900 clamp(40px,8vw,72px)/1 Nunito,sans-serif}
+.tavle{display:grid;gap:8px}
+.tavle .r{display:grid;grid-template-columns:50px 1fr 90px;gap:10px;align-items:center;border:3px solid var(--edge);border-radius:12px;padding:8px 14px;font-weight:900;font-size:20px;background:var(--paper)}
+.tavle .r.mig{background:#ffd84d;color:#1d2b53}
+.tavle .r .n{text-align:right}
+.hs table{width:100%;border-collapse:collapse;font-size:16px}
+.hs td,.hs th{padding:4px 6px;border-bottom:1px solid var(--soft);text-align:left}
+.hs td.n,.hs th.n{text-align:right}
+.flash{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;background:#ffd84d;color:#1d2b53;border:3px solid #1d2b53;border-radius:999px;padding:8px 18px;font-weight:900;transition:opacity .3s;pointer-events:none}
+details summary{cursor:pointer;font-weight:800}
+@media (max-width:600px){.txt{font-size:19px;line-height:1.9;padding:12px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <!-- forside -->
+  <section id="sStart">
+    <h1><span class="hl">Holdkamp</span></h1>
+    <p class="sub" style="margin-bottom:14px">Tekstværkstedet · Spil i hold mod de andre hold. 3 runder à 5 minutter.</p>
+    <div class="card">
+      <h2>Vær med</h2>
+      <form id="fJoin" style="display:grid;gap:10px">
+        <label>Kampkode (fra tavlen) <input id="jk" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="12345" required></label>
+        <label id="jnL">Dit kaldenavn <input id="jn" autocomplete="off" maxlength="16" placeholder="Fx Lynræv" required></label>
+        <p class="sub" id="jnLogget" hidden></p>
+        <button class="main" type="submit">Gå ind i kampen</button>
+      </form>
+      <p class="err" id="jerr"></p>
+      <details id="loginBox" style="margin-top:8px">
+        <summary>Har du et login til Tekstværkstedet? Log ind, så din lærer kan se dine svar (valgfrit)</summary>
+        <form id="fLogin" style="display:grid;gap:10px;margin-top:10px">
+          <label>Klassekode <input id="lc" autocomplete="off" inputmode="numeric"></label>
+          <label>Kaldenavn <input id="la" autocomplete="off"></label>
+          <label>Kode <input id="lp" type="password" autocomplete="off" inputmode="numeric" maxlength="4"></label>
+          <button type="submit">Log ind</button>
+        </form>
+        <p class="err" id="lerr"></p>
+      </details>
+      <p class="row" id="loggetInd" hidden><span>✓ Logget ind som <b id="liNavn"></b> – dine svar gemmes hos din lærer.</span><button class="lille" id="bLogUd" type="button">Log ud</button></p>
+    </div>
+    <div class="card hs" id="hsStart"><h3>Highscore</h3><p class="sub">Henter …</p></div>
+    <p class="sub">Lærer? Start kampen på <a href="vaert.html">lærerskærmen</a>.</p>
+  </section>
+
+  <!-- venter / klar -->
+  <section id="sVent" class="card" hidden>
+    <h2 id="ventTitel">Du er med!</h2>
+    <div id="ventInfo"></div>
+    <p class="sub" style="margin-top:12px"><button class="lille" id="bForlad" type="button">Forlad kampen</button></p>
+  </section>
+
+  <!-- runde -->
+  <section id="sSpil" hidden>
+    <div class="hud">
+      <span class="pill" id="hHold"></span>
+      <span class="pill">Runde <b id="hRunde">1</b>/3</span>
+      <span class="pill">Holdet: <b id="hPoint">0</b> point</span>
+      <span class="pill ur" id="hUr">5:00</span>
+    </div>
+    <div class="faner" role="tablist">
+      <button id="tMission" role="tab" aria-selected="true">🧩 Holdmission</button>
+      <button id="tEgne" role="tab" aria-selected="false">✏️ Egne opgaver</button>
+    </div>
+    <div id="pMission"></div>
+    <div id="pEgne" hidden></div>
+  </section>
+
+  <!-- resultat mellem runderne / slut -->
+  <section id="sTavle" class="card" hidden>
+    <h2 id="tavleTitel">Runden er slut</h2>
+    <p class="stor" id="tavleMig"></p>
+    <div class="tavle" id="tavle"></div>
+    <p class="sub" id="tavleSub" style="margin-top:10px"></p>
+    <div class="hs" id="hsSlut" style="margin-top:14px"></div>
+    <p class="row" id="slutKnap" hidden style="margin-top:12px"><a href="./"><button class="main" type="button">Til forsiden</button></a></p>
+  </section>
+  <p class="sub" id="forb" hidden>Forbinder …</p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+/*MOTOR*/
+</script>
+<script>
+/*SIKKER*/
+</script>
+<script>
+"use strict";
+/* HOLDKAMP – elevens skærm. Eleven får kun teksten uden tegn; værten bedømmer og sender ledetråden kun hertil. */
+let TEST = false;
+/*TEST*/ TEST = /[?&]test=1/.test(location.search); /*/TEST*/
+const SB_URL = "https://psrhvryccxezmukmoawk.supabase.co", SB_KEY = "sb_publishable_GOW9k3lqGGJWg9gghCJP-g_qmkE1zVO";
+const M = window.MOTOR;
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const num = x => { const n = Number(x); return Number.isFinite(n) ? n : 0; };
+function flash(t) { const f = document.createElement("div"); f.className = "flash"; f.textContent = t; document.body.appendChild(f); setTimeout(() => { f.style.opacity = 0; setTimeout(() => f.remove(), 400); }, 2200); }
+const vis = id => ["sStart", "sVent", "sSpil", "sTavle"].forEach(s => $(s).hidden = s !== id);
+let sb = null; try { sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, {auth: {persistSession: false}}) : null; } catch (e) { sb = null; }
+
+/* ---------- login til Tekstværkstedet (valgfrit): så logges svarene til lærersiden ---------- */
+const TOK = "rv-token";
+let LOGIN = null;
+try { LOGIN = JSON.parse(sessionStorage.getItem(TOK) || localStorage.getItem(TOK) || "null"); } catch (e) { LOGIN = null; }
+/* samme nøgle som Tekstværkstedets spil (localStorage, udløber efter 90 min – ca. en lektion – så næste elev ikke arver login) */
+if (LOGIN && (typeof LOGIN.token !== "string" || typeof LOGIN.alias !== "string" || (LOGIN.udloeber && Date.now() > LOGIN.udloeber))) { LOGIN = null; try { localStorage.removeItem(TOK); } catch (e) {} }
+function visLogin() {
+  $("loggetInd").hidden = !LOGIN; $("loginBox").hidden = !!LOGIN;
+  $("jnL").hidden = !!LOGIN; $("jn").required = !LOGIN;
+  $("jnLogget").hidden = !LOGIN;
+  if (LOGIN) { $("liNavn").textContent = LOGIN.alias; $("jnLogget").textContent = "Du spiller som " + LOGIN.alias + "."; }
+}
+$("fLogin").onsubmit = async e => {
+  e.preventDefault(); if (!sb) { $("lerr").textContent = "Ingen forbindelse til serveren."; return; }
+  $("lerr").textContent = "Logger ind …";
+  let r; try { r = await sb.rpc("student_login", {p_code: $("lc").value.trim(), p_alias: $("la").value.trim(), p_pin: $("lp").value.trim()}); } catch (x) { r = {error: {message: "Ingen forbindelse"}}; }
+  if (r.error || !r.data) { $("lerr").textContent = String((r.error && r.error.message) || "Login mislykkedes").replace(/^.*?: /, ""); return; }
+  LOGIN = {token: r.data.token, alias: r.data.alias, klassetrin: r.data.klassetrin, udloeber: Date.now() + 90 * 60e3};
+  try { localStorage.setItem(TOK, JSON.stringify(LOGIN)); } catch (x) {}
+  $("lerr").textContent = ""; visLogin();
+};
+$("bLogUd").onclick = () => { LOGIN = null; try { sessionStorage.removeItem(TOK); localStorage.removeItem(TOK); } catch (e) {} visLogin(); };
+const logget = new Set();
+function logSvar(l, kamp) {
+  if (!l || !LOGIN || !sb) return;
+  const k = kamp + "|" + l.qid; if (logget.has(k)) return; logget.add(k);
+  sb.rpc("record_answer", {p_token: LOGIN.token, p_qid: String(l.qid), p_bane: String(l.bane), p_niveau: num(l.niveau) || 1, p_correct: !!l.ok, p_secs: num(l.secs), p_context: String(l.delregel || "")})
+    .then(r => { if (r.error) flash("Svaret blev ikke gemt hos din lærer"); }).catch(() => {});
+}
+
+/* ---------- highscore ---------- */
+async function hentHighscore(el) {
+  if (!sb) return;
+  let r; try { r = await sb.rpc("rv_hent_highscore"); } catch (e) { r = {error: {}}; }
+  const box = $(el); if (!box) return;
+  if (r.error || !r.data) { box.innerHTML = '<h3>Highscore</h3><p class="sub">Highscoren kunne ikke hentes.</p>'; return; }
+  const tab = (l, titel) => "<h3>" + titel + "</h3>" + (l && l.length ? '<table><tr><th></th><th>Hold</th><th class="n">Kl.</th><th class="n">Point</th><th class="n">Dato</th></tr>' + l.map((x, i) => "<tr><td>" + (i + 1) + ".</td><td>" + esc(x.navn) + '</td><td class="n">' + num(x.klassetrin) + '.</td><td class="n"><b>' + num(x.point) + '</b></td><td class="n">' + esc(String(x.dato || "").slice(0, 10).split("-").reverse().join("/")) + "</td></tr>").join("") + "</table>" : '<p class="sub">Ingen endnu – bliv de første!</p>');
+  box.innerHTML = tab(r.data.uge, "🏆 Denne uge") + '<div style="height:10px"></div>' + tab(r.data.alle, "⭐ Alle tiders");
+}
+
+/* ---------- forbindelse til værten ---------- */
+const D = {ch: null, pc: null, ind: null, kode: "", id: "", navn: "", seq: 0, aid: 0, sk: null, st: null, stV: 0, P: null, pV: 0, kamp: "", modtaget: 0, endAt: 0,
+  sendKaede: Promise.resolve(), helloT: null, hejStartet: false, gem: null, offline: false, kø: [], aktiv: null};
+async function deltag(kode, navn) {
+  if (!sb || !window.Sikker) { $("jerr").textContent = "Ingen forbindelse til serveren. Tjek nettet, og genindlæs siden."; return; }
+  D.kode = kode; D.navn = navn; D.st = null; D.stV = 0; D.P = null; D.pV = 0; D.hejStartet = false;
+  næstePing = Date.now() + 10000 + Math.random() * 3000;   /* første ping først efter 10 sek. – hej'et tæller som livstegn */
+  const k = "rvhold-id-" + kode;
+  let gemt = null; try { gemt = JSON.parse(sessionStorage.getItem(k) || "null"); } catch (e) {}
+  D.id = gemt ? gemt.id : Math.random().toString(36).slice(2, 10) + Math.random().toString(36).slice(2, 6);
+  D.seq = gemt ? num(gemt.seq) : 0; D.aid = gemt ? num(gemt.aid) : 0;
+  D.sk = await Sikker.deltager(gemt && gemt.dk);
+  if (gemt && gemt.vk) await D.sk.laasVaert(gemt.vk);
+  D.gem = () => { try { sessionStorage.setItem(k, JSON.stringify({id: D.id, seq: D.seq, aid: D.aid, dk: D.sk.jwk, vk: D.sk.vaertNoegle()})); } catch (e) {} };
+  D.gem();
+  try { sessionStorage.setItem("rvhold-deltag", JSON.stringify({kode, navn})); } catch (e) {}
+  D.ch = sb.channel("rvhold-" + kode, {config: {broadcast: {self: false}}});
+  D.pc = sb.channel("rvhold-" + kode + "-p-" + D.id, {config: {broadcast: {self: false}}});
+  D.ind = sb.channel("rvhold-" + kode + "-ind", {config: {broadcast: {self: false}}});   /* sendes via REST – abonnerer ikke */
+  D.ch.on("broadcast", {event: "m"}, ({payload}) => modtagState(payload));
+  D.pc.on("broadcast", {event: "p"}, ({payload}) => modtagP(payload));
+  D.pc.subscribe();
+  D.ch.subscribe(st => { if (st === "SUBSCRIBED" && D.sk.klar) hej(); });
+  vis("sVent"); $("ventTitel").textContent = "Forbinder …"; $("ventInfo").innerHTML = "<p>Leder efter kamp " + esc(kode) + ". Tjek koden på tavlen.</p>";
+}
+function send(p) {
+  if (!D.sk || !D.sk.klar || !D.ind || D.offline) return;
+  D.seq++; D.gem && D.gem();
+  const obj = Object.assign({}, p, {seq: D.seq}), ind = D.ind;
+  D.sendKaede = D.sendKaede.then(() => D.sk.lukket(D.id, obj)).then(m => ind.send({type: "broadcast", event: "m", payload: m})).catch(() => {});
+}
+/* handlinger (svar, kode, næste) sendes én ad gangen og gensendes hvert 1,5 sek., indtil værtens svar bekræfter dem */
+function handling(p) { D.kø.push(p); pump(); }
+function pump() { if (D.aktiv || !D.kø.length) return; const p = D.kø.shift(); D.aid++; D.gem && D.gem(); D.aktiv = Object.assign({}, p, {aid: D.aid, n: 0, naeste: Date.now() + 2000 + Math.random() * 2000}); send(D.aktiv); }
+/* hej spredes 0–3 sek. (og gensendes hvert 3.–5. sek.), så 30 elever, der trykker samtidig, ikke rammer serveren i samme sekund */
+function hej() {
+  D.hejStartet = true; clearTimeout(D.helloT);
+  const f = () => { if (erMed() || !D.kode) return; send({t: "hello", navn: D.navn}); D.helloT = setTimeout(f, 3000 + Math.random() * 2000); };
+  D.helloT = setTimeout(f, Math.random() * 3000);
+}
+/* kladde: de tegn, eleven har sat i sine dele, men ikke afleveret – går videre til en makker, hvis eleven forsvinder */
+let sidstKl = "";
+function kladde(alle) {
+  const kl = {}; let n = 0;
+  Object.values(T.dele).forEach(t => { if (t.m && t.ans && t.phase !== "done" && t.ans.some(x => !!x)) { kl[t.info.dn] = {ans: t.ans, sys: t.sys}; n++; } });
+  if (!n) return null;
+  const sig = JSON.stringify(kl); if (!alle && sig === sidstKl) return null; sidstKl = sig; return kl;
+}
+/* med = værten har svaret privat (hurtigst) eller står på listen i hovedkanalen */
+const erMed = () => (!!D.P && !D.P.fjernet) || (!!D.st && (D.st.hold.some(h => h.med.some(x => x.id === D.id)) || D.st.vent.some(x => x.id === D.id)));
+let næstePing = 0;
+function puls() {
+  const t = Date.now();
+  if (D.aktiv && D.P && D.P.aid >= D.aktiv.aid) { D.aktiv = null; pump(); }
+  if (D.aktiv && t > D.aktiv.naeste) { D.aktiv.naeste = t + 2000 + Math.random() * 2000; send(D.aktiv); if (++D.aktiv.n > 8) { D.aktiv = null; flash("Forbindelsen drillede – prøv igen"); fortryd(); pump(); } }
+  /* ping hvert 10. sek. (+ 0–3 sek.); værten melder eleven frakoblet efter 25 sek. */
+  if (D.st && D.st.fase !== "slut" && t > næstePing) { næstePing = t + 10000 + Math.random() * 3000; const p = {t: "ping", pv: D.pV}, kl = D.st.fase === "runde" ? kladde(false) : null; if (kl) p.kl = kl; send(p); }
+  /* har værten været tavs længe (fx efter genforbindelse), så sig hej igen */
+  if (D.ch && D.hejStartet && D.modtaget && t - D.modtaget > 15000) { D.modtaget = t - Math.random() * 3000; send({t: "hello", navn: D.navn}); }
+  $("forb").hidden = !(D.kode && D.modtaget && t - D.modtaget > 15000);
+  tegnUr();
+}
+let worker = null;
+try { worker = new Worker(URL.createObjectURL(new Blob(["setInterval(() => postMessage(0), 250)"], {type: "text/javascript"}))); worker.onmessage = puls; } catch (e) { setInterval(puls, 250); }
+
+function modtagState(raa) {
+  if (!D.sk || D.offline) return;
+  const sk = D.sk;
+  sk.bekraeft(raa).then(p => {
+    if (!p || sk !== D.sk || p.t !== "st" || p.kode !== D.kode) return;
+    if (!D.hejStartet) { D.gem && D.gem(); hej(); }
+    if (typeof p.v !== "number" || p.v <= D.stV) return;      /* versionsnummer – sammenlign aldrig tilstande som tekst */
+    D.stV = p.v; D.modtaget = Date.now(); D.st = p; D.endAt = Date.now() + num(p.rest);
+    tegn();
+  });
+}
+function modtagP(raa) {
+  if (!D.sk || D.offline) return;
+  const sk = D.sk;
+  sk.aabnFra(raa).then(p => {
+    if (!p || sk !== D.sk || p.t !== "p" || typeof p.v !== "number" || p.v <= D.pV) return;
+    if (p.fjernet) { forlad(true); $("jerr").textContent = "Læreren har taget dig ud af kampen."; return; }
+    if (p.kamp !== D.kamp) { D.kamp = p.kamp; T.opg = null; T.dele = {}; }
+    D.pV = p.v; D.P = p; D.modtaget = Date.now();
+    if (D.aktiv && p.aid >= D.aktiv.aid) { D.aktiv = null; pump(); }
+    if (p.opg && p.opg.log) logSvar(p.opg.log, p.kamp);
+    (p.dele || []).forEach(d => d.res && d.res.log && logSvar(d.res.log, p.kamp));
+    synk(); tegn();
+  });
+}
+function forlad(fjernet) {
+  if (!fjernet) { const kl = kladde(true), p = {t: "bye"}; if (kl) p.kl = kl; send(p); }
+  clearTimeout(D.helloT);
+  try { sessionStorage.removeItem("rvhold-deltag"); } catch (e) {}
+  [D.ch, D.pc].forEach(c => { try { c && sb.removeChannel(c); } catch (e) {} });
+  D.ch = D.pc = D.ind = null; D.kode = ""; D.st = null; D.P = null;
+  vis("sStart"); hentHighscore("hsStart");
+}
+$("bForlad").onclick = () => forlad(false);
+
+/* ---------- opgaverne (lokal tilstand: elevens tegn, indtil værten har bedømt) ---------- */
+const T = {opg: null, dele: {}};
+const blank = m => m.type === "klik" ? m.gaps.map(() => "") : m.words.map(() => false);
+function nyT(key, m) { return {key, m, ans: blank(m), sys: null, phase: "work", res: null, forsog: 0}; }
+/* værtens personlige tilstand → lokale opgaver */
+function synk() {
+  const P = D.P; if (!P) return;
+  if (P.opg && P.opg.m) {
+    const key = P.kamp + "|" + P.runde + "|o" + P.opg.nr + "|" + P.opg.oid;
+    if (!T.opg || T.opg.key !== key) T.opg = nyT(key, P.opg.m);
+    anvend(T.opg, P.opg.forsog, P.opg.res, P.opg.done);
+  } else T.opg = null;
+  const nye = {};
+  (P.dele || []).forEach(d => {
+    const key = P.kamp + "|" + P.runde + "|d" + d.dn;
+    let t = T.dele[key];
+    if (!t && d.m) { t = nyT(key, d.m); if (d.start && Array.isArray(d.start.ans) && d.start.ans.length === t.ans.length) { t.ans = d.start.ans.slice(); t.sys = d.start.sys; } }
+    if (t) { t.info = d; anvend(t, d.res ? d.res.forsog : 0, d.res, d.loest); nye[key] = t; }
+    else nye[key] = {key, info: d, phase: "done"};
+  });
+  T.dele = nye;
+}
+function anvend(t, forsog, res, done) {
+  if (forsog > t.forsog && res) { t.forsog = forsog; t.res = res; t.phase = res.ok ? "done" : "fix"; t.marks = new Set(res.marks || []); }
+  else if (t.phase === "wait" && !(D.aktiv && D.aktiv.tkey === t.key)) t.phase = t.res && !t.res.ok ? "fix" : "work";
+  if (done) t.phase = "done";
+}
+function fortryd() { [T.opg].concat(Object.values(T.dele)).forEach(t => { if (t && t.phase === "wait") t.phase = t.res && !t.res.ok ? "fix" : "work"; }); tegn(); }
+function placed(t) { return t.ans.filter(x => !!x).length; }
+function needOf(t) { return t.m.need ? t.m.need[t.m.strict && t.sys === 1 ? 1 : 0] : 1; }
+const kanAflevere = t => (!t.m.strict || t.sys === 0 || t.sys === 1) && placed(t) >= needOf(t);
+function aflever(t, kind) {
+  if (!t || (t.phase !== "work" && t.phase !== "fix")) return;
+  t.phase = "wait";
+  const p = kind === "opg" ? {t: "svar", oid: D.P.opg.oid, ans: t.ans.slice(), sys: t.sys, tkey: t.key} : {t: "del", dn: t.info.dn, ans: t.ans.slice(), sys: t.sys, tkey: t.key};
+  handling(p); tegn();
+}
+const MENU = b => M.menuFor(b);
+function instr(m) { return m.type === "stort" ? "Klik på de ord, der skal have stort." : m.type === "afsnit" ? "Klik mellem sætningerne, hvor et nyt afsnit begynder." : m.bane === "R1" ? "Klik i mellemrummene, og sæt punktum eller ?" : m.strict ? "Vælg system, og sæt komma." : "Klik i mellemrummene, og sæt komma."; }
+function tekstHTML(t) {
+  const m = t.m, a = t.ans, ed = t.phase === "work" || t.phase === "fix";
+  const st = i => t.phase === "done" ? (a[i] ? "ok" : null) : t.phase === "fix" && t.marks && t.marks.has(i) ? "bad" : null;
+  let h = "";
+  if (m.type === "klik") m.words.forEach((w, i) => {
+    h += '<span class="w">' + esc(M.shown(m, a, i));
+    if (m.gaps[i].click) { const s = st(i); h += '<button class="gap' + (ed ? " c" : "") + (a[i] ? " set" : "") + (s === "ok" ? " st-ok" : s ? " st-bad" : "") + (a[i] && /[.?!]/.test(a[i]) ? "" : " p") + '" data-g="' + i + '" aria-label="Mellemrum ' + (i + 1) + '"' + (ed ? "" : ' tabindex="-1"') + ">" + esc(a[i] || "") + "</button>"; }
+    h += "</span> ";
+  });
+  else if (m.type === "stort") m.words.forEach((w, i) => { const s = st(i); h += '<span class="w wb' + (a[i] ? " on" : "") + (s === "ok" ? " st-ok" : s ? " st-bad" : "") + '" data-w="' + i + '" role="button" tabindex="' + (ed ? 0 : -1) + '">' + esc(M.shown(m, a, i)) + "</span> "; });
+  else m.words.forEach((w, i) => {
+    h += '<span class="w">' + esc(w.t) + "</span>";
+    if (m.gaps[i].click) { const s = st(i); h += ' <button class="gap' + (ed ? " c" : "") + (a[i] ? " set" : "") + (s === "ok" ? " st-ok" : s ? " st-bad" : "") + '" data-g="' + i + '" aria-label="Mellem sætning ' + (i + 1) + '">' + (a[i] ? "¶" : "·") + "</button>" + (a[i] ? '<span class="par"></span>' : " "); }
+    else h += " ";
+  });
+  const sys = m.type === "klik" && m.strict ? '<div class="sysbox"><b>Dit system:</b><button data-sys="1" aria-pressed="' + (t.sys === 1) + '"' + (ed ? "" : " disabled") + '>Med startkomma</button><button data-sys="0" aria-pressed="' + (t.sys === 0) + '"' + (ed ? "" : " disabled") + ">Uden startkomma</button></div>" : "";
+  return '<div class="instr">' + esc(instr(m)) + "</div>" + sys + '<div class="txt">' + h + "</div>";
+}
+function fbHTML(t, kind) {
+  const r = t.res; if (!r || t.phase === "wait") return t.phase === "wait" ? '<div class="fb">Tjekker …</div>' : "";
+  if (r.ok) return '<div class="fb good"><b>Rigtigt!</b> ' + (num(r.point) ? "+" + num(r.point) + " point til holdet. " : (kind === "opg" ? "(Ingen point, fordi det ikke var første forsøg.) " : "")) + esc(r.forklaring || "") + "</div>";
+  const dele = [];
+  if (r.tom) dele.push("Teksten var ikke færdig, så det tæller som et forkert forsøg.");
+  else if (r.blind) dele.push("Mange af dine tegn står forkert. Læs teksten langsomt, og prøv igen.");
+  else if ((r.marks || []).length) dele.push("De røde tegn står forkert.");
+  if (num(r.miss)) dele.push("Der mangler " + (num(r.miss) === 1 ? "ét tegn." : num(r.miss) + " tegn."));
+  if (r.pauseTil || r.pause) dele.push("Læs teksten igen i ro – du kan tjekke igen om lidt.");
+  return '<div class="fb"><b>Ikke helt.</b> ' + esc(dele.join(" ")) + (r.forklaring ? '<div class="note">' + esc(r.forklaring) + "</div>" : "") + (r.forsog === 1 && kind === "opg" ? '<p class="sub">Ret og tjek igen – det giver ikke point, men du lærer reglen.</p>' : "") + "</div>";
+}
+function ctlHTML(t, kind) {
+  let h = "";
+  if (t.phase === "work" || t.phase === "fix") {
+    const n = needOf(t), pct = Math.min(100, n ? Math.round(placed(t) / n * 100) : 100), ok = kanAflevere(t);
+    h = '<div class="meter"><i style="width:' + pct + '%"></i></div><button class="main" data-afl="' + kind + '"' + (ok ? "" : " disabled") + ">" + (t.phase === "fix" ? "Tjek igen" : "Aflever") + "</button>";
+    if (!ok) h += '<span class="sub">' + (t.m.strict && t.sys !== 0 && t.sys !== 1 ? "Vælg først dit system." : t.m.type === "afsnit" ? "Sæt mindst ét afsnit." : "Sæt mindst " + n + (t.m.type === "stort" ? " store bogstaver." : " tegn.")) + "</span>";
+  }
+  if (kind === "opg" && t.phase !== "wait") h += '<button data-naeste="1"' + (t.phase === "done" ? ' class="main"' : "") + ">" + (t.phase === "done" ? "Næste opgave →" : "Spring over") + "</button>";
+  return '<div class="ctl">' + h + "</div>";
+}
+function opgBlok(t, kind, titel) { return '<div class="card" data-t="' + esc(t.key) + '" data-kind="' + kind + '">' + titel + tekstHTML(t) + ctlHTML(t, kind) + fbHTML(t, kind) + "</div>"; }
+
+/* klik i teksterne (én fælles lytter) */
+let menuT = null;
+function lukMenu() { const m = $("menu"); if (m) m.remove(); }
+function tOf(el) { const c = el.closest("[data-t]"); if (!c) return null; const k = c.dataset.t; return T.opg && T.opg.key === k ? T.opg : T.dele[k] || null; }
+document.addEventListener("click", e => {
+  if (!e.target.closest("#menu")) lukMenu();
+  const t = tOf(e.target); if (!t) return;
+  const ed = t.phase === "work" || t.phase === "fix";
+  const g = e.target.closest(".gap.c"), w = e.target.closest(".wb"), s = e.target.closest("[data-sys]");
+  if (s && ed) { t.sys = +s.dataset.sys; tegn(); return; }
+  if (w && ed) { const i = +w.dataset.w; t.ans[i] = !t.ans[i]; tegn(); return; }
+  if (g && ed) {
+    e.stopPropagation(); const i = +g.dataset.g;
+    if (t.m.type === "afsnit") { t.ans[i] = !t.ans[i]; tegn(); return; }
+    const mn = document.createElement("div"); mn.className = "menu"; mn.id = "menu";
+    mn.innerHTML = MENU(t.m.bane).map(([v, l]) => '<button data-v="' + esc(v) + '">' + esc(l) + "</button>").join("");
+    document.body.appendChild(mn);
+    const r = g.getBoundingClientRect();
+    mn.style.left = Math.max(8, Math.min(r.left - 20, document.documentElement.clientWidth - mn.offsetWidth - 8)) + "px";
+    mn.style.top = (r.bottom + 6 + mn.offsetHeight < innerHeight ? r.bottom + 6 : r.top - mn.offsetHeight - 6) + "px";
+    mn.querySelectorAll("button").forEach(b => b.onclick = ev => { ev.stopPropagation(); t.ans[i] = b.dataset.v; lukMenu(); tegn(); });
+    const f = mn.querySelector("button"); if (f) f.focus();
+    return;
+  }
+  const af = e.target.closest("[data-afl]"); if (af) { aflever(t, af.dataset.afl); return; }
+  if (e.target.closest("[data-naeste]")) { t.phase = "wait"; handling({t: "naeste", tkey: t.key}); tegn(); }
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") lukMenu();
+  const w = e.target.closest && e.target.closest(".wb");
+  if (w && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); w.click(); }
+});
+
+/* ---------- tegning ---------- */
+let fane = "mission";
+$("tMission").onclick = () => { fane = "mission"; tegn(); };
+$("tEgne").onclick = () => { fane = "egne"; tegn(); };
+function mmss(ms) { const s = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
+function tegnUr() {
+  if (!D.st) return;
+  const rest = D.endAt - Date.now();
+  if (D.st.fase === "runde") { $("hUr").textContent = "⏱ " + mmss(rest); $("hUr").classList.toggle("lav", rest < 30000); }
+  else if (D.st.fase === "tavle") $("tavleSub").textContent = "Næste runde om " + Math.max(0, Math.ceil(rest / 1000)) + " sek.";
+  else if (D.st.fase === "klar") { const e = $("klarNed"); if (e) e.textContent = Math.max(0, Math.ceil(rest / 1000)); }
+}
+function mitHold() { return D.st ? D.st.hold.find(h => h.med.some(x => x.id === D.id)) || null : null; }
+let sidstSig = "";
+function tegn() {
+  const st = D.st; if (!st) return;
+  const h = mitHold(), f = st.fase;
+  if (document.activeElement && document.activeElement.closest && document.activeElement.closest("#menu")) return;
+  if (f === "lobby" || f === "klar" || (f === "runde" && !D.P)) {
+    vis("sVent");
+    $("ventTitel").textContent = f === "klar" ? "Runde " + num(st.runde) + " begynder!" : erMed() ? "Du er med, " + (D.P ? D.P.navn : D.navn) + "!" : "Forbinder …";
+    $("ventInfo").innerHTML = (h ? "<p>Dit hold: <b class=\"hl\">" + esc(h.navn) + "</b></p><p>" + h.med.map(x => esc(x.navn)).join(" · ") + "</p>" : "<p>Venter på, at læreren laver hold …</p>") +
+      (f === "klar" ? '<p class="stor" id="klarNed"></p><p>Løs jeres dele af holdteksten, sig ledetrådene højt til hinanden, og åbn låsen sammen. Lav egne opgaver resten af tiden.</p>' : '<p class="sub">Kig op på tavlen. Læreren starter kampen.</p>');
+    tegnUr(); return;
+  }
+  if (f === "tavle" || f === "slut") return tegnTavle(st, h);
+  /* runde */
+  vis("sSpil");
+  $("hHold").textContent = h ? "🏷 " + h.navn : "Intet hold endnu";
+  $("hRunde").textContent = num(st.runde);
+  $("hPoint").textContent = h ? num(h.point) : 0;
+  $("tMission").setAttribute("aria-selected", fane === "mission"); $("tEgne").setAttribute("aria-selected", fane === "egne");
+  $("pMission").hidden = fane !== "mission"; $("pEgne").hidden = fane !== "egne";
+  /* byg kun panelet om, når indholdet er ændret – så koden, eleven er ved at skrive, ikke forsvinder */
+  const el = fane === "mission" ? $("pMission") : $("pEgne"), html = fane === "mission" ? missionHTML(h) : egneHTML();
+  if (el.dataset.html !== html) {
+    const fokus = document.activeElement && document.activeElement.id === "kodeIn";
+    el.innerHTML = html; el.dataset.html = html;
+    const fk = $("kodeIn"); if (fk) { fk.value = kodeKladde; if (fokus) fk.focus(); }
+  }
+}
+let kodeKladde = "";
+function missionHTML(h) {
+  const P = D.P, mis = P && P.mission;
+  if (!h || !mis) return '<div class="card"><p>Du er ikke på et hold i denne runde. Løs egne opgaver – læreren sætter dig på et hold.</p></div>';
+  let s = '<div class="card"><h2>' + esc(mis.titel) + "</h2><p>" + esc(mis.intro) + "</p>" +
+    '<div class="status">' + (h.dele || []).map((d, k) => '<span class="' + (d.l ? "l" : "") + '">Del ' + (k + 1) + (d.l ? " ✓" : "") + " · " + esc(d.e.map(id => (h.med.find(x => x.id === id) || {}).navn || "?").join(" + ")) + "</span>").join("") + "</div></div>";
+  const mine = Object.values(T.dele).sort((a, b) => a.info.dn - b.info.dn);
+  if (!mine.length) s += '<div class="card"><p>Du har ingen del af holdteksten i denne runde. Hjælp dit hold med låsen – og løs egne opgaver.</p></div>';
+  mine.forEach(t => {
+    const d = t.info, titel = "<h3>Din del: del " + (d.dn + 1) + " af 4</h3><p class=\"sub\">" + esc(d.regel) + "</p>";
+    if (d.loest) s += '<div class="card"><h3>Del ' + (d.dn + 1) + ' er løst ✓</h3>' + (d.ledetraad ? '<p>Din ledetråd:</p><div class="ledetraad" data-dn="' + num(d.dn) + '">' + esc(d.ledetraad) + '</div><p><b>Sig ordet højt til dit hold.</b> Kun du kan se det.</p>' : "") + (t.res && t.res.ok && num(t.res.point) ? '<p class="sub">+' + num(t.res.point) + " point til holdet.</p>" : "") + "</div>";
+    else if (t.m) s += opgBlok(t, "del", titel);
+  });
+  const L = mis.laas;
+  s += '<div class="card"><h3>' + (L.aaben ? "🔓 Låsen er åben!" : "🔒 Holdets lås") + "</h3><p>" + esc(L.opgave) + "</p>";
+  if (L.aaben) s += "<p><b>+" + num(L.point) + " point til holdet.</b> Godt samarbejde! Brug resten af tiden på egne opgaver.</p>";
+  else if (L.lukket) s += '<div class="note"><b>Låsen er lukket i denne runde.</b> I har brugt jeres ' + num(L.maks) + ' forsøg. Godt forsøgt! Brug resten af tiden på egne opgaver – de giver også point til holdet.</div>';
+  else if (num(L.loeste) < num(L.kraevet)) s += '<div class="note">🧩 <b>Løs mindst ' + num(L.kraevet) + " af de 4 dele først.</b> Så åbner kodefeltet. I har løst " + num(L.loeste) + ". Hjælp hinanden – og sig ledetrådene højt.</div>";
+  else if (!num(L.mine)) s += '<div class="note">Du har brugt dine forsøg på låsen. Nu er det en makkers tur til at skrive koden – sig ledetrådene højt sammen.</div>';
+  else {
+    s += '<form id="fKode" class="row"><input id="kodeIn" autocomplete="off" maxlength="80" placeholder="Skriv koden" style="flex:1"><button class="main" type="submit">Prøv koden</button></form>' +
+      '<p class="sub">Holdet har <b>' + num(L.tilbage) + " forsøg</b> tilbage (du selv: " + num(L.mine) + "). Hver forkert kode koster 10 point. Skriv kun ét svar.</p>";
+    const r = L.res;
+    if (r && r.vent) s += '<p class="err">Vent et øjeblik mellem hvert forsøg.</p>';
+    else if (r && !r.ok && r.tekst) s += '<p class="err">»' + esc(r.tekst) + "« er ikke koden.</p>";
+    if (L.hint) s += '<div class="note"><b>Hint:</b> ' + esc(L.hint) + "</div>";
+  }
+  return s + "</div>";
+}
+function egneHTML() {
+  const t = T.opg, P = D.P;
+  if (!t || !P.opg) return '<div class="card"><p>Henter en opgave …</p></div>';
+  return opgBlok(t, "opg", "<h3>Opgave " + num(P.opg.nr) + '</h3><p class="sub">' + esc(P.opg.regel) + " · Rigtigt i første forsøg giver point til holdet.</p>");
+}
+document.addEventListener("submit", e => {
+  if (e.target.id !== "fKode") return;
+  e.preventDefault(); const v = $("kodeIn").value.trim(); if (!v) return;
+  kodeKladde = ""; handling({t: "kode", tekst: v}); $("kodeIn").value = ""; flash("Koden er sendt …");
+});
+document.addEventListener("input", e => { if (e.target.id === "kodeIn") kodeKladde = e.target.value; });
+function tegnTavle(st, h) {
+  vis("sTavle");
+  const slut = st.fase === "slut";
+  const rang = (st.rang || []).map(id => st.hold.find(x => x.id === id)).filter(Boolean);
+  const plads = h ? rang.indexOf(h) + 1 : 0;
+  $("tavleTitel").textContent = slut ? "Kampen er slut!" : "Runde " + num(st.runde) + " er slut";
+  $("tavleMig").textContent = h ? (plads ? plads + ". plads · " : "") + num(h.point) + " point" : "";
+  $("tavle").innerHTML = rang.map((x, i) => '<div class="r' + (h && x.id === h.id ? " mig" : "") + '"><span>' + (["🥇", "🥈", "🥉"][i] || (i + 1) + ".") + "</span><span>" + esc(x.navn) + '</span><span class="n">' + num(x.point) + "</span></div>").join("");
+  $("slutKnap").hidden = !slut;
+  if (slut) {
+    $("tavleSub").textContent = st.gemt ? "Holdenes point er gemt på highscoren." : "";
+    const sig = st.kamp + "|" + st.gemt;
+    if (sidstSig !== sig) { sidstSig = sig; hentHighscore("hsSlut"); try { sessionStorage.removeItem("rvhold-deltag"); } catch (e) {} }
+  } else $("hsSlut").innerHTML = "";
+  tegnUr();
+}
+
+/* ---------- forside ---------- */
+$("fJoin").onsubmit = e => {
+  e.preventDefault();
+  const kode = $("jk").value.replace(/\D/g, ""), navn = LOGIN ? LOGIN.alias : $("jn").value.replace(/\s+/g, " ").trim();
+  if (kode.length !== 5) { $("jerr").textContent = "Kampkoden har 5 cifre – se tavlen."; return; }
+  if (!navn) { $("jerr").textContent = "Skriv dit kaldenavn."; return; }
+  $("jerr").textContent = ""; deltag(kode, navn.slice(0, 16));
+};
+(() => {
+  const k = new URLSearchParams(location.search).get("kode"); if (k) $("jk").value = k.replace(/\D/g, "").slice(0, 5);
+  visLogin(); hentHighscore("hsStart");
+  let g = null; try { g = JSON.parse(sessionStorage.getItem("rvhold-deltag") || "null"); } catch (e) {}
+  if (g && g.kode && g.navn) deltag(String(g.kode), String(g.navn));   /* genindlæst: deltag igen med samme id */
+})();
+
+/*TEST*/
+if (TEST) window.__hk = {D, T, get P() { return D.P; }, get st() { return D.st; },
+  svar: (kind, ans, sys, dn) => { const t = kind === "opg" ? T.opg : Object.values(T.dele).find(x => x.info && x.info.dn === dn); if (!t) return false; t.ans = ans.slice(); t.sys = sys; t.phase = "work"; aflever(t, kind); return true; },
+  tomt: kind => { const t = kind === "opg" ? T.opg : Object.values(T.dele).find(x => x.m); if (!t) return false; t.ans = blank(t.m); t.sys = t.m.strict ? 1 : null; aflever(t, kind); return true; },
+  naeste: () => handling({t: "naeste"}), kode: v => handling({t: "kode", tekst: v}), offline: v => { D.offline = !!v; }, tegn, ping: () => { næstePing = 0; sidstKl = ""; }, forlad: () => forlad(false)};
+/*/TEST*/
+</script>
+</body>
+</html>

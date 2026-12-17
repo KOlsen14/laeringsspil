@@ -1,0 +1,705 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Holdkamp – lærerskærm · Tekstværkstedet</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9f0fa,#0d1320);--paper:light-dark(#fff,#18202f);--ink:light-dark(#1d2b53,#e6ecf8);--muted:light-dark(#55627f,#9fb0cf);--edge:light-dark(#1d2b53,#e6ecf8);--soft:light-dark(#eef2f8,#222c3e);--ok:light-dark(#1f8a4c,#4cc985);--okbg:light-dark(#d9f3e2,#173a28);--bad:light-dark(#c2552d,#ff9a6b)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 Nunito,system-ui,sans-serif;min-height:100vh}
+h1,h2,h3{font-family:"Patrick Hand",cursive;font-weight:400;margin:0 0 8px;line-height:1.1}
+h1{font-size:clamp(40px,5vw,64px)} h2{font-size:clamp(30px,3vw,42px)} h3{font-size:28px}
+.wrap{max-width:1400px;margin:0 auto;padding:18px 20px 60px}
+.card{background:var(--paper);border:3px solid var(--edge);border-radius:16px;box-shadow:5px 5px 0 var(--edge);padding:18px;margin-bottom:16px}
+.sub{color:var(--muted);font-size:15px;margin:0}
+button{font:800 17px/1.1 Nunito,sans-serif;border-radius:12px;border:3px solid var(--edge);background:var(--paper);color:var(--ink);padding:10px 16px;cursor:pointer;min-height:44px}
+button:hover:not(:disabled){transform:translateY(-1px)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.main{background:#ffd84d;color:#1d2b53}
+button.lille{font-size:14px;min-height:34px;padding:6px 10px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.sp{justify-content:space-between}
+label{display:grid;gap:4px;font-weight:800;font-size:15px}
+input,select{font:600 18px Nunito,sans-serif;padding:10px 12px;border:3px solid var(--edge);border-radius:12px;background:var(--paper);color:var(--ink);width:100%}
+.err{color:var(--bad);font-weight:800;min-height:1.3em;margin:6px 0 0}
+.hl{background:linear-gradient(transparent 55%,#ffd84d 55%);padding:0 6px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.kode{font:900 clamp(60px,9vw,120px)/1 Nunito,sans-serif;letter-spacing:10px;background:#ffd84d;color:#1d2b53;border:4px solid #1d2b53;border-radius:20px;padding:6px 24px;display:inline-block;box-shadow:6px 6px 0 #1d2b53}
+#qr{background:#fff;padding:8px;border-radius:12px;border:3px solid #1d2b53;width:150px;height:150px;line-height:0}
+#qr svg{width:100%;height:100%}
+.grid2{display:grid;grid-template-columns:2fr 1fr;gap:16px}
+@media (max-width:900px){.grid2{grid-template-columns:1fr}}
+.holdene{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.hold{background:var(--paper);border:3px solid var(--edge);border-radius:16px;padding:12px 14px;box-shadow:4px 4px 0 var(--edge);min-height:120px;transition:background .15s}
+.hold.over{background:#fff3b0;color:#1d2b53}
+.hold h3{font-size:26px;margin:0 0 4px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.hold h3 .pt{font:900 30px Nunito,sans-serif}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chip{display:inline-flex;align-items:center;gap:4px;background:var(--soft);border:2px solid var(--edge);border-radius:999px;padding:3px 12px;font-weight:800;font-size:16px;cursor:grab;user-select:none}
+.chip.off{opacity:.45;border-style:dashed}
+.chip.valgt{background:#ffd84d;color:#1d2b53;box-shadow:0 0 0 3px #1d2b53}
+.chip .mini{min-height:0;padding:0 6px;font-size:13px;border-width:2px;border-radius:8px;margin-left:2px}
+.vent{border-style:dashed}
+.dele{display:flex;gap:6px;margin:6px 0}
+.dele i{flex:1;height:14px;border:2px solid var(--edge);border-radius:7px;background:var(--paper)}
+.dele i.l{background:#4cc985}
+.laas{font-weight:900;font-size:17px}
+.ur{font:900 clamp(48px,7vw,96px)/1 Nunito,sans-serif}
+.ur.lav{color:var(--bad)}
+.stort{font-size:22px}
+.tavle{display:grid;gap:10px}
+.tavle .r{display:grid;grid-template-columns:70px 1fr 150px 130px;gap:12px;align-items:center;background:var(--paper);border:3px solid var(--edge);border-radius:14px;padding:10px 16px;font-weight:900;font-size:clamp(20px,2.2vw,30px);animation:ind .45s both}
+.tavle .r .n{text-align:right}
+.tavle .r .plus{color:var(--ok);text-align:right;font-size:.8em}
+@keyframes ind{from{transform:translateX(-30px);opacity:0}to{transform:none;opacity:1}}
+.hs table{width:100%;border-collapse:collapse;font-size:16px}
+.hs td,.hs th{padding:4px 6px;border-bottom:1px solid var(--soft);text-align:left}
+.hs td.n,.hs th.n{text-align:right}
+.note{border-left:6px solid #ffd84d;padding:6px 12px;margin:8px 0;background:var(--soft);border-radius:0 10px 10px 0}
+#klar{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:rgba(10,16,30,.75);color:#fff;text-align:center}
+#klar h1{font-size:clamp(60px,9vw,130px)}
+.flash{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;background:#ffd84d;color:#1d2b53;border:3px solid #1d2b53;border-radius:999px;padding:8px 18px;font-weight:900;transition:opacity .3s;pointer-events:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1><span class="hl">Holdkamp</span> <small style="font-size:.45em">· Tekstværkstedet</small></h1>
+    <div class="row"><span class="sub" id="who"></span><button class="lille" id="bOut" hidden>Log ud</button></div>
+  </div>
+
+  <!-- 1. login -->
+  <section id="sLogin" class="card" style="max-width:520px" hidden>
+    <h2>Log ind som lærer</h2>
+    <p class="sub">Brug din lærerkonto fra Tekstværkstedets <a href="../laerer.html">lærerside</a>. Eleverne logger ikke ind her – de skriver kampkoden på deres egen skærm.</p>
+    <form id="fLogin" class="row" style="margin-top:12px;display:grid;gap:10px">
+      <label>E-mail <input id="em" type="email" autocomplete="username" required></label>
+      <label>Adgangskode <input id="pw" type="password" autocomplete="current-password" required></label>
+      <button class="main" type="submit">Log ind</button>
+    </form>
+    <p class="err" id="lerr"></p>
+    <p class="sub"><button class="lille" id="bGaest" type="button">Prøv uden login</button> – så gemmes holdenes point ikke på highscoren.</p>
+  </section>
+
+  <!-- 2. opret kamp -->
+  <section id="sOpret" hidden>
+    <div class="grid2">
+      <div class="card">
+        <h2>Ny holdkamp</h2>
+        <p>3 runder à 5 minutter. Eleverne spiller i hold à 4. Hver runde: én holdmission med en fælles tekst i 4 dele og en kodelås – og egne opgaver resten af tiden.</p>
+        <div class="row" style="align-items:end">
+          <label style="flex:2">Klasse <select id="cls"></select></label>
+          <label style="flex:1">Klassetrin <select id="trin"><option value="7">7. klasse</option><option value="8" selected>8. klasse</option><option value="9">9. klasse</option></select></label>
+        </div>
+        <div class="row" style="margin-top:14px"><button class="main" id="bOpret">Opret kamp</button><span class="sub">Kampkoden vises på skærmen. Eleverne går ind på holdkamp-siden og skriver koden.</span></div>
+        <p class="err" id="oerr"></p>
+      </div>
+      <div class="card hs" id="hsOpret"><h3>Highscore</h3><p class="sub">Henter …</p></div>
+    </div>
+  </section>
+
+  <!-- 3. lobby + kamp -->
+  <section id="sKamp" hidden>
+    <div class="card" id="lobbyTop">
+      <div class="row sp">
+        <div>
+          <p style="margin:0 0 6px;font-weight:800">Gå ind på <b id="url"></b> og skriv koden:</p>
+          <span class="kode" id="kode"></span>
+        </div>
+        <div id="qr"></div>
+        <div style="text-align:right">
+          <p class="stort" style="margin:0"><b id="antal">0</b> elever</p>
+          <div class="row" style="justify-content:flex-end;margin-top:8px">
+            <button id="bHold">Lav hold</button>
+            <button class="main" id="bStart" disabled>Start kampen</button>
+          </div>
+          <p class="sub" style="margin-top:6px">Træk en elev til et andet hold – eller klik på eleven og derefter på holdet. Klik på en elev for at omdøbe (✎) eller fjerne (✕).</p>
+        </div>
+      </div>
+    </div>
+    <div class="card" id="spilTop" hidden>
+      <div class="row sp">
+        <div><h2 id="rundeTitel" style="margin:0">Runde 1</h2><p class="sub" id="rundeSub"></p></div>
+        <div class="ur" id="ur">5:00</div>
+        <div class="row"><button id="bNu" class="lille">Afslut runden nu</button><button id="bSlut" class="lille">Afslut kampen</button></div>
+      </div>
+    </div>
+    <div id="tavleBox" class="card" hidden>
+      <div class="row sp"><h2 id="tavleTitel">Stillingen</h2><div class="row"><span class="stort">Næste runde om <b id="tavleUr">45</b> sek.</span><button class="lille" id="bVidere">Start næste runde nu</button></div></div>
+      <div class="tavle" id="tavle"></div>
+      <p class="sub" style="margin-top:8px">Kun holdenes point vises. Hold med 3 eller 5 elever får pointene fra egne opgaver omregnet til 4 personer.</p>
+    </div>
+    <div class="holdene" id="holdene"></div>
+    <div class="hold vent" id="ventBox" data-h="" style="margin-top:14px"><h3>Venter på et hold</h3><div class="chips" id="ventChips"></div></div>
+  </section>
+
+  <!-- 4. slut -->
+  <section id="sSlut" hidden>
+    <div class="grid2">
+      <div class="card">
+        <h2>Kampen er slut!</h2>
+        <div class="tavle" id="slutTavle"></div>
+        <p class="sub" id="gemStatus" style="margin-top:10px"></p>
+        <div class="row" style="margin-top:12px"><button id="bGemIgen" hidden>Prøv at gemme igen</button><button class="main" id="bNy">Ny kamp med de samme hold</button><button id="bNyKode">Ny kamp med ny kode</button></div>
+      </div>
+      <div class="card hs" id="hsSlut"><h3>Highscore</h3></div>
+    </div>
+  </section>
+</div>
+<div id="klar" hidden><div><h1 id="klarTxt">Runde 1</h1><p class="stort" id="klarSub"></p></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js" defer></script>
+<script>
+/*MOTOR*/
+</script>
+<script>
+/*SIKKER*/
+</script>
+<script>
+"use strict";
+/* ======================================================================
+   HOLDKAMP – værten (lærerskærmen). Værten er autoritativ: den fordeler hold, styrer uret,
+   bedømmer elevernes tegn og sender ledetråde KUN til den rette elev.
+   Kanaler: rvhold-KODE (værten → alle, signeret), rvhold-KODE-ind (elever → værten, krypteret, kun værten lytter),
+   rvhold-KODE-p-ID (værten → én elev, krypteret, sendt via REST uden at abonnere).
+   ====================================================================== */
+let TEST = false;
+/*TEST*/ TEST = /[?&]test=1/.test(location.search); /*/TEST*/
+const QS = new URLSearchParams(location.search);
+let RUNDE_MS = 5 * 60000, TAVLE_MS = 45000, KLAR_MS = 4000, FRAKOB_MS = 25000;   /* elever pinger hvert 10. sek. (+ op til 3 sek. spredning) */
+/*TEST*/ if (TEST) { if (QS.get("rs")) RUNDE_MS = +QS.get("rs") * 1000; if (QS.get("ts")) TAVLE_MS = +QS.get("ts") * 1000; if (QS.get("ks")) KLAR_MS = +QS.get("ks") * 1000; if (QS.get("fk")) FRAKOB_MS = +QS.get("fk") * 1000; } /*/TEST*/
+const GRACE = 1500, ANTAL_RUNDER = 3;
+const PT_EGEN = {1: 10, 2: 15, 3: 20}, PT_DEL = 20, PT_LAAS = 60, PT_LAAS_MIN = 20, PT_LAAS_STRAF = 10;
+/* låsen kræver samarbejde: koden kan først prøves, når holdet har løst mindst 3 af 4 dele. Højst 5 forsøg pr. hold pr. runde
+   (elimineringslåse: 2), og én elev kan højst bruge 2 af holdets forsøg (elimineringslåse: 1) – så ingen kan lukke låsen alene. */
+const DELE_FOER_KODE = 3, MAKS_KODE = 5, MAKS_KODE_ELIM = 2, MAKS_PR_ELEV = 2;
+const maksKode = mis => (mis.laas.afledere || []).length ? MAKS_KODE_ELIM : MAKS_KODE;
+const maksElev = mis => Math.min(MAKS_PR_ELEV, maksKode(mis) - 1);
+const DEL_PAUSE = 5000;   /* ventetid efter 2. forkerte forsøg på samme del (ingen prøv-og-fejl ét komma ad gangen) */
+/* låsen: tastefejl kun i ord på mindst 5 bogstaver, tal præcist; nævnes en afleder (eller flere muligheder), afvises svaret */
+const KODE_OPT = {min: 5, taltPraecist: true, strengAfleder: true};
+const HOLDNAVNE = "__HOLDNAVNE__";
+const SB_URL = "https://psrhvryccxezmukmoawk.supabase.co", SB_KEY = "sb_publishable_GOW9k3lqGGJWg9gghCJP-g_qmkE1zVO";
+const M = window.MOTOR;
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const num = x => { const n = Number(x); return Number.isFinite(n) ? n : 0; };
+const shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+function flash(t) { const f = document.createElement("div"); f.className = "flash"; f.textContent = t; document.body.appendChild(f); setTimeout(() => { f.style.opacity = 0; setTimeout(() => f.remove(), 400); }, 2200); }
+
+/* ---------- data (banken + missionerne, kodet så facit ikke står læsbart i kildeteksten) ---------- */
+const DATA = (() => { const k = new TextEncoder().encode("holdkamp-rv"); const b = Uint8Array.from(atob("__DATA__"), c => c.charCodeAt(0)); for (let i = 0; i < b.length; i++) b[i] ^= k[i % k.length]; return JSON.parse(new TextDecoder().decode(b)); })();
+const BANK = DATA.bank, MISSIONER = DATA.missioner;
+const BYID = {}; BANK.forEach(o => BYID[o.id] = o);
+const DELE = {}; MISSIONER.forEach(m => m.dele.forEach((d, k) => { DELE[m.id + "-D" + (k + 1)] = Object.assign({id: m.id + "-D" + (k + 1), type: M.TYPE[d.bane], niveau: m.niveau, delregel: "holdtekst " + d.bane}, d); }));
+const NAVNE = M.names(BANK.concat(Object.values(DELE)));
+const MODEL = new Map();
+const model = id => { if (!MODEL.has(id)) { const o = BYID[id] || DELE[id]; MODEL.set(id, o ? M.parse(o, NAVNE) : null); } return MODEL.get(id); };
+const BANENAVN = {R1: "Punktum og spørgsmålstegn", R2: "Komma mellem helsætninger", R3: "Komma efter ledsætning", R4: "Startkomma", R5: "Komma i opremsning og ved tiltale", R7: "Store bogstaver", R8: "Afsnit"};
+
+/* ---------- forbindelse ---------- */
+let sb = null; try { sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY) : null; } catch (e) { sb = null; }
+let H = null, VK = null, chHoved = null, chInd = null, sendKaede = Promise.resolve(), laerer = false;
+const PCH = new Map(), PS = new Map();
+const now = () => Date.now();
+
+function nyH(kode, klasse, trin) {
+  return {kode, kamp: kode + "-" + now().toString(36), run: 1, fase: "lobby", runde: 0, slutAt: 0, total: 0, rundeStart: 0,
+    klasse, trin, v: 0, sp: {}, noegler: {}, hold: [], rh: {}, misOff: Math.floor(Math.random() * 12), blok: [], gemt: false, gemFejl: "", krypto: null};
+}
+function nyKode() { let c = ""; for (let i = 0; i < 5; i++) c += (i ? "0123456789" : "123456789")[Math.floor(Math.random() * (i ? 10 : 9))]; return c; }
+function gem() { if (!H) return; try { localStorage.setItem("rvhold-vaert", JSON.stringify(H)); } catch (e) {} }
+
+function forbind() {
+  if (!sb || !H) return;
+  if (chHoved) { try { sb.removeChannel(chHoved); sb.removeChannel(chInd); } catch (e) {} }
+  PCH.clear(); PS.clear();
+  chHoved = sb.channel("rvhold-" + H.kode, {config: {broadcast: {self: false}}});
+  chInd = sb.channel("rvhold-" + H.kode + "-ind", {config: {broadcast: {self: false}}});
+  chInd.on("broadcast", {event: "m"}, ({payload}) => modtagRaa(payload));
+  /* realtime-js melder SUBSCRIBED igen ved genforbindelse – nulstil intet her, send bare tilstanden */
+  chHoved.subscribe(st => { if (st === "SUBSCRIBED") udsend(true); });
+  chInd.subscribe();
+}
+let sidstUd = 0, udT = null;
+/* hovedkanalen: tilstanden (hold, point, ur) – ved fase-skift straks, ellers højst hvert 2. sek. (kvoten) */
+function udsend(straks) {
+  if (!H || !chHoved || !VK) return;
+  const vent = (H.fase === "lobby" ? 5000 : 2000) - (now() - sidstUd);   /* lobby: højst hvert 5. sek. (join-storm; eleven får "du er med" privat) */
+  if (!straks && vent > 0) { if (!udT) udT = setTimeout(() => { udT = null; udsend(true); }, vent); return; }
+  clearTimeout(udT); udT = null; sidstUd = now();
+  const o = offentlig(), ch = chHoved, v = VK;
+  sendKaede = sendKaede.then(() => v.pak(o)).then(p => ch.send({type: "broadcast", event: "m", payload: p})).catch(() => {});
+}
+/* privat kanal pr. elev: kun den elev abonnerer, og indholdet er krypteret til eleven */
+function pch(id) { let c = PCH.get(id); if (!c) { c = sb.channel("rvhold-" + H.kode + "-p-" + id, {config: {broadcast: {self: false}}}); PCH.set(id, c); } return c; }
+function sendP(id) {
+  if (!H || !VK || !H.sp[id]) return;
+  let s = PS.get(id); if (!s) { s = {busy: false, dirty: false, sidst: 0}; PS.set(id, s); }
+  if (s.busy) { s.dirty = true; return; }
+  s.busy = true; s.dirty = false;
+  const kode = H.kode, obj = personlig(H.sp[id]);
+  VK.lukTil(id, obj).then(p => { if (p && H && H.kode === kode) return pch(id).send({type: "broadcast", event: "p", payload: p}); })
+    .catch(() => {}).then(() => { s.busy = false; s.sidst = now(); if (s.dirty) sendP(id); });
+}
+function sendHold(h) { if (h) h.med.forEach(sendP); }
+
+/* ---------- elevernes beskeder ---------- */
+function modtagRaa(raa) {
+  if (!H || !VK || !raa) return;
+  const h = H;
+  VK.aabn(raa, id => h.noegler[id] || null, () => Object.keys(h.sp).length < 60 && h.fase !== "slut").then(o => { if (o && H === h) modtag(o); });
+}
+function modtag(p) {
+  if (!p || typeof p.id !== "string" || typeof p.seq !== "number") return;
+  const id = p.id;
+  if (p.__jwk && !H.noegler[id]) { if (p.t !== "hello") return; H.noegler[id] = p.__jwk; }
+  let sp = H.sp[id];
+  if (sp && p.seq <= sp.seq) return;          /* REST-beskeder kan komme i forkert rækkefølge */
+  if (H.blok.includes(id)) { if (p.t === "hello") sendFjernet(id); return; }
+  if (!sp) {
+    if (p.t !== "hello") return;
+    let navn = String(p.navn || "").replace(/\s+/g, " ").trim().slice(0, 16) || "Elev";
+    const brugt = new Set(Object.values(H.sp).map(x => x.navn.toLowerCase()));
+    for (let i = 2; brugt.has(navn.toLowerCase()); i++) navn = String(p.navn).trim().slice(0, 13) + " " + i;
+    sp = H.sp[id] = {id, navn, seq: 0, aid: 0, pv: 0, on: true, sidst: now(), opg: null, brugt: [], kodeRes: null, delRes: {}};
+    const h = mindsteHold();
+    if (h) { h.med.push(id); if (H.fase === "runde") nyOpgave(sp); if (H.fase !== "lobby") flash(navn + " er kommet med på " + h.navn); }
+    tegn(); udsend();   /* ikke straks: ved en join-storm samles mange nye elever i én tilstandsbesked */
+  }
+  sp.seq = p.seq;
+  const varOff = !sp.on; sp.on = true; sp.sidst = now();
+  if (varOff) { tegn(); udsend(); }
+  if (p.t === "hello" || p.t === "ping") {
+    if (p.kl && typeof p.kl === "object") gemKladde(sp, p.kl);
+    const ps = PS.get(id), siden = ps ? now() - ps.sidst : 1e9;
+    /* gentagne hej/ping svares kun, hvis eleven mangler noget – og højst hvert 3. sek. (kvoten) */
+    if ((p.t === "hello" && siden > 3000) || (num(p.pv) < sp.pv && siden > 3000) || siden > 30000) sendP(id);
+    return;
+  }
+  /* »Forlad kampen«: eleven tages af holdet med det samme (en del går videre til en makker) */
+  if (p.t === "bye") { if (p.kl && typeof p.kl === "object") gemKladde(sp, p.kl); fjernElev(id, false); return; }
+  /* handlinger har et nummer (aid): gensendte beskeder behandles kun én gang */
+  const aid = num(p.aid);
+  if (aid <= sp.aid) { sendP(id); return; }
+  sp.aid = aid;
+  if (p.t === "svar") svarOpg(sp, p);
+  else if (p.t === "del") svarDel(sp, p);
+  else if (p.t === "kode") proevKode(sp, p);
+  else if (p.t === "naeste") { if (H.fase === "runde" && sp.opg) nyOpgave(sp); }
+  sendP(id);
+}
+
+/* ---------- hold ---------- */
+function holdAf(id) { return H.hold.find(h => h.med.includes(id)) || null; }
+function antalHold(n) {
+  if (n <= 5) return 1;
+  let k = Math.round(n / 4);
+  while (k > 1 && Math.floor(n / k) < 3) k--;
+  while (Math.ceil(n / k) > 5) k++;
+  return k;
+}
+function lavHold() {
+  const ids = shuf(Object.keys(H.sp)), k = antalHold(ids.length), navne = shuf(HOLDNAVNE);
+  H.hold = []; for (let i = 0; i < k; i++) H.hold.push({id: "h" + (i + 1), navn: navne[i], med: [], r: {}});
+  ids.forEach((id, i) => H.hold[i % k].med.push(id));
+  tegn(); udsend(true); spredP(Object.keys(H.sp));
+}
+function mindsteHold() { if (!H.hold.length) return null; return H.hold.slice().sort((a, b) => a.med.filter(i => H.sp[i].on).length - b.med.filter(i => H.sp[i].on).length || a.med.length - b.med.length)[0]; }
+function flyt(pid, hid) {
+  if (!H.sp[pid] || H.fase === "slut") return;
+  const fra = holdAf(pid), til = H.hold.find(h => h.id === hid) || null;
+  if (fra === til) return;
+  if (fra) { fra.med = fra.med.filter(x => x !== pid); fjernEjer(fra, pid); }
+  if (til) til.med.push(pid);
+  tegn(); udsend(); sendP(pid); sendHold(fra); sendHold(til);
+}
+/* læreren fjerner en elev (✕) eller eleven forlader kampen; fjernet af læreren = blokeret i denne kamp */
+function fjernElev(pid, blok) {
+  const sp = H.sp[pid]; if (!sp) return;
+  const h = holdAf(pid);
+  if (h) { h.med = h.med.filter(x => x !== pid); fjernEjer(h, pid); }
+  delete H.sp[pid]; PS.delete(pid);
+  if (blok) { H.blok.push(pid); sendFjernet(pid); }
+  if (valgt === pid) valgt = null;
+  tegn(); udsend(); gem();
+}
+function sendFjernet(pid) { if (!VK) return; const kode = H.kode; VK.lukTil(pid, {t: "p", v: 1e9, kamp: H.kamp, fjernet: true}).then(p => { if (p && H && H.kode === kode) pch(pid).send({type: "broadcast", event: "p", payload: p}); }).catch(() => {}); }
+function omdoeb(pid) {
+  const sp = H.sp[pid]; if (!sp) return;
+  const n = prompt("Nyt kaldenavn til " + sp.navn + " (vises på tavlen):", sp.navn);
+  if (n == null) return;
+  const navn = String(n).replace(/\s+/g, " ").trim().slice(0, 16); if (!navn) return;
+  sp.navn = navn; tegn(); udsend(); sendP(pid); gem();
+}
+/* private beskeder til mange elever spredes over ca. 3 sek. (kvoten: ingen spids ved rundestart) */
+function spredP(ids) {
+  const kamp = H.kamp, n = ids.length;
+  ids.forEach((id, i) => setTimeout(() => { if (H && H.kamp === kamp) sendP(id); }, Math.floor(i * 3000 / Math.max(1, n))));
+}
+
+/* ---------- runder ---------- */
+function startKamp() {
+  if (!H.hold.length) lavHold();
+  if (!H.hold.some(h => h.med.length)) { flash("Der er ingen elever endnu"); return; }
+  naesteFase(1);
+}
+function naesteFase(r) { H.runde = r; H.fase = "klar"; H.slutAt = now() + KLAR_MS; H.total = KLAR_MS; tegn(); udsend(true); gem(); }
+function startRunde() {
+  const r = H.runde, ms = MISSIONER.filter(m => m.niveau === r);
+  H.fase = "runde"; H.rundeStart = now(); H.slutAt = H.rundeStart + RUNDE_MS; H.total = RUNDE_MS;
+  H.hold.forEach((h, i) => {
+    const mis = ms[(H.misOff + i) % ms.length];
+    /* kun elever, der er online ved rundens start, får dele; holdets størrelse (omregning til 4 personer) = antal online */
+    const online = h.med.filter(id => H.sp[id].on);
+    const med = shuf(online.length ? online : h.med.slice());
+    const ny = {mid: mis.id, n: Math.max(1, online.length || h.med.length), egne: 0, dele: 0, laas: 0, aaben: false, t: null, forkert: 0, forsog: 0, pr: {}, lukket: false, sidstKode: 0,
+      d: mis.dele.map((x, k) => ({ejere: [], loest: false, af: null, forsoegt: false, kladde: null}))};
+    if (med.length) for (let k = 0; k < 4; k++) ny.d[k].ejere.push(med[k % med.length]);
+    for (let j = 4; j < med.length; j++) ny.d[(j - 4) % 4].ejere.push(med[j]);   /* hold med 5: én del deles af to */
+    h.r[r] = ny;
+  });
+  Object.values(H.sp).forEach(sp => { sp.opg = null; sp.delRes = {}; sp.delVent = {}; sp.kodeRes = null; if (holdAf(sp.id)) nyOpgave(sp); });
+  H.hold.forEach(forældreløse);
+  tegn(); udsend(true); spredP(Object.keys(H.sp)); gem();
+}
+function afslutRunde() {
+  if (H.fase !== "runde") return;
+  if (H.runde >= ANTAL_RUNDER) return slut();
+  H.fase = "tavle"; H.slutAt = now() + TAVLE_MS; H.total = TAVLE_MS;
+  tegn(); udsend(true); gem();   /* eleverne viser tavlen ud fra hovedkanalen – ingen private beskeder her */
+}
+function slut() {
+  H.fase = "slut"; H.slutAt = 0;
+  tegn(); udsend(true); gem();
+  gemHighscore();
+}
+const rk = (h, r) => h.r[r || H.runde] || null;
+function rundePoint(h, r) { const x = h.r[r]; if (!x) return 0; return Math.round(x.egne * 4 / Math.max(1, x.n)) + x.dele + x.laas; }
+function point(h) { let s = 0; for (let r = 1; r <= ANTAL_RUNDER; r++) s += rundePoint(h, r); return s; }
+function laase(h) { let n = 0; for (let r = 1; r <= ANTAL_RUNDER; r++) if (h.r[r] && h.r[r].aaben) n++; return n; }
+function laaseTid(h) { let t = 0; for (let r = 1; r <= ANTAL_RUNDER; r++) t += h.r[r] && h.r[r].aaben ? h.r[r].t : RUNDE_MS * 2; return t; }
+/* point afgør; ved lige point vinder flest åbnede låse, derefter hurtigst åbnede låse (tid er kun tiebreak) */
+function rangering(liste) { return (liste || H.hold).filter(h => h.med.length || point(h)).slice().sort((a, b) => point(b) - point(a) || laase(b) - laase(a) || laaseTid(a) - laaseTid(b) || a.navn.localeCompare(b.navn, "da")); }
+
+/* ---------- egne opgaver ---------- */
+function nyOpgave(sp) {
+  const h = holdAf(sp.id), r = H.runde, x = h && rk(h, r);
+  const mis = x ? MISSIONER.find(m => m.id === x.mid) : null;
+  const regler = mis ? mis.regler : [];
+  let pool = BANK.filter(o => regler.includes(o.bane) && o.niveau === r);
+  if (!pool.length) pool = BANK.filter(o => o.niveau === r);
+  if (!pool.length) pool = BANK;
+  let c = pool.filter(o => !sp.brugt.includes(o.id));
+  if (!c.length) { sp.brugt = sp.brugt.filter(id => !pool.some(o => o.id === id)); c = pool.slice(); }
+  const o = c[Math.floor(Math.random() * c.length)];
+  sp.brugt.push(o.id);
+  sp.opg = {nr: sp.opg ? sp.opg.nr + 1 : 1, oid: o.id, forsog: 0, foerste: null, t0: now(), res: null, done: false, log: null};
+}
+/* svar renses: kun gyldige værdier pr. mellemrum/ord; forkert længde = ugyldigt */
+function rens(m, ans) {
+  if (!Array.isArray(ans)) return null;
+  if (m.type === "klik") { if (ans.length !== m.gaps.length) return null; const ok = new Set(M.menuFor(m.bane).map(x => x[0])); return ans.map((a, i) => m.gaps[i].click && ok.has(a) ? a : ""); }
+  if (ans.length !== m.words.length) return null;
+  if (m.type === "afsnit") return ans.map((a, i) => !!a && m.gaps[i].click);
+  return ans.map(a => !!a);
+}
+const SAT_FORKERT = new Set(["ekstra", "forkert", "splejs", "sys-ekstra", "stort-ekstra", "afsnit-ekstra", "system"]);
+const MANGLER = new Set(["mangler", "sys-mangler", "stort-mangler", "afsnit-mangler"]);
+/* feedback som i Tekstværkstedet: kun tegn, eleven SELV har sat forkert, markeres; manglende tegn meldes som et antal.
+   Står over halvdelen forkert, markeres intet (gæt overalt må ikke afsløre facit). */
+function feedback(m, a, g) {
+  if (g.ok) return {ok: true, marks: [], miss: 0, blind: false};
+  const placed = a.filter(x => !!x).length;
+  const bad = g.res.map((r, i) => SAT_FORKERT.has(r) && (!!a[i] || r === "system") ? i : -1).filter(i => i >= 0);
+  const miss = g.res.filter(r => MANGLER.has(r)).length;
+  const blind = bad.length * 2 > Math.max(1, placed);
+  return {ok: false, marks: blind ? [] : bad, miss, blind, tom: !g.unlocked};
+}
+function bedoem(id, p) {
+  const m = model(id); if (!m) return null;
+  const a = rens(m, p.ans); if (!a) return null;
+  const sys = m.strict ? (p.sys === 1 ? 1 : p.sys === 0 ? 0 : null) : null;
+  const g = M.grade(m, a, sys);
+  /* en tom eller ufærdig aflevering tæller som et forkert forsøg (doven elev = 0 point) */
+  return {g, a, fb: feedback(m, a, g)};
+}
+const aaben = () => H.fase === "runde" && now() <= H.slutAt + GRACE;
+function svarOpg(sp, p) {
+  if (!aaben() || !sp.opg || sp.opg.done || p.oid !== sp.opg.oid) return;
+  const b = bedoem(sp.opg.oid, p); if (!b) return;
+  const o = BYID[sp.opg.oid], h = holdAf(sp.id), x = h && rk(h);
+  sp.opg.forsog++;
+  if (sp.opg.forsog === 1) {
+    sp.opg.foerste = b.g.ok;
+    sp.opg.log = {qid: o.id, bane: o.bane, niveau: o.niveau, ok: b.g.ok, secs: Math.round((now() - sp.opg.t0) / 1000), delregel: o.delregel || ""};
+    if (b.g.ok && x) { x.egne += PT_EGEN[H.runde] || 10; udsend(); }
+  }
+  sp.opg.res = Object.assign(b.fb, {forsog: sp.opg.forsog, point: sp.opg.forsog === 1 && b.g.ok && x ? PT_EGEN[H.runde] : 0, forklaring: b.g.ok || sp.opg.forsog >= 2 ? o.forklaring || "" : ""});
+  if (b.g.ok) sp.opg.done = true;
+}
+function svarDel(sp, p) {
+  const h = holdAf(sp.id), x = h && rk(h); if (!aaben() || !x) return;
+  const k = num(p.dn), d = x.d[k]; if (!d || d.loest || !d.ejere.includes(sp.id)) return;
+  sp.delVent = sp.delVent || {};
+  if (now() < (sp.delVent[k] || 0)) { sp.delRes[k] = Object.assign({}, sp.delRes[k] || {}, {pause: true}); return; }
+  const did = x.mid + "-D" + (k + 1), b = bedoem(did, p); if (!b) return;
+  d.kladde = {ans: b.a, sys: p.sys === 1 ? 1 : p.sys === 0 ? 0 : null};
+  const first = !d.forsoegt; d.forsoegt = true;
+  const del = DELE[did];
+  if (b.g.ok) { d.loest = true; d.af = sp.id; if (first) x.dele += PT_DEL; }
+  const r = sp.delRes[k] = Object.assign(b.fb, {forsog: ((sp.delRes[k] || {}).forsog || 0) + 1, point: first && b.g.ok ? PT_DEL : 0, forklaring: b.g.ok || (sp.delRes[k] || {}).forsog >= 1 ? del.forklaring : ""});
+  r.pause = false;
+  if (!b.g.ok && r.forsog >= 2) { sp.delVent[k] = now() + DEL_PAUSE; r.pauseTil = DEL_PAUSE; }
+  if (r.forsog === 1) r.log = {qid: did, bane: del.bane, niveau: del.niveau, ok: b.g.ok, secs: Math.round((now() - H.rundeStart) / 1000), delregel: del.delregel};
+  else r.log = null;
+  if (b.g.ok) { sendHold(h); tegn(); udsend(); }
+}
+function proevKode(sp, p) {
+  const h = holdAf(sp.id), x = h && rk(h); if (!aaben() || !x || x.aaben || x.lukket) return;
+  const tekst = String(p.tekst || "").slice(0, 80).trim(); if (!tekst) return;
+  const mis = MISSIONER.find(m => m.id === x.mid), n0 = sp.kodeRes ? sp.kodeRes.n : 0;
+  if (x.d.filter(d => d.loest).length < DELE_FOER_KODE) { sp.kodeRes = {lukketForDele: true, n: n0 + 1}; return; }
+  x.pr = x.pr || {};
+  if ((x.pr[sp.id] || 0) >= maksElev(mis)) { sp.kodeRes = {egneBrugt: true, n: n0 + 1}; return; }
+  if (now() - x.sidstKode < 2000) { sp.kodeRes = {vent: true, n: n0 + 1}; return; }
+  x.sidstKode = now();
+  x.forsog++; x.pr[sp.id] = (x.pr[sp.id] || 0) + 1;
+  if (M.kodeOK(tekst, mis.laas.kode, mis.laas.afledere || [], KODE_OPT)) {
+    x.aaben = true; x.t = now() - H.rundeStart; x.af = sp.id;
+    x.laas = Math.max(PT_LAAS_MIN, PT_LAAS - PT_LAAS_STRAF * x.forkert);
+    flash("🔓 " + h.navn + " har åbnet låsen!");
+  } else { x.forkert++; if (x.forsog >= maksKode(mis)) x.lukket = true; }
+  sp.kodeRes = {ok: x.aaben, tekst, n: n0 + 1};
+  sendHold(h); tegn(); udsend();
+}
+/* elevens kladde (tegn, der endnu ikke er afleveret) – går videre til en makker, hvis eleven forsvinder */
+function gemKladde(sp, kl) {
+  const h = holdAf(sp.id), x = h && rk(h); if (!x || H.fase !== "runde") return;
+  for (const k of Object.keys(kl).slice(0, 4)) {
+    const d = x.d[+k]; if (!d || d.loest || !d.ejere.includes(sp.id) || !kl[k]) continue;
+    const a = rens(model(x.mid + "-D" + (+k + 1)), kl[k].ans); if (a) d.kladde = {ans: a, sys: kl[k].sys === 1 ? 1 : kl[k].sys === 0 ? 0 : null};
+  }
+}
+/* når alle ejere af en del er frakoblet eller flyttet, overtager en makker på holdet delen */
+function fjernEjer(h, pid) { for (const r in h.r) if (+r === H.runde && H.fase === "runde") h.r[r].d.forEach(d => { d.ejere = d.ejere.filter(x => x !== pid); }); forældreløse(h); }
+function forældreløse(h) {
+  const x = rk(h); if (!x || H.fase !== "runde") return false;
+  let ændret = false;
+  x.d.forEach(d => {
+    if (d.loest || d.ejere.some(id => H.sp[id] && H.sp[id].on && h.med.includes(id))) return;
+    const kand = h.med.filter(id => H.sp[id].on).sort((a, b) => x.d.filter(z => z.ejere.includes(a)).length - x.d.filter(z => z.ejere.includes(b)).length);
+    if (kand.length) { d.ejere.push(kand[0]); d.overtaget = true; ændret = true; }
+  });
+  if (ændret) sendHold(h);
+  return ændret;
+}
+
+/* ---------- det, eleverne ser ---------- */
+function san(m) {
+  if (!m) return null;
+  const nOpt = m.type === "klik" ? m.gaps.filter(g => g.click && g.opt).length : 0;
+  const need0 = M.grade(m, M.blank(m), 0).need, need1 = m.strict ? Math.max(1, Math.ceil(0.6 * (m.needed + nOpt))) : need0;
+  if (m.type === "klik") return {type: "klik", bane: m.bane, strict: !!m.strict, need: [need0, need1], words: m.words.map(w => ({base: w.base})), gaps: m.gaps.map(g => ({click: g.click}))};
+  if (m.type === "afsnit") return {type: "afsnit", bane: m.bane, need: [need0, need0], words: m.words.map(w => ({t: w.t})), gaps: m.gaps.map(g => ({click: g.click}))};
+  return {type: "stort", bane: m.bane, need: [need0, need0], words: m.words.map(w => ({t: w.t}))};
+}
+function personlig(sp) {
+  sp.pv++;
+  const h = holdAf(sp.id), x = h && rk(h), mis = x && MISSIONER.find(m => m.id === x.mid);
+  const o = {t: "p", v: sp.pv, kamp: H.kamp, fase: H.fase, runde: H.runde, aid: sp.aid, navn: sp.navn, hold: h ? h.id : null, holdnavn: h ? h.navn : null};
+  if (H.fase === "runde" || H.fase === "tavle") {
+    if (sp.opg && H.fase === "runde") { const b = BYID[sp.opg.oid]; o.opg = {nr: sp.opg.nr, oid: sp.opg.oid, regel: BANENAVN[b.bane] || b.bane, m: san(model(sp.opg.oid)), forsog: sp.opg.forsog, done: sp.opg.done, res: sp.opg.res, log: sp.opg.log}; }
+    if (mis) {
+      o.mission = {titel: mis.titel, intro: mis.intro, laas: {opgave: mis.laas.opgave, hint: x.forkert >= Math.min(2, maksKode(mis) - 1) ? mis.laas.hint : "", aaben: x.aaben, forkert: x.forkert, lukket: x.lukket, tilbage: Math.max(0, maksKode(mis) - x.forsog), mine: Math.max(0, maksElev(mis) - ((x.pr || {})[sp.id] || 0)), maks: maksKode(mis), loeste: x.d.filter(d => d.loest).length, kraevet: DELE_FOER_KODE, point: x.laas, res: sp.kodeRes}};
+      /* KUN elevens egne dele – og ledetråden kun, når delen er løst */
+      o.dele = x.d.map((d, k) => {
+        if (!d.ejere.includes(sp.id)) return null;
+        const del = DELE[x.mid + "-D" + (k + 1)];
+        return {dn: k, regel: BANENAVN[del.bane] || del.bane, m: d.loest ? null : san(model(del.id)), loest: d.loest, af: d.af === sp.id ? "dig" : d.af ? (H.sp[d.af] || {}).navn || "" : null, ledetraad: d.loest ? del.ledetraad : null, res: sp.delRes[k] || null, start: d.loest ? null : d.kladde, overtaget: !!d.overtaget};
+      }).filter(Boolean);
+    }
+  }
+  return o;
+}
+function offentlig() {
+  H.v++;
+  const r = H.runde;
+  return {t: "st", v: H.v, kode: H.kode, kamp: H.kamp, fase: H.fase, runde: r, antal: ANTAL_RUNDER, rest: H.slutAt ? Math.max(0, H.slutAt - now()) : 0, total: H.total, gemt: H.gemt,
+    hold: H.hold.map(h => { const x = rk(h, r); return {id: h.id, navn: h.navn, point: point(h), rp: rundePoint(h, r), laas: x ? {a: x.aaben, f: x.forkert, l: x.lukket} : null, dele: x ? x.d.map(d => ({l: d.loest, e: d.ejere})) : [], med: h.med.map(id => ({id, navn: H.sp[id].navn, on: H.sp[id].on}))}; }),
+    vent: Object.values(H.sp).filter(sp => !holdAf(sp.id)).map(sp => ({id: sp.id, navn: sp.navn, on: sp.on})),
+    rang: rangering().map(h => h.id)};
+}
+
+/* ---------- uret (Web Worker, så det ikke går i stå i en skjult fane) ---------- */
+let worker = null, sidstHjerte = 0, sidstGem = 0;
+function tick() {
+  if (!H) return;
+  const t = now();
+  for (const sp of Object.values(H.sp)) if (sp.on && t - sp.sidst > FRAKOB_MS) {
+    sp.on = false; const h = holdAf(sp.id); if (h) forældreløse(h); tegn(); udsend();
+  }
+  if (H.fase === "klar" && t >= H.slutAt) startRunde();
+  else if (H.fase === "runde" && t >= H.slutAt + GRACE) afslutRunde();
+  else if (H.fase === "tavle" && t >= H.slutAt) naesteFase(H.runde + 1);
+  if (t - sidstUd > 5000) udsend(true);   /* hjerteslag: kun når intet er sendt i 5 sek. */
+  if (t - sidstGem > 2000) { sidstGem = t; gem(); }
+  tegnUr();
+}
+try { worker = new Worker(URL.createObjectURL(new Blob(["setInterval(() => postMessage(0), 250)"], {type: "text/javascript"}))); worker.onmessage = tick; } catch (e) { setInterval(tick, 250); }
+
+/* ---------- tegning ---------- */
+const vis = id => ["sLogin", "sOpret", "sKamp", "sSlut"].forEach(s => $(s).hidden = s !== id);
+let valgt = null, trækker = false, tegnVent = false;
+function mmss(ms) { const s = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
+function tegnUr() {
+  if (!H) return;
+  const rest = H.slutAt - now();
+  if (H.fase === "runde") { $("ur").textContent = mmss(rest); $("ur").classList.toggle("lav", rest < 30000); }
+  if (H.fase === "tavle") $("tavleUr").textContent = Math.max(0, Math.ceil(rest / 1000));
+  if (H.fase === "klar") { $("klarSub").textContent = "Gør jer klar … " + Math.max(0, Math.ceil(rest / 1000)); }
+}
+function tegn() {
+  if (!H) return;
+  if (trækker) { tegnVent = true; return; }
+  const f = H.fase;
+  if (f === "slut") { vis("sSlut"); tegnSlut(); $("klar").hidden = true; return; }
+  vis("sKamp");
+  $("kode").textContent = H.kode;
+  $("url").textContent = location.href.replace(/vaert\.html.*$/, "").replace(/^https?:\/\//, "").replace(/\/$/, "");
+  $("lobbyTop").hidden = f !== "lobby";
+  $("spilTop").hidden = f !== "runde";
+  $("tavleBox").hidden = f !== "tavle";
+  $("klar").hidden = f !== "klar";
+  if (f === "klar") { $("klarTxt").textContent = "Runde " + H.runde + " af " + ANTAL_RUNDER; }
+  const n = Object.keys(H.sp).length;
+  $("antal").textContent = n;
+  $("bStart").disabled = !n;
+  $("bHold").textContent = H.hold.length ? "Bland holdene igen" : "Lav hold";
+  if (f === "lobby") tegnQR();
+  if (f === "runde") { const mis = MISSIONER.filter(m => m.niveau === H.runde); $("rundeTitel").textContent = "Runde " + H.runde + " af " + ANTAL_RUNDER + " · niveau " + H.runde; $("rundeSub").textContent = "Holdmission: " + [...new Set(H.hold.map(h => (MISSIONER.find(m => rk(h) && m.id === rk(h).mid) || {}).titel).filter(Boolean))].join(" · ") + ". Løs jeres dele, sig ledetrådene højt, og åbn låsen!"; }
+  if (f === "tavle") tegnTavle($("tavle"), true);
+  $("holdene").innerHTML = H.hold.map(h => {
+    const x = rk(h), visRunde = (f === "runde" || f === "tavle") && x;
+    return '<div class="hold" data-h="' + esc(h.id) + '"><h3><span>' + esc(h.navn) + '</span>' + (f !== "lobby" ? '<span class="pt">' + num(point(h)) + "</span>" : '<span class="sub">' + h.med.length + " elever</span>") + "</h3>" +
+      (visRunde ? '<div class="dele" title="Holdtekstens 4 dele">' + x.d.map(d => '<i class="' + (d.loest ? "l" : "") + '"></i>').join("") + '</div><div class="laas">' + (x.aaben ? "🔓 Låsen er åben (+" + num(x.laas) + ")" : x.lukket ? "🔒 Lukket – 5 forsøg brugt" : "🔒 Låst" + (x.forkert ? " · " + num(x.forkert) + " forkerte koder" : "")) + "</div>" : "") +
+      '<div class="chips">' + h.med.map(chip).join("") + "</div></div>";
+  }).join("");
+  const vent = Object.values(H.sp).filter(sp => !holdAf(sp.id));
+  $("ventBox").hidden = !vent.length && !!H.hold.length;
+  $("ventChips").innerHTML = vent.length ? vent.map(sp => chip(sp.id)).join("") : '<span class="sub">' + (n ? "Tryk »Lav hold«." : "Venter på elever …") + "</span>";
+}
+function chip(id) { const sp = H.sp[id]; return '<span class="chip' + (sp.on ? "" : " off") + (valgt === id ? " valgt" : "") + '" draggable="true" data-p="' + esc(id) + '" title="' + (sp.on ? "Træk til et andet hold" : "Frakoblet") + '">' + esc(sp.navn) + (sp.on ? "" : " 💤") + (valgt === id ? '<button class="mini" data-omdoeb="' + esc(id) + '" title="Omdøb">✎</button><button class="mini" data-fjern="' + esc(id) + '" title="Fjern fra kampen">✕</button>' : "") + "</span>"; }
+function tegnTavle(el, runde) {
+  const l = rangering();
+  el.innerHTML = l.map((h, i) => '<div class="r" style="animation-delay:' + (i * 0.08) + 's"><span>' + (["🥇", "🥈", "🥉"][i] || (i + 1) + ".") + "</span><span>" + esc(h.navn) + (laase(h) ? ' <span class="sub">🔓×' + laase(h) + "</span>" : "") + '</span><span class="plus">' + (runde ? "+" + num(rundePoint(h, H.runde)) + " i runden" : "") + '</span><span class="n">' + num(point(h)) + "</span></div>").join("") || '<p class="sub">Ingen hold.</p>';
+}
+function tegnSlut() { tegnTavle($("slutTavle"), false); $("gemStatus").textContent = H.gemt ? "✓ Holdenes point er gemt på highscoren." : H.gemFejl || (laerer ? "Gemmer på highscoren …" : "Prøvekamp uden login – pointene gemmes ikke på highscoren."); $("bGemIgen").hidden = !H.gemFejl || !laerer; }
+function tegnQR() {
+  const q = $("qr"); if (q.dataset.k === H.kode) return;
+  if (!window.qrcode) { setTimeout(() => H && H.fase === "lobby" && tegnQR(), 400); return; }
+  const qr = qrcode(0, "M"); qr.addData(location.href.replace(/vaert\.html.*$/, "") + "?kode=" + H.kode); qr.make(); q.innerHTML = qr.createSvgTag({scalable: true}); q.dataset.k = H.kode;
+}
+/* træk-og-slip + klik-og-flyt */
+const kamp = $("sKamp");
+kamp.addEventListener("dragstart", e => { const c = e.target.closest && e.target.closest(".chip"); if (!c) return; trækker = true; e.dataTransfer.setData("text/plain", c.dataset.p); e.dataTransfer.effectAllowed = "move"; });
+kamp.addEventListener("dragend", () => { trækker = false; document.querySelectorAll(".hold.over").forEach(x => x.classList.remove("over")); if (tegnVent) { tegnVent = false; tegn(); } });
+kamp.addEventListener("dragover", e => { const h = e.target.closest(".hold"); if (!h) return; e.preventDefault(); document.querySelectorAll(".hold.over").forEach(x => x !== h && x.classList.remove("over")); h.classList.add("over"); });
+kamp.addEventListener("drop", e => { const h = e.target.closest(".hold"); if (!h) return; e.preventDefault(); const pid = e.dataTransfer.getData("text/plain"); trækker = false; h.classList.remove("over"); valgt = null; flyt(pid, h.dataset.h); tegn(); });
+kamp.addEventListener("click", e => {
+  const om = e.target.closest("[data-omdoeb]"), fj = e.target.closest("[data-fjern]");
+  if (om) { e.stopPropagation(); omdoeb(om.dataset.omdoeb); return; }
+  if (fj) { e.stopPropagation(); const sp = H.sp[fj.dataset.fjern]; if (sp && confirm("Fjern " + sp.navn + " fra kampen? Eleven kan ikke komme ind igen med samme fane.")) fjernElev(fj.dataset.fjern, true); return; }
+  const c = e.target.closest(".chip");
+  if (c) { valgt = valgt === c.dataset.p ? null : c.dataset.p; tegn(); return; }
+  const h = e.target.closest(".hold");
+  if (h && valgt) { const p = valgt; valgt = null; flyt(p, h.dataset.h); tegn(); }
+});
+
+/* ---------- highscore (RPC i projektet tekstvaerkstedet) ---------- */
+async function gemHighscore() {
+  if (!H || H.gemt || !laerer || !sb) { tegn(); hentHighscore("hsSlut"); return; }
+  const h = H, kampId = H.kamp;
+  const hold = rangering().filter(x => x.med.length).map(x => ({navn: x.navn, point: Math.max(0, Math.round(point(x))), laase: laase(x)}));
+  if (!hold.length) { H.gemFejl = "Ingen hold at gemme."; tegn(); return; }
+  H.gemFejl = ""; tegn();
+  let r; try { r = await sb.rpc("rv_gem_highscore", {p_kamp: kampId, p_klassetrin: num(H.trin), p_hold: hold}); } catch (e) { r = {error: {message: "Ingen forbindelse"}}; }
+  if (H !== h || H.kamp !== kampId) return;   /* en ny kamp er startet imens */
+  if (r.error || !r.data || !r.data.ok) H.gemFejl = "Highscoren blev ikke gemt (" + String((r.error && r.error.message) || "ukendt fejl").replace(/^.*?: /, "").slice(0, 80) + ").";
+  else H.gemt = true;
+  tegn(); udsend(true); gem(); hentHighscore("hsSlut");
+}
+async function hentHighscore(el) {
+  if (!sb) return;
+  let r; try { r = await sb.rpc("rv_hent_highscore"); } catch (e) { r = {error: {}}; }
+  const box = $(el); if (!box) return;
+  if (r.error || !r.data) { box.innerHTML = '<h3>Highscore</h3><p class="sub">Highscoren kunne ikke hentes.</p>'; return; }
+  const tab = (l, titel) => "<h3>" + titel + "</h3>" + (l && l.length ? '<table><tr><th></th><th>Hold</th><th class="n">Kl.</th><th class="n">Point</th><th class="n">Dato</th></tr>' + l.map((x, i) => "<tr><td>" + (i + 1) + ".</td><td>" + esc(x.navn) + '</td><td class="n">' + num(x.klassetrin) + '.</td><td class="n"><b>' + num(x.point) + '</b></td><td class="n">' + esc(String(x.dato || "").slice(0, 10).split("-").reverse().join("/")) + "</td></tr>").join("") + "</table>" : '<p class="sub">Ingen endnu – bliv de første!</p>');
+  box.innerHTML = tab(r.data.uge, "🏆 Denne uge") + '<div style="height:12px"></div>' + tab(r.data.alle, "⭐ Alle tiders");
+}
+
+/* ---------- login og oprettelse ---------- */
+let klasser = [];
+async function boot() {
+  const g = (() => { try { return JSON.parse(localStorage.getItem("rvhold-vaert") || "null"); } catch (e) { return null; } })();
+  if (!sb) { vis("sLogin"); $("lerr").textContent = "Ingen forbindelse til serveren. Tjek nettet (skolens filter kan blokere cdn.jsdelivr.net), og genindlæs siden."; return; }
+  let s = null; try { s = (await sb.auth.getSession()).data.session; } catch (e) { s = null; }
+  laerer = !!s;
+  /* genindlæst midt i en kamp: fortsæt samme kamp (samme kode, hold, point og nøgler) */
+  if (g && g.kode && location.hash === "#kode=" + g.kode && g.krypto) { H = g; H.blok = H.blok || []; VK = await Sikker.vaert(H.krypto); forbind(); tegn(); if (H.fase === "slut") hentHighscore("hsSlut"); return; }
+  if (s) return visOpret(s);
+  vis("sLogin");
+}
+async function visOpret(s) {
+  laerer = true; $("bOut").hidden = false; $("who").textContent = s && s.user && s.user.email ? s.user.email : "";
+  vis("sOpret"); hentHighscore("hsOpret");
+  let r; try { r = await sb.from("classes").select("id,name,klassetrin").order("name"); } catch (e) { r = {data: []}; }
+  klasser = r.data || [];
+  $("cls").innerHTML = klasser.length ? klasser.map(c => '<option value="' + esc(c.id) + '">' + esc(c.name) + "</option>").join("") : '<option value="">Ingen klasser – spil uden klasse</option>';
+  const v = () => { const c = klasser.find(x => x.id === $("cls").value); if (c && [7, 8, 9].includes(c.klassetrin)) $("trin").value = String(c.klassetrin); };
+  $("cls").onchange = v; v();
+}
+$("fLogin").onsubmit = async e => {
+  e.preventDefault(); if (!sb) return; $("lerr").textContent = "Logger ind …";
+  let r; try { r = await sb.auth.signInWithPassword({email: $("em").value.trim(), password: $("pw").value}); } catch (x) { r = {error: {message: "Ingen forbindelse"}}; }
+  if (r.error) { $("lerr").textContent = String(r.error.message).includes("confirm") ? "Bekræft først din e-mail via linket fra Supabase." : "Forkert e-mail eller adgangskode."; return; }
+  $("lerr").textContent = ""; let s = null; try { s = (await sb.auth.getSession()).data.session; } catch (x) {} visOpret(s || {user: {email: $("em").value.trim()}});
+};
+$("bGaest").onclick = () => { laerer = false; vis("sOpret"); $("cls").innerHTML = '<option value="">Prøvekamp uden klasse</option>'; $("who").textContent = "Prøvekamp – highscoren gemmes ikke"; hentHighscore("hsOpret"); };
+$("bOut").onclick = async () => { try { await sb.auth.signOut(); } catch (e) {} localStorage.removeItem("rvhold-vaert"); location.hash = ""; location.reload(); };
+async function opret(kode, gamle) {
+  const c = klasser.find(x => x.id === $("cls").value);
+  const nyt = nyH(kode, c ? {id: c.id, navn: c.name} : null, +$("trin").value || 8);
+  if (gamle) { nyt.sp = gamle.sp; nyt.noegler = gamle.noegler; nyt.hold = gamle.hold.map(h => ({id: h.id, navn: h.navn, med: h.med.slice(), r: {}})); nyt.klasse = gamle.klasse; nyt.trin = gamle.trin; nyt.run = gamle.run + 1; Object.values(nyt.sp).forEach(sp => { sp.opg = null; sp.delRes = {}; sp.kodeRes = null; }); }
+  H = nyt;
+  if (gamle && VK) H.krypto = gamle.krypto; else { VK = await Sikker.vaert(); H.krypto = VK.jwk; }
+  if (H !== nyt) return;
+  location.hash = "kode=" + H.kode;
+  if (!gamle || gamle.kode !== H.kode) forbind();
+  tegn(); udsend(true); Object.keys(H.sp).forEach(sendP); gem();
+}
+$("bOpret").onclick = () => opret(nyKode());
+$("bHold").onclick = () => { if (H && H.fase === "lobby") { if (!Object.keys(H.sp).length) { flash("Der er ingen elever endnu"); return; } lavHold(); } };
+$("bStart").onclick = () => { if (H && H.fase === "lobby") startKamp(); };
+$("bNu").onclick = () => { if (H && H.fase === "runde") { H.slutAt = now() - GRACE - 1; tick(); } };
+$("bVidere").onclick = () => { if (H && H.fase === "tavle") { H.slutAt = now(); tick(); } };
+$("bSlut").onclick = () => { if (H && H.fase !== "slut" && confirm("Afslut kampen nu? Holdenes point indtil nu gemmes på highscoren.")) slut(); };
+$("bGemIgen").onclick = () => gemHighscore();
+$("bNy").onclick = () => { if (H) opret(H.kode, H); };
+$("bNyKode").onclick = () => opret(nyKode());
+addEventListener("beforeunload", gem);
+boot();
+
+/*TEST*/
+if (TEST) window.__hk = {get H() { return H; }, tick, model, DELE, BYID, MISSIONER, point, rundePoint, laase, laaseTid, rangering, antalHold, lavHold, flyt, feedback, san, personlig,
+  facit: (id, sys) => { const m = model(id); return m ? {ans: M.facit(m, sys == null ? 1 : sys), strict: !!m.strict, type: m.type} : null; },
+  laasKode: mid => MISSIONER.find(m => m.id === mid).laas.kode[0], kodeTjek: (mid, t) => { const L = MISSIONER.find(m => m.id === mid).laas; return M.kodeOK(t, L.kode, L.afledere || [], KODE_OPT); }};
+/*/TEST*/
+</script>
+</body>
+</html>

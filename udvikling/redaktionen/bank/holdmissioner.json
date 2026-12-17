@@ -1,0 +1,597 @@
+[
+ {
+  "id": "H1-01",
+  "niveau": 1,
+  "regler": [
+   "R1",
+   "R2"
+  ],
+  "titel": "Pokalen er væk",
+  "intro": "Dagen før finalen er klubbens pokal forsvundet fra klubhuset i Havnstrup. Find den, før træneren opdager det!",
+  "dele": [
+   {
+    "bane": "R1",
+    "tekst": "Træner Ulla låste klubbens pokal inde i skabet i går. I morges stod skabet åbent. Pokalen var væk. Hvem har haft nøglen?",
+    "ledetraad": "RESERVE",
+    "forklaring": "Fire sætninger. Tre fortæller noget, og den sidste spørger om noget.",
+    "delregel": "punktum+spørgsmål"
+   },
+   {
+    "bane": "R2",
+    "tekst": "Rasmus var den sidste i omklædningsrummet, men han siger(,) at han gik klokken fem.",
+    "ledetraad": "MÅLMANDENS",
+    "forklaring": "To helsætninger er bundet sammen med men. Så skal der komma foran bindeordet.",
+    "delregel": "hovedsætning-men"
+   },
+   {
+    "bane": "R2",
+    "tekst": "Pedellen så noget blåt i hjørnet af omklædningsrummet, men han lod det ligge. Han havde travlt, for der var kamp.",
+    "ledetraad": "GAMLE",
+    "forklaring": "Men og for binder to helsætninger sammen. Begge steder skal der komma foran bindeordet.",
+    "delregel": "hovedsætning-men-for"
+   },
+   {
+    "bane": "R1",
+    "tekst": "Kasper løftede den blå ting. Den var meget tung. Noget hårdt og koldt lå gemt indeni. Var det mon pokalen?",
+    "ledetraad": "TASKE",
+    "forklaring": "Fire korte sætninger. Den sidste er et spørgsmål.",
+    "delregel": "punktum+spørgsmål"
+   }
+  ],
+  "laas": {
+   "opgave": "Hvor er pokalen gemt? Sæt jeres fire ledetråde sammen i delenes rækkefølge, og skriv stedet.",
+   "kode": [
+    "reservemålmandens gamle taske",
+    "den gamle taske til reservemålmanden",
+    "reservemålmandens gamle sportstaske"
+   ],
+   "hint": "Del 1 og del 2 bliver til ét ord om en person. Del 3 og del 4 siger, hvilken ting det er."
+  }
+ },
+ {
+  "id": "H1-02",
+  "niveau": 1,
+  "regler": [
+   "R2",
+   "R7"
+  ],
+  "titel": "Skab nummer ?",
+  "intro": "Nogen har lagt en mystisk seddel i klassens postkasse. Den lover en overraskelse i et af skolens skabe.",
+  "dele": [
+   {
+    "bane": "R7",
+    "tekst": "Sedlen lå i postkassen mandag morgen. Den var skrevet på dansk, men der stod også et ord på fransk. Marie fra vores klasse kunne læse det.",
+    "ledetraad": "SEKS",
+    "forklaring": "Stort bogstav efter punktum og i navne. Ugedage og sprog skrives med lille.",
+    "delregel": "navn+ugedag+sprog"
+   },
+   {
+    "bane": "R2",
+    "tekst": "Ordet betød skab på dansk, og under det var der tegnet et lille regnestykke.",
+    "ledetraad": "TOLV",
+    "forklaring": "Og binder to helsætninger sammen. Begge dele har deres eget grundled og udsagnsled.",
+    "delregel": "hovedsætning-og"
+   },
+   {
+    "bane": "R2",
+    "tekst": "Regnestykket havde ingen tal, så vi måtte finde dem selv. Malte fandt det første, men resten var godt gemt.",
+    "ledetraad": "TRE",
+    "forklaring": "Så og men binder helsætninger sammen. Sæt komma foran bindeordet.",
+    "delregel": "hovedsætning-så-men"
+   },
+   {
+    "bane": "R7",
+    "tekst": "Vi skal lægge alle tallene sammen. Hvis vi har ret, ligger overraskelsen i et skab ved kantinen. Vores lærer Hansen må ikke vide noget.",
+    "ledetraad": "ELLEVE",
+    "forklaring": "Stort efter punktum og i navne. En titel foran et navn skrives med lille.",
+    "delregel": "navn+titel"
+   }
+  ],
+  "laas": {
+   "opgave": "Hvilket skab skal I åbne? Læg jeres fire tal sammen, og skriv skabets nummer.",
+   "kode": [
+    "32",
+    "toogtredive",
+    "skab 32"
+   ],
+   "hint": "Alle fire ledetråde er tal. Sig dem højt, og læg dem sammen."
+  }
+ },
+ {
+  "id": "H1-03",
+  "niveau": 1,
+  "regler": [
+   "R1",
+   "R7"
+  ],
+  "titel": "Den ukendte profil",
+  "intro": "En ukendt profil har sendt hele klassen en gåde med et hemmeligt løsen. Kan I knække det?",
+  "dele": [
+   {
+    "bane": "R1",
+    "tekst": "Profilen hedder Skyggefuglen. Den har intet billede. Alle i klassen har fået den samme besked i aftes.",
+    "ledetraad": "BLÅ",
+    "forklaring": "Tre sætninger. Hver sætning slutter med punktum.",
+    "delregel": "punktum"
+   },
+   {
+    "bane": "R7",
+    "tekst": "Beskeden kom søndag klokken ni. Der stod(,) at gruppen åbner i påskeferien. Emil og Nora er allerede med.",
+    "ledetraad": "GIRAFFER",
+    "forklaring": "Navne og første ord i en sætning får stort. Ugedage og ferier skrives med lille.",
+    "delregel": "navn+ugedag+højtid"
+   },
+   {
+    "bane": "R1",
+    "tekst": "Emil skrev tilbage med det samme. Hvem står bag profilen? Svaret var en emoji med solbriller.",
+    "ledetraad": "ELSKER",
+    "forklaring": "Tre sætninger. Den midterste spørger direkte om noget.",
+    "delregel": "punktum+spørgsmål"
+   },
+   {
+    "bane": "R7",
+    "tekst": "Nora opdagede noget mærkeligt i aftes. Profilen lægger kun billeder op fra Argentina, og de er alle taget en tirsdag.",
+    "ledetraad": "TANGO",
+    "forklaring": "Navne på personer og lande får stort. Ugedage skrives med lille.",
+    "delregel": "navn+land+ugedag"
+   }
+  ],
+  "laas": {
+   "opgave": "Løsenet er fire ord. Sæt jeres ledetråde sammen i delenes rækkefølge, og skriv løsenet.",
+   "kode": [
+    "blå giraffer elsker tango",
+    "blaa giraffer elsker tango"
+   ],
+   "hint": "Del 1 er det første ord, del 4 det sidste. Løsenet er en sjov sætning."
+  }
+ },
+ {
+  "id": "H1-04",
+  "niveau": 1,
+  "regler": [
+   "R1",
+   "R2",
+   "R7"
+  ],
+  "titel": "Nøglen ved søen",
+  "intro": "Familien er på camping ved Havnstrup Sø. Nøglen til hytten er væk, og lillebror Mikkel har lavet en skattejagt.",
+  "dele": [
+   {
+    "bane": "R1",
+    "tekst": "Mikkel er seks år og elsker skattejagter. I morges forsvandt hyttens nøgle. Nu har han lagt små ting rundt på pladsen. Hvad mon han har gang i?",
+    "ledetraad": "FARS",
+    "forklaring": "Fire sætninger. Den sidste er et spørgsmål.",
+    "delregel": "punktum+spørgsmål"
+   },
+   {
+    "bane": "R2",
+    "tekst": "Ved flagstangen lå en lille seddel, og på den havde Mikkel tegnet en sol og en båd.",
+    "ledetraad": "STINKENDE",
+    "forklaring": "Det første og binder to helsætninger. Det andet og binder kun to ting.",
+    "delregel": "hovedsætning-og"
+   },
+   {
+    "bane": "R7",
+    "tekst": "Mor fandt en tegning på bordet. Den viste Mikkel og bamsen Bobo, der sov under stjernerne i juli.",
+    "ledetraad": "VENSTRE",
+    "forklaring": "Første ord og navne får stort. Måneder skrives med lille.",
+    "delregel": "navn+måned"
+   },
+   {
+    "bane": "R2",
+    "tekst": "Mikkel grinede(,) da far spurgte efter nøglen. Han pegede på teltet, men han ville ikke sige mere.",
+    "ledetraad": "GUMMISTØVLE",
+    "forklaring": "Men binder to helsætninger. Komma foran da er valgfrit.",
+    "delregel": "hovedsætning-men"
+   }
+  ],
+  "laas": {
+   "opgave": "Hvor er nøglen? Sæt jeres fire ledetråde sammen i delenes rækkefølge, og skriv stedet.",
+   "kode": [
+    "fars stinkende venstre gummistøvle",
+    "fars venstre stinkende gummistøvle"
+   ],
+   "hint": "Del 1 er det første ord, og del 4 er det sidste. Stedet er inde i teltet."
+  }
+ },
+ {
+  "id": "H2-01",
+  "niveau": 2,
+  "regler": [
+   "R3",
+   "R4",
+   "R5"
+  ],
+  "titel": "Kagetyven",
+  "intro": "Havnstrup Avis: Byfestens kæmpekage er stjålet. Fem personer blev set ved teltet. Hvem er tyven?",
+  "dele": [
+   {
+    "bane": "R3",
+    "tekst": "Da byfesten sluttede lørdag aften, var kagen på otte etager forsvundet. Den stod i teltet ved havnen.",
+    "ledetraad": "KASKET",
+    "forklaring": "Sætningen begynder med en ledsætning med da. Sæt komma, når helsætningen fortsætter.",
+    "delregel": "slutkomma-da"
+   },
+   {
+    "bane": "R5",
+    "tekst": "Bageren, en venlig mand med mel i skægget, havde arbejdet på kagen i tre dage.",
+    "ledetraad": "CYKEL",
+    "forklaring": "En forklarende tilføjelse midt i sætningen har komma på begge sider.",
+    "delregel": "apposition"
+   },
+   {
+    "bane": "R4",
+    "tekst": "Politiet mener(,) at tyven kom fra stranden. Da et vidne kom forbi, løb en person mod parkeringspladsen.",
+    "ledetraad": "HUND",
+    "forklaring": "Vælg dit startkomma-system. Kommaet efter ledsætningen med da skal sættes uanset system.",
+    "delregel": "startkomma-at+slutkomma"
+   },
+   {
+    "bane": "R5",
+    "tekst": "Kære læsere, har I set noget? Skriv til os med navn, adresse og telefonnummer.",
+    "ledetraad": "BRILLER",
+    "forklaring": "Komma efter tiltale og mellem ting i en opremsning. Intet komma foran og.",
+    "delregel": "tiltale+opremsning"
+   }
+  ],
+  "laas": {
+   "opgave": "Fem blev set: Asta (cykel, hund, kasket, paraply), Bo (briller, rygsæk, cykel, hund), Villads (hund, briller, kasket, cykel), Dina (rygsæk, kasket, briller, cykel) og Elias (kasket, hund, briller). Hvem passer på alle fire ledetråde?",
+   "kode": [
+    "Villads",
+    "Vilads"
+   ],
+   "hint": "Hver ledetråd er noget, tyven havde. Streg dem ud, der mangler én af tingene."
+  }
+ },
+ {
+  "id": "H2-02",
+  "niveau": 2,
+  "regler": [
+   "R3",
+   "R4",
+   "R5"
+  ],
+  "titel": "Lyset på Mosevej",
+  "intro": "Hver nat lyser et svagt lys i et af de tomme huse på Mosevej. Find husnummeret.",
+  "dele": [
+   {
+    "bane": "R3",
+    "tekst": "Når klokken slår tolv, tændes et lys i et af husene. Ingen har boet der i mange år.",
+    "ledetraad": "UGLE",
+    "forklaring": "Ledsætningen med når står først. Sæt komma, hvor helsætningen fortsætter.",
+    "delregel": "slutkomma-når"
+   },
+   {
+    "bane": "R4",
+    "tekst": "Min bror siger(,) at det bare er en gammel lampe(,) der tænder af sig selv. Hvis han har ret, hvorfor blinker den så?",
+    "ledetraad": "SPEJL",
+    "forklaring": "Vælg dit startkomma-system og hold det. Efter ledsætningen med hvis skal der komma.",
+    "delregel": "startkomma-at-der+slutkomma"
+   },
+   {
+    "bane": "R5",
+    "tekst": "Vi tog lommelygter, reb, kiks og en mobil med op ad den mørke vej.",
+    "ledetraad": "TÅGE",
+    "forklaring": "Komma mellem ting i en opremsning. Intet komma foran og.",
+    "delregel": "opremsning"
+   },
+   {
+    "bane": "R5",
+    "tekst": "Nej, Emma, vi går ikke ind. Huset har knuste ruder, en skæv dør og en have fuld af brændenælder.",
+    "ledetraad": "KÆLDER",
+    "forklaring": "Komma efter svarord og om tiltale. Komma i opremsning, men ikke foran og.",
+    "delregel": "svarord+tiltale+opremsning"
+   }
+  ],
+  "laas": {
+   "opgave": "Hvad er husnummeret? Tæl bogstaverne i alle fire ledetråde, og læg dem sammen.",
+   "kode": [
+    "19",
+    "nitten",
+    "Mosevej 19"
+   ],
+   "hint": "Tæl hver ledetråd for sig. Æ og Å tæller som ét bogstav."
+  }
+ },
+ {
+  "id": "H2-03",
+  "niveau": 2,
+  "regler": [
+   "R3",
+   "R5"
+  ],
+  "titel": "Morfars strandskat",
+  "intro": "På sommerens sidste dag gemmer morfar altid en lille skat ved stranden i Havnstrup. I år har han sendt fire beskeder.",
+  "dele": [
+   {
+    "bane": "R3",
+    "tekst": "Hvis I vil finde skatten, skal I starte ved isboden. Der venter den næste besked.",
+    "ledetraad": "BADE",
+    "forklaring": "Ledsætningen med hvis står først. Sæt komma, hvor helsætningen begynder.",
+    "delregel": "slutkomma-hvis"
+   },
+   {
+    "bane": "R5",
+    "tekst": "Sofus og Ida, gå forbi kiosken, livredderens tårn og de blå skraldespande.",
+    "ledetraad": "BROENS",
+    "forklaring": "Komma efter tiltale. Komma i opremsningen, men ikke foran og.",
+    "delregel": "tiltale+opremsning"
+   },
+   {
+    "bane": "R3",
+    "tekst": "Når I står ved vandet, skal I gå mod venstre. Det sted(,) hvor mågerne sidder, er tæt på.",
+    "ledetraad": "NEDERSTE",
+    "forklaring": "Sæt komma efter en ledsætning, når helsætningen fortsætter. Komma foran hvor er valgfrit.",
+    "delregel": "slutkomma-når-hvor"
+   },
+   {
+    "bane": "R5",
+    "tekst": "Ja, skatten er tæt på vandet. Tag shorts, et håndklæde og en spand med.",
+    "ledetraad": "TRIN",
+    "forklaring": "Komma efter svarordet. Komma mellem ting i opremsningen, men ikke foran og.",
+    "delregel": "svarord+opremsning"
+   }
+  ],
+  "laas": {
+   "opgave": "Hvor er skatten? Sæt jeres ledetråde sammen i delenes rækkefølge, og skriv stedet.",
+   "kode": [
+    "badebroens nederste trin",
+    "nederste trin på badebroen",
+    "badebroens nederste trappetrin"
+   ],
+   "hint": "Del 1 og del 2 bliver til ét ord om et sted ved vandet. Del 3 og del 4 siger, hvor på stedet."
+  }
+ },
+ {
+  "id": "H2-04",
+  "niveau": 2,
+  "regler": [
+   "R3",
+   "R4",
+   "R5"
+  ],
+  "titel": "Den hemmelige kamp",
+  "intro": "Havnstrup IF skal spille en hemmelig træningskamp mod Fjordby. Træneren har delt tidspunktet op i fire dele.",
+  "dele": [
+   {
+    "bane": "R4",
+    "tekst": "Træneren siger(,) at kampen bliver hård. Fordi Fjordby har vundet alle sine kampe, skal vi forsvare godt.",
+    "ledetraad": "TRE",
+    "forklaring": "Vælg dit startkomma-system. Efter ledsætningen med fordi skal der komma.",
+    "delregel": "startkomma-at+slutkomma"
+   },
+   {
+    "bane": "R5",
+    "tekst": "Hør efter, drenge og piger. Vi spiller med Malik, Sara og Jonas i forsvaret.",
+    "ledetraad": "FIRE",
+    "forklaring": "Komma foran tiltale og mellem navne i en opremsning. Intet komma foran og.",
+    "delregel": "tiltale+opremsning"
+   },
+   {
+    "bane": "R3",
+    "tekst": "Når I kommer til hallen, skal I gå ind ad bagdøren. Fjordby må ikke se(,) hvor mange vi er.",
+    "ledetraad": "SYV",
+    "forklaring": "Komma efter ledsætningen med når. Komma foran hvor er valgfrit.",
+    "delregel": "slutkomma-når"
+   },
+   {
+    "bane": "R4",
+    "tekst": "Alle(,) der glemmer deres trøje, må låne en af de gamle. Husk også en drikkedunk.",
+    "ledetraad": "SEKS",
+    "forklaring": "Vælg dit startkomma-system. Når ledsætningen slutter, skal der komma.",
+    "delregel": "startkomma-der+slutkomma"
+   }
+  ],
+  "laas": {
+   "opgave": "Hvad er klokken, når kampen starter? Læg jeres fire tal sammen.",
+   "kode": [
+    "20",
+    "tyve",
+    "klokken 20"
+   ],
+   "hint": "Alle fire ledetråde er tal. Summen er et klokkeslæt om aftenen."
+  }
+ },
+ {
+  "id": "H3-01",
+  "niveau": 3,
+  "regler": [
+   "R2",
+   "R5",
+   "R7",
+   "R8"
+  ],
+  "titel": "Låst inde",
+  "intro": "Klassens lejrtur til Havnstrup Plantage går galt, da nogen låser hytten udefra. Kun et løsen kan åbne døren.",
+  "dele": [
+   {
+    "bane": "R8",
+    "tekst": "Vi vågnede ved midnat. Nogen bankede tre gange på vinduet. ¶ Næste morgen var hyttens dør låst udefra. På væggen hang en seddel med fire tomme felter.",
+    "ledetraad": "UGLER",
+    "forklaring": "Nyt afsnit, når tiden skifter.",
+    "delregel": "afsnit-tid"
+   },
+   {
+    "bane": "R2",
+    "tekst": "Asger tog lommelygten og lyste ud ad vinduet, men han kunne ikke se nogen. Så hørte vi skridt på taget.",
+    "ledetraad": "HADER",
+    "forklaring": "Komma foran men, når en ny helsætning følger. Intet komma, når og binder to udsagnsled til samme grundled.",
+    "delregel": "hovedsætning-men+fælles-grundled"
+   },
+   {
+    "bane": "R7",
+    "tekst": "Vi ringede til lejrchefen i Vejle. Det var fredag nat, men en vagt fra Norge tog telefonen og talte norsk.",
+    "ledetraad": "KOLDE",
+    "forklaring": "Byer og lande får stort. Ugedage og sprog skrives med lille.",
+    "delregel": "by+land+ugedag+sprog"
+   },
+   {
+    "bane": "R5",
+    "tekst": "Vagten, en ældre mand med dyb stemme, sagde(,) at hytten havde en gammel lås. Den kunne kun åbnes med et løsen.",
+    "ledetraad": "PANDEKAGER",
+    "forklaring": "Den forklarende tilføjelse står midt i sætningen og skal have komma på begge sider.",
+    "delregel": "apposition"
+   }
+  ],
+  "laas": {
+   "opgave": "Skriv løsenet på sedlen. Det er jeres fire ledetråde i delenes rækkefølge.",
+   "kode": [
+    "ugler hader kolde pandekager",
+    "uglerne hader kolde pandekager"
+   ],
+   "hint": "Del 1 er det første ord. Løsenet er en sætning, der lyder helt skør."
+  }
+ },
+ {
+  "id": "H3-02",
+  "niveau": 3,
+  "regler": [
+   "R2",
+   "R3",
+   "R4",
+   "R8"
+  ],
+  "titel": "Fotografen",
+  "intro": "En anonym profil lægger hver dag billeder af skolegården ud. Hvor bliver de taget fra?",
+  "dele": [
+   {
+    "bane": "R4",
+    "tekst": "Billederne er taget(,) mens vi har frikvarter. Den(,) der står bag, må have udsigt til hele skolegården.",
+    "ledetraad": "OVER",
+    "forklaring": "Vælg dit startkomma-system. Når ledsætningen midt i sætningen slutter, skal der komma.",
+    "delregel": "startkomma-mens-der+slutkomma"
+   },
+   {
+    "bane": "R8",
+    "tekst": "Profilen fik mere end hundrede nye følgere i går. Mange syntes(,) at billederne var sjove. ¶ Dagen efter klagede Malthe til sin lærer. Han var med på et billede(,) hvor han faldt i en vandpyt.",
+    "ledetraad": "FRISØRENS",
+    "forklaring": "Nyt afsnit, når tiden skifter.",
+    "delregel": "afsnit-tid"
+   },
+   {
+    "bane": "R3",
+    "tekst": "Om profilen bryder reglerne, ved vi ikke. Men Malthe har spurgt skolens leder(,) hvad vi kan gøre.",
+    "ledetraad": "GRØNNE",
+    "forklaring": "Ledsætningen med om står først, så der skal komma. Komma foran hvad er valgfrit.",
+    "delregel": "slutkomma-om"
+   },
+   {
+    "bane": "R2",
+    "tekst": "Vi kiggede på skyggerne og vinklen i billederne, og så forstod vi det. De var taget fra et vindue på den anden side af gaden.",
+    "ledetraad": "MARKISE",
+    "forklaring": "Det ene og binder to ting, det andet to helsætninger. Kun det sidste skal have komma.",
+    "delregel": "hovedsætning-og+opremsning-og"
+   }
+  ],
+  "laas": {
+   "opgave": "Hvor sidder fotografen? Sæt jeres fire ledetråde sammen i delenes rækkefølge, og skriv stedet.",
+   "kode": [
+    "over frisørens grønne markise",
+    "vinduet over frisørens grønne markise"
+   ],
+   "hint": "Del 1 er det første ord. Fotografen sidder ved et vindue på den anden side af gaden."
+  }
+ },
+ {
+  "id": "H3-03",
+  "niveau": 3,
+  "regler": [
+   "R3",
+   "R5",
+   "R7",
+   "R8"
+  ],
+  "titel": "Den forsvundne kasse",
+  "intro": "Elevrådets pengekasse er væk, og pedellen har ryddet op i skolens lokaler. Hvor står kassen nu?",
+  "dele": [
+   {
+    "bane": "R7",
+    "tekst": "På torsdag skal elevrådet købe nye bordtennisbat i Odense. Men i går forsvandt pengekassen fra kontoret, og nu er alle bekymrede.",
+    "ledetraad": "BØGER",
+    "forklaring": "Første ord i sætninger og bynavne får stort. Ugedage skrives med lille.",
+    "delregel": "by+ugedag"
+   },
+   {
+    "bane": "R3",
+    "tekst": "Den elev(,) der sidst havde kassen, siger(,) at hun lagde den på hylden. Da hun kom tilbage efter frokost, var den væk.",
+    "ledetraad": "TROMMER",
+    "forklaring": "Når en ledsætning slutter, og helsætningen fortsætter, skal der komma. Komma foran der og at er valgfrit.",
+    "delregel": "slutkomma-indskudt"
+   },
+   {
+    "bane": "R5",
+    "tekst": "Elevrådets formand, Liva fra niende, har hængt sedler op på gangene, ved toiletterne og ved cykelskuret.",
+    "ledetraad": "SAVE",
+    "forklaring": "Den forklarende tilføjelse har komma på begge sider. Opremsningen har komma, men ikke foran og.",
+    "delregel": "apposition+opremsning"
+   },
+   {
+    "bane": "R8",
+    "tekst": "Sedlerne virkede hurtigt. En elev fra syvende kom med et tip i frikvarteret. ¶ Næste morgen talte elevrådet med pedellen. Han havde ryddet op i fire lokaler dagen før.",
+    "ledetraad": "BOLDE",
+    "forklaring": "Nyt afsnit, når tiden skifter.",
+    "delregel": "afsnit-tid"
+   }
+  ],
+  "laas": {
+   "opgave": "Kassen står i et af fem lokaler: biblioteket, musiklokalet, sløjdlokalet, kantinen eller gymnastiksalen. Hver ledetråd er en ting fra et lokale, hvor kassen IKKE står. Hvor er den?",
+   "kode": [
+    "kantinen",
+    "kantine",
+    "i kantinen"
+   ],
+   "hint": "Streg ét lokale ud for hver ledetråd. Hvor hører bøger hjemme?"
+  }
+ },
+ {
+  "id": "H3-04",
+  "niveau": 3,
+  "regler": [
+   "R2",
+   "R4",
+   "R5",
+   "R7"
+  ],
+  "titel": "Uglen i byen",
+  "intro": "Havnstrup Avis: En slørugle er set i byen for første gang i mange år. Men hvor bor den?",
+  "dele": [
+   {
+    "bane": "R5",
+    "tekst": "Sløruglen, en lys ugle med et hjerteformet ansigt, flyver næsten lydløst. Den kan finde en mus i mørke kun ved at lytte.",
+    "ledetraad": "LADE",
+    "forklaring": "Den forklarende tilføjelse står midt i sætningen og skal have komma på begge sider.",
+    "delregel": "apposition"
+   },
+   {
+    "bane": "R4",
+    "tekst": "Fuglekenderen Bent Lund vil ikke afsløre(,) hvor uglen bor. Når ungerne kan flyve, fortæller han mere.",
+    "ledetraad": "RØDE",
+    "forklaring": "Vælg dit startkomma-system. Efter ledsætningen med når skal der komma.",
+    "delregel": "startkomma-hvor+slutkomma"
+   },
+   {
+    "bane": "R7",
+    "tekst": "En familie i Havnstrup har hørt hvæs og skrig om natten. Det startede i maj, lige efter pinse.",
+    "ledetraad": "GAMLE",
+    "forklaring": "Bynavne og første ord får stort. Måneder og højtider skrives med lille.",
+    "delregel": "by+måned+højtid"
+   },
+   {
+    "bane": "R2",
+    "tekst": "Uglen sover om dagen og jager om natten, så den er svær at få øje på. Bent håber på unger, men han tør ikke love noget.",
+    "ledetraad": "PRÆSTEGÅRDENS",
+    "forklaring": "Komma foran så og men, når en ny helsætning følger. Det første og binder kun to udsagnsled.",
+    "delregel": "hovedsætning-så-men+fælles-grundled"
+   }
+  ],
+  "laas": {
+   "opgave": "Hvor bor sløruglen? Avisens kilde har skrevet stedet bagfra. Læs ledetrådene fra del 4 til del 1.",
+   "kode": [
+    "præstegårdens gamle røde lade",
+    "præstegårdens røde gamle lade",
+    "den gamle røde lade ved præstegården"
+   ],
+   "hint": "Begynd med ledetråden fra del 4, og slut med del 1. Stedet er en bygning på landet."
+  }
+ }
+]

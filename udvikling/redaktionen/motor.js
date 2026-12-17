@@ -389,14 +389,25 @@ function lev(a, b) { const d = Array.from({length: a.length + 1}, (_, i) => [i])
 /* Godkendt: hele svaret = en kode (1 tastefejl ok ved 4+ tegn), ELLER en kode står som hele ord inde i et kort svar (≤6 ord),
    fx "fredag kl. 12.00" ⊃ "12", "avisens trykkeri" ⊃ "trykkeri". Afvises, hvis svaret også nævner en afleder (forkert svar). */
 const toks = x => String(x || "").toLowerCase().replace(/(\d+)[.:]00\b/g, "$1").normalize("NFD").replace(/[\u0300-\u036f]/g, "").split(/[^\p{L}\p{N}]+/u).filter(Boolean);
-const tokEq = (a, b) => a === b || (b.length >= 4 && lev(a, b) <= 1);
-const inside = (hay, ned) => { for (let i = 0; i + ned.length <= hay.length; i++) if (ned.every((w, j) => tokEq(hay[i + j], w))) return true; return false; };
-function kodeOK(svar, koder, afledere) {
+/* opt.min (standard 4): tastefejl tolereres kun i ord/koder med mindst så mange tegn; opt.taltPraecist: tal skal matche præcist.
+   Holdkampen bruger {min: 5, taltPraecist: true}; spillets egne låse bruger standarden. */
+const tolerant = (b, o) => b.length >= ((o && o.min) || 4) && !(o && o.taltPraecist && /\p{N}/u.test(b));
+const tokEq = (a, b, o) => a === b || (tolerant(b, o) && lev(a, b) <= 1);
+const inside = (hay, ned, o) => { for (let i = 0; i + ned.length <= hay.length; i++) if (ned.every((w, j) => tokEq(hay[i + j], w, o))) return true; return false; };
+function kodeOK(svar, koder, afledere, opt) {
   const v = norm(svar); if (!v) return false;
-  if ((koder || []).some(k => { const n = norm(k); return v === n || (n.length >= 4 && lev(v, n) <= 1); })) return true;
-  const vt = toks(svar); if (!vt.length || vt.length > 6) return false;
-  if ((afledere || []).some(a => { const at = toks(a); return at.length && inside(vt, at) && !(koder || []).some(k => inside(toks(k), at)); })) return false;
-  return (koder || []).some(k => { const kt = toks(k); return kt.length && inside(vt, kt); });
+  const vt = toks(svar);
+  /* nævner svaret en afleder (forkert mulighed), afvises det – også selv om koden står der (mere end én mulighed) */
+  const afl = (afledere || []).some(a => { const at = toks(a); return at.length && inside(vt, at, opt) && !(koder || []).some(k => inside(toks(k), at, opt)); });
+  if (afl && opt && opt.strengAfleder) return false;
+  /* tal-låse: et svar med flere tal ("15 16 17 18 19 20") er et haglskud og afvises */
+  if (opt && opt.taltPraecist && vt.filter(w => /^\p{N}+$/u.test(w)).length > 1) return false;
+  /* med opt.min gælder tastefejl-grænsen pr. ord – også når hele koden sammenlignes ("far" ≠ "fars") */
+  const hel = k => { const n = norm(k); if (v === n) return true; if (!(opt && opt.min)) return tolerant(n, opt) && lev(v, n) <= 1; const kt = toks(k); return kt.length === vt.length && kt.every((w, i) => tokEq(vt[i], w, opt)); };
+  if ((koder || []).some(hel)) return true;
+  if (!vt.length || vt.length > 6) return false;
+  if (afl) return false;
+  return (koder || []).some(k => { const kt = toks(k); return kt.length && inside(vt, kt, opt); });
 }
 
 /* Din tur skal handle om rammens emne (REVIEW_V2 hul 10): mindst ét nøgleord fra rammen (samme ordstamme = de første 5 bogstaver).
