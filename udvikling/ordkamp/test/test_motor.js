@@ -43,6 +43,18 @@ function brute(plade, bakke) {
     for (const x of b) for (const y of b) { if (x === y && bakke.filter(z => z === x).length < 2) continue; add([{ r: Math.floor(i / N), c: i % N, l: x }, { r: Math.floor(j / N), c: j % N, l: y }]); }
   return res;
 }
+// 4b. hurtigbonus og tid
+{
+  const spil = () => { const s = O.nytSpil(["A", "B"], 7); s.spillere[0].bakke = ["k", "a", "t", "e", "n", "r", "s"]; return s; };
+  const kat = { type: "laeg", laegning: [{ r: 7, c: 6, l: "k" }, { r: 7, c: 7, l: "a" }, { r: 7, c: 8, l: "t" }] };
+  for (const [opt, forv] of [[{ brugt: 0 }, 17], [{ brugt: 29999 }, 17], [{ brugt: 30000 }, 12], [{ brugt: 60000, tid: true }, 12], [undefined, 12], [{ brugt: "1" }, 12], [{ brugt: -5 }, 12], [{ brugt: NaN }, 12]]) {
+    const s = spil(), r = O.udfoer(s, kat, ob, opt);
+    ok(r.ok && s.spillere[0].point === forv && r.info.point === 12 && (r.info.hurtig || 0) === forv - 12, "hurtigbonus " + JSON.stringify(opt) + " gav " + s.spillere[0].point);
+  }
+  let s = spil(); O.udfoer(s, { type: "pas" }, ob, { brugt: 100 }); ok(s.spillere[0].point === 0, "pas giver ingen bonus");
+  s = spil(); O.udfoer(s, { type: "byt", brikker: ["k"] }, ob, { brugt: 100 }); ok(s.spillere[0].point === 0, "byt giver ingen bonus");
+  s = spil(); O.udfoer(s, Object.assign({ hurtig: 5, brugt: 1 }, kat), ob); ok(s.spillere[0].point === 12, "trækket selv kan ikke give sig bonus");
+}
 // 5. selvspil
 const T0 = Date.now(); let traek = 0, maxMs = 0, bingoer = 0, spil = 0;
 for (let g = 1; g <= 6; g++) {

@@ -69,6 +69,18 @@ a{color:inherit}
 #topbar{display:flex;align-items:center;justify-content:space-between;width:100%;gap:10px}
 #topbar .titel{font-size:34px}
 #statustekst{font-weight:800;color:#cfe0ff;font-size:15px;text-align:right}
+/* turens ur: venstre halvdel af banen = bonustid */
+#ur{flex:1;max-width:330px;display:flex;align-items:center;gap:10px;--f:#53d18a}
+#ur .tal{font:400 32px/1 "Patrick Hand",cursive;color:#fff;min-width:52px;text-align:right;font-variant-numeric:tabular-nums}
+#ur .spor{position:relative;flex:1;height:16px;border-radius:999px;background:#0a1124;border:2px solid #ffffff40;overflow:hidden}
+#ur .fyld{position:absolute;inset:0;background:var(--f);transform-origin:left;transition:transform .25s linear,background .3s}
+#ur .spor::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:#fffc}
+#ur .bonus{font-weight:900;font-size:14px;background:var(--gul);color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:1px 8px;white-space:nowrap;transition:opacity .3s,transform .3s}
+#ur.gul{--f:#ffd84d} #ur.roed{--f:#ff6b5e}
+#ur:not(.gron) .bonus{opacity:.25;transform:scale(.85)}
+#ur.roed .tal{color:#ff9d94;animation:tik 1s ease-in-out infinite}
+#ur.anden{opacity:.6} #ur.hviler{visibility:hidden}
+@keyframes tik{50%{transform:scale(1.15)}}
 #pladeRamme{position:relative;padding:10px;border-radius:18px;background:linear-gradient(145deg,#6b4a2b,#4a321c);box-shadow:0 18px 40px #0008,inset 0 2px 0 #ffffff30}
 #plade{display:grid;grid-template-columns:repeat(15,var(--cell));grid-template-rows:repeat(15,var(--cell));gap:2px;background:#3e2a17;border-radius:8px;padding:2px;touch-action:none}
 .felt{position:relative;background:var(--felt);border-radius:4px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:calc(var(--cell)*.25);color:#ffffffee;text-align:center;line-height:1;user-select:none;box-shadow:inset 0 -2px 0 #0000000f}
@@ -131,8 +143,13 @@ a{color:inherit}
 #log li .p{font-weight:900;white-space:nowrap}
 #log li a{font-weight:800;text-transform:uppercase;text-decoration:none;border-bottom:2px solid var(--gul)}
 #log li a:hover{background:var(--gul)}
-#log li.tip{color:#4b5b85;font-style:italic;font-size:13px;background:#eef4ff;border-radius:8px;padding:6px 8px;margin:4px 0;border:none}
+#log li.tip{display:block;color:#4b5b85;font-style:italic;font-size:13px;background:#eef4ff;border-radius:8px;padding:6px 8px;margin:4px 0;border:none}
 #log li.tip b{font-style:normal}
+a.opslag{display:inline-block;margin-top:4px;font-style:normal;font-weight:900;color:#1c5fae;text-decoration:underline;text-underline-offset:3px}
+#log li.tip a.opslag{text-transform:none;border:none;padding:2px 0}
+#log li.tip a.opslag:hover,a.opslag:hover{background:var(--gul);color:var(--ink)}
+#log li .lyn{color:#8a5a00;white-space:nowrap}
+.tipboks{background:#eef4ff;border-radius:10px;padding:10px 12px;color:#33426b}
 .fodnote{font-size:12px;color:#66708c;margin-top:8px}
 
 /* ---------- Dialoger ---------- */
@@ -167,7 +184,8 @@ a{color:inherit}
 #konfetti{position:fixed;inset:0;pointer-events:none;z-index:84}
 #indlaes{position:fixed;inset:0;display:grid;place-items:center;z-index:60;background:var(--bord2);color:#cfe0ff;font-weight:800}
 @media (max-width:980px){
-  #topbar{padding-top:22px}
+  #topbar{padding-top:22px;flex-wrap:wrap}
+  #ur{order:3;flex:1 0 100%;max-width:none}
   #spil{grid-template-columns:1fr;justify-items:center}
   #hoejre{position:static;width:min(100%,640px)}
 }
@@ -226,6 +244,8 @@ a{color:inherit}
       <div><span class="nr">2</span><span>Ordene skal ligge på én række eller i én kolonne og hænge sammen med det, der ligger.</span></div>
       <div><span class="nr">3</span><span>Alle ord, der dannes, skal stå i Retskrivningsordbogen. Du ser pointene, før du trykker <b>Spil</b>.</span></div>
       <div><span class="nr">4</span><span>Bruger du alle 7 brikker, får du 50 ekstra point. Den blanke brik kan være alle bogstaver.</span></div>
+      <div><span class="nr">5</span><span>Du har højst <b>1 minut</b> til hvert træk. Når tiden er gået, spilles det ord, du har lagt, hvis det er gyldigt. Ellers går turen videre.</span></div>
+      <div><span class="nr">6</span><span>Lægger du et ord på <b>under 30 sekunder</b>, får du <b>5 ekstra point</b>.</span></div>
     </div>
     <div class="forklar">
       <span><i style="background:var(--to)"></i>3× ordets værdi</span>
@@ -243,6 +263,7 @@ a{color:inherit}
   <div id="venstre">
     <div id="topbar">
       <h1 class="titel"><span>Ordkamp</span></h1>
+      <div id="ur" class="hviler" role="timer" aria-label="Tid tilbage af turen"><span class="tal">1:00</span><div class="spor"><div class="fyld"></div></div><span class="bonus">⚡ +5</span></div>
       <div id="statustekst"></div>
     </div>
     <div id="pladeRamme"><div id="plade"></div><div id="badge" hidden></div></div>
@@ -268,7 +289,7 @@ a{color:inherit}
     <div class="panel" id="logPanel">
       <h3>Træk</h3>
       <ul id="log"></ul>
-      <div class="fodnote">Klik på et ord for at slå det op i Den Danske Ordbog.</div>
+      <div class="fodnote">Klik på et ord for at se, hvad det betyder i Den Danske Ordbog.</div>
     </div>
     <button class="knap lille" id="bAfslut" style="align-self:flex-start">Afslut spil</button>
   </div>
@@ -280,7 +301,7 @@ a{color:inherit}
 <div id="banner"></div>
 <canvas id="konfetti"></canvas>
 
-<script src="motor.js"></script>
+<script src="motor.js?v=2"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" defer></script>
 <script>
 "use strict";
@@ -293,6 +314,8 @@ const G = { gen: 0, holdt: null, tipsListe: [], mode: null, s: null, ai: {}, tip
 
 /* ---------- hjælpere ---------- */
 function esc(t) { return String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+function opslagUrl(w) { return "https://ordnet.dk/ddo/ordbog?query=" + encodeURIComponent(w); }
+function opslagLink(w) { return `<a class="opslag" href="${opslagUrl(w)}" target="_blank" rel="noopener">Se, hvad ${esc(String(w).toUpperCase())} betyder ↗</a>`; }
 function rens(n, std) { n = (n || "").trim().replace(/\s+/g, " ").slice(0, 16); return n || std; }
 function brikHTML(k, l, cls) {
   const blank = k === "?";
@@ -313,6 +336,57 @@ function visesFor() { // hvis bakke vises
   if (G.mode === "solo") return 0;
   return G.s.tur in G.ai ? G.rackFor : G.s.tur;
 }
+
+/* ---------- turens ur ----------
+   Online ejer værten uret: den sender brugt tid med tilstanden, så computernes ure ikke behøver at gå ens. */
+const UR = { aktiv: false, nr: -1, akk: 0, fra: null, forsoeg: 0 };
+const NETFRIST = 3000;   // så meget forsinkelse accepterer værten fra en gæst
+function brugtTid() { return UR.aktiv ? UR.akk + (UR.fra === null ? 0 : Date.now() - UR.fra) : 0; }
+function startUr(brugt) { UR.aktiv = true; UR.nr = G.s.traekNr; UR.akk = Math.max(0, Number(brugt) || 0); UR.fra = G.pause ? null : Date.now(); UR.forsoeg = 0; tegnUr(); }
+function stopUr() { UR.aktiv = false; UR.nr = -1; UR.akk = 0; UR.fra = null; tegnUr(); }
+function pauseUr() { UR.akk = brugtTid(); UR.fra = null; G.pause = true; }
+function fortsaetUr() { G.pause = false; if (UR.aktiv && UR.fra === null) UR.fra = Date.now(); tegnUr(); }
+function tegnUr() {
+  const e = $("ur"); if (!UR.aktiv) { e.className = "hviler"; return; }
+  const b = brugtTid(), rest = Math.max(0, O.TUR_MS - b), sek = Math.ceil(rest / 1000);
+  e.className = (b < O.HURTIG_MS ? "gron" : rest > 10000 ? "gul" : "roed") + (G.s && minTur() ? "" : " anden");
+  e.querySelector(".tal").textContent = Math.floor(sek / 60) + ":" + String(sek % 60).padStart(2, "0");
+  e.querySelector(".fyld").style.transform = `scaleX(${rest / O.TUR_MS})`;
+}
+function urTik() {
+  if (!G.s || G.s.slut || !UR.aktiv) return;
+  tegnUr();
+  const b = brugtTid(); if (b < O.TUR_MS) return;
+  if (minTur()) tidUd();
+  else if (G.mode === "online" && NET.vaert && G.s.tur !== G.mig && b >= O.TUR_MS + NETFRIST) {
+    // gæsten svarede ikke i tide (eller er væk): værten sender turen videre
+    const r = O.udfoer(G.s, { type: "pas" }, ORD, { tid: true }); if (r.ok) { efterTraek(r.info); NET.udsend(); }
+  }
+}
+function tidUd() {
+  if (drag) { // brik i luften: læg den tilbage, hvor den kom fra
+    removeEventListener("pointermove", pointerMove); removeEventListener("pointerup", pointerUp); removeEventListener("pointercancel", pointerUp);
+    if (drag.g) drag.g.remove(); if (drag.maal) drag.maal.classList.remove("maal"); drag.el.classList.remove("loeftet"); drag = null;
+  }
+  if (G.holdt) { G.rack.push({ k: "?", id: G.holdt.id, ind: true }); G.holdt = null; }   // bogstavdialogen var åben
+  if (!$("dlg").hidden && $("dlgIndhold").querySelector("[data-tur]")) lukDialog();
+  const t = G.pend.length && !UR.forsoeg++ ? O.tjekTraek(G.s.plade, laegning(), ORD) : null;
+  if (t && t.ok) { toast("Tiden er gået. Dit ord blev spillet.", 3500); udfoerMit({ type: "laeg", laegning: laegning(), tid: true }); }
+  else { $("bHent").onclick(); toast("Tiden er gået. Turen går videre.", 3500); udfoerMit({ type: "pas", tid: true }); }
+}
+// browseren sænker farten på timere i skjulte faner, så uret tikker i en worker
+try {
+  const w = new Worker(URL.createObjectURL(new Blob(["setInterval(()=>postMessage(0),250)"], { type: "text/javascript" })));
+  w.onmessage = urTik;
+} catch (e) { setInterval(urTik, 250); }
+// at slå et ord op må ikke koste tid: alene og på samme computer holder uret pause (pladen sløres imens)
+document.addEventListener("click", e => {
+  if (!e.target.closest || !e.target.closest('a[href^="https://ordnet.dk/"]')) return;
+  if (!G.s || G.s.slut || G.mode === "online" || G.skjul) return;
+  pauseUr();
+  dialog(`<h2>Uret holder pause</h2><p>Læs, hvad ordet betyder, i den nye fane. Tryk her, når du er klar til at spille videre.</p><div class="bund"><button class="knap gul" id="dVidere">Spil videre</button></div>`, d => d.querySelector("#dVidere").onclick = () => { lukDialog(); fortsaetUr(); });
+});
+addEventListener("pagehide", () => gem());
 
 /* ---------- ordbog ---------- */
 async function hentOrdbog(url) { const r = await fetch(url); if (!r.ok) throw new Error(url); return new O.Ordbog(new Uint32Array(await r.arrayBuffer())); }
@@ -339,7 +413,7 @@ $("bLokal").onclick = () => {
   startLokalt("lokal", n.map((x, i) => rens(x, "Spiller " + (i + 1))), {});
 };
 function nulstil() {
-  G.gen++; G.laas = false; G.skjul = false; G.valgt = null; G.holdt = null;
+  G.gen++; G.pause = false; G.genoptag = 0; stopUr(); G.laas = false; G.skjul = false; G.valgt = null; G.holdt = null;
   G.rack = []; G.rackFor = -1; G.pend = []; G.sidst = []; G.tipsListe = [];
   clearTimeout(NET.svarT); lukDialog();
 }
@@ -352,13 +426,13 @@ function startLokalt(mode, navne, ai) {
 }
 function gem() {
   if (G.mode === "online" || !G.s) return;
-  try { if (G.s.slut) localStorage.removeItem("ordkamp-gem"); else localStorage.setItem("ordkamp-gem", JSON.stringify({ mode: G.mode, s: G.s, ai: G.ai, tips: G.tips })); } catch (e) {}
+  try { if (G.s.slut) localStorage.removeItem("ordkamp-gem"); else localStorage.setItem("ordkamp-gem", JSON.stringify({ mode: G.mode, s: G.s, ai: G.ai, tips: G.tips, brugt: brugtTid() })); } catch (e) {}
 }
 function visStart() {
   $("spil").hidden = true; $("start").hidden = false; tegnLogo();
   let g = null; try { g = JSON.parse(localStorage.getItem("ordkamp-gem") || "null"); } catch (e) {}
   $("fortsaet").hidden = !(g && g.s && !g.s.slut);
-  $("fortsaet").onclick = () => { nulstil(); G.mode = g.mode; G.s = g.s; G.ai = g.ai; G.tips = g.tips; visSpil(); naesteTur(g.mode !== "lokal"); };
+  $("fortsaet").onclick = () => { nulstil(); G.mode = g.mode; G.s = g.s; G.ai = g.ai; G.tips = g.tips; G.genoptag = g.brugt; visSpil(); naesteTur(g.mode !== "lokal"); };
 }
 function visSpil() { $("start").hidden = true; $("spil").hidden = false; tilpas(); tegnPlade(); }
 
@@ -483,6 +557,7 @@ async function laeg(src, i) {
   if (t.k === "?" && src.fra === "bakke") {
     G.holdt = t; const s0 = G.s, gen = G.gen;
     const l = await vaelgBogstav();
+    if (G.holdt !== t) return;   // tiden gik, eller spillet blev nulstillet, mens dialogen var åben
     G.holdt = null;
     if (G.s !== s0 || G.gen !== gen) return;
     if (!l || !minTur() || G.s.plade[i] || G.pend.some(p => p.i === i)) { G.rack.push({ k: "?", id: t.id, ind: true }); tegnBakke(); return; }
@@ -498,7 +573,7 @@ $("plade").addEventListener("click", e => {
 });
 function vaelgBogstav() {
   return new Promise(res => {
-    dialog(`<h2>Hvilket bogstav skal den blanke brik være?</h2><p>Den blanke brik giver 0 point.</p><div class="bogstaver">${O.A.split("").map(l => brikHTML(l, l).replace('class="brik', `data-l="${l}" class="brik`)).join("")}</div><div class="bund"><button class="knap lille" id="dAnn">Fortryd</button></div>`, d => {
+    dialog(`<h2>Hvilket bogstav skal den blanke brik være?</h2><p>Den blanke brik giver 0 point.</p><div class="bogstaver" data-tur>${O.A.split("").map(l => brikHTML(l, l).replace('class="brik', `data-l="${l}" class="brik`)).join("")}</div><div class="bund"><button class="knap lille" id="dAnn">Fortryd</button></div>`, d => {
       d.querySelector(".bogstaver").onclick = e => { const b = e.target.closest(".brik"); if (!b) return; lukDialog(); res(b.dataset.l); };
       d.querySelector("#dAnn").onclick = () => { lukDialog(); res(null); };
     });
@@ -534,7 +609,7 @@ $("bBland").onclick = () => { const r = G.rack; for (let i = r.length - 1; i > 0
 $("bSpil").onclick = () => { if (!sidsteTjek || !sidsteTjek.ok || !minTur()) return; udfoerMit({ type: "laeg", laegning: laegning() }); };
 $("bPas").onclick = () => {
   if (!minTur()) return;
-  dialog(`<h2>Vil du passe?</h2><p>Du får 0 point denne tur. Spillet slutter, hvis ingen får point i tre runder i træk.</p><div class="bund"><button class="knap lille" id="dNej">Nej</button><button class="knap gul" id="dJa">Pas</button></div>`, d => {
+  dialog(`<h2>Vil du passe?</h2><p>Du får 0 point denne tur. Spillet slutter, hvis ingen får point i tre runder i træk.</p><div class="bund"><button class="knap lille" id="dNej">Nej</button><button class="knap gul" id="dJa" data-tur>Pas</button></div>`, d => {
     d.querySelector("#dNej").onclick = lukDialog;
     d.querySelector("#dJa").onclick = () => { lukDialog(); $("bHent").onclick(); udfoerMit({ type: "pas" }); };
   });
@@ -544,7 +619,7 @@ $("bByt").onclick = () => {
   if (G.s.pose.length < O.RACK) { toast("Du kan kun bytte, når der er mindst 7 brikker i posen."); return; }
   $("bHent").onclick();
   const valgt = new Set();
-  dialog(`<h2>Byt brikker</h2><p>Vælg de brikker, du vil lægge tilbage i posen. Du mister turen.</p><div class="bogstaver" id="bytB">${G.rack.map((t, i) => brikHTML(t.k, "").replace('class="brik', `data-i="${i}" class="brik`)).join("")}</div><div class="bund"><button class="knap lille" id="dAlle">Vælg alle</button><button class="knap lille" id="dNej">Fortryd</button><button class="knap gul" id="dJa" disabled>Byt</button></div>`, d => {
+  dialog(`<h2>Byt brikker</h2><p>Vælg de brikker, du vil lægge tilbage i posen. Du mister turen.</p><div class="bogstaver" id="bytB" data-tur>${G.rack.map((t, i) => brikHTML(t.k, "").replace('class="brik', `data-i="${i}" class="brik`)).join("")}</div><div class="bund"><button class="knap lille" id="dAlle">Vælg alle</button><button class="knap lille" id="dNej">Fortryd</button><button class="knap gul" id="dJa" disabled>Byt</button></div>`, d => {
     const opd = () => { d.querySelectorAll("#bytB .brik").forEach(b => b.classList.toggle("valgt", valgt.has(+b.dataset.i))); d.querySelector("#dJa").disabled = !valgt.size; d.querySelector("#dJa").textContent = valgt.size ? `Byt ${valgt.size}` : "Byt"; };
     d.querySelector("#bytB").onclick = e => { const b = e.target.closest(".brik"); if (!b) return; const i = +b.dataset.i; valgt.has(i) ? valgt.delete(i) : valgt.add(i); opd(); };
     d.querySelector("#dAlle").onclick = () => { G.rack.forEach((_, i) => valgt.add(i)); opd(); };
@@ -570,15 +645,15 @@ $("bAfslut").onclick = () => {
 
 /* ---------- træk ---------- */
 function udfoerMit(traek) {
+  if (!minTur()) return;
+  const brugt = brugtTid();
   // læringstip: bedste mulige træk i stillingen (vises kun for denne spiller, gemmes lokalt)
   if (G.tips) {
     try { const b = O.computerTraek(G.s.plade, G.s.spillere[G.s.tur].bakke, ORD, 4); if (b) G.tipsListe.push({ nr: G.s.log.length, spiller: G.s.tur, ord: b.ord[0].ord, point: b.point }); } catch (e) {}
   }
-  if (G.mode === "online" && !NET.vaert) { NET.sendTraek(traek); G.laas = true; opdaterUI(); return; }
-  const r = O.udfoer(G.s, traek, ORD);
+  if (G.mode === "online" && !NET.vaert) { NET.sendTraek(traek, brugt); G.laas = true; opdaterUI(); return; }
+  const r = O.udfoer(G.s, traek, ORD, { brugt, tid: !!traek.tid });
   if (!r.ok) { G.tipsListe.pop(); toast(r.fejl); return; }
-  const tp = G.tipsListe[G.tipsListe.length - 1];
-  if (G.mode === "lokal" && tp && tp.nr === G.s.log.length - 1 && tp.point > (r.info.point || 0)) toast(`💡 Bedste træk havde været ${tp.ord.toUpperCase()} til ${tp.point} point.`, 4000);
   efterTraek(r.info);
   if (G.mode === "online") NET.udsend();
 }
@@ -589,16 +664,24 @@ function efterTraek(info) {
   gem();
   naesteTur();
 }
+/* læringstip til træk nr., hvis der fandtes et bedre ord end det spillede (hurtigbonus tæller ikke med) */
+function bedreTip(nr) {
+  const l = G.s.log[nr]; if (!l) return null;
+  return G.tipsListe.filter(x => x.nr === nr && x.spiller === l.spiller && (l.point || 0) < x.point).pop() || null;
+}
 function naesteTur(foerste) {
   const s = G.s;
   if (G.mode === "lokal" && !s.slut && !foerste) G.skjul = true;
   if (G.mode === "lokal" && foerste) G.skjul = false;
   synkBakke();
   tegnPlade(); tegnBakke(); opdaterUI();
-  if (s.slut) { setTimeout(visSlut, 900); return; }
+  if (s.slut) { stopUr(); setTimeout(visSlut, 900); return; }
+  if (s.tur in G.ai || G.skjul) stopUr();
+  else if ((G.mode !== "online" || NET.vaert) && (!UR.aktiv || UR.nr !== s.traekNr)) { startUr(G.genoptag); G.genoptag = 0; }
   if (G.mode === "lokal" && G.skjul) {
     const p = s.spillere[s.tur], gen = G.gen, nr = s.traekNr;
-    setTimeout(() => G.s === s && G.gen === gen && s.traekNr === nr && G.skjul && dialog(`<h2>${esc(p.navn)}s tur</h2><p>Giv computeren til ${esc(p.navn)}. De andre må ikke kigge med.</p><div class="bund"><button class="knap gul" id="dVis">Vis mine brikker</button></div>`, d => d.querySelector("#dVis").onclick = () => { lukDialog(); G.skjul = false; synkBakke(); tegnBakke(); opdaterUI(); forslag(); }), 650);
+    const tp = bedreTip(nr - 1), forrige = tp ? `<p class="tipboks">💡 Bedste træk for ${esc(s.spillere[tp.spiller].navn)} havde været <b>${esc(tp.ord.toUpperCase())}</b> til ${tp.point} point.<br>${opslagLink(tp.ord)}</p>` : "";
+    setTimeout(() => G.s === s && G.gen === gen && s.traekNr === nr && G.skjul && dialog(`<h2>${esc(p.navn)}s tur</h2><p>Giv computeren til ${esc(p.navn)}. De andre må ikke kigge med. Uret starter, når brikkerne vises.</p>${forrige}<div class="bund"><button class="knap gul" id="dVis">Vis mine brikker</button></div>`, d => d.querySelector("#dVis").onclick = () => { lukDialog(); G.skjul = false; synkBakke(); tegnBakke(); startUr(G.genoptag); G.genoptag = 0; opdaterUI(); forslag(); }), 650);
   }
   if (s.tur in G.ai) computerTur();
 }
@@ -652,18 +735,18 @@ function opdaterUI() {
   $("bSpil").disabled = !(sidsteTjek && sidsteTjek.ok && minTur());
   // log
   const navn = i => esc(s.spillere[i].navn);
-  const link = w => `<a href="https://ordnet.dk/ddo/ordbog?query=${encodeURIComponent(w)}" target="_blank" rel="noopener">${esc(w)}</a>`;
+  const link = w => `<a href="${opslagUrl(w)}" target="_blank" rel="noopener">${esc(w)}</a>`;
   const liste = [];
   s.log.forEach((l, nr) => {
     liste.push(l);
-    const t = G.tipsListe.filter(x => x.nr === nr && x.spiller === l.spiller && (l.point || 0) < x.point).pop();
-    if (t && G.mode !== "lokal" && t.spiller === hvem) liste.push({ type: "tip", spiller: t.spiller, ord: t.ord, point: t.point });
+    const t = bedreTip(nr);
+    if (t && (G.mode === "lokal" || t.spiller === hvem)) liste.push({ type: "tip", spiller: t.spiller, ord: t.ord, point: t.point });
   });
   $("log").innerHTML = liste.reverse().slice(0, 80).map(l => {
-    if (l.type === "tip") return `<li class="tip">💡 Bedste træk for ${navn(l.spiller)} havde været <b>${esc(l.ord.toUpperCase())}</b> til ${Number(l.point)} point.</li>`;
-    if (l.type === "laeg") return `<li><span class="hvem" style="color:${FARVER[l.spiller]}">${navn(l.spiller)}</span><span class="hvad">${l.ord.map(o => link(o.ord)).join(", ")}${l.bingo ? " <b>· BINGO</b>" : ""}</span><span class="p">+${Number(l.point) || 0}</span></li>`;
+    if (l.type === "tip") return `<li class="tip">💡 Bedste træk for ${navn(l.spiller)} havde været <b>${esc(l.ord.toUpperCase())}</b> til ${Number(l.point)} point.<br>${opslagLink(l.ord)}</li>`;
+    if (l.type === "laeg") return `<li><span class="hvem" style="color:${FARVER[l.spiller]}">${navn(l.spiller)}</span><span class="hvad">${l.ord.map(o => link(o.ord)).join(", ")}${l.bingo ? " <b>· BINGO</b>" : ""}${l.tid ? " · tiden gik" : ""}</span><span class="p">+${Number(l.point) || 0}${l.hurtig ? ` <span class="lyn" title="Under 30 sekunder">⚡+${Number(l.hurtig) || 0}</span>` : ""}</span></li>`;
     if (l.type === "byt") return `<li><span class="hvem" style="color:${FARVER[l.spiller]}">${navn(l.spiller)}</span><span class="hvad">byttede ${Number(l.antal) || 0} brik${l.antal > 1 ? "ker" : ""}</span><span class="p">0</span></li>`;
-    return `<li><span class="hvem" style="color:${FARVER[l.spiller]}">${navn(l.spiller)}</span><span class="hvad">passede</span><span class="p">0</span></li>`;
+    return `<li><span class="hvem" style="color:${FARVER[l.spiller]}">${navn(l.spiller)}</span><span class="hvad">${l.tid ? "nåede det ikke i tide" : "passede"}</span><span class="p">0</span></li>`;
   }).join("") || `<li class="tip">Første ord skal dække stjernen i midten. Træk brikkerne op på pladen, eller klik på en brik og derefter på et felt.</li>`;
 }
 
@@ -673,7 +756,7 @@ function flyvPoint(info) {
   const kort = document.querySelector(`.spiller[data-sp="${info.spiller}"] .pt`);
   if (!felt || !kort) return;
   const a = felt.getBoundingClientRect(), b = kort.getBoundingClientRect();
-  el.textContent = "+" + info.point; el.hidden = false; el.style.transition = "none"; el.style.opacity = 1;
+  el.textContent = "+" + info.point + (info.hurtig ? " ⚡+" + info.hurtig : ""); el.hidden = false; el.style.transition = "none"; el.style.opacity = 1;
   el.style.left = a.left + "px"; el.style.top = a.top - 20 + "px"; el.style.transform = "scale(1.4)";
   requestAnimationFrame(() => requestAnimationFrame(() => {
     el.style.transition = ""; el.style.transform = `translate(${b.left - a.left}px,${b.top - a.top + 20}px) scale(.7)`; el.style.opacity = .2;
@@ -719,13 +802,13 @@ const NET = {
   send(p) { if (this.ch) { p.fra = this.id; this.ch.send({ type: "broadcast", event: "m", payload: p }); } },
   forbind(kode, vaert, navn) {
     const sb = this.klient(); if (!sb) { toast("Kunne ikke forbinde til serveren. Tjek internettet."); return false; }
-    this.kode = kode; this.vaert = vaert; this.navn = navn; this.vaertId = null; this.v = 0; this.startet = false;
+    this.kode = kode; this.vaert = vaert; this.navn = navn; this.vaertId = null; this.v = 0; this.startet = false; stopUr();
     const nk = "ordkamp-id-" + kode; this.id = sessionStorage.getItem(nk) || Math.random().toString(36).slice(2, 10); sessionStorage.setItem(nk, this.id);
     sessionStorage.setItem("ordkamp-net", JSON.stringify({ kode, vaert, navn }));
     if (vaert) {
       this.vaertId = this.id;
       let gemt = null; try { gemt = JSON.parse(sessionStorage.getItem("ordkamp-vaert-" + kode) || "null"); } catch (e) {}
-      if (gemt) { this.roster = gemt.roster; this.v = gemt.v; if (gemt.s) { G.s = gemt.s; this.startet = true; } }
+      if (gemt) { this.roster = gemt.roster; this.v = gemt.v; if (gemt.s) { G.s = gemt.s; G.genoptag = gemt.brugt; this.startet = true; } }
       else this.roster = [{ id: this.id, navn }];
     }
     this.ch = sb.channel("ordkamp-" + kode, { config: { broadcast: { self: false } } });
@@ -749,11 +832,11 @@ const NET = {
     const f = () => this.send({ t: "hello", id: this.id, navn: this.navn });
     f(); this.helloT = setInterval(() => { if (this.startet && this.v) { clearInterval(this.helloT); return; } f(); }, 2000);
   },
-  gemVaert() { try { sessionStorage.setItem("ordkamp-vaert-" + this.kode, JSON.stringify({ roster: this.roster, v: this.v, s: this.startet ? G.s : null })); } catch (e) {} },
+  gemVaert() { try { sessionStorage.setItem("ordkamp-vaert-" + this.kode, JSON.stringify({ roster: this.roster, v: this.v, s: this.startet ? G.s : null, brugt: brugtTid() })); } catch (e) {} },
   sendRoster() { this.send({ t: "roster", roster: this.roster }); this.gemVaert(); visLobby(); },
   /* posens rækkefølge sendes ikke – kun antallet (gæster skal ikke kunne se de næste brikker) */
-  udsend() { this.v++; this.send({ t: "state", v: this.v, s: Object.assign({}, G.s, { pose: new Array(G.s.pose.length).fill("") }), roster: this.roster }); this.gemVaert(); },
-  sendTraek(traek) { this.send({ t: "traek", id: this.id, nr: G.s.traekNr, traek }); clearTimeout(this.svarT); this.svarT = setTimeout(() => { if (G.laas) { G.laas = false; opdaterUI(); forslag(); toast("Intet svar fra værten. Prøv igen."); } }, 8000); },
+  udsend() { this.v++; this.send({ t: "state", v: this.v, s: Object.assign({}, G.s, { pose: new Array(G.s.pose.length).fill("") }), brugt: brugtTid(), roster: this.roster }); this.gemVaert(); },
+  sendTraek(traek, brugt) { this.send({ t: "traek", id: this.id, nr: G.s.traekNr, traek, brugt }); clearTimeout(this.svarT); this.svarT = setTimeout(() => { if (G.laas) { G.laas = false; opdaterUI(); forslag(); toast("Intet svar fra værten. Prøv igen."); } }, 8000); },
   modtag(p) {
     if (!p || typeof p !== "object" || !p.t) return;
     if (this.vaert) {
@@ -767,7 +850,9 @@ const NET = {
       } else if (p.t === "traek" && this.startet && G.s && !G.s.slut) {
         const idx = G.s.spillere.findIndex(x => x.id === p.id);
         if (idx !== G.s.tur || p.nr !== G.s.traekNr || !p.traek || !["laeg", "byt", "pas"].includes(p.traek.type)) { this.send({ t: "fejl", til: p.id, fejl: "Det er ikke din tur lige nu." }); this.udsend(); return; }
-        let r; try { r = O.udfoer(G.s, p.traek, ORD); } catch (e) { r = { ok: false, fejl: "Ugyldigt træk." }; }
+        /* gæstens eget ur gælder (netforsinkelse må ikke koste bonus), men højst NETFRIST fra værtens */
+        const mit = brugtTid(), brugt = typeof p.brugt === "number" ? Math.min(mit, Math.max(mit - NETFRIST, p.brugt)) : mit;
+        let r; try { r = O.udfoer(G.s, p.traek, ORD, { brugt, tid: !!p.traek.tid }); } catch (e) { r = { ok: false, fejl: "Ugyldigt træk." }; }
         if (!r.ok) { this.send({ t: "fejl", til: p.id, fejl: r.fejl }); return; }
         efterTraek(r.info); this.udsend();
       } else if (p.t === "bye") {
@@ -784,6 +869,7 @@ const NET = {
         this.v = p.v; this.roster = p.roster; this.startet = true; clearInterval(this.helloT);
         G.s = p.s; G.mig = G.s.spillere.findIndex(x => x.id === this.id); G.laas = false; clearTimeout(this.svarT);
         if (G.mig < 0) { toast("Du er ikke med i dette spil."); return; }
+        if (!G.s.slut) { const b = Math.max(0, Number(p.brugt) || 0); if (!UR.aktiv || UR.nr !== G.s.traekNr) startUr(b); else if (b > brugtTid()) { UR.akk = b; UR.fra = Date.now(); } }
         if ($("spil").hidden) { lukDialog(); visSpil(); naesteTur(); return; }
         const sidste = G.s.log.slice(-1)[0];
         if (G.s.traekNr !== foer && sidste) efterTraek(sidste);
@@ -830,7 +916,7 @@ function deltag() {
   if (NET.forbind(k, false, navn)) { location.hash = "spil=" + k; dialog(`<h2>Forbinder …</h2><p>Leder efter spil ${esc(k)}.</p><div class="bund"><button class="knap lille" id="dAnn">Fortryd</button></div>`, d => d.querySelector("#dAnn").onclick = () => { lukDialog(); forladNet(); location.hash = ""; visStart(); }); }
 }
 $("bOpret").onclick = opret; $("bDeltag").onclick = deltag;
-addEventListener("pagehide", () => { if (NET.ch) try { NET.send({ t: "bye", id: NET.id }); } catch (e) {} });
+addEventListener("pagehide", () => { if (NET.ch) try { if (NET.vaert) NET.gemVaert(); NET.send({ t: "bye", id: NET.id }); } catch (e) {} });
 
 /* ---------- opstart ---------- */
 (async function () {
@@ -844,7 +930,7 @@ addEventListener("pagehide", () => { if (NET.ch) try { NET.send({ t: "bye", id: 
     const vent = () => window.supabase ? (G.mode = "online", G.ai = {}, NET.forbind(net.kode, net.vaert, net.navn), net.vaert && NET.startet ? (G.mig = 0, visSpil(), naesteTur(true)) : (net.vaert && visLobby())) : setTimeout(vent, 200);
     vent();
   }
-  if (/[?&]test=1/.test(location.search)) window.__T = { G, O, NET, get ORD() { return ORD; }, laeg, udfoerMit, synkBakke };
+  if (/[?&]test=1/.test(location.search)) window.__T = { G, O, NET, get ORD() { return ORD; }, laeg, udfoerMit, synkBakke, UR, brugtTid, opdaterUI };
 })();
 </script>
 </body>

@@ -7,6 +7,7 @@
   const A = "abcdefghijklmnopqrstuvwxyzæøå";
   const IX = {}; for (let i = 0; i < A.length; i++) IX[A[i]] = i;
   const N = 15, RACK = 7, BINGO = 50, MIDT = 7 * N + 7;
+  const TUR_MS = 60000, HURTIG_MS = 30000, HURTIG_POINT = 5;   /* tid pr. træk, grænse for og størrelse på hurtigbonus */
 
   /* Dansk Scrabble-sæt (101 brikker, 2025-udgaven med W). "?" = blank. */
   const SAET = {
@@ -271,8 +272,9 @@
     }
     return b;
   }
-  /* udfoer: {type:'laeg', laegning} | {type:'byt', brikker:[...]} | {type:'pas'} → {ok, fejl, ...} og opdaterer s */
-  function udfoer(s, traek, ordbog) {
+  /* udfoer: {type:'laeg', laegning} | {type:'byt', brikker:[...]} | {type:'pas'} → {ok, fejl, ...} og opdaterer s.
+     opt.brugt = ms brugt på trækket (giver hurtigbonus ved et ord under 30 sek.; udelades for computeren), opt.tid = tiden løb ud */
+  function udfoer(s, traek, ordbog, opt) {
     if (s.slut) return { ok: false, fejl: "Spillet er slut." };
     const p = s.spillere[s.tur];
     let info;
@@ -282,8 +284,10 @@
       const t = tjekTraek(s.plade, traek.laegning, ordbog);
       if (!t.ok) return t;
       for (const q of traek.laegning) s.plade[q.r * N + q.c] = { l: q.l, b: !!q.b };
-      p.bakke = rest; p.point += t.point; fyldOp(s, p); s.nul = t.point > 0 ? 0 : s.nul + 1;
+      const hurtig = opt && typeof opt.brugt === "number" && opt.brugt >= 0 && opt.brugt < HURTIG_MS ? HURTIG_POINT : 0;
+      p.bakke = rest; p.point += t.point + hurtig; fyldOp(s, p); s.nul = t.point > 0 ? 0 : s.nul + 1;
       info = { type: "laeg", spiller: s.tur, ord: t.ord.map(o => ({ ord: o.ord, point: o.point })), point: t.point, bingo: t.bingo, felter: traek.laegning.map(q => q.r * N + q.c) };
+      if (hurtig) info.hurtig = hurtig;
     } else if (traek.type === "byt") {
       if (s.pose.length < RACK) return { ok: false, fejl: "Du kan kun bytte, når der er mindst 7 brikker i posen." };
       if (!traek.brikker || !traek.brikker.length) return { ok: false, fejl: "Vælg de brikker, du vil bytte." };
@@ -300,6 +304,7 @@
     } else {
       s.nul++; info = { type: "pas", spiller: s.tur };
     }
+    if (opt && opt.tid) info.tid = true;
     s.log.push(info); s.traekNr++;
     // slut?
     if (traek.type === "laeg" && !p.bakke.length && !s.pose.length) slutSpil(s, s.tur);
@@ -326,6 +331,6 @@
     s.slut = true;
   }
 
-  const API = { A, IX, N, RACK, BINGO, MIDT, SAET, VAERDI, FELT, Ordbog, rng, nyPose, tjekTraek, alleTraek, computerTraek, nytSpil, udfoer, fyldOp, bakkeVaerdi, usete };
+  const API = { A, IX, N, RACK, BINGO, TUR_MS, HURTIG_MS, HURTIG_POINT, MIDT, SAET, VAERDI, FELT, Ordbog, rng, nyPose, tjekTraek, alleTraek, computerTraek, nytSpil, udfoer, fyldOp, bakkeVaerdi, usete };
   if (typeof module !== "undefined" && module.exports) module.exports = API; else root.Ordkamp = API;
 })(typeof self !== "undefined" ? self : this);

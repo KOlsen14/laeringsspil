@@ -28,8 +28,10 @@ Genbyg: `python3 tools/hent_ro.py ro.json && python3 tools/byg_ordliste.py ro.js
 ## Regler i spillet
 - Danske brikker (2025-sættet, 101 brikker): 1 p: E×9 A×7 N×6 R×6 · 2 p: D L O S T ×5 · 3 p: B I K ×4, F G M U V ×3 · 4 p: H J P Y Æ Ø Å ×2 · 8 p: C×2 W X Z ×1 · 2 blanke (0 p). Q findes kun som blank.
 - Standard Scrabble-plade. Præmiefelter tæller kun for nye brikker. Byt kun med mindst 7 i posen. Slut: en spiller går ud (får de andres restbrikker), eller tre runder i træk uden point.
-- Læringstip (valgfrit): efter hver af ens egne ture vises det bedste mulige træk, hvis det var bedre. Kun synligt for spilleren selv.
-- Ord i loggen linker til Den Danske Ordbog (ordnet.dk).
+- Tid: højst 60 sek. pr. træk (`TUR_MS`). Når tiden er gået, spilles det lagte ord, hvis det er gyldigt (uden bonus), ellers passes der. Et ord på under 30 sek. (`HURTIG_MS`) giver 5 point ekstra (`HURTIG_POINT`). Computeren har intet ur og får ingen bonus. Bonussen ligger i `info.hurtig`, adskilt fra ordets point.
+- Uret holder pause ved ordbogsopslag (kun solo/samme computer, pladen sløres), og på samme computer starter det først ved "Vis mine brikker". Genindlæsning giver ikke ny tid.
+- Læringstip (valgfrit): efter hver af ens egne ture vises det bedste mulige træk, hvis det var bedre, med link til ordets betydning. Online kun synligt for spilleren selv; på samme computer vises det ved skiftet.
+- Alle ord linker til Den Danske Ordbog (`ordnet.dk/ddo/ordbog?query=…`). Opslaget finder selv grundformen; kontrolleret i browser med husene, hjortes og hoforgan.
 
 ## Online
-Kanal `ordkamp-KODE` (samme Supabase-projekt som de andre spil, kun broadcast). Værten ejer tilstanden: gæster sender `hello` og `traek {nr}`, værten udfører med motoren og sender `state {v, s}` (højere v vinder). Værten gemmer i sessionStorage, så genindlæsning fortsætter spillet. Realtime kan ændre nøglerækkefølgen i JSON – sammenlign aldrig tilstande som tekst.
+Kanal `ordkamp-KODE` (samme Supabase-projekt som de andre spil, kun broadcast). Værten ejer tilstanden: gæster sender `hello` og `traek {nr}`, værten udfører med motoren og sender `state {v, s}` (højere v vinder). Værten gemmer i sessionStorage, så genindlæsning fortsætter spillet. Realtime kan ændre nøglerækkefølgen i JSON – sammenlign aldrig tilstande som tekst. Værten ejer også uret: `brugt` (ms) sendes med tilstanden, så computernes ure ikke behøver at gå ens. Gæstens egen tid gælder, men højst 3 sek. fra værtens (`NETFRIST`); svarer gæsten slet ikke, sender værten turen videre efter 63 sek.
