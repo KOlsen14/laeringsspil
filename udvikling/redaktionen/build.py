@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bygger Tekstværkstedet v2 (byen Havnstrup): spil_skabelon.html + motor.js + verden.js + bank → ../../redaktionen/v2/index.html
+"""Bygger Tekstværkstedet v2 (byen Havnstrup): spil_skabelon.html + motor.js + verden.js + saetning.js + bank → ../../redaktionen/v2/index.html
 
 Live-siden redaktionen/index.html er v1-betaen. Den overskrives KUN med --live (når Kim har sagt god for v2).
 
@@ -201,10 +201,12 @@ def main():
     s = open(os.path.join(HER, "spil_skabelon.html"), encoding="utf-8").read()
     motor = open(os.path.join(HER, "motor.js"), encoding="utf-8").read()
     vjs = open(os.path.join(HER, "verden.js"), encoding="utf-8").read()
-    if "</script" in motor or "</script" in vjs:
-        sys.exit("motor.js/verden.js må ikke indeholde </script")
-    assert s.count("/*MOTOR*/") == 1 and s.count("/*VERDEN*/") == 1 and s.count('"__DATA__"') == 1
-    s = s.replace("/*MOTOR*/", motor).replace("/*VERDEN*/", vjs).replace('"__DATA__"', '"' + kodet + '"')
+    # Sætningsretteren (v3 §2) til Sætningssmeden – kun API'en analyser() bruges; filen vedligeholdes for sig
+    sjs = open(os.path.join(HER, "saetning.js"), encoding="utf-8").read()
+    if "</script" in motor or "</script" in vjs or "</script" in sjs:
+        sys.exit("motor.js/verden.js/saetning.js må ikke indeholde </script")
+    assert s.count("/*MOTOR*/") == 1 and s.count("/*VERDEN*/") == 1 and s.count("/*SAETNING*/") == 1 and s.count('"__DATA__"') == 1
+    s = s.replace("/*MOTOR*/", motor).replace("/*VERDEN*/", vjs).replace("/*SAETNING*/", sjs).replace('"__DATA__"', '"' + kodet + '"')
     # testkrogen fjernes i elevversionen
     n_test = s.count("/*TEST*/")
     assert n_test == s.count("/*/TEST*/") and n_test >= 1

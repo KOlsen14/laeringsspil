@@ -13,7 +13,7 @@ const W = s => new Set(s.split(/\s+/).filter(Boolean));
 const SUBJ = W("jeg du han hun vi de man den det der nogen ingen alle mange nogle begge");
 const PRON_STAERK = W("jeg du han hun vi de man");          /* grundled der aldrig er genstandsled */
 const DET = W("en et min mit mine din dit dine hans hendes dens dets vores jeres deres sin sit sine den det de denne dette disse alle mange nogle ingen hver hvert begge flere få nogen noget enhver vor vort hele");
-const ADV = W("ikke aldrig også altid gerne bare lige kun jo nok allerede endnu stadig faktisk virkelig næsten ofte tit snart sjældent heller egentlig vist måske selv straks pludselig hellere bestemt slet nu godt dog vel sikkert netop endelig engang igen");
+const ADV = W("nogensinde ikke aldrig også altid gerne bare lige kun jo nok allerede endnu stadig faktisk virkelig næsten ofte tit snart sjældent heller egentlig vist måske selv straks pludselig hellere bestemt slet nu godt dog vel sikkert netop endelig engang igen");
 const PRAEP = W("i på til fra med af om for ved under over efter før uden mod hos gennem langs omkring siden blandt bag inden indtil ad hen ud ind op ned hjem ude inde oppe nede hjemme rundt forbi mellem foran bagved");
 const KONJ_SIDE = W("og men eller for så");
 const FUNC = new Set([...SUBJ, ...DET, ...ADV, ...PRAEP, ...KONJ_SIDE, ...W("at som der her hvor hvad hvem hvis hvorfor hvordan hvornår hvilket hvilken hvilke når da fordi selvom mens hvis om end ligesom eftersom medmindre skønt idet mig dig ham hende os jer dem sig ja nej jo hej tak okay ok kære også meget mere mest mindre lidt så sådan")]);
@@ -32,8 +32,8 @@ const VERB = W(`er var har havde kan kunne skal skulle vil ville må måtte tør
  danser dansede svømmer svømmede tegner tegnede maler malede vasker vaskede plejer plejede skete sker hilser hilste besøger besøgte øver øvede kæmper
  kæmpede forstår forstod forsvinder forsvandt ankommer ankom findes fandtes lykkes lykkedes mødes mødtes slås skændes skændtes sidder kigger kiggede
  bliver døde vokser voksede ender endte ønsker ønskede opdager opdagede tabte vinker vinkede kalder kaldte smiler smilede stopper stoppede dropper
- ses sås høres hørtes skilles enes droppede tjekker tjekkede klarer klarede sejler sejlede fisker fiskede rider red kravler kravlede ryster rystede bygger skynder skyndte står`);
-const NONVERB = W("efter over under sommer vinter lærer søster fætter datter kilometer meter liter teater monster computer hamburger super nummer eller heller der her hver aldrig senere andre nogensinde omkring sammen sidder");
+ ses sås høres hørtes skilles enes fylder fyldte ejer ejede droppede tjekker tjekkede klarer klarede sejler sejlede fisker fiskede rider red kravler kravlede ryster rystede bygger skynder skyndte står`);
+const NONVERB = W("efter over under sommer vinter lærer søster fætter datter kilometer meter liter teater monster computer hamburger super nummer eller heller der her hver aldrig senere andre nogensinde omkring sammen sidder lektier blomster numre");
 const SUPERL = W("bedste sidste næste første mindste største ældste yngste længste fleste eneste mest");
 const ADJ_TE = W("sorte korte otte flotte lette rette våde trætte søde hvide store gode søde kolde varme");
 const INF = W("være have gå komme se få spille vinde tage gøre lave spise sove løbe købe hjælpe lære læse skrive cykle svømme træne finde nå hente blive sige vide tro høre møde bo ses mødes snakke tale vente prøve starte stoppe besøge ringe sende tabe score sidde stå ligge ride danse synge drikke");
@@ -86,7 +86,9 @@ function splitSaetninger(t) {
         if (initial && /\p{Lu}/u.test(nc)) continue;
         if (fork && !/\p{Lu}/u.test(nc)) continue;
       }
-      if (nc && /[\p{Ll},]/u.test(nc)) continue;   /* "Kommer du?" spurgte hun. – anførende sætning hører med */
+      const citat = /["»«”“']$/.test(m[0]);
+      if (nc === ",") continue;
+      if (nc && /\p{Ll}/u.test(nc) && (citat || m[0][0] !== ".")) continue;   /* "Kommer du?" spurgte hun. – anførende sætning hører med */
     }
     if (t.slice(start, end).trim()) out.push([start, end]);
     start = end;
@@ -171,7 +173,11 @@ function lsStart(ws, i, u0) {
     if (!first || !ws.slice(i + 1).some(y => y.l === "jo")) return null;
     const s = subjectAt(ws, i + 2, u0); return s && s.verb >= 0 ? out(s.verb, true) : null;
   }
-  if (HV.has(l) && first) return null;                 /* Hvor bor du? = spørgende helsætning */
+  if (HV.has(l) && first) {                            /* Hvor bor du? = spørgende helsætning – men "Hvad han sagde, var …" er ledsætning */
+    const s = subjectAt(ws, j, u0), senere = ws.slice(j + 1).find(y => y.cb);
+    if (!(s && s.verb >= 0 && senere && verbForm(senere.w, "exp"))) return null;
+    return out(s.verb, false);
+  }
   if ((l === "der" || l === "som") && first) return null;
   if (l === "at" && prev && /^(for|efter|uden|så)$/.test(prev.l) && !x.cb) return null;   /* sammensat, tjekket ved prev */
   if (l === "om" && prev && prev.l === "selv" && !x.cb) return null;
@@ -206,6 +212,7 @@ function lsStart(ws, i, u0) {
   if (!s) return null;
   if (s.verb < 0) {
     /* "at Sara, der går i 8.b, vinder": grundled efterfulgt af komma og indskud */
+    if (intro === "om" && s.kind !== "pron") return null;
     if ((intro === "at" || intro === "om" || intro === "fordi" || intro === "hvis" || intro === "når" || intro === "selvom") && (s.kind === "pron" || s.kind === "navn" || s.kind === "np") && s.end < ws.length && ws[s.end].cb) return out(-1, false);
     if (intro === "at" && (s.kind === "np") && s.end < ws.length && /^(som|der)$/.test(ws[s.end].l)) return out(-1, false);
     return null;
@@ -253,6 +260,12 @@ const B = {
   "overfl-og": (a) => `Kommer der et nyt grundled efter '${a}'? Hvis ikke (fx en opremsning, eller samme person gør to ting), skal der ikke komma foran '${a}'.`,
   "overfl-at": () => `Kommer der et grundled efter 'at'? Hvis ikke (fx 'at vinde'), er det ikke en ledsætning – så skal der ikke komma.`,
   "overfl-forfelt": () => `Står der en ledsætning før kommaet? Hvis ikke, skal der ikke komma her.`,
+  "overfl-som": () => `Kommer der et udsagnsled efter 'som'? Hvis ikke, er det en sammenligning – så skal der ikke komma.`,
+  "overfl-for-at": () => `'for at' + navnemåde (fx 'for at se') er ikke en ny sætning. Skal kommaet væk?`,
+  "overfl-genstand": (a) => `Står kommaet lige efter udsagnsleddet '${a}'? Mellem udsagnsled og genstandsled skal der ikke komma.`,
+  "overfl-opremsning": () => `I en opremsning skal der ikke komma foran 'og'.`,
+  "spm-tegn": () => `Er det et spørgsmål? Så skal det slutte med spørgsmålstegn.`,
+  "uden-indleder-rel": (a) => `Starter der en ledsætning ved '${a}' (som om der stod 'som' foran)? Så skal der komma.`,
   "uden-indleder": (a) => `Starter der en ledsætning ved '${a}'? Skriv 'at' foran – eller sæt komma.`,
   "punktum-mulighed": () => `Her kan du sætte punktum eller bruge et bindeord (og, men, for, så) – det gør sætningen tydeligere.`,
   "mangler-hs": () => `Kan sætningen stå alene? Der er en ledsætning, men mangler der en hovedsætning?`,
@@ -283,7 +296,7 @@ function analyserEnhed(ws, u0, u1, R) {
         if (P.intro === "jo") hit = x.l === "jo";
         else if (x.cb) hit = verbForm(x.w, "exp") || (x.l === "så" && finiteAt(ws, i + 1, "exp") >= 0) || (initial && (() => { const s = subjectAt(ws, i, u0); return s && s.verb >= 0; })());
         else if (x.l === "så" && initial && i + 1 < u1 && verbForm(ws[i + 1].w, "strict") && !ws[i + 1].cb) hit = true;
-        else if ((verbAt(ws, i, "strict") || (initial && verbAt(ws, i, "exp") && subjLike(ws, i + 1))) && !(() => { for (let k = i + 1; k < u1; k++) if (ws[k].cb) return verbForm(ws[k].w, "exp") || ws[k].l === "så"; return false; })()) {
+        else if ((verbAt(ws, i, "strict") || (initial && verbAt(ws, i, "exp") && subjLike(ws, i + 1)) || (!initial && verbAt(ws, i, "exp") && /er$/.test(x.l) && i > P.verb + 1 && !subjLike(ws, i + 1))) && !(() => { for (let k = i + 1; k < u1; k++) if (ws[k].cb) return verbForm(ws[k].w, "exp") || ws[k].l === "så"; return false; })()) {
           const pv = ws[i - 1].l;
           const ok = !/^(og|eller|men|at|for|til|ikke)$/.test(pv) && !(ws[i - 1] && VERB.has(pv) && /^(kan|kunne|skal|skulle|vil|ville|må|måtte|tør|bør|gider|har|havde|er|var)$/.test(pv) && /e$/.test(x.l));
           if (ok) hit = initial ? (subjLike(ws, i + 1) || (pi === 0 ? false : false)) : true;
@@ -295,7 +308,7 @@ function analyserEnhed(ws, u0, u1, R) {
           parent.hasVerb = true; parent.verb = x.l === "så" ? i + 1 : i;
           const typ = P.type === "LS-indskudt" ? "mangler-komma-indskud" : "mangler-slutkomma";
           if (!x.cb) {
-            const sik = P.type === "LS-indskudt" ? (VERB.has(x.l) || verbForm(x.w, "strict")) && P.sikker : P.sikker;
+            const sik = P.type === "LS-indskudt" ? (VERB.has(x.l) || verbForm(x.w, "strict")) && P.sikker : P.sikker && (VERB.has(x.l) || verbForm(x.w, "strict") || x.l === "så" || x.cb);
             fejl(ws[i - 1].e, x.w, typ, !!sik, B[typ + (sik ? "" : "?")](P.intro || ws[P.introIdx].w, x.w));
           }
           P.pending = false; handled = true;
@@ -334,7 +347,8 @@ function analyserEnhed(ws, u0, u1, R) {
       const v = hsAfter(ws, i + 1, u0), T = top();
       const pendingLS = stack.some(c => c.pending);
       const venstreVerb = T.hasVerb && !(x.l === "så" && T.verb === i);
-      if (v >= 0 && venstreVerb && i > T.verb && !(x.l === "for" && v !== i + 2 && !subjLike(ws, i + 1))) {
+      const gradSaa = x.l === "så" && i + 1 < u1 && (GRAD.has(ws[i + 1].l) || ADV.has(ws[i + 1].l) || /^(mange|meget|lidt|få|glad|glade|sur|træt|trætte|sjovt|sjov|dejligt|godt)$/.test(ws[i + 1].l) || /(ig|igt|t)$/.test(ws[i + 1].l) && !SUBJ.has(ws[i + 1].l) && !DET.has(ws[i + 1].l));
+      if (v >= 0 && venstreVerb && !gradSaa && i > T.verb && !(x.l === "for" && v !== i + 2 && !subjLike(ws, i + 1))) {
         if (pendingLS) {   /* når vi har spist og vi har vasket op, … = to sideordnede ledsætninger */
           const P = T; const C = mk("LS", {intro: x.l, introIdx: i, verb: v, parent: P.parent, pending: true, sikker: false, hasVerb: true});
           stack[stack.length - 1] = C; P.pending = false;
@@ -346,7 +360,8 @@ function analyserEnhed(ws, u0, u1, R) {
         }
         skip.add(v); handled = true;
       } else if (x.cb && /^(og|eller)$/.test(x.l) && v < 0 && !(i + 1 < u1 && LSORD.has(ws[i + 1].l))) {
-        fejl(x.cbPos, x.w, "overflødigt", false, B["overfl-og"](x.w));
+        const vp = i + 1 < u1 && verbForm(ws[i + 1].w, "strict");
+        fejl(x.cbPos, x.w, "overflødigt", false, vp ? B["overfl-og"](x.w) : B["overfl-opremsning"]());
       }
     }
     /* 4) komma + nyt grundled og udsagnsled uden bindeord */
@@ -355,7 +370,8 @@ function analyserEnhed(ws, u0, u1, R) {
       const inv = !s ? hsAfter(ws, i, u0) : -1;
       if (T.hasVerb && ((s && s.verb >= 0) || inv >= 0) && !LSORD.has(x.l)) {
         const pv = ws[i - 1];
-        const relativ = s && PRON_STAERK.has(x.l) && ws.slice(Math.max(u0, i - 3), i).some(y => SUPERL.has(y.l) || /este$/.test(y.l) || /^(alt|noget|eneste)$/.test(y.l));
+        const relativ = s && PRON_STAERK.has(x.l) && (ws.slice(Math.max(u0, i - 3), i).some(y => SUPERL.has(y.l) || /este$/.test(y.l) || /^(alt|noget|eneste)$/.test(y.l))
+          || (isNounish(pv.w) && !DET.has(pv.l) && ws.slice(Math.max(u0, i - 3), i - 1).some(y => /^(den|det|de)$/.test(y.l))));
         if ((SIGE.has(pv.l) || relativ) && s) {   /* Hun sagde, han ville komme = ledsætning uden indleder */
           const C = mk("LS", {intro: null, introIdx: i, verb: s.verb, parent: T, hasVerb: true}); stack.push(C); skip.add(s.verb);
         } else {
@@ -367,6 +383,15 @@ function analyserEnhed(ws, u0, u1, R) {
       }
     }
     /* 5) ledsætning uden indleder efter sige/tro-udsagnsord, uden komma */
+    const relUden = !handled && !x.cb && i > u0 + 2 && PRON_STAERK.has(x.l) && top().hasVerb && top().verb < i - 2 && isNounish(ws[i - 1].w) && !verbForm(ws[i - 1].w, "strict")
+      && ws.slice(Math.max(u0, i - 4), i - 1).some(y => SUPERL.has(y.l) || /este$/.test(y.l) || /^(den|det|de|alt|noget|eneste)$/.test(y.l)) && !ws.slice(Math.max(u0, i - 4), i).some(y => y.cb);
+    if (relUden) {
+      const s = subjectAt(ws, i, u0);
+      if (s && s.verb >= 0) {
+        const C = mk("LS", {intro: null, introIdx: i, verb: s.verb, parent: top(), hasVerb: true}); stack.push(C); skip.add(s.verb);
+        fejl(ws[i - 1].e, x.w, "mangler-startkomma", false, B["uden-indleder-rel"](x.w)); handled = true;
+      }
+    }
     if (!handled && !x.cb && i > u0 && SIGE.has(ws[i - 1].l) && top().hasVerb && top().verb === i - 1 && PRON_STAERK.has(x.l)) {
       const s = subjectAt(ws, i, u0);
       if (s && s.verb >= 0) {
@@ -377,6 +402,12 @@ function analyserEnhed(ws, u0, u1, R) {
     /* overflødige kommaer */
     if (x.cb && i > u0) {
       const pv = ws[i - 1];
+      if (!handled && x.l === "som" && !lsStart(ws, i, u0)) fejl(x.cbPos, x.w, "overflødigt", false, B["overfl-som"]());
+      if (!handled && x.l === "for" && i + 1 < u1 && ws[i + 1].l === "at" && !lsStart(ws, i, u0)) fejl(x.cbPos, x.w, "overflødigt", false, B["overfl-for-at"]());
+      { const T0 = top(), nx = ws[i + 1];
+        if (!handled && (T0.type === "HS" || T0.type === "HS-sideordnet") && T0.verb === i - 1 && !LSORD.has(x.l) && !KONJ_SIDE.has(x.l) && !HILSEN.has(x.l) && !PRON_STAERK.has(x.l)
+            && !(isCap(x.w) && (!nx || nx.brk)) && !/^(her|der|nu|så|ja|nej)$/.test(x.l) && !SIGE.has(pv.l) && !IMPER.has(pv.l))
+          fejl(x.cbPos, x.w, "overflødigt", false, B["overfl-genstand"](pv.w)); }
       if (/^(fordi|hvis|selvom|mens|når)$/.test(pv.l) && own[i - 1] && own[i - 1].introIdx === i - 1) fejl(x.cbPos, x.w, "overflødigt", true, B["overfl-efter-indleder"](pv.w));
       if (x.l === "at" && !handled && i + 1 < u1 && !subjLike(ws, i + 1) && (INF.has(ws[i + 1].l) || /e$/.test(ws[i + 1].l))) fejl(x.cbPos, x.w, "overflødigt", false, B["overfl-at"]());
       const T = top();
@@ -412,7 +443,7 @@ function vurder(clauses) {
   else n = 5;
   return {niveau: n, hs, ls, ind};
 }
-const POINT = [0, 1, 2, 3, 5, 8];
+const POINT = [0, 1, 2, 3, 5, 8];   /* to korrekt kommaterede helsætninger (med bindeord) giver 2 i stedet for 1 */
 const ROS = ["", "klar og tydelig. Byg videre med en ledsætning (fx med 'fordi' eller 'når')", "god konstruktion!", "flot konstruktion!", "stærk konstruktion!", "mesterkonstruktion!"];
 
 function analyser(tekst) {
@@ -426,6 +457,11 @@ function analyser(tekst) {
     if (!ws.length) continue;   /* kun tegn – ingen sætning */
     if (f >= 0 && /\p{Ll}/u.test(R.tekst[f])) { const m = R.tekst.slice(f).match(/^\p{L}+/u); R.andreFejl.push({pos: s + f, slut: s + f + (m ? m[0].length : 1), slags: "stort-bogstav", sikker: true, besked: B["stort-bogstav"]()}); }
     if (!/[.?!]["»«”“')]*$/.test(R.tekst)) R.andreFejl.push({pos: e, slut: e, slags: "slut-tegn", sikker: true, besked: B["slut-tegn"]()});
+    if (/\.$/.test(R.tekst) && ws.length && !ws.some(y => y.cb || y.brk)) {
+      const w0 = ws[0];
+      if ((HV.has(w0.l) && ws.length > 2 && verbForm(ws[1].w, "strict")) || (!FUNC.has(w0.l) && VERB.has(w0.l) && ws.length > 1 && (PRON_STAERK.has(ws[1].l) || /^(det|der)$/.test(ws[1].l) || ws[1].w === "I")))
+        R.spoergsmaal.push({pos: e - 1, slut: e, slags: "spoergsmaalstegn", besked: B["spm-tegn"]()});
+    }
     /* enheder: replik og anførende sætning analyseres hver for sig */
     const units = []; let u = 0;
     for (let i = 1; i <= ws.length; i++) if (i === ws.length || ws[i].brk) { units.push([u, i]); u = i; }
@@ -445,7 +481,7 @@ function analyser(tekst) {
     }
     R.dele.forEach(d => delete d._c);
     R.struktur = alle.map(c => c.type).join("+");
-    if (alle.length && !alle.some(c => (c.type === "HS" || c.type === "HS-sideordnet") && c.hasVerb) && alle.some(c => c.type.startsWith("LS")))
+    if (alle.length && alle.every(c => c.type.startsWith("LS")) && !R.kommaFejl.length)
       R.spoergsmaal.push({pos: s, slut: e, slags: "mangler-hs", besked: B["mangler-hs"]()});
     /* point – kun når kommaerne er rigtige */
     const v = vurder(alle);
@@ -453,12 +489,16 @@ function analyser(tekst) {
     const sikre = R.kommaFejl.filter(x => x.sikker);
     const beskriv = alle.filter(c => !c.splejs).map(c => NAVN[c.type]).join(" + ");
     if (!ws.length) { R.niveau = R.stjerner = 0; }
+    else if (!sikre.length && R.andreFejl.length) {
+      R.point = 0; R.stjerner = 0;
+      R.ros = "Næsten! " + R.andreFejl.map(a => a.slags === "stort-bogstav" ? "Husk stort bogstav først i sætningen." : "Husk tegnet til sidst.").join(" ");
+    }
     else if (sikre.length) {
       const k = sikre[0];
       R.point = 0; R.stjerner = 0;   /* niveau bevares, så spillet kan vise "næsten 4 stjerner" */
       R.ros = "Næsten! Tjek kommaet foran '" + (k.slags === "overflødigt" ? k.ord : k.ord) + "'" + (k.slags === "overflødigt" ? " – der skal ikke være et." : ".");
     } else {
-      R.point = POINT[v.niveau];
+      R.point = POINT[v.niveau] + (v.niveau === 1 && v.hs >= 2 ? 1 : 0);
       R.ros = "Din sætning: " + beskriv + " – " + ROS[v.niveau];
       if (R.kommaFejl.length) R.ros += " Kig lige på det gule spørgsmål.";
     }

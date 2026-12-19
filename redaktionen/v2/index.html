@@ -135,6 +135,19 @@ body.lag{overflow:hidden}
 .clue b{white-space:nowrap}
 .kvh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px;border-bottom:2px solid var(--soft);padding-bottom:4px}
 .kvh h3{margin:0}
+/* v3 §4: quest-ur og Sætningssmeden */
+.jagthud{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:6;background:#1d2b53;color:#fff;border:3px solid #ffd84d;border-radius:999px;padding:4px 14px;font-weight:900;font-size:18px;pointer-events:none}
+.smkrav{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 8px}
+.del{border-radius:6px;padding:1px 3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.smkrav .del,.smleg .del{display:inline-block;padding:2px 10px;border:2px solid var(--edge);font-weight:800;font-size:15px}
+.del.HS{background:light-dark(#d6ecff,#1c3552)}.del.HS-sideordnet{background:light-dark(#d4f5ee,#17403a)}
+.del.LS{background:light-dark(#ffe2c2,#4a3016)}.del.LS-indskudt{background:light-dark(#ecdcff,#33244d)}
+.plus{color:var(--muted)}
+.smtxt{font-size:21px;line-height:2}
+.mark.fejl{color:#fff;background:var(--bad);border-radius:4px;padding:0 3px}
+.mark.spm{background:#ffd84d;color:#1d2b53;border-radius:4px;padding:0 3px}
+.smres li.fejl{color:var(--bad);font-weight:700}.smres li.spm{list-style:"❓ "}
+#smText{min-height:90px}
 @media (max-width:600px){#cv{height:56vh;min-height:300px}.cvbtn{gap:4px}.cvbtn button,.cvbtn .kvpill{min-height:40px;padding:4px 8px;font-size:14px}.gaade{padding:8px 10px}.whud .pill{font-size:14px}.layer{padding:8px 8px 40px}.lbox{padding:10px}h2{font-size:28px}}
 </style>
 </head>
@@ -171,6 +184,7 @@ body.lag{overflow:hidden}
       <canvas id="cv" tabindex="0" aria-label="Byen Havnstrup set oppefra. Gå med piletasterne eller WASD, eller klik på et sted for at gå derhen. Undersøg med E, Enter eller mellemrum." aria-describedby="gaade"></canvas>
       <div class="cvbtn"><span class="kvpill" id="kvNavn">Havnstrup</span><button id="bNote" title="Notesbog (N)">📓 Notesbog</button><button id="bMini" title="Kort over byen (M)" aria-pressed="false">🗺️ Kort</button><button id="bHelp" title="Sådan spiller du">❔</button></div>
       <div class="prompt" id="prompt" hidden><button id="bAct"></button></div>
+      <div class="jagthud" id="jagtHud" hidden role="timer"></div>
     </div>
     <div class="gaade" id="gaade" role="status"><span class="ic" id="gIc">🕵️</span><div><small id="gTit">Gåden</small><p id="gTxt"></p></div></div>
     <p class="styr" id="styr">Gå: piletaster eller WASD – eller klik/tryk der, hvor du vil hen. Undersøg: E, Enter eller mellemrum. 📓 N · 🗺️ M</p>
@@ -179,7 +193,7 @@ body.lag{overflow:hidden}
 
   <section id="sShop" hidden>
     <div class="row sp"><h2>Butikken</h2><button id="shBack">← Tilbage til byen</button></div>
-    <div class="card"><div class="row"><span id="shAv"></span><p class="sub">Køb med mønter. Mønter får du for rigtige tekster (niveau 1/2/3 = 5/8/10), spor, den store tekst, låse, øvehjørnet og Din tur.</p></div></div>
+    <div class="card"><div class="row"><span id="shAv"></span><p class="sub">Køb med mønter. Mønter får du for rigtige tekster (niveau 1/2/3 = 5/8/10), spor, den store tekst, låse, øvehjørnet, Din tur, quests (★) og Sætningssmeden (⚒).</p></div></div>
     <div id="shop"></div>
   </section>
 </div>
@@ -207,6 +221,19 @@ body.lag{overflow:hidden}
     <p class="err" id="wErr"></p>
     <div class="row"><button class="main" id="wCheck">Tjek min tekst</button><button id="wBack">← Byen</button></div>
     <div id="wOut"></div>
+  </div>
+</section>
+<section id="sSmed" class="layer" hidden>
+  <div class="card">
+    <span class="kunde" id="smKunde">⚒️ Sætningssmeden</span>
+    <h3>Smed en sætning</h3>
+    <div class="smkrav" id="smKrav"></div>
+    <p id="smTask" style="font-weight:700"></p>
+    <p class="sub" id="smTip"></p>
+    <label style="margin-top:8px">Din sætning<textarea id="smText" spellcheck="false" maxlength="400"></textarea></label>
+    <p class="err" id="smErr"></p>
+    <div class="row"><button class="main" id="smCheck">Smed sætningen ⚒️</button><button id="smBack">← Byen</button></div>
+    <div id="smOut"></div>
   </div>
 </section>
 <div id="ov" hidden><div class="card" id="md"></div></div>
@@ -864,6 +891,63 @@ function flyt(wd, aabent, p, dx, dy, r) {
 }
 const kvarterVed = (wd, x, y) => wd.dist[Math.floor(y) * W + Math.floor(x)];
 
+/* ---------------- v3 §4: liv i byen (personer, quest-ting, smedjen) ----------------
+   Alt her er ren geometri: hvilke felter er ledige, ruter for personer, der går rundt, og bevægelse.
+   Personer og quest-ting er IKKE fast i kollisionen – de kan aldrig spærre vejen. */
+const GAA = new Set([".", ",", "="]);
+/* felter i kvarter vi, man kan gå på og nå fra ankomst-personen (med alle porte lukket), og som ikke støder op til et sted */
+function ledige(wd, vi, medVej) {
+  const N = wd.slots.find(s => s.vi === vi && s.ch === "N"); if (!N) return [];
+  const start = nabo(wd, [], N.x, N.y, null); if (!start) return [];
+  const seen = new Uint8Array(W * H), q = [start[1] * W + start[0]]; seen[q[0]] = 1;
+  for (let h = 0; h < q.length; h++) { const c = q[h], cx = c % W, cy = (c / W) | 0;
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nx = cx + dx, ny = cy + dy, n = ny * W + nx; if (seen[n] || fast(wd, nx, ny, []) || wd.dist[n] !== vi) continue; seen[n] = 1; q.push(n); } }
+  const naerSlot = (x, y) => wd.slots.some(s => Math.abs(s.x - x) <= 1 && Math.abs(s.y - y) <= 1);
+  return q.map(c => [c % W, (c / W) | 0]).filter(([x, y]) => GAA.has(at(wd, x, y)) && (medVej || at(wd, x, y) !== "=") && !naerSlot(x, y));
+}
+/* vælg n felter (deterministisk ud fra seed), mindst minAfst fra hinanden og fra felterne i undgaa */
+function vaelgFelter(wd, vi, n, seed, undgaa, minAfst, medVej) {
+  const L = ledige(wd, vi, medVej).map(f => ({f, h: hash(f[0] * 31 + seed * 7, f[1] * 17 + seed * 13)})).sort((a, b) => a.h - b.h);
+  const ud = [], md = minAfst == null ? 3 : minAfst, alle = (undgaa || []).slice();
+  for (const {f} of L) { if (ud.length >= n) break; if (alle.some(g => Math.abs(g[0] - f[0]) + Math.abs(g[1] - f[1]) < md)) continue; ud.push(f); alle.push(f); }
+  return ud;
+}
+/* rute for en person: k stoppesteder i kvarteret, forbundet med korteste vej (porte lukket, så personen bliver i sit kvarter).
+   Returnerer {celler:[[x,y]…] (en løkke), stop:Set(indeks i celler)} */
+function rute(wd, vi, seed, k, undgaa) {
+  const wp = vaelgFelter(wd, vi, k || 3, seed, undgaa, 5, true);
+  if (wp.length < 2) return {celler: wp.length ? [wp[0]] : [], stop: new Set([0])};
+  const celler = [wp[0]], stop = new Set([0]);
+  for (let i = 0; i < wp.length; i++) {
+    const p = sti(wd, [], wp[i], wp[(i + 1) % wp.length]) || [];
+    for (const c of p) celler.push(c);
+    if (i < wp.length - 1) stop.add(celler.length - 1);
+  }
+  celler.pop();   /* løkken slutter, hvor den begyndte */
+  return {celler, stop};
+}
+/* flyt en person langs sin rute. pe = {rute, i, x, y (midten af figuren i felter), pause, staa (står stille, fx når spilleren er tæt på)} */
+function gaaRute(pe, dt, fart) {
+  const R = pe.rute; pe.gaar = false;
+  if (!R || R.celler.length < 2 || pe.staa) return pe;
+  if (pe.pause > 0) { pe.pause -= dt; return pe; }
+  const [nx, ny] = R.celler[pe.i], tx = nx + .5, ty = ny + .5, dx = tx - pe.x, dy = ty - pe.y, d = Math.hypot(dx, dy), s = (fart || 1.6) * dt;
+  if (d <= s) { pe.x = tx; pe.y = ty; if (R.stop.has(pe.i)) pe.pause = 1.2 + hash(pe.i, nx) * 1.6; pe.i = (pe.i + 1) % R.celler.length; }
+  else { pe.x += dx / d * s; pe.y += dy / d * s; pe.gaar = true; pe.vend = dx < 0 ? -1 : dx > 0 ? 1 : pe.vend; }
+  return pe;
+}
+/* taleboble over en person (kort replik). Ombrydes til højst ca. 5 felters bredde */
+function boble(c, txt, px, py, T) {
+  c.font = "700 " + Math.max(12, T * .3 | 0) + "px Nunito,sans-serif";
+  const maxW = T * 5.2, ord = String(txt).split(" "), lin = []; let cur = "";
+  for (const o of ord) { const t = cur ? cur + " " + o : o; if (c.measureText(t).width > maxW && cur) { lin.push(cur); cur = o; } else cur = t; }
+  if (cur) lin.push(cur);
+  const lh = Math.max(15, T * .38), w = Math.min(maxW, Math.max(...lin.map(l => c.measureText(l).width))) + 16, h = lin.length * lh + 10, x = px - w / 2, y = py - T * 1.25 - h;
+  c.fillStyle = "#fff"; c.strokeStyle = INK; c.lineWidth = 2; rr(c, x, y, w, h, 9); c.fill(); c.stroke();
+  c.beginPath(); c.moveTo(px - 6, y + h - 1); c.lineTo(px, y + h + 9); c.lineTo(px + 6, y + h - 1); c.closePath(); c.fill(); c.beginPath(); c.moveTo(px - 6, y + h); c.lineTo(px, y + h + 9); c.lineTo(px + 6, y + h); c.stroke();
+  c.fillStyle = INK; c.textAlign = "center"; c.textBaseline = "middle"; lin.forEach((l, k) => c.fillText(l, px, y + 5 + lh * (k + .5))); c.textAlign = "start"; c.textBaseline = "alphabetic";
+}
+
 /* ---------------- tegning ---------------- */
 const INK = "#14202b";
 function hash(x, y) { let h = x * 374761393 + y * 668265263; h = (h ^ (h >> 13)) * 1274126177; return ((h ^ (h >> 16)) >>> 0) / 4294967296; }
@@ -968,7 +1052,18 @@ function tegnTing(c, o, T, t) {
   c.lineWidth = 2; c.strokeStyle = INK;
   c.fillStyle = "rgba(0,0,0,.2)"; c.beginPath(); c.ellipse(px, py + T * .38, T * .38, T * .12, 0, 0, 7); c.fill();
   const tt = o.ting;
-  if (tt === "person" || tt === "npc") return tegnPerson(c, px, py, T, o.farve || "#9b5de5", t, o.hat);
+  if (tt === "person" || tt === "npc") return tegnPerson(c, px, py, T, o.farve || "#9b5de5", t, o.hat, o.gaar);
+  if (tt === "smed") {   /* Sætningssmeden: person bag en ambolt */
+    tegnPerson(c, px - T * .18, py - T * .05, T, "#5b3a2e", t, "#ff8a2a");
+    box(c, px - T * .05, py + T * .02, T * .5, T * .16, "#5d6475", 3); box(c, px + T * .07, py + T * .16, T * .26, T * .2, "#3a3f4b", 2);
+    const sl = Math.sin(t * 5) > .6; c.strokeStyle = INK; c.lineWidth = 3; c.beginPath(); c.moveTo(px + T * .38, py - T * (sl ? .35 : .15)); c.lineTo(px + T * .2, py - T * (sl ? .05 : .02)); c.stroke();
+    if (sl) { c.fillStyle = "#ffd84d"; for (let k = 0; k < 3; k++) { c.beginPath(); c.arc(px + T * (.1 + .12 * k), py - T * (.1 + .08 * (k % 2)), 2, 0, 7); c.fill(); } }
+    return;
+  }
+  if (tt === "lys") { box(c, px - T * .09, py - T * .2, T * .18, T * .5, "#fffbe8", 2); c.fillStyle = "rgba(255,200,80," + (.35 + .2 * Math.sin(t * 7 + o.x)) + ")"; c.beginPath(); c.arc(px, py - T * .32, T * .28, 0, 7); c.fill(); c.fillStyle = "#ff8a2a"; c.beginPath(); c.ellipse(px, py - T * .3, T * .06, T * .12, 0, 0, 7); c.fill(); return; }
+  if (tt === "avis") { c.save(); c.translate(px, py + T * .05); c.rotate(.12 + Math.sin(t * 3 + o.x) * .08); box(c, -T * .3, -T * .22, T * .6, T * .44, "#f1ece0", 2); c.fillStyle = INK; c.fillRect(-T * .22, -T * .14, T * .44, 4); c.fillStyle = "#9fb0cf"; for (let k = 0; k < 3; k++) c.fillRect(-T * .22, -T * .02 + k * T * .08, T * .44, 2); c.restore(); return; }
+  if (tt === "hashtag" || tt === "troeje") { const b = Math.sin(t * 4 + o.x) * 3; if (tt === "troeje") { box(c, px - T * .26, py - T * .22 + b, T * .52, T * .46, "#e2504c", 4); c.fillStyle = "#fff"; c.font = "900 " + (T * .26 | 0) + "px Nunito,sans-serif"; c.textAlign = "center"; c.fillText(String((o.nr || 7)), px, py + T * .1 + b); c.textAlign = "start"; return; }
+    c.fillStyle = "#7b5cff"; c.font = "900 " + (T * .62 | 0) + "px Nunito,sans-serif"; c.textAlign = "center"; c.fillText("#", px, py + T * .2 + b); c.strokeStyle = "#fff"; c.lineWidth = 1; c.strokeText("#", px, py + T * .2 + b); c.textAlign = "start"; return; }
   if (tt === "opslagstavle") { c.fillStyle = "#6b4226"; c.fillRect(px - T * .32, py, 4, T * .4); c.fillRect(px + T * .28, py, 4, T * .4); box(c, px - T * .42, py - T * .5, T * .84, T * .62, "#d9a066", 3); c.fillStyle = "#fff"; c.fillRect(px - T * .3, py - T * .4, T * .24, T * .2); c.fillStyle = "#ffd84d"; c.fillRect(px + T * .02, py - T * .36, T * .24, T * .28); c.fillStyle = "#e2504c"; c.beginPath(); c.arc(px - T * .18, py - T * .4, 2.5, 0, 7); c.fill(); return; }
   if (tt === "seddel") { c.save(); c.translate(px, py + T * .12); c.rotate(-.18 + Math.sin(t * 2 + o.x) * .05); box(c, -T * .26, -T * .2, T * .52, T * .4, "#fffbe8", 2); c.fillStyle = "#9fb0cf"; for (let k = 0; k < 3; k++) c.fillRect(-T * .18, -T * .1 + k * T * .1, T * .36, 2); c.restore(); return; }
   if (tt === "bænk" || tt === "baenk") { box(c, px - T * .46, py - T * .05, T * .92, T * .18, "#b07040", 2); box(c, px - T * .46, py - T * .28, T * .92, T * .14, "#c98f55", 2); c.fillStyle = INK; c.fillRect(px - T * .4, py + T * .13, 3, T * .22); c.fillRect(px + T * .37, py + T * .13, 3, T * .22); box(c, px + T * .05, py - T * .12, T * .2, T * .1, "#1e1f2b", 2); return; }
@@ -1071,6 +1166,8 @@ function tegn(c, wd, v) {
   /* markører og navne øverst */
   for (const o of v.objs) { if (!v.synlig[o.vi]) continue; if (o.marker) markor(c, (o.x + .5) * T, (o.y + .5) * T, T, o.marker, t + o.x, o.mfarve); }
   for (const o of v.objs) { if (!v.synlig[o.vi] || !o.skilt || o === v.naer) continue; skilt(c, o.label, (o.x + .5) * T, (o.y + 1) * T + T * .12, T); }
+  /* talebobler (v3 §4): korte replikker fra personer, der går rundt */
+  for (const o of v.objs) { if (!v.synlig[o.vi] || !o.boble) continue; boble(c, o.boble, (o.x + .5) * T, (o.y + .5) * T - (o.marker ? T * .55 : 0), T); }
   if (v.naer && v.naer.label) etiket(c, v.naer.label, (v.naer.x + .5) * T, (v.naer.y + .5) * T - (v.naer.marker ? T * .7 : 0), T);
   /* nat-tone i gyserkvarteret */
   const vh = kvarterVed(wd, sp.x, sp.y); if (vh >= 0 && TEMA[ORDEN[vh]].nat) { c.restore(); c.save(); c.fillStyle = "rgba(20,10,40," + TEMA[ORDEN[vh]].nat * .6 + ")"; c.fillRect(0, 0, v.w, v.h); const gx = v.w / 2 + (sp.x - v.cam.x) * T, gy = v.h / 2 + (sp.y - v.cam.y) * T; const g = c.createRadialGradient(gx, gy, T, gx, gy, T * 6); g.addColorStop(0, "rgba(255,220,150,.18)"); g.addColorStop(1, "rgba(255,220,150,0)"); c.fillStyle = g; c.fillRect(0, 0, v.w, v.h); }
@@ -1103,9 +1200,526 @@ function minikort(c, wd, box0, info) {
   return {s, ox, oy};
 }
 
-const API = {W, H, CW, CH, KORT, CELLE, ORDEN, PORTE, PLADSER, TEMA, placer, lav, at, fast, sti, nabo, flyt, kvarterVed, tegn, minikort};
+const API = {W, H, CW, CH, KORT, CELLE, ORDEN, PORTE, PLADSER, TEMA, placer, lav, at, fast, sti, nabo, flyt, kvarterVed, tegn, minikort, GAA, ledige, vaelgFelter, rute, gaaRute, boble};
 if (typeof module !== "undefined" && module.exports) module.exports = API; else root.VERDEN = API;
 })(typeof window !== "undefined" ? window : globalThis);
+
+</script>
+<script>
+/* Sætningsretteren – analyserer elevens egne sætninger (7.–8. kl.).
+   analyser(tekst) → {saetninger:[{tekst, start, slut, dele, struktur, kommaFejl, spoergsmaal, andreFejl, niveau, stjerner, point, ros}], point}
+   Ren logik – ingen DOM. Virker i node (require) og i browseren (window.SAETNING), samme UMD-mønster som motor.js.
+   Norm: DSN "Komma – basisreglerne" (sept. 2025) + spillets valg: STARTKOMMA KRÆVES altid (DESIGN_V3 §1–2).
+   Princip: kun sikre fejl er "fejl" (sikker:true); alt andet er spørgsmål (sikker:false). Hellere spørge end dømme forkert.
+   Metode: indledere + "grundled + udsagnsled"-tjek (DSN: en ledsætning har grundled og udsagnsled og kan ikke stå alene),
+   ordstilling (helsætning efter forfelt: udsagnsled før grundled = inversion) til at finde, hvor hovedsætningen fortsætter. */
+(function (root) {
+"use strict";
+const W = s => new Set(s.split(/\s+/).filter(Boolean));
+
+/* ---------- ordlister ---------- */
+const SUBJ = W("jeg du han hun vi de man den det der nogen ingen alle mange nogle begge");
+const PRON_STAERK = W("jeg du han hun vi de man");          /* grundled der aldrig er genstandsled */
+const DET = W("en et min mit mine din dit dine hans hendes dens dets vores jeres deres sin sit sine den det de denne dette disse alle mange nogle ingen hver hvert begge flere få nogen noget enhver vor vort hele");
+const ADV = W("nogensinde ikke aldrig også altid gerne bare lige kun jo nok allerede endnu stadig faktisk virkelig næsten ofte tit snart sjældent heller egentlig vist måske selv straks pludselig hellere bestemt slet nu godt dog vel sikkert netop endelig engang igen");
+const PRAEP = W("i på til fra med af om for ved under over efter før uden mod hos gennem langs omkring siden blandt bag inden indtil ad hen ud ind op ned hjem ude inde oppe nede hjemme rundt forbi mellem foran bagved");
+const KONJ_SIDE = W("og men eller for så");
+const FUNC = new Set([...SUBJ, ...DET, ...ADV, ...PRAEP, ...KONJ_SIDE, ...W("at som der her hvor hvad hvem hvis hvorfor hvordan hvornår hvilket hvilken hvilke når da fordi selvom mens hvis om end ligesom eftersom medmindre skønt idet mig dig ham hende os jer dem sig ja nej jo hej tak okay ok kære også meget mere mest mindre lidt så sådan")]);
+const VERB = W(`er var har havde kan kunne skal skulle vil ville må måtte tør turde bør burde gør gjorde går gik kommer kom tager tog får fik bliver blev
+ ser så ligger lå sidder sad står stod giver gav siger sagde ved vidste gider gad finder fandt løber løb drikker drak spiser spiste sover sov synger sang
+ skriver skrev læser læste beder bad dør døde falder faldt flyver fløj griner grinede hedder hed hjælper hjalp holder holdt hænger hang kører kørte lader lod
+ ler lo lyver løj nyder nød slår slog springer sprang stjæler stjal sælger solgte tæller trækker trak vinder vandt vælger valgte bringer bragte bærer bar
+ fryser frøs græder græd lyder lød skyder skød smider smed stiger steg sætter satte tier tav binder bandt brænder brændte hører hørte laver lavede
+ leger legede bor boede tror troede når nåede cykler cyklede spiller spillede træner trænede hopper hoppede elsker elskede hader hadede kender kendte
+ køber købte bruger brugte venter ventede tænker tænkte synes syntes mener mente håber håbede regner regnede sner blæser blæste skinner skinnede
+ bygger byggede taber tabte scorer scorede møder mødte lærer lærte viser viste rejser rejste flytter flyttede glemmer glemte husker huskede åbner åbnede
+ lukker lukkede starter startede slutter sluttede begynder begyndte prøver prøvede arbejder arbejdede snakker snakkede taler talte råber råbte hvisker
+ hviskede svarer svarede spørger spurgte fortæller fortalte forklarer forklarede lover lovede ringer ringede sender sendte henter hentede bager bagte
+ koster kostede betaler betalte mangler manglede passer passede virker virkede handler handlede ligner lignede føler følte savner savnede kaster kastede
+ griber greb fanger fangede sparker sparkede skubber skubbede gemmer gemte leder ledte vågner vågnede keder kedede glæder glædede hygger hyggede
+ danser dansede svømmer svømmede tegner tegnede maler malede vasker vaskede plejer plejede skete sker hilser hilste besøger besøgte øver øvede kæmper
+ kæmpede forstår forstod forsvinder forsvandt ankommer ankom findes fandtes lykkes lykkedes mødes mødtes slås skændes skændtes sidder kigger kiggede
+ bliver døde vokser voksede ender endte ønsker ønskede opdager opdagede tabte vinker vinkede kalder kaldte smiler smilede stopper stoppede dropper
+ ses sås høres hørtes skilles enes fylder fyldte ejer ejede droppede tjekker tjekkede klarer klarede sejler sejlede fisker fiskede rider red kravler kravlede ryster rystede bygger skynder skyndte står`);
+const NONVERB = W("efter over under sommer vinter lærer søster fætter datter kilometer meter liter teater monster computer hamburger super nummer eller heller der her hver aldrig senere andre nogensinde omkring sammen sidder lektier blomster numre");
+const SUPERL = W("bedste sidste næste første mindste største ældste yngste længste fleste eneste mest");
+const ADJ_TE = W("sorte korte otte flotte lette rette våde trætte søde hvide store gode søde kolde varme");
+const INF = W("være have gå komme se få spille vinde tage gøre lave spise sove løbe købe hjælpe lære læse skrive cykle svømme træne finde nå hente blive sige vide tro høre møde bo ses mødes snakke tale vente prøve starte stoppe besøge ringe sende tabe score sidde stå ligge ride danse synge drikke");
+const SIGE = W("siger sagde tror troede synes syntes ved vidste håber håbede mener mente fortalte fortæller lovede lover tænkte tænker skrev skriver svarede svarer hørte hører");
+const LSORD = W("at om når hvis fordi selvom mens da før inden eftersom medmindre skønt idet siden indtil ligesom end som der hvor hvad hvem hvorfor hvordan hvornår hvilket hvilken hvilke efter jo");
+const STAERK = W("at om når hvis fordi selvom mens eftersom medmindre skønt inden før hvorfor hvordan hvornår hvad hvem hvilket hvilken hvilke hvor som der indtil");
+const HV = W("hvad hvem hvor hvorfor hvordan hvornår hvilket hvilken hvilke");
+const GRAD = W("mange meget langt stor store gammel længe tit ofte godt hurtigt sjovt svært tidligt sent dårligt");
+const PRAEMOD = W("kun især netop lige bare også allerede selv længe kort straks endda specielt mest især");
+const HILSEN = W("hej hey hi halløj kære godmorgen godaften tak ja nej jo okay ok øv av wow nå");
+const ARTPOSS = W("en et min mit mine din dit dine hans hendes vores jeres deres sin sit sine denne dette disse hver hvert");
+const IMPER = W("spørg kom gå se hør tag giv lad husk pas stop skynd vent hjælp prøv sig ring skriv læs find tænk kig luk åbn sæt hold spis drik løb ryd");
+const KOMPAR = W("så samme lige ligeså såvel akkurat både");
+
+/* ---------- ordklasse-tjek ---------- */
+const isCap = w => /^\p{Lu}/u.test(w);
+const lc = w => w.toLowerCase();
+function verbForm(w, mode) {   /* mode "exp": på udsagnsleddets plads. "strict": uden for den plads */
+  const l = lc(w);
+  if (VERB.has(l)) return true;
+  if (FUNC.has(l) || NONVERB.has(l) || /\d/.test(l)) return false;
+  if (/ede$/.test(l) && l.length >= 5) return true;
+  if (/[^t]te$/.test(l) && l.length >= 4 && !/este$/.test(l) && !SUPERL.has(l) && !ADJ_TE.has(l)) return true;
+  if (mode === "exp" && /er$/.test(l) && !/ere$/.test(l) && l.length >= 4) return true;
+  return false;
+}
+function verbAt(ws, i, mode) {
+  const p = i > 0 ? ws[i - 1] : null;
+  const x = ws[i], n = ws[i + 1];
+  if (p && !x.cb && ARTPOSS.has(p.l)) return false;                       /* vores lærer */
+  if (p && !x.cb && p.l === "i" && /^(går|forgårs)$/.test(x.l)) return false;   /* i går */
+  if (x.l === "ved" && n && !n.cb && !/^(ikke|godt|det|at|om|hvad|hvor|hvem|hvorfor|hvordan|hvornår|jeg|du|han|hun|vi|de|man|alt|noget|ingenting|nok|jo|vel|bare|heller|også|aldrig|altid)$/.test(n.l) && n.w !== "I") return false;   /* ved siden af */
+  return verbForm(ws[i].w, mode);
+}
+const isDefNoun = w => !FUNC.has(lc(w)) && /(en|et|ne)$/.test(lc(w)) && w.length >= 4 && !verbForm(w, "strict");
+const isNounish = w => !FUNC.has(lc(w)) && !VERB.has(lc(w)) && /\p{L}/u.test(w);
+
+/* ---------- tekst → sætninger → ord ---------- */
+const FORK = /(^|[^\p{L}])(kl|fx|bl\.a|osv|ca|nr|evt|mht|dvs|f\.eks|pga|o\.l|tlf|s|kr|min|sek|t|km|m|kg|g|l|stk|kbh|d|jf|etc|mv|inkl|ekskl|vha|ift|bl|sml|ml|cm|mm|ang|vedr|mvh|hhv|resp|bd|nb|ps|jan|feb|mar|apr|jun|jul|aug|sep|sept|okt|nov|dec|man|tir|ons|tor|fre|lør|søn)\.$/iu;
+function splitSaetninger(t) {
+  const out = []; let start = 0;
+  const re = /[.?!]+["»«”“']?(?=\s|$)|\n/g; let m;
+  while ((m = re.exec(t))) {
+    const end = m.index + m[0].length;
+    if (m[0] !== "\n") {
+      const before = t.slice(0, m.index + 1), next = t.slice(end).match(/^\s*(\S)/);
+      const nc = next ? next[1] : "";
+      if (m[0][0] === "." && m[0].length === 1 && nc) {
+        const fork = /\d\.$/.test(before) || FORK.test(before), initial = /(^|\s)\p{Lu}\.$/u.test(before);
+        if (initial && /\p{Lu}/u.test(nc)) continue;
+        if (fork && !/\p{Lu}/u.test(nc)) continue;
+      }
+      const citat = /["»«”“']$/.test(m[0]);
+      if (nc === ",") continue;
+      if (nc && /\p{Ll}/u.test(nc) && (citat || m[0][0] !== ".")) continue;   /* "Kommer du?" spurgte hun. – anførende sætning hører med */
+    }
+    if (t.slice(start, end).trim()) out.push([start, end]);
+    start = end;
+  }
+  if (t.slice(start).trim()) out.push([start, t.length]);
+  return out.map(([s, e]) => { const raw = t.slice(s, e); const a = raw.search(/\S/), b = raw.replace(/\s+$/, "").length; return {s: s + a, e: s + b}; });
+}
+/* ord med flag: cb = komma lige foran, cbPos = kommaets plads, brk = anførselstegn/kolon/tankestreg foran (ny enhed) */
+function ordliste(t, s, e) {
+  const ws = []; let cb = -1, brk = false;
+  const re = /[\p{L}\p{N}][\p{L}\p{N}'’\-]*|[^\s\p{L}\p{N}]/gu; let m;
+  const sub = t.slice(s, e);
+  while ((m = re.exec(sub))) {
+    const x = m[0], p = s + m.index;
+    if (/^[\p{L}\p{N}]/u.test(x)) { ws.push({w: x, l: lc(x), s: p, e: p + x.length, cb: cb >= 0, cbPos: cb, brk}); cb = -1; brk = false; }
+    else if (x === ",") cb = p;
+    else if (/[:;"»«”“()–—]/.test(x) || (x === "-" && /\s-\s/.test(t.slice(p - 1, p + 2)))) { brk = true; cb = -1; }
+  }
+  return ws;
+}
+
+/* ---------- byggesten: grundled og udsagnsled ---------- */
+function finiteAt(ws, k, mode) {   /* spring op til 2 biord over */
+  let n = 0;
+  while (k < ws.length && ADV.has(ws[k].l) && n < 3) { k++; n++; }
+  if (k < ws.length && !ws[k].cb && verbForm(ws[k].w, mode || "exp")) return k;
+  return -1;
+}
+/* grundled ved j → {end, kind, verb} (verb = -1 hvis ikke fundet) eller null */
+function subjectAt(ws, j, unitStart) {
+  if (j >= ws.length || ws[j].cb && j > unitStart && false) return null;
+  const x = ws[j]; if (!x) return null;
+  const res = (end, kind) => {
+    const verb = end < ws.length && !ws[end].cb ? finiteAt(ws, end) : -1;
+    if (verb < 0 && end + 1 < ws.length && /^(og|eller)$/.test(ws[end].l) && !ws[end].cb && (PRON_STAERK.has(ws[end + 1].l) || (isCap(ws[end + 1].w) && !FUNC.has(ws[end + 1].l)))) {
+      const s2 = subjectAt(ws, end + 1, unitStart); if (s2 && s2.verb >= 0) return {end: s2.end, kind, verb: s2.verb};
+    }
+    return {end, kind, verb};
+  };
+  if (x.w === "I" || (SUBJ.has(x.l) && !/^(den|det|de|alle|mange|nogle|ingen|begge)$/.test(x.l))) return res(j + 1, "pron");
+  if (/^(den|det|de|alle|mange|nogle|ingen|begge)$/.test(x.l)) {
+    const r = res(j + 1, "pron"); if (r.verb >= 0) return r;
+  }
+  if (DET.has(x.l) || /^\d+$/.test(x.w)) {
+    let k = j + 1, c = 0;
+    while (k < ws.length && c < 3 && !ws[k].cb && !FUNC.has(ws[k].l)) {
+      if (c >= 1 && verbForm(ws[k].w, "exp")) return {end: k, kind: "np", verb: k};
+      k++; c++;
+    }
+    if (c === 0) return null;
+    const v = k < ws.length && !ws[k].cb ? finiteAt(ws, k) : -1;
+    return {end: k, kind: "np", verb: v};
+  }
+  if (isCap(x.w) && j > unitStart && !FUNC.has(x.l)) {
+    let k = j + 1; if (k < ws.length && isCap(ws[k].w) && !ws[k].cb && !FUNC.has(ws[k].l)) k++;
+    return res(k, "navn");
+  }
+  if (isCap(x.w) && j === unitStart) return null;
+  if (isNounish(x.w) && !verbForm(x.w, "strict")) {
+    const r = res(j + 1, isDefNoun(x.w) ? "def" : "noun");
+    if (r.verb >= 0 && (r.kind === "def" || VERB.has(ws[r.verb].l) || verbForm(ws[r.verb].w, "strict"))) return r;
+  }
+  return null;
+}
+const subjInv = (ws, k) => { if (k >= ws.length || ws[k].cb) return false; const x = ws[k]; return x.w === "I" || PRON_STAERK.has(x.l) || /^(det|der|de)$/.test(x.l) || (ARTPOSS.has(x.l) && !/^(en|et)$/.test(x.l)) || (isCap(x.w) && !FUNC.has(x.l)) || isDefNoun(x.w); };
+const subjLike = (ws, k) => { if (k >= ws.length || ws[k].cb) return false; const x = ws[k]; return x.w === "I" || SUBJ.has(x.l) || DET.has(x.l) || (isCap(x.w) && !FUNC.has(x.l)) || isDefNoun(x.w) || /^(mor|far|min|mit)$/.test(x.l); };
+
+/* ledsætning ved i → {n, intro, verb, sikker, sammenlign} eller null */
+function lsStart(ws, i, u0) {
+  const x = ws[i], l = x.l, nx = ws[i + 1] ? ws[i + 1].l : "";
+  const prev = i > u0 ? ws[i - 1] : null, first = i === u0;
+  let n = 1, intro = l;
+  /* sammensatte indledere */
+  if (l === "selv" && nx === "om") { n = 2; intro = "selv om"; }
+  else if ((l === "efter" || l === "for" || l === "uden" || l === "så") && nx === "at" && !(ws[i + 1].cb)) { n = 2; intro = l + " at"; }
+  else if (l === "som" && nx === "om") { n = 2; intro = "som om"; }
+  else if (l === "så" && (nx === "snart" || nx === "længe")) { n = 2; intro = "så " + nx; }
+  else if (!LSORD.has(l)) return null;
+  if (n > 1 && ws[i + 1].cb) return null;
+  const j = i + n, out = (verb, sikker, extra) => Object.assign({n, intro, verb, sikker}, extra || {});
+  if (l === "jo" && n === 1) {   /* jo … jo (jo mere vi træner, jo bedre …) */
+    if (!first || !ws.slice(i + 1).some(y => y.l === "jo")) return null;
+    const s = subjectAt(ws, i + 2, u0); return s && s.verb >= 0 ? out(s.verb, true) : null;
+  }
+  if (HV.has(l) && first) {                            /* Hvor bor du? = spørgende helsætning – men "Hvad han sagde, var …" er ledsætning */
+    const s = subjectAt(ws, j, u0), senere = ws.slice(j + 1).find(y => y.cb);
+    if (!(s && s.verb >= 0 && senere && verbForm(senere.w, "exp"))) return null;
+    return out(s.verb, false);
+  }
+  if ((l === "der" || l === "som") && first) return null;
+  if (l === "at" && prev && /^(for|efter|uden|så)$/.test(prev.l) && !x.cb) return null;   /* sammensat, tjekket ved prev */
+  if (l === "om" && prev && prev.l === "selv" && !x.cb) return null;
+  if (l === "om" && prev && prev.l === "som" && !x.cb) return null;
+
+  if (l === "der") {   /* henførende der: efter et navneord, lige før udsagnsled */
+    if (!prev || prev.cb === undefined) return null;
+    const pl = prev.l;
+    const ok = (isNounish(prev.w) && !verbAt(ws, i - 1, "strict") && !PRAEP.has(pl) && !ADV.has(pl)) || /^(mange|alle|nogle|nogen|dem|den|det|de|noget|en|ingen)$/.test(pl);
+    if (!ok && !(i - 2 >= u0 && ARTPOSS.has(ws[i - 2].l))) return null;
+    if (verbAt(ws, i - 1, "strict") && !(ws[i - 1].l === "lærer")) return null;
+    const v = finiteAt(ws, j); return v >= 0 ? out(v, true) : null;
+  }
+  if (l === "som" && n === 1) {
+    const back = ws.slice(Math.max(u0, i - 3), i).map(y => y.l);
+    const sammenlign = back.some(b => KOMPAR.has(b));
+    if (prev && verbAt(ws, i - 1, "strict") && !sammenlign) return null;   /* "arbejder som lærer" */
+    const v = finiteAt(ws, j); if (v >= 0) return out(v, !sammenlign, {sammenlign});
+    const s = subjectAt(ws, j, u0); if (s && s.verb >= 0) return out(s.verb, !sammenlign, {sammenlign});
+    return null;
+  }
+  if (HV.has(l)) {
+    let k = j;
+    if ((l === "hvor" || l === "hvordan") && k < ws.length && GRAD.has(ws[k].l)) k++;
+    if (k < ws.length && ws[k].l === "der" && !ws[k].cb) { const v = finiteAt(ws, k + 1); if (v >= 0) return out(v, true); }
+    if ((l === "hvem" || l === "hvad" || l === "hvilket" || l === "hvilke") && k === j) { const v = finiteAt(ws, j, "strict"); if (v >= 0 && !subjLike(ws, v + 1)) return out(v, true); }
+    const s = subjectAt(ws, k, u0); if (s && s.verb >= 0) return out(s.verb, true);
+    return null;
+  }
+  /* resten: indleder + grundled + udsagnsled */
+  const s = subjectAt(ws, j, u0);
+  if (!s) return null;
+  if (s.verb < 0) {
+    /* "at Sara, der går i 8.b, vinder": grundled efterfulgt af komma og indskud */
+    if (intro === "om" && s.kind !== "pron") return null;
+    if ((intro === "at" || intro === "om" || intro === "fordi" || intro === "hvis" || intro === "når" || intro === "selvom") && (s.kind === "pron" || s.kind === "navn" || s.kind === "np") && s.end < ws.length && ws[s.end].cb) return out(-1, false);
+    if (intro === "at" && (s.kind === "np") && s.end < ws.length && /^(som|der)$/.test(ws[s.end].l)) return out(-1, false);
+    return null;
+  }
+  /* ordstilling: navneord + udsagnsled + stedord = inversion → helsætning ("Om morgenen spiser vi") */
+  if (s.kind !== "pron" && PRON_STAERK.has((ws[s.verb + 1] || {}).l || "")) return null;
+  if (s.kind !== "pron" && s.kind !== "navn" && first && /^(efter|før|inden|siden|om|da|indtil)$/.test(intro) && subjLike(ws, s.verb + 1)) return null;
+  let sikker = STAERK.has(intro) || /^(selv om|efter at|for at|uden at|så at|som om|så snart|så længe)$/.test(intro);
+  if ((l === "da" || l === "siden") && (s.kind === "pron" || s.kind === "navn")) sikker = true;
+  if (l === "end" || l === "ligesom" || l === "idet" || (l === "efter" && n === 1)) sikker = false;
+  if (l === "at" && s.kind === "noun") sikker = false;
+  return out(s.verb, sikker);
+}
+/* ny helsætning efter bindeord ved j → udsagnsleddets plads eller -1 */
+function hsAfter(ws, j, u0) {
+  if (j >= ws.length) return -1;
+  if (LSORD.has(ws[j].l) && ws[j].l !== "der" && ws[j].l !== "da") return -1;
+  const s = subjectAt(ws, j, u0); if (s && s.verb >= 0) return s.verb;
+  if (ws[j].l !== "så" && verbForm(ws[j].w, "strict") && PRON_STAERK.has((ws[j + 1] || {}).l || "") && !(ws[j + 1] || {}).cb) return j;   /* eller vil du …? */
+  for (let k = j + 1; k <= j + 3 && k < ws.length; k++) {   /* inversion: og så gik vi / men i dag skal vi */
+    if (ws[k].cb) break;
+    if (verbAt(ws, k, "strict")) { if (subjInv(ws, k + 1) && (ws[k - 1].l === "så" || !verbForm(ws[k - 1].w, "strict"))) return k; break; }
+  }
+  return -1;
+}
+
+/* ---------- beskeder (elevsprog) ---------- */
+const NAVN = {"HS": "hovedsætning", "HS-sideordnet": "hovedsætning", "LS": "ledsætning", "LS-indskudt": "indskudt ledsætning"};
+const FORKLARING = {
+  "HS": "Hovedsætning: kan stå alene som en hel sætning.",
+  "HS-sideordnet": "Endnu en hovedsætning, bundet på med og, men, eller, for eller så.",
+  "LS": "Ledsætning: kan ikke stå alene. Den starter tit med et ord som at, fordi, når, hvis, som eller der.",
+  "LS-indskudt": "Indskudt ledsætning: en ledsætning midt i hovedsætningen. Den har komma på begge sider."
+};
+const B = {
+  "mangler-startkomma": (a) => `Sæt komma foran '${a}'. Her starter en ledsætning – og i spillet sætter vi altid startkomma.`,
+  "mangler-startkomma?": (a) => `Starter der en ledsætning ved '${a}'? Så skal der komma foran.`,
+  "mangler-slutkomma": (a, o) => `Ledsætningen '${a} …' står først. Sæt komma, hvor den slutter – foran '${o}'.`,
+  "mangler-slutkomma?": (a, o) => `Slutter ledsætningen '${a} …' foran '${o}'? Så skal der komma.`,
+  "mangler-komma-indskud": (a, o) => `Ledsætningen '${a} …' er skudt ind midt i sætningen. Den skal have komma på begge sider – sæt komma foran '${o}'.`,
+  "mangler-komma-indskud?": (a, o) => `Er '${a} …' skudt ind midt i sætningen? Så skal der også komma foran '${o}'.`,
+  "mangler-komma-bindeord": (a) => `Efter '${a}' kommer en ny hovedsætning med sit eget grundled og udsagnsled. Sæt komma foran '${a}'.`,
+  "mangler-komma-bindeord?": (a) => `Kommer der en ny hovedsætning efter '${a}'? Så skal der komma foran '${a}'.`,
+  "overfl-efter-indleder": (a) => `Der skal ikke være komma lige efter '${a}'. Kommaet står foran ledsætningen, ikke inde i den.`,
+  "overfl-og": (a) => `Kommer der et nyt grundled efter '${a}'? Hvis ikke (fx en opremsning, eller samme person gør to ting), skal der ikke komma foran '${a}'.`,
+  "overfl-at": () => `Kommer der et grundled efter 'at'? Hvis ikke (fx 'at vinde'), er det ikke en ledsætning – så skal der ikke komma.`,
+  "overfl-forfelt": () => `Står der en ledsætning før kommaet? Hvis ikke, skal der ikke komma her.`,
+  "overfl-som": () => `Kommer der et udsagnsled efter 'som'? Hvis ikke, er det en sammenligning – så skal der ikke komma.`,
+  "overfl-for-at": () => `'for at' + navnemåde (fx 'for at se') er ikke en ny sætning. Skal kommaet væk?`,
+  "overfl-genstand": (a) => `Står kommaet lige efter udsagnsleddet '${a}'? Mellem udsagnsled og genstandsled skal der ikke komma.`,
+  "overfl-opremsning": () => `I en opremsning skal der ikke komma foran 'og'.`,
+  "spm-tegn": () => `Er det et spørgsmål? Så skal det slutte med spørgsmålstegn.`,
+  "uden-indleder-rel": (a) => `Starter der en ledsætning ved '${a}' (som om der stod 'som' foran)? Så skal der komma.`,
+  "uden-indleder": (a) => `Starter der en ledsætning ved '${a}'? Skriv 'at' foran – eller sæt komma.`,
+  "punktum-mulighed": () => `Her kan du sætte punktum eller bruge et bindeord (og, men, for, så) – det gør sætningen tydeligere.`,
+  "mangler-hs": () => `Kan sætningen stå alene? Der er en ledsætning, men mangler der en hovedsætning?`,
+  "opremsning": () => `Er det en opremsning? Så skal der komma mellem leddene (men ikke foran det sidste 'og').`,
+  "stort-bogstav": () => `Sætningen skal starte med stort bogstav.`,
+  "slut-tegn": () => `Sætningen skal slutte med punktum, spørgsmålstegn eller udråbstegn.`
+};
+
+/* ---------- analyse af én enhed (sætning, eller replik/anførende del) ---------- */
+function analyserEnhed(ws, u0, u1, R) {
+  const clauses = [], own = new Array(ws.length).fill(null);
+  const mk = (type, extra) => { const c = Object.assign({type, hasVerb: false, verb: -1, words: 0, intro: null, introIdx: -1, parent: null, pending: false, id: clauses.length}, extra || {}); clauses.push(c); return c; };
+  let stack = [mk("HS", {first: u0})];
+  const top = () => stack[stack.length - 1];
+  const fejl = (pos, ord, slags, sikker, besked) => R.kommaFejl.push({pos, ord, slags, sikker, besked});
+  const spm = (pos, slut, slags, besked) => R.spoergsmaal.push({pos, slut, slags, besked});
+  const skip = new Set();
+  for (let i = u0; i < u1; i++) {
+    const x = ws[i];
+    let handled = false;
+    /* 1) fortsætter hovedsætningen efter en ledsætning, der står først eller er skudt ind? */
+    let pi = -1; for (let k = stack.length - 1; k >= 0; k--) if (stack[k].pending) { pi = k; break; }
+    if (pi >= 0 && !skip.has(i)) {
+      const P = stack[pi];
+      if (P.hasVerb && i > P.verb) {
+        const initial = P.type === "LS";
+        let hit = false, at = i;
+        if (P.intro === "jo") hit = x.l === "jo";
+        else if (x.cb) hit = verbForm(x.w, "exp") || (x.l === "så" && finiteAt(ws, i + 1, "exp") >= 0) || (initial && (() => { const s = subjectAt(ws, i, u0); return s && s.verb >= 0; })());
+        else if (x.l === "så" && initial && i + 1 < u1 && verbForm(ws[i + 1].w, "strict") && !ws[i + 1].cb) hit = true;
+        else if ((verbAt(ws, i, "strict") || (initial && verbAt(ws, i, "exp") && subjLike(ws, i + 1)) || (!initial && verbAt(ws, i, "exp") && /er$/.test(x.l) && i > P.verb + 1 && !subjLike(ws, i + 1))) && !(() => { for (let k = i + 1; k < u1; k++) if (ws[k].cb) return verbForm(ws[k].w, "exp") || ws[k].l === "så"; return false; })()) {
+          const pv = ws[i - 1].l;
+          const ok = !/^(og|eller|men|at|for|til|ikke)$/.test(pv) && !(ws[i - 1] && VERB.has(pv) && /^(kan|kunne|skal|skulle|vil|ville|må|måtte|tør|bør|gider|har|havde|er|var)$/.test(pv) && /e$/.test(x.l));
+          if (ok) hit = initial ? (subjLike(ws, i + 1) || (pi === 0 ? false : false)) : true;
+          if (initial && ok && !hit && pv !== "så" && x.l !== "så") hit = false;
+        }
+        if (hit) {
+          const parent = stack[pi - 1];
+          stack = stack.slice(0, pi);
+          parent.hasVerb = true; parent.verb = x.l === "så" ? i + 1 : i;
+          const typ = P.type === "LS-indskudt" ? "mangler-komma-indskud" : "mangler-slutkomma";
+          if (!x.cb) {
+            const sik = P.type === "LS-indskudt" ? (VERB.has(x.l) || verbForm(x.w, "strict")) && P.sikker : P.sikker && (VERB.has(x.l) || verbForm(x.w, "strict") || x.l === "så" || x.cb);
+            fejl(ws[i - 1].e, x.w, typ, !!sik, B[typ + (sik ? "" : "?")](P.intro || ws[P.introIdx].w, x.w));
+          }
+          P.pending = false; handled = true;
+        }
+      }
+    }
+    /* 2) ledsætning starter */
+    if (!handled && !skip.has(i)) {
+      const ls = lsStart(ws, i, u0);
+      if (ls) {
+        const T = top();
+        let pending = !T.hasVerb, type = "LS";
+        if (pending && T.words > 0) {
+          /* indskudt kun hvis det, der står foran, ligner et grundled (kort, uden udsagnsled) */
+          const pre = ws.slice(T.firstIdx, i);
+          if (pre.length <= 5 && !pre.some(y => verbForm(y.w, "exp") && !NONVERB.has(y.l))) type = "LS-indskudt"; else { pending = false; T.hasVerb = true; }
+        }
+        if (ls.intro === "jo") pending = true;
+        const C = mk(type, {intro: ls.intro, introIdx: i, verb: ls.verb, parent: T, pending, sikker: ls.sikker});
+        /* startkomma */
+        if (i > u0 && !x.cb) {
+          const pv = ws[i - 1];
+          if (KONJ_SIDE.has(pv.l) || LSORD.has(pv.l) || (stack.length > 1 && /^(og|eller|men)$/.test(pv.l))) { /* og at / men hvis: intet krav */ }
+          else if (PRAEMOD.has(pv.l) && (pv.cb || i - 1 === u0)) { /* især fordi */ }
+          else if (PRAEMOD.has(pv.l)) fejl(ws[i - 2] ? ws[i - 2].e : pv.s, pv.w, "mangler-startkomma", false, B["mangler-startkomma?"](pv.w + " " + ls.intro));
+          else fejl(pv.e, x.w, "mangler-startkomma", !!ls.sikker, B[ls.sikker ? "mangler-startkomma" : "mangler-startkomma?"](ls.intro));
+        }
+        for (let k = i; k < i + ls.n; k++) skip.add(k);
+        if (ls.verb >= 0) skip.add(ls.verb);
+        stack.push(C); handled = true;
+        if (ls.verb >= 0) { C.hasVerb = true; }
+      }
+    }
+    /* 3) sideordnende bindeord + ny helsætning */
+    if (!handled && KONJ_SIDE.has(x.l) && i > u0) {
+      const v = hsAfter(ws, i + 1, u0), T = top();
+      const pendingLS = stack.some(c => c.pending);
+      const venstreVerb = T.hasVerb && !(x.l === "så" && T.verb === i);
+      const gradSaa = x.l === "så" && i + 1 < u1 && (GRAD.has(ws[i + 1].l) || ADV.has(ws[i + 1].l) || /^(mange|meget|lidt|få|glad|glade|sur|træt|trætte|sjovt|sjov|dejligt|godt)$/.test(ws[i + 1].l) || /(ig|igt|t)$/.test(ws[i + 1].l) && !SUBJ.has(ws[i + 1].l) && !DET.has(ws[i + 1].l));
+      if (v >= 0 && venstreVerb && !gradSaa && i > T.verb && !(x.l === "for" && v !== i + 2 && !subjLike(ws, i + 1))) {
+        if (pendingLS) {   /* når vi har spist og vi har vasket op, … = to sideordnede ledsætninger */
+          const P = T; const C = mk("LS", {intro: x.l, introIdx: i, verb: v, parent: P.parent, pending: true, sikker: false, hasVerb: true});
+          stack[stack.length - 1] = C; P.pending = false;
+        } else {
+          const efterLS = T.type !== "HS" && T.type !== "HS-sideordnet";
+          const C = mk("HS-sideordnet", {intro: x.l, introIdx: i, verb: v, hasVerb: false});
+          stack = [C];
+          if (!x.cb) fejl(ws[i - 1].e, x.w, "mangler-komma-bindeord", !efterLS, B[efterLS ? "mangler-komma-bindeord?" : "mangler-komma-bindeord"](x.w));
+        }
+        skip.add(v); handled = true;
+      } else if (x.cb && /^(og|eller)$/.test(x.l) && v < 0 && !(i + 1 < u1 && LSORD.has(ws[i + 1].l))) {
+        const vp = i + 1 < u1 && verbForm(ws[i + 1].w, "strict");
+        fejl(x.cbPos, x.w, "overflødigt", false, vp ? B["overfl-og"](x.w) : B["overfl-opremsning"]());
+      }
+    }
+    /* 4) komma + nyt grundled og udsagnsled uden bindeord */
+    if (!handled && x.cb && i > u0 && !stack.some(c => c.pending) && !KONJ_SIDE.has(x.l) && !(top().introIdx >= 0 && i <= top().verb)) {
+      const T = top(); const s = subjectAt(ws, i, u0);
+      const inv = !s ? hsAfter(ws, i, u0) : -1;
+      if (T.hasVerb && ((s && s.verb >= 0) || inv >= 0) && !LSORD.has(x.l)) {
+        const pv = ws[i - 1];
+        const relativ = s && PRON_STAERK.has(x.l) && (ws.slice(Math.max(u0, i - 3), i).some(y => SUPERL.has(y.l) || /este$/.test(y.l) || /^(alt|noget|eneste)$/.test(y.l))
+          || (isNounish(pv.w) && !DET.has(pv.l) && ws.slice(Math.max(u0, i - 3), i - 1).some(y => /^(den|det|de)$/.test(y.l))));
+        if ((SIGE.has(pv.l) || relativ) && s) {   /* Hun sagde, han ville komme = ledsætning uden indleder */
+          const C = mk("LS", {intro: null, introIdx: i, verb: s.verb, parent: T, hasVerb: true}); stack.push(C); skip.add(s.verb);
+        } else {
+          const C = mk("HS-sideordnet", {intro: null, introIdx: i, verb: s ? s.verb : inv, splejs: true, hasVerb: true});
+          stack = [C]; skip.add(s ? s.verb : inv);
+          spm(x.cbPos, x.cbPos + 1, "punktum-mulighed", B["punktum-mulighed"]());
+        }
+        handled = true;
+      }
+    }
+    /* 5) ledsætning uden indleder efter sige/tro-udsagnsord, uden komma */
+    const relUden = !handled && !x.cb && i > u0 + 2 && PRON_STAERK.has(x.l) && top().hasVerb && top().verb < i - 2 && isNounish(ws[i - 1].w) && !verbForm(ws[i - 1].w, "strict")
+      && ws.slice(Math.max(u0, i - 4), i - 1).some(y => SUPERL.has(y.l) || /este$/.test(y.l) || /^(den|det|de|alt|noget|eneste)$/.test(y.l)) && !ws.slice(Math.max(u0, i - 4), i).some(y => y.cb);
+    if (relUden) {
+      const s = subjectAt(ws, i, u0);
+      if (s && s.verb >= 0) {
+        const C = mk("LS", {intro: null, introIdx: i, verb: s.verb, parent: top(), hasVerb: true}); stack.push(C); skip.add(s.verb);
+        fejl(ws[i - 1].e, x.w, "mangler-startkomma", false, B["uden-indleder-rel"](x.w)); handled = true;
+      }
+    }
+    if (!handled && !x.cb && i > u0 && SIGE.has(ws[i - 1].l) && top().hasVerb && top().verb === i - 1 && PRON_STAERK.has(x.l)) {
+      const s = subjectAt(ws, i, u0);
+      if (s && s.verb >= 0) {
+        const C = mk("LS", {intro: null, introIdx: i, verb: s.verb, parent: top(), hasVerb: true}); stack.push(C); skip.add(s.verb);
+        fejl(ws[i - 1].e, x.w, "mangler-startkomma", false, B["uden-indleder"](x.w));
+      }
+    }
+    /* overflødige kommaer */
+    if (x.cb && i > u0) {
+      const pv = ws[i - 1];
+      if (!handled && x.l === "som" && !lsStart(ws, i, u0)) fejl(x.cbPos, x.w, "overflødigt", false, B["overfl-som"]());
+      if (!handled && x.l === "for" && i + 1 < u1 && ws[i + 1].l === "at" && !lsStart(ws, i, u0)) fejl(x.cbPos, x.w, "overflødigt", false, B["overfl-for-at"]());
+      { const T0 = top(), nx = ws[i + 1];
+        if (!handled && (T0.type === "HS" || T0.type === "HS-sideordnet") && T0.verb === i - 1 && !LSORD.has(x.l) && !KONJ_SIDE.has(x.l) && !HILSEN.has(x.l) && !PRON_STAERK.has(x.l)
+            && !(isCap(x.w) && (!nx || nx.brk)) && !/^(her|der|nu|så|ja|nej)$/.test(x.l) && !SIGE.has(pv.l) && !IMPER.has(pv.l))
+          fejl(x.cbPos, x.w, "overflødigt", false, B["overfl-genstand"](pv.w)); }
+      if (/^(fordi|hvis|selvom|mens|når)$/.test(pv.l) && own[i - 1] && own[i - 1].introIdx === i - 1) fejl(x.cbPos, x.w, "overflødigt", true, B["overfl-efter-indleder"](pv.w));
+      if (x.l === "at" && !handled && i + 1 < u1 && !subjLike(ws, i + 1) && (INF.has(ws[i + 1].l) || /e$/.test(ws[i + 1].l))) fejl(x.cbPos, x.w, "overflødigt", false, B["overfl-at"]());
+      const T = top();
+      if (!handled && T.type === "HS" && !T.hasVerb && T.words >= 2 && !stack.some(c => c.pending) && verbForm(x.w, "exp")
+          && !ws.slice(T.firstIdx + 1, i).some(y => y.cb) && !HILSEN.has(ws[T.firstIdx].l) && clauses.length === 1) fejl(x.cbPos, x.w, "overflødigt", false, B["overfl-forfelt"]());
+    }
+    /* ordet tilhører øverste sætning */
+    const T = top();
+    if (T.words === 0) T.firstIdx = i;
+    T.words++; own[i] = T;
+    if (!T.hasVerb && !skip.has(i) && i > (T.introIdx >= 0 ? T.introIdx : -1)) {
+      const firstWord = i === T.firstIdx;
+      if (verbAt(ws, i, firstWord ? "strict" : "exp") || (firstWord && verbForm(x.w, "exp") && subjLike(ws, i + 1)) || (i === u0 && IMPER.has(x.l))) { T.hasVerb = true; T.verb = i; }
+    }
+    if (T.verb === i) T.hasVerb = true;
+  }
+  /* oprydning: ledsætning der aldrig blev afløst → ikke indskudt alligevel */
+  for (const c of clauses) if (c.pending && c.type === "LS-indskudt") c.type = "LS";
+  /* opremsning af navne uden komma: "Sara Ali og Emma" */
+  for (let i = u0; i + 3 < u1; i++) if (isCap(ws[i].w) && isCap(ws[i + 1].w) && ws[i + 2].l === "og" && isCap(ws[i + 3].w) && !ws[i + 1].cb && i > u0 && !FUNC.has(ws[i].l) && !FUNC.has(ws[i + 1].l)) spm(ws[i].e, ws[i + 1].s, "opremsning", B.opremsning());
+  return {clauses, own};
+}
+
+/* ---------- belønning ---------- */
+function vurder(clauses) {
+  const hs = clauses.filter(c => (c.type === "HS" || c.type === "HS-sideordnet") && !c.splejs && c.words > 0).length;
+  const ls = clauses.filter(c => c.type === "LS" || c.type === "LS-indskudt").length;
+  const ind = clauses.filter(c => c.type === "LS-indskudt").length;
+  let n;
+  if (ls === 0) n = 1;
+  else if (ls === 1) n = (ind ? 3 : 2) + (hs >= 2 ? 1 : 0);
+  else if (ls === 2) n = hs >= 2 ? 5 : 4;
+  else n = 5;
+  return {niveau: n, hs, ls, ind};
+}
+const POINT = [0, 1, 2, 3, 5, 8];   /* to korrekt kommaterede helsætninger (med bindeord) giver 2 i stedet for 1 */
+const ROS = ["", "klar og tydelig. Byg videre med en ledsætning (fx med 'fordi' eller 'når')", "god konstruktion!", "flot konstruktion!", "stærk konstruktion!", "mesterkonstruktion!"];
+
+function analyser(tekst) {
+  const t = String(tekst || "");
+  const out = {saetninger: [], point: 0};
+  for (const {s, e} of splitSaetninger(t)) {
+    const R = {tekst: t.slice(s, e), start: s, slut: e, dele: [], struktur: "", kommaFejl: [], spoergsmaal: [], andreFejl: [], niveau: 0, stjerner: 0, point: 0, ros: ""};
+    const ws = ordliste(t, s, e);
+    /* sikre: stort begyndelsesbogstav og slut-tegn */
+    const f = R.tekst.search(/\S/);
+    if (!ws.length) continue;   /* kun tegn – ingen sætning */
+    if (f >= 0 && /\p{Ll}/u.test(R.tekst[f])) { const m = R.tekst.slice(f).match(/^\p{L}+/u); R.andreFejl.push({pos: s + f, slut: s + f + (m ? m[0].length : 1), slags: "stort-bogstav", sikker: true, besked: B["stort-bogstav"]()}); }
+    if (!/[.?!]["»«”“')]*$/.test(R.tekst)) R.andreFejl.push({pos: e, slut: e, slags: "slut-tegn", sikker: true, besked: B["slut-tegn"]()});
+    if (/\.$/.test(R.tekst) && ws.length && !ws.some(y => y.cb || y.brk)) {
+      const w0 = ws[0];
+      if ((HV.has(w0.l) && ws.length > 2 && verbForm(ws[1].w, "strict")) || (!FUNC.has(w0.l) && VERB.has(w0.l) && ws.length > 1 && (PRON_STAERK.has(ws[1].l) || /^(det|der)$/.test(ws[1].l) || ws[1].w === "I")))
+        R.spoergsmaal.push({pos: e - 1, slut: e, slags: "spoergsmaalstegn", besked: B["spm-tegn"]()});
+    }
+    /* enheder: replik og anførende sætning analyseres hver for sig */
+    const units = []; let u = 0;
+    for (let i = 1; i <= ws.length; i++) if (i === ws.length || ws[i].brk) { units.push([u, i]); u = i; }
+    let alle = [];
+    for (const [a, b] of units) {
+      if (a >= b) continue;
+      const {clauses, own} = analyserEnhed(ws, a, b, R);
+      /* dele = sammenhængende stykker med samme ejer */
+      let i = a;
+      while (i < b) {
+        const c = own[i]; let k = i; while (k + 1 < b && own[k + 1] === c) k++;
+        const fortsat = R.dele.some(d => d._c === c);
+        R.dele.push({type: c.type, start: ws[i].s, slut: ws[k].e, indleder: c.intro || null, fortsat, _c: c});
+        i = k + 1;
+      }
+      alle = alle.concat(clauses.filter(c => c.words > 0).sort((p, q) => p.firstIdx - q.firstIdx));
+    }
+    R.dele.forEach(d => delete d._c);
+    R.struktur = alle.map(c => c.type).join("+");
+    if (alle.length && alle.every(c => c.type.startsWith("LS")) && !R.kommaFejl.length)
+      R.spoergsmaal.push({pos: s, slut: e, slags: "mangler-hs", besked: B["mangler-hs"]()});
+    /* point – kun når kommaerne er rigtige */
+    const v = vurder(alle);
+    R.niveau = v.niveau; R.stjerner = v.niveau;
+    const sikre = R.kommaFejl.filter(x => x.sikker);
+    const beskriv = alle.filter(c => !c.splejs).map(c => NAVN[c.type]).join(" + ");
+    if (!ws.length) { R.niveau = R.stjerner = 0; }
+    else if (!sikre.length && R.andreFejl.length) {
+      R.point = 0; R.stjerner = 0;
+      R.ros = "Næsten! " + R.andreFejl.map(a => a.slags === "stort-bogstav" ? "Husk stort bogstav først i sætningen." : "Husk tegnet til sidst.").join(" ");
+    }
+    else if (sikre.length) {
+      const k = sikre[0];
+      R.point = 0; R.stjerner = 0;   /* niveau bevares, så spillet kan vise "næsten 4 stjerner" */
+      R.ros = "Næsten! Tjek kommaet foran '" + (k.slags === "overflødigt" ? k.ord : k.ord) + "'" + (k.slags === "overflødigt" ? " – der skal ikke være et." : ".");
+    } else {
+      R.point = POINT[v.niveau] + (v.niveau === 1 && v.hs >= 2 ? 1 : 0);
+      R.ros = "Din sætning: " + beskriv + " – " + ROS[v.niveau];
+      if (R.kommaFejl.length) R.ros += " Kig lige på det gule spørgsmål.";
+    }
+    R.kommaFejl.sort((a, b) => a.pos - b.pos);
+    out.saetninger.push(R);
+    out.point += R.point;
+  }
+  return out;
+}
+
+const API = {analyser, FORKLARING, NAVN, _intern: {splitSaetninger, ordliste, lsStart, subjectAt, verbForm, hsAfter}};
+if (typeof module !== "undefined" && module.exports) module.exports = API; else root.SAETNING = API;
+})(typeof window !== "undefined" ? window : this);
 
 </script>
 <script>
@@ -1124,6 +1738,8 @@ const BANK = D.bank || [], H = D.historie && D.historie.kapitler && D.historie.k
 const KV = (D.verden && D.verden.kvarterer) || [];
 const TEST =  false;
 /* Din tur er altid til for eleverne. URL-parameteren dintur (fra/kort) virker KUN i testversionen */
+/* Sætningssmeden er et trin i missionen (efter den store tekst). URL-parameteren smed=fra virker KUN i testversionen */
+const SMED_TIL =  true;
 const DINTUR =  "til";
 
 /* ---------- kvarterer, regler, hvorfor-kort ---------- */
@@ -1160,21 +1776,22 @@ const TING_IC = {opslagstavle: "📌", seddel: "📄", "bænk": "🪑", skilt: "
 
 /* ---------- lagring (kun i browseren; alt i try/catch) ---------- */
 let LS = "rv-gaest", SV;
-const freshBy = () => ({pos: null, k: {}});
-const fresh = () => ({coins: 0, stars: {}, lvl: {}, hist: {}, seen: [], tips: 0, kl: 8, sound: true, look: {cap: "blaa", glas: "ingen", kop: "hvid"}, owned: ["blaa", "ingen", "hvid"], story: {intro: false, kap: {}, spor: {}, laas: {}, slut: false}, by: freshBy()});
+const freshBy = () => ({pos: null, k: {}, q: {}, lille: {}});
+const fresh = () => ({coins: 0, stars: {}, lvl: {}, hist: {}, seen: [], tips: 0, kl: 8, sound: true, look: {cap: "blaa", glas: "ingen", kop: "hvid"}, owned: ["blaa", "ingen", "hvid"], maerker: {}, story: {intro: false, kap: {}, spor: {}, laas: {}, slut: false}, by: freshBy()});
 function loadSV() { let s = null; try { s = JSON.parse(localStorage.getItem(LS) || "null"); } catch (e) { s = null; } SV = Object.assign(fresh(), s || {}); SV.story = Object.assign(fresh().story, SV.story || {}); SV.by = Object.assign(freshBy(), SV.by || {}); }
 function saveLocal() { try { localStorage.setItem(LS, JSON.stringify(SV)); } catch (e) {} }
 function save() { saveLocal(); if (typeof S !== "undefined" && S.token) pushSoon(); OBJ = null; }
 /* ---------- fremskridt på serveren (kun loggede ind; gæster bruger localStorage) ---------- */
-const PROG_KEYS = ["coins", "stars", "lvl", "hist", "tips", "kl", "sound", "look", "owned", "story", "by"];
+const PROG_KEYS = ["coins", "stars", "lvl", "hist", "tips", "kl", "sound", "look", "owned", "maerker", "story", "by"];
 function progOf(o) { const p = {}; PROG_KEYS.forEach(k => { if (o[k] != null) p[k] = o[k]; }); return p; }
 /* hvor langt er eleven nået: låse vægter mest, så fundne steder og runder */
-const point = o => { const b = (o && o.by && o.by.k) || {}; let n = Object.values((o && o.story && o.story.laas) || {}).filter(Boolean).length * 100; for (const k of Object.values(b)) n += Object.keys(k.fundet || {}).length * 3 + (k.st || 0) * 2 + (k.dt ? 2 : 0) + (k.ank ? 1 : 0); return n; };
+const point = o => { const b = (o && o.by && o.by.k) || {}; let n = Object.values((o && o.story && o.story.laas) || {}).filter(Boolean).length * 100; for (const k of Object.values(b)) n += Object.keys(k.fundet || {}).length * 3 + (k.st || 0) * 2 + (k.dt ? 2 : 0) + (k.sm ? 2 : 0) + (k.ank ? 1 : 0); return n; };
 function fletK(a, b) {
   a = a || {}; b = b || {};
   const vg = (a.st || 0) >= (b.st || 0) ? a : b;
   const f = {}; for (const k of new Set(Object.keys(a.forkert || {}).concat(Object.keys(b.forkert || {})))) f[k] = Math.max(+(a.forkert || {})[k] || 0, +(b.forkert || {})[k] || 0);
-  return {ank: !!(a.ank || b.ank), fundet: Object.assign({}, a.fundet, b.fundet), forkert: f, set: Object.assign({}, a.set, b.set), st: Math.max(a.st || 0, b.st || 0), valg: vg.valg || [], stDone: !!(a.stDone || b.stDone), dt: !!(a.dt || b.dt)};
+  return {ank: !!(a.ank || b.ank), fundet: Object.assign({}, a.fundet, b.fundet), forkert: f, set: Object.assign({}, a.set, b.set), st: Math.max(a.st || 0, b.st || 0), valg: vg.valg || [], stDone: !!(a.stDone || b.stDone), dt: !!(a.dt || b.dt),
+    sm: !!(a.sm || b.sm), smSprang: !!(a.sm && b.sm ? a.smSprang && b.smSprang : (a.sm ? a.smSprang : b.smSprang)), smN: Math.max(a.smN || 0, b.smN || 0), smBest: Math.max(a.smBest || 0, b.smBest || 0), smT: [...new Set((a.smT || []).concat(b.smT || []))].slice(-10)};
 }
 /* flet lokalt og server: fundne steder, runder og låse lægges sammen; resten fra den, der er nået længst (lige: flest mønter) */
 function flet(lok, srv) {
@@ -1186,8 +1803,12 @@ function flet(lok, srv) {
   const sa = Object.assign(fresh().story, a.story || {}), sbb = Object.assign(fresh().story, b.story || {});
   out.story = {intro: !!(sa.intro || sbb.intro), slut: !!(sa.slut || sbb.slut), kap: Object.assign({}, sa.kap, sbb.kap), spor: Object.assign({}, sa.spor, sbb.spor), laas: Object.assign({}, sa.laas, sbb.laas)};
   const ba = Object.assign(freshBy(), a.by || {}), bb = Object.assign(freshBy(), b.by || {});
-  out.by = {pos: (win === b ? bb.pos : ba.pos) || ba.pos || bb.pos, k: {}};
+  out.by = {pos: (win === b ? bb.pos : ba.pos) || ba.pos || bb.pos, k: {}, q: {}, lille: Object.assign({}, ba.lille, bb.lille), mini: (win === b ? bb : ba).mini};
   for (const id of new Set(Object.keys(ba.k).concat(Object.keys(bb.k)))) out.by.k[id] = fletK(ba.k[id], bb.k[id]);
+  /* quests: den, der er nået længst (done > klar > aktiv > tilbud) */
+  const QR = {tilbud: 0, aktiv: 1, klar: 2, done: 3};
+  for (const id of new Set(Object.keys(ba.q || {}).concat(Object.keys(bb.q || {})))) { const x = (ba.q || {})[id] || {}, y = (bb.q || {})[id] || {}; out.by.q[id] = (QR[x.s] || 0) >= (QR[y.s] || 0) ? x : y; }
+  out.maerker = Object.assign({}, a.maerker, b.maerker);
   out.owned = [...new Set((a.owned || []).concat(b.owned || []))];
   return out;
 }
@@ -1205,7 +1826,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
 const rnd = n => Math.floor(Math.random() * n);
 const shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const SECTIONS = ["sLogin", "sWorld", "sShop"], LAYERS = ["sPlay", "sWrite"];
+const SECTIONS = ["sLogin", "sWorld", "sShop"], LAYERS = ["sPlay", "sWrite", "sSmed"];
 function show(id) {
   if (LAYERS.includes(id)) { LAYERS.forEach(s => $(s).hidden = s !== id); document.body.classList.add("lag"); $(id).scrollTop = 0; return; }
   LAYERS.forEach(s => $(s).hidden = true); document.body.classList.remove("lag");
@@ -1292,7 +1913,7 @@ $("fLogin").onsubmit = async e => {
   let srv = null; try { const f = await sb.rpc("rv_hent_fremskridt", {p_token: d.token}); if (!f.error) srv = f.data; else flash("Kunne ikke hente dit fremskridt – du spiller videre fra denne computer"); } catch (err) { srv = null; }
   $("le").textContent = ""; startAs("rv-" + d.alias, [7, 8, 9].includes(d.klassetrin) ? Math.min(8, d.klassetrin) : 8, srv);
 };
-$("bOut").onclick = () => { if (SV) { SV.by.pos = {x: G.p.x, y: G.p.y}; saveLocal(); } if (pushT || S.token) pushNow(); S.token = null; S.alias = null; try { localStorage.removeItem("rv-token"); sessionStorage.removeItem("rv-token"); } catch (e) {} G.on = false; show("sLogin"); };
+$("bOut").onclick = () => { G.jagt = null; jagtHud(); if (SV) { SV.by.pos = {x: G.p.x, y: G.p.y}; saveLocal(); } if (pushT || S.token) pushNow(); S.token = null; S.alias = null; try { localStorage.removeItem("rv-token"); sessionStorage.removeItem("rv-token"); } catch (e) {} G.on = false; show("sLogin"); };
 
 /* ---------- niveau ---------- */
 const startLvl = b => SV.kl >= 8 && ["R1", "R2", "R3"].includes(b) ? 2 : 1;
@@ -1325,7 +1946,8 @@ const WD = V.lav();
 const PLAC = KV.map((k, vi) => V.placer(WD, k, vi));
 const SPOR = {}; if (H) H.kapitler.forEach(k => (k.spor || []).forEach(s => SPOR[s.id] = s));
 const kap = vi => H ? H.kapitler.find(k => k.verden === (KV[vi] || VERDENER[vi]).navn) || H.kapitler[vi] : null;
-function kst(vi) { const id = KV[vi] ? KV[vi].id : "K" + (vi + 1); SV.by.k[id] = Object.assign({ank: false, fundet: {}, forkert: {}, set: {}, st: 0, valg: [], stDone: false, dt: false}, SV.by.k[id] || {}); return SV.by.k[id]; }
+/* samme objekt hver gang (standardværdier fyldes på stedet), så en ændring via en gammel reference ikke går tabt */
+function kst(vi) { const id = KV[vi] ? KV[vi].id : "K" + (vi + 1), k = SV.by.k[id] || (SV.by.k[id] = {}); const D0 = {ank: false, fundet: {}, forkert: {}, set: {}, st: 0, valg: [], stDone: false, dt: false, sm: false}; for (const x in D0) if (k[x] === undefined) k[x] = D0[x]; return k; }
 const synlig = vi => vi === 0 || !!SV.story.laas[vi - 1];
 const aabent = () => [0, 1, 2, 3, 4].map(i => !!SV.story.laas[i]);
 /* kæden af steder: ankomst.naeste → sted.naeste … → "ST" */
@@ -1344,6 +1966,8 @@ function maal(vi) {
   const ch = kaede(vi), i = ch.findIndex(s => !k.fundet[s.id]);
   if (i >= 0) return {type: "sted", sted: ch[i], i};
   if (!k.stDone) return {type: "st", i: ch.length};
+  /* v3 §4: Sætningssmeden – én sætning med kvarterets konstruktion (startkomma), før Din tur. Allerede åbnede låse genåbnes ikke */
+  if (!k.sm && !SV.story.laas[vi] && SMED_TIL) return {type: "smed"};
   if (!k.dt && DINTUR !== "fra") return {type: "dintur"};
   if (!SV.story.laas[vi]) return {type: "laas"};
   return null;
@@ -1354,6 +1978,7 @@ function gaade(vi) {
   const m = maal(vi), K = KV[vi]; if (!m) return null;
   if (m.type === "npc") return {txt: "Tal med " + K.ankomst.npc + " – personen med ! over hovedet.", ic: "❗"};
   if (m.type === "sted" || m.type === "st") { const ch = kaede(vi), p = m.i === 0 ? K.ankomst : ch[m.i - 1]; return {txt: p.gaade, hint: p.hint, ic: "🕵️", maal: m}; }
+  if (m.type === "smed") return {txt: "Find Sætningssmeden (⚒) i kvarteret, og smed én sætning: " + krav(vi).navn + ".", ic: "⚒️"};
   if (m.type === "dintur") return {txt: K.dintur.npc + " har en opgave til dig. Find personen med !", ic: "✍️"};
   return {txt: "Du har alle ledetråde. Gå til " + laasSted(vi).toLowerCase() + " (!), og åbn låsen med en kode.", ic: "🔐"};
 }
@@ -1376,6 +2001,7 @@ function objs() {
     const P0 = slot("P"); if (P0) out.push({type: "oeve", vi, x: P0.x, y: P0.y, ting: "oeve", label: "Øvehjørnet", marker: null});
     if (vi < 4) { const f = WD.porte[vi].felter.find(([x, y]) => WD.dist[y * V.W + x] === vi); out.push({type: "laas", vi, x: f[0], y: f[1], ting: "port", label: laasSted(vi), marker: m && m.type === "laas" ? "!" : null}); }
     else { const L0 = slot("L"); if (L0) out.push({type: "laas", vi, x: L0.x, y: L0.y, ting: "mikrofon", label: laasSted(vi), marker: m && m.type === "laas" ? "!" : SV.story.laas[vi] ? "✓" : null}); }
+    if (on) out.push(...questObjs(vi)); else out.push(...questObjs(vi).filter(o => o.type === "smed"));
     if (!on) out.forEach(o => { if (o.vi === vi) o.skjult = true; });
   });
   return (OBJ = out);
@@ -1428,7 +2054,9 @@ cv.addEventListener("pointerdown", e => {
   const r = cv.getBoundingClientRect(), ex = e.clientX - r.left, ey = e.clientY - r.top;
   if (G.mini && MINI && ex >= MINI.ox - 4 && ey <= MINI.oy + V.H * MINI.s + 4) return;
   const c = cam(), wx = (ex - G.w / 2) / G.T + c.x, wy = (ey - G.h / 2) / G.T + c.y;
-  gaaTil(Math.floor(wx), Math.floor(wy));
+  /* en person, der går rundt: gå hen til personen (den venter på dig) – men en ting på det klikkede felt går forud */
+  const tx = Math.floor(wx), ty = Math.floor(wy), pe = !objs().some(o => o.x === tx && o.y === ty && !o.skjult) && BEB.find(p => synlig(p.vi) && Math.hypot(p.m.x - wx, p.m.y - wy) < .75);
+  if (pe) gaaTilPerson(pe); else gaaTil(tx, ty);
   e.preventDefault(); focusWorld();
 });
 /* klik/tryk: gå til et felt – eller hen til en ting og undersøg den */
@@ -1442,7 +2070,14 @@ function gaaTil(tx, ty) {
   G.path = p; G.goal = o || null; G.keys = {};
   if (!p.length && o) interact(o);
 }
+const oid = o => o.sted ? o.sted.id : o.type + ":" + o.vi + (o.ch ? ":" + o.ch : "") + (o.q ? ":" + o.q.id + ":" + o.k : "");
 const dist = (o, p) => Math.hypot(o.x + .5 - p.x, o.y + .5 - p.y);
+function gaaTilPerson(pe) {
+  const ab = aabent(), fra = [Math.floor(G.p.x), Math.floor(G.p.y)], p = V.sti(WD, ab, fra, [Math.floor(pe.m.x), Math.floor(pe.m.y)]);
+  if (!p) { flash("Der kan du ikke komme hen endnu"); return; }
+  G.path = p; G.goal = pe; G.keys = {};
+  if (!p.length) { G.goal = null; interact(pe); }
+}
 function loop(ts) {
   G.raf = requestAnimationFrame(loop);
   const dt = Math.min(.05, (ts - (G.last || ts)) / 1000); G.last = ts;
@@ -1465,12 +2100,15 @@ function step(dt) {
   }
   /* nærmeste ting */
   let best = null, bd = 1.4;
-  for (const o of objs()) { if (o.skjult) continue; const d = dist(o, G.p); if (d < bd) { bd = d; best = o; } }
+  for (const o of objs()) { if (o.skjult || o.type === "jagtting") continue; const d = dist(o, G.p); if (d < bd) { bd = d; best = o; } }
+  /* personer, der går rundt, kun hvis der ikke står en ting tæt ved (tingene går forud) */
+  if (!best) { let pd = 1.3; for (const pe of BEB) { if (!synlig(pe.vi)) continue; const d = dist(pe, G.p); if (d < pd) { pd = d; best = pe; } } }
   if (best !== G.naer) {
     G.naer = best;
     $("prompt").hidden = !best;
-    if (best) { $("bAct").textContent = (best.type === "npc" || best.type === "dintur" ? "💬 Tal med " : best.type === "oeve" ? "✎ Gå ind i " : best.type === "laas" ? "🔐 " : "🔎 Undersøg: ") + best.label + " (E)"; $("sr").textContent = "Du står ved " + best.label + ". Tryk E for at undersøge."; }
+    if (best) { $("bAct").textContent = (best.type === "npc" || best.type === "dintur" || best.type === "beboer" ? "💬 Tal med " : best.type === "smed" ? "⚒️ " : best.type === "oeve" ? "✎ Gå ind i " : best.type === "laas" ? "🔐 " : "🔎 Undersøg: ") + best.label + " (E)"; $("sr").textContent = "Du står ved " + best.label + ". Tryk E for at undersøge."; }
   }
+  beboereStep(dt); jagtStep(dt);
   /* nyt kvarter */
   const kv = V.kvarterVed(WD, G.p.x, G.p.y);
   if (kv !== G.kv && kv >= 0) { G.kv = kv; updateGaade(); if (KV[kv] && synlig(kv)) { flash((VERDENER[kv] || {}).ic + " " + KV[kv].navn); if (!kst(kv).ank) $("sr").textContent = "Nyt kvarter: " + KV[kv].navn + ". Tal med " + KV[kv].ankomst.npc + "."; } }
@@ -1479,7 +2117,7 @@ function step(dt) {
 $("bAct").onclick = () => { if (G.naer) interact(G.naer); };
 function draw() {
   const c = cam(), look = SV.look, capC = (LOOK.cap.items.find(x => x[0] === look.cap) || LOOK.cap.items[0])[3];
-  const ob = objs(), syn = [0, 1, 2, 3, 4].map(synlig);
+  const ob = objs().concat(BEB.filter(p => synlig(p.vi))), syn = [0, 1, 2, 3, 4].map(synlig);
   V.tegn(cx, WD, {cam: c, T: G.T, w: G.w, h: G.h, t: G.t, aabent: aabent(), synlig: syn, objs: ob.filter(o => !o.skjult), spiller: {x: G.p.x, y: G.p.y, gaar: G.p.gaar, kasket: capC, glas: look.glas, jakke: "#d9a066"}, maal: G.path.length ? {x: G.path[G.path.length - 1][0], y: G.path[G.path.length - 1][1]} : null, naer: G.naer});
   if (G.mini) { const mw = Math.min(G.w * .42, 252), s = mw / V.W; MINI = V.minikort(cx, WD, {x: G.w - mw - 12, y: 12 + (G.w < 600 ? 50 : 0), w: mw, h: V.H * s}, {synlig: syn, aabent: aabent(), objs: ob.filter(o => !o.skjult), spiller: G.p}); }
 }
@@ -1504,6 +2142,11 @@ function interact(o) {
   const vi = o.vi, k = kst(vi), K = KV[vi], m = maal(vi);
   if (o.type === "npc") return ankomst(vi);
   if (o.type === "oeve") return oevehjoerne(vi);
+  /* v3 §4: personer, quests og smedjen kræver ikke, at missionen er nået hertil */
+  if (o.type === "beboer") return beboerTal(o);
+  if (o.type === "qting") return questTing(o);
+  if (o.type === "jagtting") return;
+  if (o.type === "smed") return smedAaben(vi);
   if (!k.ank) return modal('<span class="kunde">' + esc((VERDENER[vi] || {}).ic) + " " + esc(o.label) + "</span><p>Tal først med <b>" + esc(K.ankomst.npc) + "</b> (!). Personen ved, hvor du skal begynde.</p>" + btnRow('<button class="main" data-ok>OK</button>'));
   if (o.type === "sted") {
     if (k.fundet[o.sted.id]) return modal('<span class="kunde">' + esc(TING_IC[o.ting] || "🔎") + " " + esc(o.label) + '</span><p>Her har du allerede været.</p><div class="note"><b>Ledetråd:</b> ' + esc(o.sted.ledetraad) + "</div>" + btnRow('<button class="main" data-ok>OK</button>'));
@@ -1519,12 +2162,12 @@ function interact(o) {
   }
   if (o.type === "dintur") {
     if (m && m.type === "dintur") return dinTur(vi);
-    return modal('<span class="kunde">💬 ' + esc(o.label) + "</span><p>" + (k.dt ? "Tak for din tekst! Nu mangler du kun låsen." : "Hej! Kom tilbage, når du har rettet " + esc((K.stortekst.sted || "den store tekst").toLowerCase()) + ". Så har jeg en skriveopgave til dig.") + "</p>" + btnRow('<button class="main" data-ok>OK</button>'));
+    return modal('<span class="kunde">💬 ' + esc(o.label) + "</span><p>" + (k.dt ? "Tak for din tekst! Nu mangler du kun låsen." : k.stDone && !k.sm && SMED_TIL ? "Hej! Besøg først Sætningssmeden (⚒) i kvarteret – så har jeg en skriveopgave til dig." : "Hej! Kom tilbage, når du har rettet " + esc((K.stortekst.sted || "den store tekst").toLowerCase()) + ". Så har jeg en skriveopgave til dig.") + "</p>" + btnRow('<button class="main" data-ok>OK</button>'));
   }
   if (o.type === "laas") {
     if (SV.story.laas[vi]) return modal('<span class="kunde">🔓 ' + esc(o.label) + "</span><p>Låsen er åben. Koden var <b>" + esc(laasFor(vi).facit) + "</b>.</p>" + btnRow('<button class="main" data-ok>OK</button>'));
     if (m && m.type === "laas") return lockQuiz(vi, () => afterLock(vi));
-    const mangler = !k.stDone ? "Find alle ledetrådene, og ret " + (K.stortekst.sted || "den store tekst").toLowerCase() + " først." : "Tal først med " + K.dintur.npc + " (!).";
+    const mangler = !k.stDone ? "Find alle ledetrådene, og ret " + (K.stortekst.sted || "den store tekst").toLowerCase() + " først." : !k.sm && SMED_TIL ? "Besøg først Sætningssmeden (⚒)." : "Tal først med " + K.dintur.npc + " (!).";
     return modal('<span class="kunde">🔒 ' + esc(o.label) + "</span><p>Låsen kræver en kode, og den kan du først finde, når kvarterets sag er løst. " + esc(mangler) + "</p>" + btnRow('<button class="main" data-ok>OK</button>'));
   }
 }
@@ -1925,20 +2568,23 @@ function finale() {
 /* ---------- notesbog: gåde, hint, ledetråde ---------- */
 function notesbog() {
   if (!active() && $("ov").hidden === false) return;
-  let h = "";
+  const mk = Object.values(SV.maerker || {});
+  let h = '<div class="kvh"><h3>🏅 Mærker</h3><span class="pill">' + mk.length + "</span></div>" + (mk.length ? '<p>' + mk.map(m => '<span class="pill" style="margin:3px">' + esc(m.ic) + " " + esc(m.navn) + ' <span class="sub">· ' + esc(m.kv) + "</span></span>").join(" ") + "</p>" : '<p class="sub">Klar quests (★) og smed lange sætninger (⚒) for at få mærker.</p>');
   KV.forEach((K, vi) => {
     if (!synlig(vi)) return;
     const k = kst(vi), g = gaade(vi), ch = kaede(vi), n = ch.filter(s => k.fundet[s.id]).length;
+    const ql = (LIV[vi] || {quests: []}).quests.map(q => { const s = qst(q.id).s; return esc(q.ic) + " " + esc(q.titel) + ": " + (s === "done" ? "✓" : s === "aktiv" ? (q.type === "sedler" ? Object.keys(qst(q.id).hentet).length + "/3" : "i gang") : s === "klar" ? "gå tilbage til " + esc(q.giver.navn) : "★ tal med " + esc(q.giver.navn)); });
     h += '<div class="kvh"><h3>' + esc((VERDENER[vi] || {}).ic) + " " + esc(K.navn) + '</h3><span class="pill">' + (SV.story.laas[vi] ? "🔓 løst" : n + " / " + ch.length + " ledetråde") + "</span></div>";
     if (g && !SV.story.laas[vi]) { const f = g.maal && g.maal.type === "sted" ? k.forkert[g.maal.sted.id] || 0 : 0; h += '<div class="note" style="border-color:#9b5de5"><b>' + (g.maal ? "Gåden" : "Næste skridt") + ":</b> " + esc(g.txt) + (f >= 2 && g.hint ? '<br><b>💡 Hint:</b> ' + esc(g.hint) : "") + "</div>"; }
     h += ch.filter(s => k.fundet[s.id]).map(s => '<div class="note"><b>' + esc(s.navn) + ":</b> " + esc(s.ledetraad) + (s.opgave && s.opgave.kilde === "spor" && SV.story.spor[s.opgave.id] ? '<br><span class="sub">🔎 ' + esc(SV.story.spor[s.opgave.id].svar) + "</span>" : "") + "</div>").join("");
     if (k.stDone) h += '<div class="note"><b>📜 ' + esc(K.stortekst.titel) + ":</b> " + esc(K.stortekst.afsloerer) + "</div>";
     if (SV.story.laas[vi]) h += '<p class="sub">🔓 Koden var <b>' + esc(laasFor(vi).facit) + "</b></p>";
+    h += '<p class="sub" style="margin:4px 0">★ Quests – ' + ql.join(" · ") + " · ⚒ Smeden: " + (k.sm ? (k.smSprang ? "sprunget over" : "✓ (" + (k.smBest || 0) + "★)") : "ikke besøgt") + "</p>";
   });
   modal('<span class="kunde">📓 Detektivens notesbog</span>' + (h || '<p class="sub">Tom endnu.</p>') + btnRow('<button class="main" data-ok>Luk</button>'));
 }
 $("bNote").onclick = notesbog;
-$("bHelp").onclick = () => modal('<span class="kunde">❔ Sådan spiller du</span><h3>Detektiv i Havnstrup</h3><ul><li><b>Gå:</b> piletaster eller WASD – eller klik/tryk der, hvor du vil hen.</li><li><b>Undersøg:</b> gå hen til en ting med <b>?</b> eller en person med <b>!</b>, og tryk E, Enter, mellemrum eller den gule knap.</li><li><b>Gåden</b> under kortet fortæller, hvor du skal hen. Kun ét sted passer. Går du forkert to gange, får notesbogen et hint.</li><li><b>Ret teksten</b> på stedet → du får en ledetråd og en ny gåde.</li><li>Til sidst: <b>den store tekst</b>, <b>Din tur</b> og <b>låsen</b>, som åbner porten til næste kvarter.</li><li><b>Øvehjørnet</b> (ØV) giver ekstra opgaver og mønter.</li></ul>' + btnRow('<button class="main" data-ok>OK</button>'));
+$("bHelp").onclick = () => modal('<span class="kunde">❔ Sådan spiller du</span><h3>Detektiv i Havnstrup</h3><ul><li><b>Gå:</b> piletaster eller WASD – eller klik/tryk der, hvor du vil hen.</li><li><b>Undersøg:</b> gå hen til en ting med <b>?</b> eller en person med <b>!</b>, og tryk E, Enter, mellemrum eller den gule knap.</li><li><b>Gåden</b> under kortet fortæller, hvor du skal hen. Kun ét sted passer. Går du forkert to gange, får notesbogen et hint.</li><li><b>Ret teksten</b> på stedet → du får en ledetråd og en ny gåde.</li><li>Til sidst: <b>den store tekst</b>, <b>Din tur</b> og <b>låsen</b>, som åbner porten til næste kvarter.</li><li><b>Sætningssmeden</b> (⚒) i hvert kvarter: smed én sætning med den konstruktion, smeden beder om. Husk startkomma. Længere korrekte sætninger giver ekstra mønter og et mærke.</li><li><b>Personer</b> går rundt i byen og siger noget, når du kommer tæt på. ★ = en quest (frivillig, mønter + mærke) · ✎ = en lille opgave.</li><li><b>Øvehjørnet</b> (ØV) giver ekstra opgaver og mønter.</li></ul>' + btnRow('<button class="main" data-ok>OK</button>'));
 
 /* ---------- Din tur med tekstretter ---------- */
 let WT = null;
@@ -2005,6 +2651,294 @@ function saveWrite() {
   if (S.token && sb) sb.rpc("rv_gem_tekst", {p_token: S.token, p_bane: WT.b, p_opgave: WT.txt, p_tekst: WT.text, p_markeringer: marks}).then(r => { if (r.error) flash("Teksten blev ikke gemt hos læreren"); else flash("Teksten er sendt til din lærer ✓"); }).catch(() => flash("Teksten blev ikke gemt hos læreren"));
   const t = WT.then; WT = null; t();
 }
+
+/* ======================================================================
+   v3 §4: LIV I BYEN – personer, der går rundt; små quests (Blooket-stil); Sætningssmeden
+   Ingen af delene spærrer hovedmissionen: personer og quest-ting er ikke med i kollisionen,
+   og quests har deres egen tilstand (SV.by.q). Kun Sætningssmeden er et trin i missionen (efter den store tekst).
+   ====================================================================== */
+/* rolle: "q0"/"q1" = giver kvarterets quest nr. 0/1 · "opgave" = har en lille opgave fra banken · "" = kun replikker */
+const LIV = [
+  {beboere: [
+    {navn: "Målmand Malik", farve: "#2f6fd0", hat: "#ffd84d", rolle: "q0", replikker: ["Et punktum er som en fløjte. Så stopper spillet.", "Har du set de sedler? Der er ikke et eneste punktum!", "Jeg redder bolde. Du redder sætninger."]},
+    {navn: "Kioskdamen Ruth", farve: "#e2504c", hat: "#ffffff", rolle: "q1", replikker: ["Pølser, sodavand og is! Men hvor er mit skilt?", "Mine kunder kan ikke læse tilbuddene uden tegn.", "Har du set et gult skilt flyve forbi?"]},
+    {navn: "Holdkaptajn Selma", farve: "#3a8f4f", hat: "#1d2b53", rolle: "opgave", replikker: ["Jeg sætter altid komma foran men. Altid!", "Vi vinder, når vi spiller sammen.", "Har du et øjeblik? Min besked til holdet driller."]},
+    {navn: "Lille Oscar", farve: "#ff8a2a", hat: null, rolle: "", replikker: ["Se mig drible!", "Mor siger, at Skyggen kun kommer om natten.", "Jeg kan stave til fodbold. F-O-D-B-O-L-D!"]}
+  ], quests: [
+    {type: "sedler", titel: "Sedler uden stop", ic: "📄", tekst: "Nogen har hængt sedler op over hele klubben – uden punktummer. Find de tre sedler (★), og ret dem.", tak: "Tak! Nu kan holdet læse beskederne igen.", maerke: "Fløjtemærket"},
+    {type: "skilt", titel: "Kioskens skilt", ic: "🪧", tekst: "Vinden tog mit tilbudsskilt. Find det (★) et sted i klubben, ret teksten, og kom tilbage til mig.", tak: "Mit skilt! Nu kan kunderne læse tilbuddene. Her er en pølse – og nogle mønter.", maerke: "Kioskhjælper"}
+  ]},
+  {beboere: [
+    {navn: "Avisbuddet Bilal", farve: "#ff8a2a", hat: "#2c4a78", rolle: "q0", replikker: ["Hurtigt, hurtigt! Avisen skal ud.", "Når ingen åbner, lægger jeg avisen på trappen.", "Jeg cykler tyve kilometer hver morgen."]},
+    {navn: "Journalist Yasmin", farve: "#7fa7d9", hat: "#5b3a2e", rolle: "q1", replikker: ["Jeg spurgte, om nogen havde set Skyggen. Ingen svarede.", "En god journalist sætter komma foran at.", "Har du et tip til mig?"]},
+    {navn: "Fotograf Karl", farve: "#3a3f4b", hat: "#c9634a", rolle: "opgave", replikker: ["Smil! … Nej, vent, du blinkede.", "Jeg tror, at jeg har fotograferet Skyggen. Eller en kat.", "Kan du tjekke min billedtekst?"]},
+    {navn: "Avisdrengen Theo", farve: "#e8dcc0", hat: "#3a5a8c", rolle: "", replikker: ["Ekstra, ekstra! Avis uden komma!", "Læs alt om det, mens det er varmt!", "Hvis du køber en avis, får du et smil gratis."]}
+  ], quests: [
+    {type: "jagt", titel: "Morgenavisen", ic: "📰", ting: "avis", tekst: "Aviserne er blæst ud over hele kvarteret! Saml de fire aviser, før trykkeriet lukker. Du har 75 sekunder – derefter skal forsiden rettes.", tak: "Alle aviser kom ud til tiden. Godt løbet!", maerke: "Lynbud"},
+    {type: "sedler", titel: "Notesblokken", ic: "🗒️", tekst: "Mine noter er revet ud af blokken. Find de tre sider (★), og ret dem, så jeg kan skrive min artikel.", tak: "Nu giver mine noter mening igen. Artiklen er reddet!", maerke: "Kildejæger"}
+  ]},
+  {beboere: [
+    {navn: "Forfatter Agnes", farve: "#5b3480", hat: "#1d1527", rolle: "q0", replikker: ["Det var en mørk og stormfuld nat …", "Mine replikker skal have anførselstegn. Ellers taler ingen.", "Har du set titlen på min nye bog?"]},
+    {navn: "Graveren Gustav", farve: "#4a3b5e", hat: "#8a8597", rolle: "q1", replikker: ["Shh … gravene sover.", "Når lysene går ud, bliver her uhyggeligt.", "Hørte du også fodtrin i kælderen?"]},
+    {navn: "Korrekturlæser Pia", farve: "#9b5de5", hat: "#ffd84d", rolle: "opgave", replikker: ["Mel, sukker, æg og smør. Intet komma foran og!", "Nej, det tror jeg ikke.", "Vil du hjælpe mig med en side?"]},
+    {navn: "Turisten Hugo", farve: "#19c2a0", hat: "#ff5fa2", rolle: "", replikker: ["Er det her, gyserforlaget ligger?", "Jeg er bange for mørke. Og for semikolon.", "Hvor er den nærmeste is?"]}
+  ], quests: [
+    {type: "skilt", titel: "Bogens titel", ic: "📕", tekst: "Skiltet med titlen på min nye gyser er forsvundet. Find skiltet (★), ret det, og kom tilbage til mig.", tak: "Nu kan alle læse titlen. Den bliver en bestseller!", maerke: "Forlagets ven"},
+    {type: "jagt", titel: "Lys i mørket", ic: "🕯️", ting: "lys", tekst: "Lysene er gået ud på kirkegården! Tænd de fire lys, før natten falder på. Du har 75 sekunder – bagefter venter en kort tekst.", tak: "Lysene brænder igen. Nu tør jeg godt gå hjem.", maerke: "Lysbærer"}
+  ]},
+  {beboere: [
+    {navn: "Influencer Zara", farve: "#ff5fa2", hat: "#ffffff", rolle: "q0", replikker: ["Husk at like! Og at bruge store bogstaver.", "København skrives med stort. Mandag med lille.", "Mit opslag fik tolv hjerter. Eller var det syv?"]},
+    {navn: "Skater Emil", farve: "#7b5cff", hat: "#19c2a0", rolle: "q1", replikker: ["Kickflip! … næsten.", "Nyt trick, nyt afsnit.", "Hashtags flyver rundt i hele kvarteret."]},
+    {navn: "Barista Sofus", farve: "#c98f55", hat: "#1e1f2b", rolle: "opgave", replikker: ["En kaffe med ekstra skum?", "Jeg skriver navne på kopperne. Med stort.", "Vil du tjekke mit opslag på tavlen?"]},
+    {navn: "Bloggeren Nora", farve: "#5fd3ff", hat: "#ff5fa2", rolle: "", replikker: ["Nyt afsnit! Så kan folk læse med.", "Jeg blogger om hunde, sko og sne.", "Har du set uglen i feedet?"]}
+  ], quests: [
+    {type: "sedler", titel: "Kommentarfeltet", ic: "💬", tekst: "Tre opslag i feedet er fulde af fejl. Find dem (★) rundt i kvarteret, og ret dem, før de går viralt.", tak: "Feedet er pænt igen. Du får et stort hjerte fra mig!", maerke: "Feedfikser"},
+    {type: "jagt", titel: "Hashtag-jagten", ic: "#️⃣", ting: "hashtag", tekst: "Fire hashtags er sluppet løs i kvarteret. Fang dem alle på 75 sekunder – derefter skal et opslag rettes.", tak: "Alle hashtags er fanget. Det trick var vildt!", maerke: "Hashtag-fanger"}
+  ]},
+  {beboere: [
+    {navn: "Lydmand Rasmus", farve: "#3a3d4d", hat: "#ffd84d", rolle: "q0", replikker: ["Test, test … kan du høre mig?", "Når den røde lampe lyser, er vi live.", "Hvem har flyttet mit skilt?"]},
+    {navn: "Vært Maja", farve: "#e23b3b", hat: "#1b1c27", rolle: "q1", replikker: ["Velkommen til aftenens udsendelse!", "Jeg mangler tre sider af mit manus.", "En pause i teksten er et komma i munden."]},
+    {navn: "Producer Leo", farve: "#5fb8ff", hat: "#1e1f2b", rolle: "opgave", replikker: ["Tre minutter til vi går live!", "Kan du læse korrektur på mit kort?", "Kaffe, kabler og kommaer."]},
+    {navn: "Kameramand Juan", farve: "#ffd84d", hat: "#3a3d4d", rolle: "", replikker: ["Rolig nu, kameraet kører.", "Jeg filmer, mens du retter.", "Er det Skyggen, der står dér? Nej, det er en lampe."]}
+  ], quests: [
+    {type: "skilt", titel: "ON AIR-skiltet", ic: "🔴", tekst: "Skiltet over studiedøren står forkert. Find det (★), ret det, og kom tilbage, før vi går i luften.", tak: "Perfekt! Nu ved alle, hvornår de skal være stille.", maerke: "Studiehjælper"},
+    {type: "sedler", titel: "Manuskriptet", ic: "📜", tekst: "Tre sider af aftenens manuskript er blevet væk. Find dem (★), og ret tegnene.", tak: "Mit manus er helt igen. Showet kan begynde!", maerke: "Manusredder"}
+  ]}
+];
+/* Sætningssmeden: konstruktionskravet stiger fra kvarter til kvarter (DESIGN_V3 §4). niveau = saetning.js' niveau for kravet. */
+const tael = (s, typer) => s.dele.filter(d => typer.includes(d.type)).length;
+const harHS = s => s.dele.some(d => d.type === "HS");
+const SMED = [
+  {navn: "hovedsætning + ledsætning", kort: ["HS", "LS"], niveau: 2, minOrd: 7, bane: "R4", ok: s => harHS(s) && tael(s, ["LS", "LS-indskudt"]) >= 1,
+    eks: "Vi blev på banen, fordi kampen ikke var slut.", tip: "Byg videre på en hovedsætning med fx fordi, når, at eller selvom – og sæt startkomma foran."},
+  {navn: "ledsætning først + hovedsætning", kort: ["LS", "HS"], niveau: 2, minOrd: 7, bane: "R3", ok: s => s.dele.length > 1 && s.dele[0].type === "LS" && harHS(s),
+    eks: "Da avisen kom, læste hele byen forsiden.", tip: "Begynd med fx da, når, hvis eller selvom. Sæt komma, hvor ledsætningen slutter."},
+  {navn: "hovedsætning med en indskudt ledsætning", kort: ["HS", "LS-indskudt", "HS"], niveau: 3, minOrd: 8, bane: "R4", ok: s => harHS(s) && tael(s, ["LS-indskudt"]) >= 1,
+    eks: "Huset, som ligger ved skoven, er fyldt med gamle bøger.", tip: "Skyd en ledsætning med som eller der ind lige efter grundleddet – med komma på begge sider."},
+  {navn: "hovedsætning + to ledsætninger", kort: ["HS", "LS", "LS"], niveau: 4, minOrd: 9, bane: "R4", ok: s => harHS(s) && tael(s, ["LS", "LS-indskudt"]) >= 2,
+    eks: "Noor skrev, at hun ville komme, hvis bussen var til tiden.", tip: "Sæt to ledsætninger på din hovedsætning – fx med at og hvis. Startkomma foran dem begge."},
+  {navn: "hovedsætning + indskudt ledsætning + ledsætning", kort: ["HS", "LS-indskudt", "HS", "LS"], niveau: 4, minOrd: 10, bane: "R4", ok: s => harHS(s) && tael(s, ["LS-indskudt"]) >= 1 && tael(s, ["LS"]) >= 1,
+    eks: "Værten, der sad ved mikrofonen, sagde, at udsendelsen var slut.", tip: "Skyd en ledsætning ind efter grundleddet, og slut med en ledsætning bagefter (fx med at eller fordi)."}
+];
+const DEL_NAVN = {"HS": "hovedsætning", "HS-sideordnet": "hovedsætning (bundet på)", "LS": "ledsætning", "LS-indskudt": "indskudt ledsætning"};
+const QBELOEN = {sedler: 15, skilt: 12, jagt: 15}, QANTAL = {sedler: 3, skilt: 1, jagt: 4}, JAGT_TID = 75, LILLE_PAUSE = 180e3, NAER = 2.3;
+const SA = window.SAETNING || null;
+
+/* faste pladser (deterministiske): smedjen og quest-tingene pr. kvarter. Ingen står ved siden af et sted, og alle kan nås. */
+const SMEDPOS = KV.map((_, vi) => V.vaelgFelter(WD, vi, 1, 101 + vi, [], 3, false)[0] || null);
+const QPOS = {};
+KV.forEach((K, vi) => { const L = LIV[vi]; if (!L) return; const brugt = SMEDPOS[vi] ? [SMEDPOS[vi]] : [];
+  L.quests.forEach((q, n) => { q.id = K.id + "-Q" + (n + 1); q.vi = vi; q.n = n; q.giver = L.beboere.find(b => b.rolle === "q" + n); const f = V.vaelgFelter(WD, vi, QANTAL[q.type], 201 + vi * 10 + n, brugt, 4, true); brugt.push(...f); QPOS[q.id] = f; }); });
+/* personerne: hver med sin rute i sit kvarter */
+const BEB = [];
+LIV.forEach((L, vi) => { if (!KV[vi]) return; L.beboere.forEach((b, j) => {
+  const r = V.rute(WD, vi, 11 + j * 7 + vi * 3, 3, SMEDPOS[vi] ? [SMEDPOS[vi]] : []); if (!r.celler.length) return;
+  const i0 = (j * 5) % r.celler.length, c0 = r.celler[i0];
+  const pe = {type: "beboer", id: KV[vi].id + "-B" + j, vi, j, b, label: b.navn, ting: "person", farve: b.farve, hat: b.hat, m: {rute: r, i: (i0 + 1) % r.celler.length, x: c0[0] + .5, y: c0[1] + .5, pause: j * .7}, x: c0[0], y: c0[1], ri: 0, next: 0, boble: null, bobleTil: 0, marker: null};
+  BEB.push(pe); }); });
+/* samme objekt hver gang (ikke en kopi), så en senere ændring ikke går tabt */
+function qst(id) { SV.by.q = SV.by.q || {}; const q = SV.by.q[id] || (SV.by.q[id] = {}); if (!q.s) q.s = "tilbud"; if (!q.hentet) q.hentet = {}; return q; }
+const questFor = pe => pe.b.rolle && pe.b.rolle[0] === "q" ? LIV[pe.vi].quests[+pe.b.rolle[1]] : null;
+const lilleKlar = pe => Date.now() - ((SV.by.lille || {})[pe.id] || 0) > LILLE_PAUSE;
+function beboerMarker(pe) {
+  const q = questFor(pe);
+  if (q) { const s = qst(q.id).s; return s === "tilbud" || s === "klar" ? "★" : null; }
+  if (pe.b.rolle === "opgave") return lilleKlar(pe) ? "✎" : null;
+  return null;
+}
+const MFARVE = {"★": "#c9b6ff", "✎": "#9ff0c0", "⚒": "#ffb46b"};
+/* opdatér personerne: gå ruten, stop og sig noget, når spilleren kommer tæt på */
+function beboereStep(dt) {
+  for (const pe of BEB) {
+    if (!synlig(pe.vi)) continue;
+    const d = Math.hypot(pe.m.x - G.p.x, pe.m.y - G.p.y), naer = d < NAER;
+    pe.m.staa = naer || G.goal === pe || !!G.frys;
+    V.gaaRute(pe.m, dt, 1.6); pe.gaar = pe.m.gaar; pe.x = pe.m.x - .5; pe.y = pe.m.y - .5;
+    pe.marker = beboerMarker(pe); pe.mfarve = MFARVE[pe.marker];
+    if (pe.boble && G.t > pe.bobleTil) pe.boble = null;
+    if (naer && !pe.boble && G.t >= pe.next) siger(pe);
+  }
+}
+function siger(pe, txt) {
+  const R0 = pe.b.replikker; pe.boble = txt || R0[pe.ri++ % R0.length]; pe.bobleTil = G.t + 4; pe.next = G.t + 11;
+  $("sr").textContent = pe.b.navn + ": " + pe.boble;
+}
+
+/* ---------- quest-ting i byen (bruges af objs()) ---------- */
+function questObjs(vi) {
+  const out = [], L = LIV[vi]; if (!L) return out;
+  L.quests.forEach(q => {
+    const s = qst(q.id), P = QPOS[q.id] || [];
+    if (q.type === "sedler" && s.s === "aktiv") P.forEach((f, k) => { if (!s.hentet[k]) out.push({type: "qting", vi, q, k, x: f[0], y: f[1], ting: "seddel", label: q.titel + " · seddel", marker: "★", mfarve: MFARVE["★"]}); });
+    if (q.type === "skilt" && s.s === "aktiv" && P[0]) out.push({type: "qting", vi, q, k: 0, x: P[0][0], y: P[0][1], ting: "skilt", label: q.titel, marker: "★", mfarve: MFARVE["★"]});
+    if (q.type === "jagt" && G.jagt && G.jagt.q === q && !G.jagt.slut) P.forEach((f, k) => { if (!G.jagt.taget[k]) out.push({type: "jagtting", vi, q, k, x: f[0], y: f[1], ting: q.ting, nr: [7, 9, 10, 4][k], label: q.titel}); });
+  });
+  const sp = SMEDPOS[vi]; if (sp && SMED[vi]) { const k = kst(vi), m = maal(vi); out.push({type: "smed", vi, x: sp[0], y: sp[1], ting: "smed", label: "Sætningssmeden", skilt: true, marker: m && m.type === "smed" ? "!" : !k.sm ? "⚒" : null, mfarve: m && m.type === "smed" ? null : MFARVE["⚒"]}); }
+  return out;
+}
+
+/* ---------- at tale med en person ---------- */
+function beboerTal(pe) {
+  const q = questFor(pe), vi = pe.vi;
+  if (q) {
+    const s = qst(q.id);
+    if (s.s === "tilbud") return questKort(q, pe);
+    if (s.s === "klar") return questFaerdig(q);
+    if (s.s === "aktiv") { const n = Object.keys(s.hentet).length; return modal('<span class="kunde">' + esc(q.ic) + " " + esc(q.titel) + "</span><p><b>" + esc(pe.b.navn) + ":</b> " + (q.type === "sedler" ? "Du har rettet " + n + " af 3 sedler. Find resten (★)!" : "Har du fundet skiltet? Det står et sted i kvarteret (★).") + "</p>" + btnRow('<button class="main" data-ok>OK</button>')); }
+    if (q.type === "jagt" && G.jagt && G.jagt.q === q) return flash("Skynd dig – " + Math.ceil(G.jagt.tid) + " sekunder tilbage!");
+    return siger(pe, q.tak);
+  }
+  if (pe.b.rolle === "opgave" && lilleKlar(pe)) return lilleOpgave(pe);
+  siger(pe);
+}
+function lilleOpgave(pe) {
+  const K = KV[pe.vi], b = K.baner[rnd(K.baner.length)];
+  modal('<span class="kunde">✎ ' + esc(pe.b.navn) + "</span><p><b>" + esc(pe.b.navn) + ":</b> " + esc(pe.b.replikker[pe.b.replikker.length - 1]) + ' Det er en lille tekst – den giver mønter.</p><p class="sub">' + esc(baneNavn(b)) + " · niveau " + lvl(b) + "</p>" + btnRow('<button id="stNo">Ikke nu</button><button class="main" data-ok>Hjælp ' + esc(pe.b.navn.split(" ").pop()) + "</button>"), () => {
+    const o = pickTask(b, lvl(b));
+    R = {b, v: pe.vi, titel: pe.b.navn, kunde: "✎ " + pe.b.navn, job: {kind: "lille", done: () => { SV.by.lille = SV.by.lille || {}; SV.by.lille[pe.id] = Date.now(); save(); siger(pe, "Tusind tak! Det var en stor hjælp."); }}};
+    openTask({o, niveau: o.niveau});
+  });
+  $("stNo").onclick = closeModal;
+}
+/* Blooket-stil: et kort med ikon, én forklaring og belønningen */
+function questKort(q, pe) {
+  modal('<span class="kunde">★ Quest · ' + esc(KV[q.vi].navn) + '</span><div style="font-size:52px;line-height:1;text-align:center">' + esc(q.ic) + '</div><h2 style="text-align:center">' + esc(q.titel) + "</h2><p><b>" + esc(pe.b.navn) + ":</b> " + esc(q.tekst) + '</p><p class="note">Belønning: <b>🪙 ' + QBELOEN[q.type] + "</b> og mærket <b>🏅 " + esc(q.maerke) + "</b> i notesbogen. Questen er frivillig – din mission venter, når du er klar.</p>" + btnRow('<button id="stNo">Senere</button><button class="main" data-ok>Start questen</button>'), () => questStart(q));
+  $("stNo").onclick = closeModal;
+}
+function questStart(q) {
+  const s = qst(q.id);
+  if (q.type === "jagt") { G.jagt = {q, tid: JAGT_TID, taget: {}, slut: false}; OBJ = null; jagtHud(); flash("⏱ " + JAGT_TID + " sekunder – find " + QANTAL.jagt + " ting!"); return; }
+  s.s = "aktiv"; s.hentet = {}; save(); OBJ = null;
+  flash(q.type === "sedler" ? "★ Tre sedler er dukket op i kvarteret" : "★ Find skiltet i kvarteret");
+}
+function questTing(o) {
+  const q = o.q, s = qst(q.id), K = KV[q.vi];
+  if (s.s !== "aktiv") return;
+  const b = q.type === "skilt" ? K.baner[K.baner.length - 1] : K.baner[o.k % K.baner.length];
+  modal('<span class="kunde">' + esc(q.ic) + " " + esc(q.titel) + "</span><p>" + (q.type === "skilt" ? "Her er skiltet! Teksten er fuld af fejl." : "En seddel med fejl. Ret den – så tæller den.") + '</p><p class="sub">' + esc(baneNavn(b)) + "</p>" + btnRow('<button id="stNo">Senere</button><button class="main" data-ok>Ret teksten</button>'), () => {
+    const op = pickTask(b, lvl(b));
+    R = {b, v: q.vi, titel: q.titel, kunde: q.ic + " " + q.titel, job: {kind: "quest", done: () => {
+      if (q.type === "skilt") { s.s = "klar"; save(); OBJ = null; flash("★ Gå tilbage til " + q.giver.navn + " med skiltet"); return; }
+      s.hentet[o.k] = true; save(); OBJ = null;
+      const n = Object.keys(s.hentet).length;
+      if (n >= QANTAL.sedler) questFaerdig(q); else flash("📄 " + n + " af 3 sedler rettet");
+    }}};
+    openTask({o: op, niveau: op.niveau});
+  });
+  $("stNo").onclick = closeModal;
+}
+function questFaerdig(q) {
+  const s = qst(q.id); if (s.s === "done") return;
+  s.s = "done"; SV.maerker = SV.maerker || {}; SV.maerker[q.id] = {ic: q.ic, navn: q.maerke, kv: KV[q.vi].navn};
+  save(); OBJ = null; addCoins(QBELOEN[q.type]); SND.star();
+  const pe = BEB.find(p => p.vi === q.vi && questFor(p) === q); if (pe) siger(pe, q.tak);
+  modal('<span class="kunde">★ Quest klaret</span><div style="font-size:52px;line-height:1;text-align:center">🏅</div><h2 style="text-align:center">' + esc(q.maerke) + "</h2><p><b>" + esc(q.giver.navn) + ":</b> " + esc(q.tak) + '</p><p class="note">🪙 +' + QBELOEN[q.type] + " mønter · mærket står nu i din notesbog 📓</p>" + btnRow('<button class="main" data-ok>Videre</button>'));
+}
+/* jagt med nedtælling: gå hen over tingene for at samle dem; derefter én tekst */
+function jagtStep(dt) {
+  const J = G.jagt; if (!J || J.slut) return;
+  J.tid -= dt;
+  for (const o of objs()) { if (o.type !== "jagtting" || J.taget[o.k]) continue; if (dist(o, G.p) < .8) { J.taget[o.k] = true; OBJ = null; SND.coin(); flash(J.q.ic + " " + Object.keys(J.taget).length + " af " + QANTAL.jagt); } }
+  if (Object.keys(J.taget).length >= QANTAL.jagt) { J.slut = true; OBJ = null; jagtHud(); return jagtFinale(J); }
+  if (J.tid <= 0) { G.jagt = null; OBJ = null; jagtHud(); SND.hm(); modal('<span class="kunde">⏱ ' + esc(J.q.titel) + "</span><h3>Tiden løb ud</h3><p>Du nåede " + Object.keys(J.taget).length + " af " + QANTAL.jagt + ". Tal med " + esc(J.q.giver.navn) + " (★) for at prøve igen.</p>" + btnRow('<button class="main" data-ok>OK</button>')); return; }
+  jagtHud();
+}
+function jagtFinale(J) {
+  const q = J.q, K = KV[q.vi], b = K.baner[0];
+  modal('<span class="kunde">' + esc(q.ic) + " " + esc(q.titel) + "</span><h3>Alle fundet – med " + Math.ceil(J.tid) + " sekunder tilbage!</h3><p>Sidste skridt: ret en kort tekst.</p>" + btnRow('<button class="main" data-ok>Ret teksten</button>'), () => {
+    const op = pickTask(b, lvl(b));
+    R = {b, v: q.vi, titel: q.titel, kunde: q.ic + " " + q.titel, job: {kind: "quest", done: () => { G.jagt = null; jagtHud(); questFaerdig(q); }}};
+    openTask({o: op, niveau: op.niveau});
+  });
+}
+function jagtHud() { const J = G.jagt, el = $("jagtHud"); if (!J || J.slut) { el.hidden = true; return; } el.hidden = false; el.textContent = "⏱ " + Math.max(0, Math.ceil(J.tid)) + " s · " + J.q.ic + " " + Object.keys(J.taget).length + "/" + QANTAL.jagt; }
+
+/* ---------- Sætningssmeden ---------- */
+let WS = null;
+const hashT = t => { let h = 0; for (const ch of String(t).toLowerCase().replace(/[^\p{L}]/gu, "")) h = (h * 31 + ch.charCodeAt(0)) | 0; return h; };
+const krav = vi => SMED[vi] || SMED[0];
+function smedKort(typer) { return typer.map((t, i) => '<span class="del ' + t + '">' + esc(DEL_NAVN[t]) + "</span>").join(' <b class="plus">+</b> '); }
+function smedAaben(vi) {
+  if (!SA) { flash("Sætningssmeden er ikke klar – prøv igen senere"); return; }
+  const k = krav(vi), K = KV[vi];
+  WS = {vi, tries: 0};
+  $("smKunde").textContent = "⚒️ Sætningssmeden · " + K.navn;
+  $("smKrav").innerHTML = smedKort(k.kort);
+  $("smTask").innerHTML = "Skriv <b>én</b> sætning om " + esc(K.navn.toLowerCase()) + " eller sagen om Skyggen, der er bygget som en <b>" + esc(k.navn) + "</b>. Husk startkomma. " + '<span class="sub">Eksempel: ' + esc(k.eks) + "</span>";
+  $("smTip").textContent = "💡 " + k.tip + " Længere korrekte konstruktioner giver ekstra mønter og et mærke.";
+  $("smText").value = ""; $("smOut").innerHTML = ""; $("smErr").textContent = "";
+  show("sSmed"); setTimeout(() => $("smText").focus(), 30);
+}
+/* farvet analyse af sætningen: HS/LS/indskud i hver sin farve; sikre kommafejl rødt, spørgsmål gult */
+function smedFarv(tekst, S0) {
+  const marks = {};
+  S0.kommaFejl.forEach(f => { if (f.slags === "overflødigt") return; (marks[f.pos] = marks[f.pos] || []).push(f.sikker ? "fejl" : "spm"); });
+  const overfl = new Map(S0.kommaFejl.filter(f => f.slags === "overflødigt").map(f => [f.pos, f.sikker ? "fejl" : "spm"]));
+  (S0.spoergsmaal || []).filter(q => q.slags === "punktum-mulighed").forEach(q => overfl.set(q.pos, "spm"));
+  let h = "";
+  for (let i = S0.start; i <= S0.slut; i++) {
+    if (marks[i]) marks[i].forEach(kd => h += '<b class="mark ' + kd + '" title="Her mangler et komma">,</b>');
+    if (i === S0.slut) break;
+    const d = S0.dele.find(x => x.start === i); if (d) h += '<span class="del ' + d.type + '" title="' + esc(DEL_NAVN[d.type] || d.type) + '">';
+    h += overfl.has(i) ? '<b class="mark ' + overfl.get(i) + '">' + esc(tekst[i]) + "</b>" : esc(tekst[i] || "");
+    if (S0.dele.some(x => x.slut === i + 1)) h += "</span>";
+  }
+  return h;
+}
+function smedTjek() {
+  const vi = WS.vi, k = krav(vi), K = KV[vi], t = $("smText").value.trim(), kst0 = kst(vi);
+  const words = t.toLowerCase().match(/\p{L}+/gu) || [];
+  $("smErr").textContent = ""; $("smOut").innerHTML = "";
+  if (!t) { $("smErr").textContent = "Skriv din sætning først."; return; }
+  if (M.volapyk(t)) { $("smErr").textContent = "Det ligner ikke rigtige ord. Skriv en rigtig sætning med dine egne ord."; return; }
+  if (words.length < k.minOrd) { $("smErr").textContent = "Smed en længere sætning – mindst " + k.minOrd + " ord."; return; }
+  if (new Set(words).size / words.length < .6) { $("smErr").textContent = "Brug forskellige ord – ikke de samme igen og igen."; return; }
+  if (M.kopi(t, [k.eks].concat(SMED.map(x => x.eks))) >= .5) { $("smErr").textContent = "Det er smedens eksempel. Skriv din egen sætning."; return; }
+  const A = SA.analyser(t), S0 = A.saetninger[0];
+  if (A.saetninger.length !== 1 || !S0) { $("smErr").textContent = "Skriv præcis én sætning – med ét punktum (eller ? !) til sidst."; return; }
+  const sikre = S0.kommaFejl.filter(f => f.sikker).concat(S0.andreFejl || []), spm = S0.kommaFejl.filter(f => !f.sikker).concat(S0.spoergsmaal || []);
+  const stj = "★".repeat(S0.stjerner) + "☆".repeat(Math.max(0, 5 - S0.stjerner));
+  const typer = [...new Set(S0.dele.map(d => d.type))].map(x => '<span class="del ' + x + '">' + esc(DEL_NAVN[x] || x) + "</span>").join(" ");
+  let h = '<div class="smres"><div class="txt smtxt">' + smedFarv(t, S0) + '</div><p class="smleg">' + typer + ' <span class="sub">· din konstruktion: ' + esc(S0.struktur.split("+").map(x => DEL_NAVN[x] || x).join(" + ")) + '</span> <span class="stars">' + stj + "</span></p>";
+  const punkter = sikre.map(f => '<li class="fejl">' + esc(f.besked) + "</li>").concat(spm.map(q => '<li class="spm">' + esc(q.besked) + "</li>")).join("");
+  const opnaaet = !sikre.length && k.ok(S0);
+  WS.sidst = {t, S0, sikre, spm};
+  if (sikre.length) { WS.tries++; SND.hm(); h += '<div class="fb"><b>Næsten!</b> Ret det røde, og tryk igen.<ul>' + punkter + "</ul></div>"; }
+  else if (!opnaaet) { WS.tries++; SND.hm(); h += '<div class="fb"><b>Kommaerne er rigtige – men smeden bad om en anden konstruktion.</b> Du skrev: ' + esc(S0.struktur.split("+").map(x => DEL_NAVN[x] || x).join(" + ")) + ". Smeden vil have: <b>" + esc(k.navn) + "</b>. " + esc(k.tip) + (punkter ? "<ul>" + punkter + "</ul>" : "") + "</div>"; }
+  else {
+    const ny = !(kst0.smT || []).includes(hashT(t)), foerste = !kst0.sm || kst0.smSprang;
+    const mester = S0.niveau > k.niveau && !spm.length, varMester = SV.maerker && SV.maerker["SM-" + K.id];
+    let c = 0;
+    if (ny && foerste) c = 10; else if (ny && (kst0.smN || 0) < 6) c = 3;
+    if (ny && mester && !varMester) c += 8;
+    kst0.sm = true; kst0.smSprang = false; kst0.smN = (kst0.smN || 0) + (ny ? 1 : 0); kst0.smBest = Math.max(kst0.smBest || 0, S0.niveau); kst0.smT = (kst0.smT || []).concat(ny ? [hashT(t)] : []).slice(-10);
+    if (mester && !varMester) { SV.maerker = SV.maerker || {}; SV.maerker["SM-" + K.id] = {ic: "⚒️", navn: "Mestersmed", kv: K.navn}; }
+    save(); updateGaade(); OBJ = null;
+    if (c) addCoins(c); SND.star();
+    h += '<div class="fb good pop"><b>' + esc(S0.ros) + "</b> " + (c ? '<span class="pill">🪙 +' + c + "</span>" : ny ? "" : '<span class="sub">Den sætning har du smedet før – skriv en ny for at få mønter.</span>') + (mester && !varMester ? '<p style="margin:6px 0 0">🏅 <b>Mestersmed!</b> Din sætning er længere end kravet. Mærket står i notesbogen.</p>' : mester ? "" : S0.niveau <= k.niveau ? '<p class="sub" style="margin:6px 0 0">Vil du have ekstra mønter og mærket Mestersmed? Smed en endnu længere sætning – fx med en ledsætning mere.</p>' : "") + (spm.length ? '<p class="sub" style="margin:6px 0 0">Smeden har et spørgsmål – læs det, og tænk over det:</p><ul>' + punkter + "</ul>" : "") + "</div>";
+    gemSmed(vi, t, S0, "korrekt", spm);
+  }
+  h += '<div class="row" style="margin-top:10px;justify-content:flex-end">' + (!opnaaet && WS.tries >= 3 && !kst0.sm && maal(vi) && maal(vi).type === "smed" ? '<button id="smSpring">Gå videre uden mønter</button>' : "") + (opnaaet ? '<button id="smIgen">Smed en sætning mere</button><button class="main" id="smVidere">Videre →</button>' : "") + "</div></div>";
+  $("smOut").innerHTML = h;
+  if ($("smIgen")) $("smIgen").onclick = () => { $("smText").value = ""; $("smOut").innerHTML = ""; $("smText").focus(); };
+  if ($("smVidere")) $("smVidere").onclick = smedLuk;
+  if ($("smSpring")) $("smSpring").onclick = () => { const k2 = kst(vi); k2.sm = true; k2.smSprang = true; save(); updateGaade(); OBJ = null; const L0 = WS.sidst; if (L0) gemSmed(vi, L0.t, L0.S0, "sprunget over efter " + WS.tries + " forsøg: " + L0.sikre.map(f => f.besked).concat(L0.sikre.length ? [] : ["konstruktionen " + L0.S0.struktur]).join(" "), []); smedLuk(); };
+}
+/* gem sætningen hos læreren som Din tur (rv_gem_tekst). Spørgsmål, eleven har fået, markeres i teksten */
+function gemSmed(vi, t, S0, resultat, spm) {
+  if (!S.token || !sb) return;
+  const k = krav(vi), marks = (spm || []).filter(q => q.pos >= 0).map(q => ({start: q.pos, slut: Math.min(t.length, Math.max(q.pos + 1, q.slut || q.pos + 1)), "spørgsmål": q.besked, ord: q.ord || t.slice(q.pos, q.pos + 12), valg: "rigtigt", sikker: false}));
+  const opg = "⚒️ Sætningssmeden (" + KV[vi].navn + ") · krav: " + k.navn + " · elevens konstruktion: " + S0.struktur + " (" + S0.stjerner + "★) · " + resultat;
+  sb.rpc("rv_gem_tekst", {p_token: S.token, p_bane: k.bane, p_opgave: opg, p_tekst: t, p_markeringer: marks}).then(r => { if (r.error) flash("Sætningen blev ikke gemt hos læreren"); }).catch(() => flash("Sætningen blev ikke gemt hos læreren"));
+}
+function smedLuk() {
+  const vi = WS ? WS.vi : 0; WS = null; closeTask();
+  const g = gaade(vi), k = kst(vi);
+  if (k.sm && g && !SV.story.laas[vi]) modal('<span class="kunde">⚒️ Sætningssmeden</span><p>Godt smedet! Sætningen er gemt' + (S.token ? " hos din lærer" : "") + '.</p><div class="note" style="border-color:#9b5de5"><b>Næste skridt:</b> ' + esc(g.txt) + "</div>" + btnRow('<button class="main" data-ok>Videre</button>'));
+}
+$("smCheck").onclick = () => { if (WS) smedTjek(); };
+$("smBack").onclick = () => { WS = null; closeTask(); };
+$("smText").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); if (WS) smedTjek(); } });
 
 /* ---------- start ---------- */
 /* navne: ord med stort midt i en sætning, som aldrig står med lille, + personernes egennavne (motor.js navnesaet) */

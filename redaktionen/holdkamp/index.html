@@ -30,9 +30,30 @@ input{font:600 18px Nunito,sans-serif;padding:10px 12px;border:3px solid var(--e
 .pill{display:inline-flex;align-items:center;gap:6px;background:var(--paper);border:3px solid var(--edge);border-radius:999px;padding:4px 12px;font-weight:900}
 .hud{position:sticky;top:0;z-index:20;display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--bg);padding:8px 0 10px}
 .ur{font:900 26px Nunito,sans-serif}.ur.lav{color:var(--bad)}
-.faner{display:flex;gap:8px;margin:4px 0 12px}
-.faner button{flex:1;font-size:18px}
-.faner button[aria-selected=true]{background:#ffd84d;color:#1d2b53;box-shadow:3px 3px 0 var(--edge)}
+/* v3: fælles gulv */
+.wrap.bred{max-width:1320px}
+.spil{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(330px,1fr);gap:14px;align-items:start}
+#gulvWrap{position:sticky;top:62px}
+#gulv{display:block;width:100%;height:min(68vh,640px);border:3px solid var(--edge);border-radius:16px;box-shadow:5px 5px 0 var(--edge);background:#2b3550;touch-action:none;outline:none;cursor:pointer}
+#gulv:focus-visible{box-shadow:0 0 0 4px #ffd84d,5px 5px 0 var(--edge)}
+.gulvhjaelp{margin-top:6px}
+@media (max-width:880px){.spil{grid-template-columns:1fr}#gulvWrap{position:static}#gulv{height:44vh}}
+.kort-titel{display:flex;gap:8px;align-items:center}
+.hvem{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.hvem span{border:2px solid var(--edge);border-radius:999px;padding:2px 10px;font-weight:800;font-size:14px;background:var(--paper)}
+.hvem span.ja{background:var(--okbg);border-color:var(--ok)}
+.ordkort{display:inline-block;border:2px solid #1d2b53;border-radius:8px;padding:2px 10px;margin:3px 4px 3px 0;font-weight:800;background:#fff7d6;color:#1d2b53}
+.ordkort.brugt{background:#c9f0d6}
+textarea{font:600 18px/1.5 Nunito,sans-serif;padding:10px 12px;border:3px solid var(--edge);border-radius:12px;background:var(--paper);color:var(--ink);width:100%;resize:vertical}
+.smedtekst{font-size:20px;line-height:2;background:var(--paper);border:3px solid var(--edge);border-radius:14px;padding:10px 14px;color:#1d1d1f}
+.stjerner{color:#f59e0b;font-size:26px;letter-spacing:2px}
+.del{padding:3px 2px;border-bottom:4px solid;border-radius:3px;color:#1d1d1f}
+.del.HS{background:#e6efff;border-color:#2f6fd6}.del.HS-sideordnet{background:#efe8fd;border-color:#7b4fd1}.del.LS{background:#e3f6ec;border-color:#1f9d63}.del.LS-indskudt{background:#fdf0e1;border-color:#e07b16}
+.mark{display:inline-block;min-width:14px;text-align:center;font-weight:900;border-radius:4px;margin:0 1px}
+.mark.fejl{color:#fff;background:#d33a3a}.mark.spm{color:#3a2e00;background:#e8b400}
+.forkl{display:flex;gap:6px;flex-wrap:wrap;font-size:13px;margin:6px 0}
+.forkl span{padding:1px 8px;border-radius:6px;border-bottom:3px solid}
+ul.smedfb{margin:6px 0 0;padding-left:20px} ul.smedfb li.fejl::marker{color:#d33a3a} ul.smedfb li.spm::marker{color:#e8b400}
 .status{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
 .status span{border:2px solid var(--edge);border-radius:999px;padding:2px 10px;font-weight:800;font-size:14px;background:var(--paper)}
 .status span.l{background:var(--okbg);border-color:var(--ok)}
@@ -121,12 +142,13 @@ details summary{cursor:pointer;font-weight:800}
       <span class="pill">Holdet: <b id="hPoint">0</b> point</span>
       <span class="pill ur" id="hUr">5:00</span>
     </div>
-    <div class="faner" role="tablist">
-      <button id="tMission" role="tab" aria-selected="true">🧩 Holdmission</button>
-      <button id="tEgne" role="tab" aria-selected="false">✏️ Egne opgaver</button>
+    <div class="spil">
+      <div id="gulvWrap">
+        <canvas id="gulv" tabindex="0" aria-label="Gulvet. Gå med piletasterne eller W A S D, eller klik eller tryk dér, hvor du vil hen."></canvas>
+        <p class="sub gulvhjaelp">Gå med <b>piletasterne / WASD</b> – eller klik/tryk, hvor du vil hen. 📜 = din seddel · 🧰 = tekstkiste · 🚪 = jeres dør · ⚒ = smedjen</p>
+      </div>
+      <div><div id="pFelt"></div><div id="pOversigt"></div></div>
     </div>
-    <div id="pMission"></div>
-    <div id="pEgne" hidden></div>
   </section>
 
   <!-- resultat mellem runderne / slut -->
@@ -690,6 +712,308 @@ if (typeof module !== "undefined" && module.exports) module.exports = API; else 
 
 </script>
 <script>
+/* Holdkampens fælles gulv (v3) – deles af værten (projektoren) og eleven. Ren logik + canvas-tegning, ingen netværk.
+   - lag(k, seed): kortet for k hold (deterministisk – værten sender kun k og seed, så kortet er ens hos alle).
+   - skridt(L, e, dt): flyt en figur (retning vx/vy fra taster eller mål tx/ty fra klik) med kollision mod væg og møbler.
+     Samme funktion kører hos eleven (egen figur), hos værten og hos de andre elever (dead reckoning: man sender kun,
+     når retning/mål ændres, og alle regner figuren videre selv).
+   - tegn(ctx, L, o): tegner gulvet, holdenes hjørner med dør, sedler, tekstkister, smedjen og figurerne.
+   - SMEDJE: emner + ordkort til Sætningssmedjen (runde 3). farv(tekst, S): sætningen farvet som i saetning_demo.html. */
+(function (root) {
+"use strict";
+const W = 1600, H = 1000, PR = 16, FART = 260;
+const R_SEDDEL = 75, R_KISTE = 75, R_DOER = 140, R_SMEDJE = 150;
+/* trafik (Supabase tæller 1 pr. afsendelse + 1 pr. modtager): */
+const POS_MIN_MS = 250;         /* højst 4 positioner/sek. pr. elev – og kun når retning/mål ændres (+ hvert 2. sek. under gang) */
+const POS_BUDGET = 6;           /* positioner/sek. i alt for hele klassen (= 12 beskeder/sek.); værten hæver intervallet, når mange går */
+const VAERT_BUDGET = 16;        /* beskeder/sek. til værtens samlede tilstand (1 + antal modtagere pr. udsendelse) */
+const TRAF_LOFT = 46;           /* værten udsætter sin samlede tilstand, hvis den sidste sekund allerede har talt så mange beskeder */
+const BW = 200, BH = 150;
+const FARVER = ["#e4572e", "#2e86de", "#16a34a", "#9333ea", "#f59e0b", "#0d9488", "#db2777", "#475569", "#65a30d", "#c2410c", "#0284c7", "#be123c"];
+/* 12 hjørner/pladser langs kanten: først de 4 hjørner, så midten af siderne, så resten af top og bund */
+const PLADS = [[0, 0, "t"], [W - BW, H - BH, "b"], [W - BW, 0, "t"], [0, H - BH, "b"], [700, 0, "t"], [700, H - BH, "b"], [0, 425, "l"], [W - BW, 425, "r"],
+  [350, 0, "t"], [1050, H - BH, "b"], [1050, 0, "t"], [350, H - BH, "b"]];
+const HIND = [
+  {x: 300, y: 255, w: 230, h: 34, s: "reol"}, {x: 1070, y: 255, w: 230, h: 34, s: "reol"},
+  {x: 300, y: 711, w: 230, h: 34, s: "reol"}, {x: 1070, y: 711, w: 230, h: 34, s: "reol"},
+  {x: 560, y: 430, w: 70, h: 140, s: "bord"}, {x: 970, y: 430, w: 70, h: 140, s: "bord"},
+  {x: 240, y: 470, w: 44, h: 44, s: "plante"}, {x: 1316, y: 470, w: 44, h: 44, s: "plante"},
+  {x: 766, y: 482, w: 68, h: 36, s: "ambolt"}];
+const SMEDJE_POS = {x: 800, y: 500};
+
+function rng(seed) { let a = (seed >>> 0) || 1; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const d2 = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+function iRekt(x, y, r, R, pad) { const p = pad || 0; const cx = Math.max(R.x - p, Math.min(x, R.x + R.w + p)), cy = Math.max(R.y - p, Math.min(y, R.y + R.h + p)); return (x - cx) * (x - cx) + (y - cy) * (y - cy) < r * r; }
+
+function lag(k, seed) {
+  k = Math.max(1, Math.min(12, k | 0));
+  const R = rng(seed || 1);
+  const baser = [];
+  for (let i = 0; i < k; i++) {
+    const [x, y, side] = PLADS[i], b = {x, y, w: BW, h: BH, side, farve: FARVER[i]};
+    b.dx = side === "l" ? x + BW : side === "r" ? x : x + BW / 2;
+    b.dy = side === "t" ? y + BH : side === "b" ? y : y + BH / 2;
+    baser.push(b);
+  }
+  const L = {W, H, k, seed, baser, hind: HIND, smedje: SMEDJE_POS, sedler: [], kister: []};
+  /* kandidater: frie punkter på gulvet (ikke i et hjørne, ikke ved smedjen, ikke i møbler) */
+  const kand = [];
+  for (let y = 70; y <= H - 70; y += 60) for (let x = 70; x <= W - 70; x += 60) {
+    const p = {x, y};
+    if (PLADS.some(([bx, by]) => iRekt(x, y, 1, {x: bx, y: by, w: BW, h: BH}, 40))) continue;
+    if (d2(p, SMEDJE_POS) < 210 || HIND.some(h => iRekt(x, y, 30, h, 0))) continue;
+    kand.push(p);
+  }
+  /* holdenes døre: kister og sedler ligger ikke lige ved en dør (døren skal være et tydeligt samlingssted) */
+  const doere = baser.map(b => ({x: b.dx, y: b.dy}));
+  const vaekFraDoer = (p, m) => doere.every(d => d2(p, d) > m);
+  const valgt = [];
+  /* tilfældigt frit punkt, der opfylder ok (kravene lempes undervejs); ellers det frie punkt længst fra alt det valgte */
+  const tag = ok => {
+    for (let f = 0; f < 600; f++) { const p = kand[Math.floor(R() * kand.length)]; if (ok(p, f)) { valgt.push(p); return {x: p.x, y: p.y}; } }
+    let best = kand[0], bd = -1; for (const p of kand) { const m = Math.min(1e9, ...valgt.map(q => d2(p, q)), ...doere.map(q => d2(p, q) * 1.3)); if (m > bd) { bd = m; best = p; } }
+    valgt.push(best); return {x: best.x, y: best.y};
+  };
+  for (let i = 0; i < 8; i++) L.kister.push(tag((p, f) => vaekFraDoer(p, 175) && valgt.every(q => d2(p, q) > (f < 400 ? 300 : 150))));
+  for (let t = 0; t < k; t++) {
+    const b = baser[t], s = [];
+    for (let j = 0; j < 4; j++) s.push(tag((p, f) => d2(p, {x: b.dx, y: b.dy}) > (f < 300 ? 420 : 250) && vaekFraDoer(p, 175) && valgt.every(q => d2(p, q) > (f < 450 ? 120 : 70)) && s.every(q => d2(p, q) > (f < 300 ? 260 : 120))));
+    L.sedler.push(s);
+  }
+  return L;
+}
+function kollider(L, x, y) {
+  if (x < PR || y < PR || x > W - PR || y > H - PR) return true;
+  for (const h of HIND) if (iRekt(x, y, PR, h, 0)) return true;
+  return false;
+}
+/* startplads: i en ring om smedjen, i retning af holdets hjørne – så man skal gå ud til sedlerne og hjem til døren */
+function start(L, t, j) {
+  const b = L.baser[t] || L.baser[0], a = Math.atan2(b.dy - SMEDJE_POS.y, b.dx - SMEDJE_POS.x);
+  const px = -Math.sin(a), py = Math.cos(a), off = ((j | 0) % 5 - 2) * 36;
+  for (let r = 180; r < 700; r += 20) { const x = SMEDJE_POS.x + Math.cos(a) * r + px * off, y = SMEDJE_POS.y + Math.sin(a) * r + py * off; if (!kollider(L, x, y) && !vedDoer(L, t, x, y) && !vedSmedje(x, y)) return {x: Math.round(x), y: Math.round(y)}; }
+  return {x: 800, y: 300};
+}
+/* ét skridt: retning (vx, vy) fra taster eller mål (tx, ty) fra klik/tryk; glider langs væggen (x og y hver for sig) */
+function skridt(L, e, dt) {
+  let dx = e.vx || 0, dy = e.vy || 0, maks = Infinity;
+  if (e.tx != null) {
+    const ax = e.tx - e.x, ay = e.ty - e.y, d = Math.hypot(ax, ay);
+    if (d < 3) { e.tx = e.ty = null; return false; }
+    dx = ax / d; dy = ay / d; maks = d;
+  }
+  const n = Math.hypot(dx, dy); if (!n || !(dt > 0)) return false;
+  dx /= n; dy /= n;
+  const s = Math.min(FART * Math.min(dt, 0.5), maks), trin = Math.max(1, Math.ceil(s / 6));
+  let flyttet = false;
+  const st = s / trin;
+  for (let i = 0; i < trin; i++) {
+    const sx = dx * st, sy = dy * st;
+    if (!kollider(L, e.x + sx, e.y + sy)) { e.x += sx; e.y += sy; flyttet = true; continue; }
+    let ok = false;
+    if (sx && !kollider(L, e.x + sx, e.y) && Math.abs(dx) > .25) { e.x += sx; ok = true; }
+    else if (sy && !kollider(L, e.x, e.y + sy) && Math.abs(dy) > .25) { e.y += sy; ok = true; }
+    /* på vej mod et mål: gå uden om møblet (prøv skrå retninger) */
+    if (!ok && e.tx != null) for (const v of [.6, -.6, 1.1, -1.1, 1.57, -1.57]) {
+      const rx = Math.cos(v) * dx - Math.sin(v) * dy, ry = Math.sin(v) * dx + Math.cos(v) * dy;
+      if (!kollider(L, e.x + rx * st, e.y + ry * st)) { e.x += rx * st; e.y += ry * st; ok = true; break; }
+    }
+    if (ok) flyttet = true; else break;
+  }
+  if (!flyttet && e.tx != null) e.tx = e.ty = null;   /* kørt fast i et møbel: stop */
+  return flyttet;
+}
+/* klik/tryk: korteste vej uden om møblerne (A* på et gitter à 20, derefter rettet ud), så figuren går med få knæk.
+   Eleven sender kun næste knæk som mål – de andre går bare lige mod det. */
+const G = 20, GW = W / G, GH = H / G;
+let FRI = null;
+function fri(L) { if (FRI) return FRI; FRI = new Uint8Array(GW * GH); for (let y = 0; y < GH; y++) for (let x = 0; x < GW; x++) FRI[y * GW + x] = kollider(L, x * G + G / 2, y * G + G / 2) ? 0 : 1; return FRI; }
+function frit(L, x0, y0, x1, y1) { const d = Math.hypot(x1 - x0, y1 - y0), n = Math.ceil(d / 6); for (let i = 1; i <= n; i++) if (kollider(L, x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n)) return false; return true; }
+function sti(L, x0, y0, x1, y1) {
+  x1 = Math.max(PR + 1, Math.min(W - PR - 1, x1)); y1 = Math.max(PR + 1, Math.min(H - PR - 1, y1));
+  if (frit(L, x0, y0, x1, y1)) return [{x: x1, y: y1}];
+  const F = fri(L), c = (x, y) => Math.max(0, Math.min(GW - 1, Math.floor(x / G))) + Math.max(0, Math.min(GH - 1, Math.floor(y / G))) * GW;
+  let s = c(x0, y0), m = c(x1, y1);
+  if (!F[m]) { let best = -1, bd = 1e9; for (let i = 0; i < F.length; i++) if (F[i]) { const d = Math.hypot((i % GW) * G + G / 2 - x1, Math.floor(i / GW) * G + G / 2 - y1); if (d < bd) { bd = d; best = i; } } if (best < 0) return []; m = best; x1 = (m % GW) * G + G / 2; y1 = Math.floor(m / GW) * G + G / 2; }
+  const g = new Float32Array(F.length).fill(1e9), fra = new Int32Array(F.length).fill(-1), luk = new Uint8Array(F.length);
+  g[s] = 0;
+  const h = i => Math.hypot((i % GW) - (m % GW), Math.floor(i / GW) - Math.floor(m / GW));
+  /* binær hob på f = g + h */
+  const hob = [], f = [];
+  const op = (n, v) => { hob.push(n); f.push(v); let i = hob.length - 1; while (i) { const p = (i - 1) >> 1; if (f[p] <= f[i]) break; [hob[p], hob[i]] = [hob[i], hob[p]]; [f[p], f[i]] = [f[i], f[p]]; i = p; } };
+  const ned = () => { const top = hob[0], ln = hob.pop(), lf = f.pop(); if (hob.length) { hob[0] = ln; f[0] = lf; let i = 0; for (;;) { const a = 2 * i + 1, b = a + 1; let k = i; if (a < hob.length && f[a] < f[k]) k = a; if (b < hob.length && f[b] < f[k]) k = b; if (k === i) break; [hob[k], hob[i]] = [hob[i], hob[k]]; [f[k], f[i]] = [f[i], f[k]]; i = k; } } return top; };
+  op(s, h(s));
+  const aaben = {push: n => op(n, g[n] + h(n))};
+  while (hob.length) {
+    const cur = ned(); if (cur === m) break; if (luk[cur]) continue; luk[cur] = 1;
+    const cx = cur % GW, cy = Math.floor(cur / GW);
+    for (const [ax, ay] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]]) {
+      const nx = cx + ax, ny = cy + ay; if (nx < 0 || ny < 0 || nx >= GW || ny >= GH) continue;
+      const n = ny * GW + nx; if (!F[n] || luk[n]) continue;
+      if (ax && ay && (!F[cy * GW + nx] || !F[ny * GW + cx])) continue;
+      const ng = g[cur] + (ax && ay ? 1.414 : 1); if (ng < g[n]) { g[n] = ng; fra[n] = cur; aaben.push(n); }
+    }
+  }
+  if (fra[m] < 0 && m !== s) return [];
+  const pkt = []; for (let i = m; i >= 0 && i !== s; i = fra[i]) pkt.unshift({x: (i % GW) * G + G / 2, y: Math.floor(i / GW) * G + G / 2});
+  pkt[pkt.length - 1] = {x: x1, y: y1};
+  /* ret ud: spring knæk over, når der er frit udsyn */
+  const ud = []; let ax = x0, ay = y0, i = 0;
+  while (i < pkt.length) { let j = pkt.length - 1; while (j > i && !frit(L, ax, ay, pkt[j].x, pkt[j].y)) j--; ud.push(pkt[j]); ax = pkt[j].x; ay = pkt[j].y; i = j + 1; }
+  return ud.map(p => ({x: Math.round(p.x), y: Math.round(p.y)}));
+}
+/* hvad står figuren ved? (tættest først) t = figurens hold-indeks */
+function naer(L, x, y, t, smedjeAktiv) {
+  const p = {x, y}, c = [];
+  (L.sedler[t] || []).forEach((s, k) => { const d = d2(p, s); if (d < R_SEDDEL) c.push({slags: "seddel", t, k, d}); });
+  L.sedler.forEach((ss, u) => { if (u !== t) ss.forEach((s, k) => { const d = d2(p, s); if (d < R_SEDDEL) c.push({slags: "fremmed", t: u, k, d: d + 5}); }); });
+  L.kister.forEach((s, i) => { const d = d2(p, s); if (d < R_KISTE) c.push({slags: "kiste", i, d}); });
+  const b = L.baser[t]; if (b) { const d = d2(p, {x: b.dx, y: b.dy}); if (d < R_DOER) c.push({slags: "doer", t, d: d - 200}); }   /* døren vinder altid */
+  { const d = d2(p, SMEDJE_POS); if (d < R_SMEDJE) c.push({slags: "smedje", d: d + (smedjeAktiv ? 0 : 40)}); }
+  c.sort((a, b) => a.d - b.d);
+  return c[0] || null;
+}
+const vedDoer = (L, t, x, y) => !!L.baser[t] && Math.hypot(x - L.baser[t].dx, y - L.baser[t].dy) < R_DOER;
+const vedSmedje = (x, y) => Math.hypot(x - SMEDJE_POS.x, y - SMEDJE_POS.y) < R_SMEDJE;
+/* pakning til netværket: [x, y, vx·100, vy·100, tx, ty] som heltal (tx = -1: intet mål) */
+const pak = e => [Math.round(e.x), Math.round(e.y), Math.round((e.vx || 0) * 100), Math.round((e.vy || 0) * 100), e.tx == null ? -1 : Math.round(e.tx), e.tx == null ? -1 : Math.round(e.ty)];
+function udpak(a) { if (!Array.isArray(a) || a.length < 6) return null; const n = a.map(Number); if (n.some(v => !Number.isFinite(v))) return null; return {x: n[0], y: n[1], vx: n[2] / 100, vy: n[3] / 100, tx: n[4] < 0 ? null : n[4], ty: n[4] < 0 ? null : n[5]}; }
+/* værens trafikstyring: interval mellem positioner pr. elev (ms) ud fra hvor mange der går, og mellem samlede tilstande */
+const posInterval = gaaere => Math.min(5000, Math.max(POS_MIN_MS, Math.round(gaaere * 1000 / POS_BUDGET)));
+const vaertInterval = modtagere => Math.min(2000, Math.max(250, Math.round((1 + modtagere) * 1000 / VAERT_BUDGET)));
+
+/* ---------------- tegning ---------------- */
+function rr(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+const INK = "#1d2b53";
+function etiket(c, txt, x, y, size, bg, fg) {
+  c.font = "800 " + size + "px Nunito, system-ui, sans-serif"; c.textAlign = "center"; c.textBaseline = "middle";
+  const w = c.measureText(txt).width + size * .8, h = size * 1.35;
+  rr(c, x - w / 2, y - h / 2, w, h, h / 2); c.fillStyle = bg || "rgba(255,255,255,.92)"; c.fill(); c.lineWidth = 1.5; c.strokeStyle = INK; c.stroke();
+  c.fillStyle = fg || INK; c.fillText(txt, x, y + 1);
+}
+/* o = {bw, bh, sk, cx, cy, tid, hold:[{navn, aaben, lukket, dele:[loest×4]}], mitHold, mineDele:[k], spillere:[{x,y,farve,navn,on,mig}], smedjeAktiv, smedjeTekst, pile:[{x,y}]} */
+function tegn(c, L, o) {
+  const sk = o.sk, ox = o.bw / 2 - o.cx * sk, oy = o.bh / 2 - o.cy * sk, t = o.tid || 0;
+  c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = "#2b3550"; c.fillRect(0, 0, o.bw, o.bh);
+  c.setTransform(sk, 0, 0, sk, ox, oy);
+  /* gulvbrædder */
+  c.fillStyle = "#f3e7cf"; c.fillRect(0, 0, W, H);
+  c.fillStyle = "#ecdcbc"; for (let y = 0; y < H; y += 50) if ((y / 50) % 2) c.fillRect(0, y, W, 50);
+  c.strokeStyle = "rgba(120,90,50,.18)"; c.lineWidth = 1; for (let y = 0; y <= H; y += 50) { c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); }
+  c.lineWidth = 8; c.strokeStyle = INK; c.strokeRect(-4, -4, W + 8, H + 8);
+  /* hjørner + døre */
+  L.baser.forEach((b, i) => {
+    const h = (o.hold || [])[i] || {};
+    c.globalAlpha = i === o.mitHold ? .42 : .26; c.fillStyle = b.farve; rr(c, b.x + 6, b.y + 6, b.w - 12, b.h - 12, 18); c.fill(); c.globalAlpha = 1;
+    c.lineWidth = i === o.mitHold ? 5 : 3; c.strokeStyle = b.farve; c.stroke();
+    etiket(c, h.navn || "Hold " + (i + 1), b.x + b.w / 2, b.side === "t" ? b.y + 36 : b.side === "b" ? b.y + b.h - 36 : b.y + 30, 17, "#fff", b.farve);
+    const v = b.side === "l" || b.side === "r", dw = v ? 16 : 70, dh = v ? 70 : 16;
+    c.fillStyle = h.aaben ? "#4cc985" : "#8a5a2b"; rr(c, b.dx - dw / 2, b.dy - dh / 2, dw, dh, 5); c.fill(); c.lineWidth = 3; c.strokeStyle = INK; c.stroke();
+    c.font = "26px sans-serif"; c.textAlign = "center"; c.textBaseline = "middle";
+    const ix = b.dx + (b.side === "l" ? 26 : b.side === "r" ? -26 : 0), iy = b.dy + (b.side === "t" ? 26 : b.side === "b" ? -26 : 0);
+    c.fillText(h.aaben ? "🔓" : h.lukket ? "⛔" : "🔒", ix, iy);
+  });
+  /* møbler */
+  HIND.forEach(h => {
+    if (h.s === "ambolt") return;
+    c.fillStyle = h.s === "reol" ? "#8d6e63" : h.s === "bord" ? "#b08968" : "#4f9d58";
+    rr(c, h.x, h.y, h.w, h.h, h.s === "plante" ? 22 : 6); c.fill(); c.lineWidth = 3; c.strokeStyle = INK; c.stroke();
+    if (h.s === "reol") { const farv = ["#e4572e", "#2e86de", "#f59e0b", "#16a34a", "#9333ea"]; for (let x = h.x + 8, i = 0; x < h.x + h.w - 10; x += 14, i++) { c.fillStyle = farv[i % 5]; c.fillRect(x, h.y + 6, 9, h.h - 12); } }
+  });
+  /* smedjen */
+  { const s = SMEDJE_POS, aktiv = !!o.smedjeAktiv;
+    if (aktiv) { const g = c.createRadialGradient(s.x, s.y, 10, s.x, s.y, R_SMEDJE); g.addColorStop(0, "rgba(255,140,40," + (.45 + .15 * Math.sin(t / 300)) + ")"); g.addColorStop(1, "rgba(255,140,40,0)"); c.fillStyle = g; c.beginPath(); c.arc(s.x, s.y, R_SMEDJE, 0, 7); c.fill(); }
+    c.setLineDash([10, 8]); c.lineWidth = 3; c.strokeStyle = aktiv ? "#c2410c" : "rgba(29,43,83,.35)"; c.beginPath(); c.arc(s.x, s.y, R_SMEDJE - 10, 0, 7); c.stroke(); c.setLineDash([]);
+    c.fillStyle = "#3f4756"; rr(c, 766, 482, 68, 36, 6); c.fill(); c.fillStyle = "#5b6577"; rr(c, 756, 478, 88, 14, 5); c.fill(); c.lineWidth = 3; c.strokeStyle = INK; rr(c, 766, 482, 68, 36, 6); c.stroke();
+    etiket(c, aktiv ? "⚒ Sætningssmedjen" : "⚒ Smedjen åbner i runde 3", s.x, s.y + 62, 15, aktiv ? "#ffd84d" : "rgba(255,255,255,.85)");
+  }
+  /* tekstkister */
+  L.kister.forEach(k => {
+    c.fillStyle = "#a0522d"; rr(c, k.x - 22, k.y - 14, 44, 30, 5); c.fill(); c.lineWidth = 3; c.strokeStyle = INK; c.stroke();
+    c.fillStyle = "#c46a3a"; rr(c, k.x - 22, k.y - 20, 44, 12, 5); c.fill(); c.stroke();
+    c.fillStyle = "#ffd84d"; c.fillRect(k.x - 4, k.y - 10, 8, 9);
+  });
+  /* sedler (alle kan se dem – kun den rette elev kan åbne sin) */
+  L.sedler.forEach((ss, i) => ss.forEach((s, k) => {
+    const h = (o.hold || [])[i] || {}, loest = h.dele && h.dele[k], mine = i === o.mitHold && (o.mineDele || []).includes(k);
+    const bob = mine && !loest ? Math.sin(t / 250 + k) * 3 : 0;
+    c.save(); c.translate(s.x, s.y + bob); c.rotate(((k * 37 + i * 11) % 20 - 10) * Math.PI / 180);
+    if (mine && !loest) { c.fillStyle = "rgba(255,216,77,.55)"; c.beginPath(); c.arc(0, 0, 30, 0, 7); c.fill(); }
+    c.fillStyle = loest ? "#d9f3e2" : "#fffdf5"; c.fillRect(-14, -18, 28, 36); c.lineWidth = 2.5; c.strokeStyle = INK; c.strokeRect(-14, -18, 28, 36);
+    c.fillStyle = L.baser[i] ? L.baser[i].farve : "#999"; c.fillRect(-14, -18, 28, 7);
+    c.fillStyle = INK; c.font = "900 15px Nunito, sans-serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(loest ? "✓" : String(k + 1), 0, 5);
+    c.restore();
+  }));
+  /* figurer */
+  (o.spillere || []).slice().sort((a, b) => a.y - b.y).forEach(p => {
+    c.globalAlpha = p.on === false ? .4 : 1;
+    c.fillStyle = "rgba(0,0,0,.18)"; c.beginPath(); c.ellipse(p.x, p.y + PR - 2, PR * .9, PR * .35, 0, 0, 7); c.fill();
+    if (p.mig) { c.lineWidth = 5; c.strokeStyle = "#ffd84d"; c.beginPath(); c.arc(p.x, p.y, PR + 6, 0, 7); c.stroke(); }
+    c.fillStyle = p.farve || "#888"; c.beginPath(); c.arc(p.x, p.y, PR, 0, 7); c.fill(); c.lineWidth = 3; c.strokeStyle = INK; c.stroke();
+    c.fillStyle = "#fff"; c.beginPath(); c.arc(p.x - 5, p.y - 3, 4, 0, 7); c.arc(p.x + 5, p.y - 3, 4, 0, 7); c.fill();
+    c.fillStyle = INK; c.beginPath(); c.arc(p.x - 5 + (p.ret || 0) * 1.5, p.y - 3, 2, 0, 7); c.arc(p.x + 5 + (p.ret || 0) * 1.5, p.y - 3, 2, 0, 7); c.fill();
+    etiket(c, (p.navn || "") + (p.on === false ? " 💤" : ""), p.x, p.y - PR - 14, o.navneStr || 14, p.mig ? "#ffd84d" : "rgba(255,255,255,.92)");
+    c.globalAlpha = 1;
+  });
+  /* pile: mål uden for skærmen vises som pil i kanten, mål på skærmen som en hoppende markør */
+  c.setTransform(1, 0, 0, 1, 0, 0);
+  (o.pile || []).forEach(m => {
+    const sx = ox + m.x * sk, sy = oy + m.y * sk, pad = 26;
+    if (sx > pad && sy > pad && sx < o.bw - pad && sy < o.bh - pad) {
+      const b = Math.sin(t / 200) * 4; c.fillStyle = m.farve || "#ffd84d"; c.strokeStyle = INK; c.lineWidth = 2;
+      c.beginPath(); c.moveTo(sx, sy - 30 * sk - 6 + b); c.lineTo(sx - 9, sy - 30 * sk - 20 + b); c.lineTo(sx + 9, sy - 30 * sk - 20 + b); c.closePath(); c.fill(); c.stroke();
+      return;
+    }
+    const cx = o.bw / 2, cy = o.bh / 2, a = Math.atan2(sy - cy, sx - cx);
+    const f = Math.min((o.bw / 2 - pad) / Math.abs(Math.cos(a) || 1e-6), (o.bh / 2 - pad) / Math.abs(Math.sin(a) || 1e-6));
+    const px = cx + Math.cos(a) * f, py = cy + Math.sin(a) * f;
+    c.save(); c.translate(px, py); c.rotate(a);
+    c.fillStyle = m.farve || "#ffd84d"; c.strokeStyle = INK; c.lineWidth = 3;
+    c.beginPath(); c.moveTo(16, 0); c.lineTo(-10, -13); c.lineTo(-4, 0); c.lineTo(-10, 13); c.closePath(); c.fill(); c.stroke();
+    c.restore();
+  });
+}
+
+/* ---------------- Sætningssmedjen ---------------- */
+const SMEDJE = [
+  {emne: "Den vildeste skoletur", ord: ["bussen", "fordi", "som", "regnen", "alle", "da"]},
+  {emne: "Et mærkeligt fund på loftet", ord: ["kassen", "der", "hvis", "støvet", "min bror", "at"]},
+  {emne: "Kampen i idrætshallen", ord: ["bolden", "selvom", "når", "træneren", "sidste minut", "som"]},
+  {emne: "Strømmen går midt i timen", ord: ["lyset", "mens", "at", "læreren", "mobilen", "fordi"]},
+  {emne: "En hemmelig besked", ord: ["sedlen", "som", "hvis", "skabet", "ingen", "da"]},
+  {emne: "Frikvarter i sneen", ord: ["sneboldene", "når", "der", "gården", "pedellen", "selvom"]},
+  {emne: "Den glemte madpakke", ord: ["madpakken", "fordi", "som", "køleskabet", "mor", "at"]},
+  {emne: "Lejrskolen ved havet", ord: ["teltet", "mens", "hvis", "stormen", "lommelygten", "der"]}];
+const normT = s => " " + String(s || "").toLowerCase().replace(/[^a-zæøåéü0-9 ]+/g, " ").replace(/\s+/g, " ") + " ";
+const ordBrugt = (tekst, ord) => ord.filter(o => normT(tekst).includes(normT(o)));
+const escH = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+/* farvet sætning (S = én sætning fra SAETNING.analyser; tekst = hele teksten): dele som spans, kommafejl som røde/gule markeringer */
+function farv(tekst, S) {
+  const marks = {};
+  (S.kommaFejl || []).forEach(f => { if (f.slags === "overflødigt") return; (marks[f.pos] = marks[f.pos] || []).push(f.sikker ? "fejl" : "spm"); });
+  const overfl = new Map((S.kommaFejl || []).filter(f => f.slags === "overflødigt").map(f => [f.pos, f.sikker ? "fejl" : "spm"]));
+  (S.spoergsmaal || []).filter(q => q.slags === "punktum-mulighed").forEach(q => overfl.set(q.pos, "spm"));
+  let h = "";
+  for (let i = S.start; i <= S.slut; i++) {
+    if (marks[i]) marks[i].forEach(k => h += '<b class="mark ' + k + '">,</b>');
+    if (i === S.slut) break;
+    const d = (S.dele || []).find(x => x.start === i);
+    if (d) h += '<span class="del ' + escH(d.type) + '">';
+    const ch = tekst[i];
+    h += overfl.has(i) ? '<b class="mark ' + overfl.get(i) + '">' + escH(ch) + "</b>" : escH(ch);
+    if ((S.dele || []).some(x => x.slut === i + 1)) h += "</span>";
+  }
+  return h;
+}
+const SMEDJE_PT = 10;   /* holdets point = 10 × sætningsretterens konstruktionspoint (1/2/3/5/8) for holdets bedste sætning */
+
+const API = {W, H, PR, FART, R_SEDDEL, R_KISTE, R_DOER, R_SMEDJE, POS_MIN_MS, POS_BUDGET, VAERT_BUDGET, TRAF_LOFT, FARVER, lag, kollider, start, skridt, naer, vedDoer, vedSmedje,
+  sti, pak, udpak, posInterval, vaertInterval, tegn, SMEDJE, ordBrugt, farv, SMEDJE_PT};
+if (typeof module !== "undefined" && module.exports) module.exports = API; else root.GULV = API;
+})(typeof window !== "undefined" ? window : this);
+
+</script>
+<script>
 "use strict";
 /* HOLDKAMP – elevens skærm. Eleven får kun teksten uden tegn; værten bedømmer og sender ledetråden kun hertil. */
 let TEST = false;
@@ -700,7 +1024,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
 const num = x => { const n = Number(x); return Number.isFinite(n) ? n : 0; };
 function flash(t) { const f = document.createElement("div"); f.className = "flash"; f.textContent = t; document.body.appendChild(f); setTimeout(() => { f.style.opacity = 0; setTimeout(() => f.remove(), 400); }, 2200); }
-const vis = id => ["sStart", "sVent", "sSpil", "sTavle"].forEach(s => $(s).hidden = s !== id);
+const vis = id => { ["sStart", "sVent", "sSpil", "sTavle"].forEach(s => $(s).hidden = s !== id); document.querySelector(".wrap").classList.toggle("bred", id === "sSpil"); };
 let sb = null; try { sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, {auth: {persistSession: false}}) : null; } catch (e) { sb = null; }
 
 /* ---------- login til Tekstværkstedet (valgfrit): så logges svarene til lærersiden ---------- */
@@ -753,10 +1077,10 @@ async function deltag(kode, navn) {
   const k = "rvhold-id-" + kode;
   let gemt = null; try { gemt = JSON.parse(sessionStorage.getItem(k) || "null"); } catch (e) {}
   D.id = gemt ? gemt.id : Math.random().toString(36).slice(2, 10) + Math.random().toString(36).slice(2, 6);
-  D.seq = gemt ? num(gemt.seq) : 0; D.aid = gemt ? num(gemt.aid) : 0;
+  D.seq = gemt ? num(gemt.seq) : 0; D.aid = gemt ? num(gemt.aid) : 0; D.ps = gemt ? num(gemt.ps) : 0;
   D.sk = await Sikker.deltager(gemt && gemt.dk);
   if (gemt && gemt.vk) await D.sk.laasVaert(gemt.vk);
-  D.gem = () => { try { sessionStorage.setItem(k, JSON.stringify({id: D.id, seq: D.seq, aid: D.aid, dk: D.sk.jwk, vk: D.sk.vaertNoegle()})); } catch (e) {} };
+  D.gem = () => { try { sessionStorage.setItem(k, JSON.stringify({id: D.id, seq: D.seq, aid: D.aid, ps: D.ps, dk: D.sk.jwk, vk: D.sk.vaertNoegle()})); } catch (e) {} };
   D.gem();
   try { sessionStorage.setItem("rvhold-deltag", JSON.stringify({kode, navn})); } catch (e) {}
   D.ch = sb.channel("rvhold-" + kode, {config: {broadcast: {self: false}}});
@@ -771,6 +1095,12 @@ async function deltag(kode, navn) {
 function send(p) {
   if (!D.sk || !D.sk.klar || !D.ind || D.offline) return;
   D.seq++; D.gem && D.gem();
+  const obj = Object.assign({}, p, {seq: D.seq}), ind = D.ind;
+  D.sendKaede = D.sendKaede.then(() => D.sk.lukket(D.id, obj)).then(m => ind.send({type: "broadcast", event: "m", payload: m})).catch(() => {});
+}
+/* v3: positioner har eget løbenummer (ps) og bruger ikke seq – så de aldrig skubber en handling ud af rækkefølgen */
+function sendRaa(p) {
+  if (!D.sk || !D.sk.klar || !D.ind || D.offline) return;
   const obj = Object.assign({}, p, {seq: D.seq}), ind = D.ind;
   D.sendKaede = D.sendKaede.then(() => D.sk.lukket(D.id, obj)).then(m => ind.send({type: "broadcast", event: "m", payload: m})).catch(() => {});
 }
@@ -799,7 +1129,12 @@ function puls() {
   if (D.aktiv && D.P && D.P.aid >= D.aktiv.aid) { D.aktiv = null; pump(); }
   if (D.aktiv && t > D.aktiv.naeste) { D.aktiv.naeste = t + 2000 + Math.random() * 2000; send(D.aktiv); if (++D.aktiv.n > 8) { D.aktiv = null; flash("Forbindelsen drillede – prøv igen"); fortryd(); pump(); } }
   /* ping hvert 10. sek. (+ 0–3 sek.); værten melder eleven frakoblet efter 25 sek. */
-  if (D.st && D.st.fase !== "slut" && t > næstePing) { næstePing = t + 10000 + Math.random() * 3000; const p = {t: "ping", pv: D.pV}, kl = D.st.fase === "runde" ? kladde(false) : null; if (kl) p.kl = kl; send(p); }
+  if (D.st && D.st.fase !== "slut" && t > næstePing) {
+    næstePing = t + 10000 + Math.random() * 3000; const p = {t: "ping", pv: D.pV}, kl = D.st.fase === "runde" ? kladde(false) : null;
+    /* v3: har eleven sendt en position for nylig (den tæller som livstegn og bærer pv), springes pingen over – medmindre der er en kladde */
+    if (kl) p.kl = kl;
+    if (kl || !(D.st.fase === "runde" && t - sidstPos < 8000)) send(p);
+  }
   /* har værten været tavs længe (fx efter genforbindelse), så sig hej igen */
   if (D.ch && D.hejStartet && D.modtaget && t - D.modtaget > 15000) { D.modtaget = t - Math.random() * 3000; send({t: "hello", navn: D.navn}); }
   $("forb").hidden = !(D.kode && D.modtaget && t - D.modtaget > 15000);
@@ -816,6 +1151,7 @@ function modtagState(raa) {
     if (!D.hejStartet) { D.gem && D.gem(); hej(); }
     if (typeof p.v !== "number" || p.v <= D.stV) return;      /* versionsnummer – sammenlign aldrig tilstande som tekst */
     D.stV = p.v; D.modtaget = Date.now(); D.st = p; D.endAt = Date.now() + num(p.rest);
+    opdaterAndre(p);
     tegn();
   });
 }
@@ -827,6 +1163,7 @@ function modtagP(raa) {
     if (p.fjernet) { forlad(true); $("jerr").textContent = "Læreren har taget dig ud af kampen."; return; }
     if (p.kamp !== D.kamp) { D.kamp = p.kamp; T.opg = null; T.dele = {}; }
     D.pV = p.v; D.P = p; D.modtaget = Date.now();
+    if (p.pos && p.pos.n !== ME.n) { Object.assign(ME, {x: num(p.pos.x), y: num(p.pos.y), vx: 0, vy: 0, tx: null, ty: null, sti: [], n: p.pos.n}); posSig = sig(); naerKey = "?"; }
     if (D.aktiv && p.aid >= D.aktiv.aid) { D.aktiv = null; pump(); }
     if (p.opg && p.opg.log) logSvar(p.opg.log, p.kamp);
     (p.dele || []).forEach(d => d.res && d.res.log && logSvar(d.res.log, p.kamp));
@@ -959,9 +1296,6 @@ document.addEventListener("keydown", e => {
 });
 
 /* ---------- tegning ---------- */
-let fane = "mission";
-$("tMission").onclick = () => { fane = "mission"; tegn(); };
-$("tEgne").onclick = () => { fane = "egne"; tegn(); };
 function mmss(ms) { const s = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
 function tegnUr() {
   if (!D.st) return;
@@ -972,6 +1306,105 @@ function tegnUr() {
 }
 function mitHold() { return D.st ? D.st.hold.find(h => h.med.some(x => x.id === D.id)) || null : null; }
 let sidstSig = "";
+
+/* ======================= v3: det fælles gulv ======================= */
+const G = window.GULV;
+const ME = {x: 0, y: 0, vx: 0, vy: 0, tx: null, ty: null, sti: [], n: -1};   /* egen figur (regnes lokalt – værten får retning/mål) */
+const AND = {};                                                          /* de andre: {x,y,vx,vy,tx,ty} fra værten + dx/dy (tegnet, glattet) */
+let LAY = null, naerKey = "", NAER = null, posSig = "0", sidstPos = 0, sidstPanel = 0, CAM = null, posMsSidst = 250, posJ = 1;
+const posLog = [];
+function layout() { const g = D.st && D.st.gulv; if (!g) return null; if (!LAY || LAY.k !== g.k || LAY.seed !== g.seed) LAY = G.lag(g.k, g.seed); return LAY; }
+function mitIdx() { return D.st ? D.st.hold.findIndex(h => h.med.some(x => x.id === D.id)) : -1; }
+const gulvAktiv = () => !!(D.st && D.st.fase === "runde" && D.P && !$("sSpil").hidden);
+function opdaterAndre(st) {
+  if (!st.g) return;
+  for (const id in st.g) {
+    if (id === D.id) { if (ME.n < 0) { const e = G.udpak(st.g[id]); if (e) Object.assign(ME, {x: e.x, y: e.y, n: 0}); } continue; }
+    const e = G.udpak(st.g[id]); if (!e) continue;
+    const o = AND[id] || (AND[id] = {dx: e.x, dy: e.y});
+    Object.assign(o, e);
+    if (Math.hypot(o.dx - e.x, o.dy - e.y) > 320) { o.dx = e.x; o.dy = e.y; }
+  }
+  for (const id in AND) if (!(id in st.g)) delete AND[id];
+}
+/* position, når man ser nogen: egen figur lokalt, de andre som værten senest sagde (regnet videre) */
+const posAf = id => id === D.id ? ME : AND[id] || null;
+function sig() { return ME.tx != null ? "t" + Math.round(ME.tx) + "," + Math.round(ME.ty) : (ME.vx || ME.vy) ? "v" + ME.vx.toFixed(2) + "," + ME.vy.toFixed(2) : "0"; }
+/* send kun, når retning/mål ændres (og hvert 2. sek. under gang); højst så tit værten tillader (≤ 4/sek.) */
+function sendPos(tving) {
+  if (!D.st || D.st.fase !== "runde" || !D.sk || !D.sk.klar || D.offline || ME.n < 0) return;
+  const t = Date.now(), s = sig(), gaar = s !== "0";
+  if (!tving && s === posSig && !(gaar && t - sidstPos > 2000)) return;
+  /* intervallet: det største af værtens nye og det, der gjaldt ved sidste afsendelse (× 0,9–1,2), så et lavere interval
+     ikke får alle elever til at sende i samme øjeblik */
+  const cur = Math.max(G.POS_MIN_MS, num(D.st.posMs) || G.POS_MIN_MS);
+  if (!tving && t - sidstPos < Math.max(G.POS_MIN_MS, Math.max(cur, posMsSidst) * posJ)) return;
+  sidstPos = t; posSig = s; posMsSidst = cur; posJ = .9 + Math.random() * .3; D.ps = (D.ps || 0) + 1; D.gem && D.gem();
+  if (!tving) { posLog.push(t); if (posLog.length > 500) posLog.shift(); }
+  sendRaa({t: "pos", ps: D.ps, pv: D.pV, g: G.pak(ME)});
+}
+/* taster: piletaster og WASD (ikke mens man skriver i et felt eller har tegnmenuen åben) */
+const TASTER = {arrowleft: [-1, 0], arrowright: [1, 0], arrowup: [0, -1], arrowdown: [0, 1], a: [-1, 0], d: [1, 0], w: [0, -1], s: [0, 1]};
+const nede = new Set();
+const skriver = el => !!(el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.tagName === "SELECT" || el.isContentEditable)) || !!$("menu");
+function retning() { let x = 0, y = 0; for (const k of nede) { x += TASTER[k][0]; y += TASTER[k][1]; } const n = Math.hypot(x, y); ME.vx = n ? x / n : 0; ME.vy = n ? y / n : 0; }
+document.addEventListener("keydown", e => {
+  const k = String(e.key || "").toLowerCase(); if (!TASTER[k] || !gulvAktiv() || skriver(e.target) || e.ctrlKey || e.metaKey || e.altKey) return;
+  e.preventDefault(); if (!nede.has(k)) { nede.add(k); ME.sti = []; ME.tx = ME.ty = null; retning(); }
+});
+document.addEventListener("keyup", e => { const k = String(e.key || "").toLowerCase(); if (nede.delete(k)) retning(); });
+addEventListener("blur", () => { nede.clear(); retning(); });
+/* klik/tryk på gulvet: gå derhen (uden om møblerne) */
+$("gulv").addEventListener("pointerdown", e => {
+  const L = layout(); if (!L || !CAM || !gulvAktiv()) return;
+  e.preventDefault(); $("gulv").focus({preventScroll: true});
+  const r = $("gulv").getBoundingClientRect(), px = (e.clientX - r.left) * CAM.dpr, py = (e.clientY - r.top) * CAM.dpr;
+  const wx = (px - CAM.ox) / CAM.sk, wy = (py - CAM.oy) / CAM.sk;
+  nede.clear(); ME.vx = ME.vy = 0;
+  ME.sti = G.sti(L, ME.x, ME.y, wx, wy); ME.tx = ME.ty = null; naesteMaal();
+});
+function naesteMaal() { const w = ME.sti.shift(); if (w) { ME.tx = w.x; ME.ty = w.y; } }
+let sidstF = 0;
+function ramme(t) {
+  requestAnimationFrame(ramme);
+  const dt = sidstF ? Math.min(.1, (t - sidstF) / 1000) : 0; sidstF = t;
+  if (!gulvAktiv()) return;
+  const L = layout(); if (!L || ME.n < 0) return;
+  if (ME.tx == null && ME.sti.length) naesteMaal();
+  G.skridt(L, ME, dt);
+  if (ME.tx == null && ME.sti.length) naesteMaal();
+  for (const id in AND) { const o = AND[id]; G.skridt(L, o, dt); const k = Math.min(1, dt * 7); o.dx += (o.x - o.dx) * k; o.dy += (o.y - o.dy) * k; }
+  sendPos(false);
+  const n = G.naer(L, ME.x, ME.y, mitIdx(), D.st.runde === D.st.smr), key = n ? n.slags + ":" + (n.t == null ? "" : n.t) + ":" + (n.k == null ? (n.i == null ? "" : n.i) : n.k) : "";
+  const nu = Date.now();
+  if (key !== naerKey) { naerKey = key; NAER = n; tegn(); }
+  else if (n && (n.slags === "doer" || n.slags === "smedje") && nu - sidstPanel > 400) { sidstPanel = nu; tegn(); }
+  tegnGulvElev(L);
+}
+requestAnimationFrame(ramme);
+function tegnGulvElev(L) {
+  const cv = $("gulv"); if (!cv || cv.offsetParent === null) return;
+  const dpr = window.devicePixelRatio || 1, bw = Math.round(cv.clientWidth * dpr), bh = Math.round(cv.clientHeight * dpr); if (!bw || !bh) return;
+  if (cv.width !== bw || cv.height !== bh) { cv.width = bw; cv.height = bh; }
+  const sk = Math.max(.42, Math.min(1.2, cv.clientWidth / 900)) * dpr, vw = bw / sk, vh = bh / sk;
+  const cx = vw >= G.W + 80 ? G.W / 2 : Math.max(vw / 2 - 40, Math.min(G.W - vw / 2 + 40, ME.x));
+  const cy = vh >= G.H + 80 ? G.H / 2 : Math.max(vh / 2 - 40, Math.min(G.H - vh / 2 + 40, ME.y));
+  CAM = {sk, dpr, ox: bw / 2 - cx * sk, oy: bh / 2 - cy * sk};
+  const st = D.st, ti = mitIdx(), P = D.P, spillere = [];
+  st.hold.forEach((h, i) => h.med.forEach(m => {
+    if (m.id === D.id) spillere.push({x: ME.x, y: ME.y, farve: G.FARVER[i % 12], navn: m.navn, on: true, mig: true, ret: ME.vx || (ME.tx != null ? Math.sign(ME.tx - ME.x) : 0)});
+    else { const o = AND[m.id]; if (o) spillere.push({x: o.dx, y: o.dy, farve: G.FARVER[i % 12], navn: m.navn, on: m.on, ret: o.vx || (o.tx != null ? Math.sign(o.tx - o.x) : 0)}); }
+  }));
+  const pile = [], h = st.hold[ti];
+  if (ti >= 0) {
+    (P.dele || []).filter(d => !d.loest && L.sedler[ti] && L.sedler[ti][d.dn]).forEach(d => pile.push(Object.assign({farve: "#ffd84d"}, L.sedler[ti][d.dn])));
+    if (h && h.laas && !h.laas.a && !h.laas.l && num(h.laas.n) >= 3) pile.push({x: L.baser[ti].dx, y: L.baser[ti].dy, farve: G.FARVER[ti % 12]});
+    if (st.runde === st.smr && P.smedje && num(P.smedje.n) < num(P.smedje.maks) && !(NAER && NAER.slags === "smedje")) pile.push({x: L.smedje.x, y: L.smedje.y, farve: "#fb923c"});
+  }
+  G.tegn(cv.getContext("2d"), L, {bw, bh, sk, cx, cy, tid: Date.now(), spillere, pile, mitHold: ti, mineDele: (P.dele || []).map(d => d.dn), smedjeAktiv: st.runde === st.smr,
+    hold: st.hold.map(x => ({navn: x.navn, aaben: x.laas && x.laas.a, lukket: x.laas && x.laas.l, dele: (x.dele || []).map(d => d.l)}))});
+}
+
 function tegn() {
   const st = D.st; if (!st) return;
   const h = mitHold(), f = st.fase;
@@ -980,65 +1413,140 @@ function tegn() {
     vis("sVent");
     $("ventTitel").textContent = f === "klar" ? "Runde " + num(st.runde) + " begynder!" : erMed() ? "Du er med, " + (D.P ? D.P.navn : D.navn) + "!" : "Forbinder …";
     $("ventInfo").innerHTML = (h ? "<p>Dit hold: <b class=\"hl\">" + esc(h.navn) + "</b></p><p>" + h.med.map(x => esc(x.navn)).join(" · ") + "</p>" : "<p>Venter på, at læreren laver hold …</p>") +
-      (f === "klar" ? '<p class="stor" id="klarNed"></p><p>Løs jeres dele af holdteksten, sig ledetrådene højt til hinanden, og åbn låsen sammen. Lav egne opgaver resten af tiden.</p>' : '<p class="sub">Kig op på tavlen. Læreren starter kampen.</p>');
+      (f === "klar" ? '<p class="stor" id="klarNed"></p><p>Gå ud på gulvet og find dine sedler 📜. Sig ledetrådene højt, og saml hele holdet ved jeres dør 🚪 for at åbne låsen. Tekstkisterne 🧰 har egne opgaver.' + (num(st.runde) === num(st.smr) ? " <b>Smedjen ⚒ i midten er åben i denne runde!</b>" : "") + "</p>" : '<p class="sub">Kig op på tavlen. Læreren starter kampen.</p>');
     tegnUr(); return;
   }
   if (f === "tavle" || f === "slut") return tegnTavle(st, h);
   /* runde */
   vis("sSpil");
   $("hHold").textContent = h ? "🏷 " + h.navn : "Intet hold endnu";
+  $("hHold").style.borderColor = h ? G.FARVER[mitIdx() % 12] : "";
   $("hRunde").textContent = num(st.runde);
   $("hPoint").textContent = h ? num(h.point) : 0;
-  $("tMission").setAttribute("aria-selected", fane === "mission"); $("tEgne").setAttribute("aria-selected", fane === "egne");
-  $("pMission").hidden = fane !== "mission"; $("pEgne").hidden = fane !== "egne";
-  /* byg kun panelet om, når indholdet er ændret – så koden, eleven er ved at skrive, ikke forsvinder */
-  const el = fane === "mission" ? $("pMission") : $("pEgne"), html = fane === "mission" ? missionHTML(h) : egneHTML();
-  if (el.dataset.html !== html) {
-    const fokus = document.activeElement && document.activeElement.id === "kodeIn";
-    el.innerHTML = html; el.dataset.html = html;
-    const fk = $("kodeIn"); if (fk) { fk.value = kodeKladde; if (fokus) fk.focus(); }
-  }
+  /* byg kun panelerne om, når indholdet er ændret – så det, eleven er ved at skrive, ikke forsvinder */
+  sidstPanel = Date.now();
+  saetHTML($("pFelt"), feltHTML(h));
+  saetHTML($("pOversigt"), oversigtHTML(h));
 }
-let kodeKladde = "";
-function missionHTML(h) {
-  const P = D.P, mis = P && P.mission;
-  if (!h || !mis) return '<div class="card"><p>Du er ikke på et hold i denne runde. Løs egne opgaver – læreren sætter dig på et hold.</p></div>';
-  let s = '<div class="card"><h2>' + esc(mis.titel) + "</h2><p>" + esc(mis.intro) + "</p>" +
-    '<div class="status">' + (h.dele || []).map((d, k) => '<span class="' + (d.l ? "l" : "") + '">Del ' + (k + 1) + (d.l ? " ✓" : "") + " · " + esc(d.e.map(id => (h.med.find(x => x.id === id) || {}).navn || "?").join(" + ")) + "</span>").join("") + "</div></div>";
-  const mine = Object.values(T.dele).sort((a, b) => a.info.dn - b.info.dn);
-  if (!mine.length) s += '<div class="card"><p>Du har ingen del af holdteksten i denne runde. Hjælp dit hold med låsen – og løs egne opgaver.</p></div>';
-  mine.forEach(t => {
-    const d = t.info, titel = "<h3>Din del: del " + (d.dn + 1) + " af 4</h3><p class=\"sub\">" + esc(d.regel) + "</p>";
-    if (d.loest) s += '<div class="card"><h3>Del ' + (d.dn + 1) + ' er løst ✓</h3>' + (d.ledetraad ? '<p>Din ledetråd:</p><div class="ledetraad" data-dn="' + num(d.dn) + '">' + esc(d.ledetraad) + '</div><p><b>Sig ordet højt til dit hold.</b> Kun du kan se det.</p>' : "") + (t.res && t.res.ok && num(t.res.point) ? '<p class="sub">+' + num(t.res.point) + " point til holdet.</p>" : "") + "</div>";
-    else if (t.m) s += opgBlok(t, "del", titel);
-  });
-  const L = mis.laas;
-  s += '<div class="card"><h3>' + (L.aaben ? "🔓 Låsen er åben!" : "🔒 Holdets lås") + "</h3><p>" + esc(L.opgave) + "</p>";
-  if (L.aaben) s += "<p><b>+" + num(L.point) + " point til holdet.</b> Godt samarbejde! Brug resten af tiden på egne opgaver.</p>";
-  else if (L.lukket) s += '<div class="note"><b>Låsen er lukket i denne runde.</b> I har brugt jeres ' + num(L.maks) + ' forsøg. Godt forsøgt! Brug resten af tiden på egne opgaver – de giver også point til holdet.</div>';
-  else if (num(L.loeste) < num(L.kraevet)) s += '<div class="note">🧩 <b>Løs mindst ' + num(L.kraevet) + " af de 4 dele først.</b> Så åbner kodefeltet. I har løst " + num(L.loeste) + ". Hjælp hinanden – og sig ledetrådene højt.</div>";
-  else if (!num(L.mine)) s += '<div class="note">Du har brugt dine forsøg på låsen. Nu er det en makkers tur til at skrive koden – sig ledetrådene højt sammen.</div>';
-  else {
-    s += '<form id="fKode" class="row"><input id="kodeIn" autocomplete="off" maxlength="80" placeholder="Skriv koden" style="flex:1"><button class="main" type="submit">Prøv koden</button></form>' +
-      '<p class="sub">Holdet har <b>' + num(L.tilbage) + " forsøg</b> tilbage (du selv: " + num(L.mine) + "). Hver forkert kode koster 10 point. Skriv kun ét svar.</p>";
-    const r = L.res;
-    if (r && r.vent) s += '<p class="err">Vent et øjeblik mellem hvert forsøg.</p>';
-    else if (r && !r.ok && r.tekst) s += '<p class="err">»' + esc(r.tekst) + "« er ikke koden.</p>";
-    if (L.hint) s += '<div class="note"><b>Hint:</b> ' + esc(L.hint) + "</div>";
+let kodeKladde = "", smedKladde = "";
+function saetHTML(el, html) {
+  if (el.dataset.html === html) return;
+  const a = document.activeElement, fokus = a && (a.id === "kodeIn" || a.id === "smedIn") ? a.id : null, sel = fokus ? [a.selectionStart, a.selectionEnd] : null;
+  el.innerHTML = html; el.dataset.html = html;
+  const fk = $("kodeIn"); if (fk) fk.value = kodeKladde;
+  const sm = $("smedIn"); if (sm) sm.value = smedKladde;
+  if (fokus && $(fokus)) { $(fokus).focus(); try { $(fokus).setSelectionRange(sel[0], sel[1]); } catch (e) {} }
+}
+const kort = (indhold, cls) => '<div class="card' + (cls ? " " + cls : "") + '">' + indhold + "</div>";
+const navnAf = (h, id) => (h.med.find(x => x.id === id) || {}).navn || "?";
+/* panelet ændrer sig efter, hvad man står ved: sin seddel, en tekstkiste, døren eller smedjen */
+function feltHTML(h) {
+  const P = D.P, mis = P && P.mission, n = NAER;
+  if (!h || !mis) return kort("<p>Du er ikke på et hold i denne runde. Gå hen til en tekstkiste 🧰 og løs egne opgaver – læreren sætter dig på et hold.</p>") + (n && n.slags === "kiste" ? egneHTML() : "");
+  if (!n) {
+    const mine = Object.values(T.dele).filter(t => t.info && !t.info.loest).length, L = mis.laas, r3 = num(D.st.runde) === num(D.st.smr);
+    const punkter = [];
+    if (mine) punkter.push("📜 Gå hen til " + (mine === 1 ? "din seddel" : "dine " + mine + " sedler") + " – følg den <b>gule pil</b>.");
+    if (!L.aaben && !L.lukket) punkter.push(num(L.loeste) >= num(L.kraevet) ? "🚪 Saml <b>hele holdet</b> ved jeres dør, og skriv koden sammen." : "🚪 Når I har løst " + num(L.kraevet) + " af de 4 sedler, samles hele holdet ved jeres dør.");
+    if (r3) punkter.push("⚒ Smedjen i midten er åben: byg én lang sætning sammen (mindst 2 fra holdet).");
+    punkter.push("🧰 Tekstkisterne har egne opgaver – rigtigt i første forsøg giver point til holdet.");
+    return kort('<h3>🧭 Hvad nu?</h3><ul style="margin:0;padding-left:20px">' + punkter.map(x => "<li>" + x + "</li>").join("") + "</ul>");
   }
-  return s + "</div>";
+  if (n.slags === "seddel") {
+    const t = Object.values(T.dele).find(x => x.info && x.info.dn === n.k);
+    if (t) {
+      const d = t.info;
+      if (d.loest) return kort("<h3>📜 Seddel " + (d.dn + 1) + " er løst ✓</h3>" + (d.ledetraad ? '<p>Din ledetråd:</p><div class="ledetraad" data-dn="' + num(d.dn) + '">' + esc(d.ledetraad) + "</div><p><b>Sig ordet højt til dit hold.</b> Kun du kan se det.</p>" : "") + (t.res && t.res.ok && num(t.res.point) ? '<p class="sub">+' + num(t.res.point) + " point til holdet.</p>" : ""));
+      if (t.m) return opgBlok(t, "del", "<h3>📜 Din seddel: del " + (d.dn + 1) + " af 4</h3><p class=\"sub\">" + esc(d.regel) + (d.overtaget ? " · Du har overtaget sedlen fra en makker." : "") + "</p>");
+    }
+    const hd = (h.dele || [])[n.k] || {e: [], l: false};
+    return kort("<h3>📜 Seddel " + (n.k + 1) + "</h3>" + (hd.l ? "<p>Den er løst ✓</p>" : "<p>Kun <b>" + esc(hd.e.map(id => navnAf(h, id)).join(" og ") || "ejeren") + "</b> kan åbne den. Hjælp med at finde jeres andre sedler – eller gå til en tekstkiste 🧰.</p>"));
+  }
+  if (n.slags === "fremmed") return kort("<p>Den seddel tilhører holdet <b>" + esc((D.st.hold[n.t] || {}).navn || "") + "</b>. Find jeres egne – følg den gule pil.</p>");
+  if (n.slags === "kiste") return egneHTML();
+  if (n.slags === "doer") return doerHTML(h);
+  if (n.slags === "smedje") return smedjeHTML(h);
+  return "";
+}
+/* hvem fra holdet står ved døren / smedjen (online elever, beregnet lokalt – værten tjekker selv) */
+function hvemVed(h, ved) {
+  const L = layout(), ti = mitIdx(), online = h.med.filter(x => x.on || x.id === D.id);
+  const l = online.map(x => { const p = posAf(x.id); return {navn: x.navn, ja: !!(p && L && ved(L, ti, p.x, p.y))}; });
+  return {l, alle: l.every(x => x.ja), antal: l.filter(x => x.ja).length};
+}
+function doerHTML(h) {
+  const L = D.P.mission.laas, v = hvemVed(h, (Lg, ti, x, y) => G.vedDoer(Lg, ti, x, y));
+  let s = "<h3>" + (L.aaben ? "🔓 Døren er åben!" : "🚪 Holdets dør") + "</h3><p>" + esc(L.opgave) + "</p>";
+  if (L.aaben) return kort(s + "<p><b>+" + num(L.point) + " point til holdet.</b> Godt samarbejde! Brug resten af tiden ved tekstkisterne 🧰" + (num(D.st.runde) === num(D.st.smr) ? " og i smedjen ⚒" : "") + ".</p>");
+  if (L.lukket) return kort(s + '<div class="note"><b>Låsen er lukket i denne runde.</b> I har brugt jeres ' + num(L.maks) + " forsøg. Godt forsøgt! Brug resten af tiden på egne opgaver – de giver også point til holdet.</div>");
+  s += '<div class="hvem">' + v.l.map(x => '<span class="' + (x.ja ? "ja" : "") + '">' + (x.ja ? "✓ " : "… ") + esc(x.navn) + "</span>").join("") + "</div>";
+  if (num(L.loeste) < num(L.kraevet)) return kort(s + '<div class="note">🧩 <b>Løs mindst ' + num(L.kraevet) + " af de 4 sedler først.</b> Så åbner kodefeltet. I har løst " + num(L.loeste) + ". Hjælp hinanden – og sig ledetrådene højt.</div>");
+  if (!v.alle) return kort(s + '<div class="note">🚪 <b>Hele holdet skal stå ved døren</b>, før kodefeltet åbner. Kald på ' + esc(v.l.filter(x => !x.ja).map(x => x.navn).join(" og ")) + ".</div>");
+  if (!num(L.mine)) return kort(s + '<div class="note">Du har brugt dine forsøg på låsen. Nu er det en makkers tur til at skrive koden – sig ledetrådene højt sammen.</div>');
+  s += '<form id="fKode" class="row"><input id="kodeIn" autocomplete="off" maxlength="80" placeholder="Skriv koden" style="flex:1"><button class="main" type="submit">Prøv koden</button></form>' +
+    '<p class="sub">Holdet har <b>' + num(L.tilbage) + " forsøg</b> tilbage (du selv: " + num(L.mine) + "). Hver forkert kode koster 10 point. Skriv kun ét svar.</p>";
+  const r = L.res;
+  if (r && r.vent) s += '<p class="err">Vent et øjeblik mellem hvert forsøg.</p>';
+  else if (r && r.doer) s += '<p class="err">Ikke hele holdet stod ved døren, da koden kom frem. Prøv igen.</p>';
+  else if (r && !r.ok && r.tekst) s += '<p class="err">»' + esc(r.tekst) + "« er ikke koden.</p>";
+  if (L.hint) s += '<div class="note"><b>Hint:</b> ' + esc(L.hint) + "</div>";
+  return kort(s);
+}
+const STJ = n => '<span class="stjerner">' + "★".repeat(n) + '<span style="opacity:.25">' + "★".repeat(Math.max(0, 5 - n)) + "</span></span>";
+const stjAfPoint = b => b >= 8 ? 5 : b >= 5 ? 4 : b;
+function smedjeHTML(h) {
+  const S = D.P.smedje;
+  if (num(D.st.runde) !== num(D.st.smr) || !S) return kort("<h3>⚒ Sætningssmedjen</h3><p>Smedjen åbner i runde " + num(D.st.smr || 3) + ". Her skal holdet bygge én lang sætning sammen – og Sætningsretteren giver point for konstruktionen.</p>");
+  const v = hvemVed(h, (Lg, ti, x, y) => G.vedSmedje(x, y)), kraev = Math.max(1, Math.min(2, v.l.length)), brugt = new Set(S.s ? S.s.brugt : []);
+  let s = '<h3>⚒ Sætningssmedjen</h3><p>Emne: <b>' + esc(S.emne) + "</b></p>" +
+    "<p>Byg sammen <b>én lang sætning</b> om emnet. Brug mindst <b>2 ordkort</b>. Jo flere ledsætninger med rigtige kommaer, jo flere point – og husk <b>startkomma</b>!</p>" +
+    "<div>" + S.ord.map(o => '<span class="ordkort' + (brugt.has(o) ? " brugt" : "") + '">' + esc(o) + "</span>").join("") + "</div>" +
+    '<div class="hvem">' + v.l.map(x => '<span class="' + (x.ja ? "ja" : "") + '">' + (x.ja ? "✓ " : "… ") + esc(x.navn) + "</span>").join("") + '</div><p class="sub">Mindst ' + kraev + " fra holdet skal stå ved smedjen.</p>";
+  if (num(S.n) >= num(S.maks)) s += '<div class="note">I har brugt alle ' + num(S.maks) + " forsøg i smedjen.</div>";
+  else s += '<form id="fSmed" style="display:grid;gap:8px"><textarea id="smedIn" rows="3" maxlength="400" placeholder="Skriv holdets sætning her …"></textarea><div class="row"><button class="main" type="submit"' + (v.antal >= kraev ? "" : " disabled") + '>Smed sætningen ⚒</button><span class="sub">Forsøg ' + num(S.n) + "/" + num(S.maks) + "</span></div></form>";
+  const r = S.res;
+  if (r && r.faa) s += '<p class="err">Mindst ' + num(r.kraev) + " fra holdet skal stå ved smedjen.</p>";
+  else if (r && r.vent) s += '<p class="err">Vent et øjeblik mellem hvert forsøg.</p>';
+  else if (r && r.flere) s += '<p class="err">Skriv kun <b>én</b> sætning (ét punktum til sidst) – I skrev ' + num(r.flere) + ".</p>";
+  s += '<p>Holdets bedste: ' + STJ(stjAfPoint(num(S.b))) + " <b>+" + num(S.point) + " point</b></p>";
+  if (S.s) {
+    const x = S.s, A = x.S;
+    const punkter = (A.andreFejl || []).map(f => '<li class="fejl">' + esc(f.besked) + "</li>").concat((A.kommaFejl || []).map(f => '<li class="' + (f.sikker ? "fejl" : "spm") + '">' + esc(f.besked) + "</li>"), (A.spoergsmaal || []).map(q => '<li class="spm">' + esc(q.besked) + "</li>"));
+    s += '<div class="card" style="margin:10px 0 0;box-shadow:none"><p class="sub">Seneste sætning (smedet af ' + esc(x.af) + "):</p>" +
+      '<div class="smedtekst" id="smedFarvet">' + G.farv(x.tekst, A) + "</div>" +
+      '<div class="forkl"><span class="del HS">hovedsætning</span><span class="del LS">ledsætning</span><span class="del LS-indskudt">indskudt ledsætning</span><span class="del HS-sideordnet">hovedsætning med og/men …</span></div>' +
+      "<p>" + STJ(x.ordOK ? num(A.stjerner) : 0) + " <b>" + esc(A.ros) + "</b></p>" +
+      (x.ordOK ? "" : '<p class="err">Brug mindst 2 af ordkortene – I brugte ' + (x.brugt.length ? esc(x.brugt.join(", ")) : "ingen") + ". Ingen point for denne.</p>") +
+      (x.ordOK && num(x.pt) ? '<p class="sub">' + (x.ny ? "Ny bedste sætning! " : "") + "Konstruktionspoint: " + num(x.pt) + " × 10.</p>" : "") +
+      (punkter.length ? '<ul class="smedfb">' + punkter.join("") + "</ul>" : "") + "</div>";
+  }
+  return kort(s);
+}
+function oversigtHTML(h) {
+  const P = D.P, mis = P && P.mission; if (!h || !mis) return "";
+  const L = mis.laas, mine = Object.values(T.dele).filter(t => t.info && t.info.loest && t.info.ledetraad);
+  let s = "<h3>🧩 " + esc(mis.titel) + "</h3><p>" + esc(mis.intro) + "</p>" +
+    '<div class="status">' + (h.dele || []).map((d, k) => '<span class="' + (d.l ? "l" : "") + '">📜 ' + (k + 1) + (d.l ? " ✓" : "") + " · " + esc(d.e.map(id => navnAf(h, id)).join(" + ")) + "</span>").join("") + "</div>" +
+    '<p style="margin:4px 0"><b>' + (L.aaben ? "🔓 Låsen er åben! +" + num(L.point) : L.lukket ? "⛔ Låsen er lukket i denne runde" : "🔒 Låst · " + num(L.loeste) + "/4 sedler løst") + "</b></p>";
+  if (mine.length) s += '<p style="margin:6px 0 0">Dine ledetråde (kun du kan se dem):</p>' + mine.map(t => '<div class="ledetraad" data-dn="' + num(t.info.dn) + '">' + esc(t.info.ledetraad) + "</div>").join(" ");
+  if (P.smedje) s += '<p style="margin:6px 0 0">⚒ Smedjen: ' + STJ(stjAfPoint(num(P.smedje.b))) + " +" + num(P.smedje.point) + " point</p>";
+  return kort(s);
 }
 function egneHTML() {
   const t = T.opg, P = D.P;
-  if (!t || !P.opg) return '<div class="card"><p>Henter en opgave …</p></div>';
-  return opgBlok(t, "opg", "<h3>Opgave " + num(P.opg.nr) + '</h3><p class="sub">' + esc(P.opg.regel) + " · Rigtigt i første forsøg giver point til holdet.</p>");
+  if (!t || !P.opg) return kort("<p>🧰 Henter en opgave …</p>");
+  return opgBlok(t, "opg", "<h3>🧰 Tekstkiste · opgave " + num(P.opg.nr) + '</h3><p class="sub">' + esc(P.opg.regel) + " · Rigtigt i første forsøg giver point til holdet.</p>");
 }
 document.addEventListener("submit", e => {
-  if (e.target.id !== "fKode") return;
-  e.preventDefault(); const v = $("kodeIn").value.trim(); if (!v) return;
-  kodeKladde = ""; handling({t: "kode", tekst: v}); $("kodeIn").value = ""; flash("Koden er sendt …");
+  if (e.target.id === "fKode") {
+    e.preventDefault(); const v = $("kodeIn").value.trim(); if (!v) return;
+    kodeKladde = ""; handling({t: "kode", tekst: v}); $("kodeIn").value = ""; flash("Koden er sendt …");
+  } else if (e.target.id === "fSmed") {
+    e.preventDefault(); const v = $("smedIn").value.trim(); if (!v) return;
+    handling({t: "smed", tekst: v}); flash("⚒ Sætningen er sendt til smedjen …");
+  }
 });
-document.addEventListener("input", e => { if (e.target.id === "kodeIn") kodeKladde = e.target.value; });
+document.addEventListener("input", e => { if (e.target.id === "kodeIn") kodeKladde = e.target.value; if (e.target.id === "smedIn") smedKladde = e.target.value; });
 function tegnTavle(st, h) {
   vis("sTavle");
   const slut = st.fase === "slut";

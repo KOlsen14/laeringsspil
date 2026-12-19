@@ -30,9 +30,30 @@ input{font:600 18px Nunito,sans-serif;padding:10px 12px;border:3px solid var(--e
 .pill{display:inline-flex;align-items:center;gap:6px;background:var(--paper);border:3px solid var(--edge);border-radius:999px;padding:4px 12px;font-weight:900}
 .hud{position:sticky;top:0;z-index:20;display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--bg);padding:8px 0 10px}
 .ur{font:900 26px Nunito,sans-serif}.ur.lav{color:var(--bad)}
-.faner{display:flex;gap:8px;margin:4px 0 12px}
-.faner button{flex:1;font-size:18px}
-.faner button[aria-selected=true]{background:#ffd84d;color:#1d2b53;box-shadow:3px 3px 0 var(--edge)}
+/* v3: fælles gulv */
+.wrap.bred{max-width:1320px}
+.spil{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(330px,1fr);gap:14px;align-items:start}
+#gulvWrap{position:sticky;top:62px}
+#gulv{display:block;width:100%;height:min(68vh,640px);border:3px solid var(--edge);border-radius:16px;box-shadow:5px 5px 0 var(--edge);background:#2b3550;touch-action:none;outline:none;cursor:pointer}
+#gulv:focus-visible{box-shadow:0 0 0 4px #ffd84d,5px 5px 0 var(--edge)}
+.gulvhjaelp{margin-top:6px}
+@media (max-width:880px){.spil{grid-template-columns:1fr}#gulvWrap{position:static}#gulv{height:44vh}}
+.kort-titel{display:flex;gap:8px;align-items:center}
+.hvem{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.hvem span{border:2px solid var(--edge);border-radius:999px;padding:2px 10px;font-weight:800;font-size:14px;background:var(--paper)}
+.hvem span.ja{background:var(--okbg);border-color:var(--ok)}
+.ordkort{display:inline-block;border:2px solid #1d2b53;border-radius:8px;padding:2px 10px;margin:3px 4px 3px 0;font-weight:800;background:#fff7d6;color:#1d2b53}
+.ordkort.brugt{background:#c9f0d6}
+textarea{font:600 18px/1.5 Nunito,sans-serif;padding:10px 12px;border:3px solid var(--edge);border-radius:12px;background:var(--paper);color:var(--ink);width:100%;resize:vertical}
+.smedtekst{font-size:20px;line-height:2;background:var(--paper);border:3px solid var(--edge);border-radius:14px;padding:10px 14px;color:#1d1d1f}
+.stjerner{color:#f59e0b;font-size:26px;letter-spacing:2px}
+.del{padding:3px 2px;border-bottom:4px solid;border-radius:3px;color:#1d1d1f}
+.del.HS{background:#e6efff;border-color:#2f6fd6}.del.HS-sideordnet{background:#efe8fd;border-color:#7b4fd1}.del.LS{background:#e3f6ec;border-color:#1f9d63}.del.LS-indskudt{background:#fdf0e1;border-color:#e07b16}
+.mark{display:inline-block;min-width:14px;text-align:center;font-weight:900;border-radius:4px;margin:0 1px}
+.mark.fejl{color:#fff;background:#d33a3a}.mark.spm{color:#3a2e00;background:#e8b400}
+.forkl{display:flex;gap:6px;flex-wrap:wrap;font-size:13px;margin:6px 0}
+.forkl span{padding:1px 8px;border-radius:6px;border-bottom:3px solid}
+ul.smedfb{margin:6px 0 0;padding-left:20px} ul.smedfb li.fejl::marker{color:#d33a3a} ul.smedfb li.spm::marker{color:#e8b400}
 .status{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
 .status span{border:2px solid var(--edge);border-radius:999px;padding:2px 10px;font-weight:800;font-size:14px;background:var(--paper)}
 .status span.l{background:var(--okbg);border-color:var(--ok)}
@@ -121,12 +142,13 @@ details summary{cursor:pointer;font-weight:800}
       <span class="pill">Holdet: <b id="hPoint">0</b> point</span>
       <span class="pill ur" id="hUr">5:00</span>
     </div>
-    <div class="faner" role="tablist">
-      <button id="tMission" role="tab" aria-selected="true">🧩 Holdmission</button>
-      <button id="tEgne" role="tab" aria-selected="false">✏️ Egne opgaver</button>
+    <div class="spil">
+      <div id="gulvWrap">
+        <canvas id="gulv" tabindex="0" aria-label="Gulvet. Gå med piletasterne eller W A S D, eller klik eller tryk dér, hvor du vil hen."></canvas>
+        <p class="sub gulvhjaelp">Gå med <b>piletasterne / WASD</b> – eller klik/tryk, hvor du vil hen. 📜 = din seddel · 🧰 = tekstkiste · 🚪 = jeres dør · ⚒ = smedjen</p>
+      </div>
+      <div><div id="pFelt"></div><div id="pOversigt"></div></div>
     </div>
-    <div id="pMission"></div>
-    <div id="pEgne" hidden></div>
   </section>
 
   <!-- resultat mellem runderne / slut -->
@@ -149,6 +171,9 @@ details summary{cursor:pointer;font-weight:800}
 /*SIKKER*/
 </script>
 <script>
+/*GULV*/
+</script>
+<script>
 "use strict";
 /* HOLDKAMP – elevens skærm. Eleven får kun teksten uden tegn; værten bedømmer og sender ledetråden kun hertil. */
 let TEST = false;
@@ -159,7 +184,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
 const num = x => { const n = Number(x); return Number.isFinite(n) ? n : 0; };
 function flash(t) { const f = document.createElement("div"); f.className = "flash"; f.textContent = t; document.body.appendChild(f); setTimeout(() => { f.style.opacity = 0; setTimeout(() => f.remove(), 400); }, 2200); }
-const vis = id => ["sStart", "sVent", "sSpil", "sTavle"].forEach(s => $(s).hidden = s !== id);
+const vis = id => { ["sStart", "sVent", "sSpil", "sTavle"].forEach(s => $(s).hidden = s !== id); document.querySelector(".wrap").classList.toggle("bred", id === "sSpil"); };
 let sb = null; try { sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, {auth: {persistSession: false}}) : null; } catch (e) { sb = null; }
 
 /* ---------- login til Tekstværkstedet (valgfrit): så logges svarene til lærersiden ---------- */
@@ -212,10 +237,10 @@ async function deltag(kode, navn) {
   const k = "rvhold-id-" + kode;
   let gemt = null; try { gemt = JSON.parse(sessionStorage.getItem(k) || "null"); } catch (e) {}
   D.id = gemt ? gemt.id : Math.random().toString(36).slice(2, 10) + Math.random().toString(36).slice(2, 6);
-  D.seq = gemt ? num(gemt.seq) : 0; D.aid = gemt ? num(gemt.aid) : 0;
+  D.seq = gemt ? num(gemt.seq) : 0; D.aid = gemt ? num(gemt.aid) : 0; D.ps = gemt ? num(gemt.ps) : 0;
   D.sk = await Sikker.deltager(gemt && gemt.dk);
   if (gemt && gemt.vk) await D.sk.laasVaert(gemt.vk);
-  D.gem = () => { try { sessionStorage.setItem(k, JSON.stringify({id: D.id, seq: D.seq, aid: D.aid, dk: D.sk.jwk, vk: D.sk.vaertNoegle()})); } catch (e) {} };
+  D.gem = () => { try { sessionStorage.setItem(k, JSON.stringify({id: D.id, seq: D.seq, aid: D.aid, ps: D.ps, dk: D.sk.jwk, vk: D.sk.vaertNoegle()})); } catch (e) {} };
   D.gem();
   try { sessionStorage.setItem("rvhold-deltag", JSON.stringify({kode, navn})); } catch (e) {}
   D.ch = sb.channel("rvhold-" + kode, {config: {broadcast: {self: false}}});
@@ -230,6 +255,12 @@ async function deltag(kode, navn) {
 function send(p) {
   if (!D.sk || !D.sk.klar || !D.ind || D.offline) return;
   D.seq++; D.gem && D.gem();
+  const obj = Object.assign({}, p, {seq: D.seq}), ind = D.ind;
+  D.sendKaede = D.sendKaede.then(() => D.sk.lukket(D.id, obj)).then(m => ind.send({type: "broadcast", event: "m", payload: m})).catch(() => {});
+}
+/* v3: positioner har eget løbenummer (ps) og bruger ikke seq – så de aldrig skubber en handling ud af rækkefølgen */
+function sendRaa(p) {
+  if (!D.sk || !D.sk.klar || !D.ind || D.offline) return;
   const obj = Object.assign({}, p, {seq: D.seq}), ind = D.ind;
   D.sendKaede = D.sendKaede.then(() => D.sk.lukket(D.id, obj)).then(m => ind.send({type: "broadcast", event: "m", payload: m})).catch(() => {});
 }
@@ -258,7 +289,12 @@ function puls() {
   if (D.aktiv && D.P && D.P.aid >= D.aktiv.aid) { D.aktiv = null; pump(); }
   if (D.aktiv && t > D.aktiv.naeste) { D.aktiv.naeste = t + 2000 + Math.random() * 2000; send(D.aktiv); if (++D.aktiv.n > 8) { D.aktiv = null; flash("Forbindelsen drillede – prøv igen"); fortryd(); pump(); } }
   /* ping hvert 10. sek. (+ 0–3 sek.); værten melder eleven frakoblet efter 25 sek. */
-  if (D.st && D.st.fase !== "slut" && t > næstePing) { næstePing = t + 10000 + Math.random() * 3000; const p = {t: "ping", pv: D.pV}, kl = D.st.fase === "runde" ? kladde(false) : null; if (kl) p.kl = kl; send(p); }
+  if (D.st && D.st.fase !== "slut" && t > næstePing) {
+    næstePing = t + 10000 + Math.random() * 3000; const p = {t: "ping", pv: D.pV}, kl = D.st.fase === "runde" ? kladde(false) : null;
+    /* v3: har eleven sendt en position for nylig (den tæller som livstegn og bærer pv), springes pingen over – medmindre der er en kladde */
+    if (kl) p.kl = kl;
+    if (kl || !(D.st.fase === "runde" && t - sidstPos < 8000)) send(p);
+  }
   /* har værten været tavs længe (fx efter genforbindelse), så sig hej igen */
   if (D.ch && D.hejStartet && D.modtaget && t - D.modtaget > 15000) { D.modtaget = t - Math.random() * 3000; send({t: "hello", navn: D.navn}); }
   $("forb").hidden = !(D.kode && D.modtaget && t - D.modtaget > 15000);
@@ -275,6 +311,7 @@ function modtagState(raa) {
     if (!D.hejStartet) { D.gem && D.gem(); hej(); }
     if (typeof p.v !== "number" || p.v <= D.stV) return;      /* versionsnummer – sammenlign aldrig tilstande som tekst */
     D.stV = p.v; D.modtaget = Date.now(); D.st = p; D.endAt = Date.now() + num(p.rest);
+    opdaterAndre(p);
     tegn();
   });
 }
@@ -286,6 +323,7 @@ function modtagP(raa) {
     if (p.fjernet) { forlad(true); $("jerr").textContent = "Læreren har taget dig ud af kampen."; return; }
     if (p.kamp !== D.kamp) { D.kamp = p.kamp; T.opg = null; T.dele = {}; }
     D.pV = p.v; D.P = p; D.modtaget = Date.now();
+    if (p.pos && p.pos.n !== ME.n) { Object.assign(ME, {x: num(p.pos.x), y: num(p.pos.y), vx: 0, vy: 0, tx: null, ty: null, sti: [], n: p.pos.n}); posSig = sig(); naerKey = "?"; }
     if (D.aktiv && p.aid >= D.aktiv.aid) { D.aktiv = null; pump(); }
     if (p.opg && p.opg.log) logSvar(p.opg.log, p.kamp);
     (p.dele || []).forEach(d => d.res && d.res.log && logSvar(d.res.log, p.kamp));
@@ -418,9 +456,6 @@ document.addEventListener("keydown", e => {
 });
 
 /* ---------- tegning ---------- */
-let fane = "mission";
-$("tMission").onclick = () => { fane = "mission"; tegn(); };
-$("tEgne").onclick = () => { fane = "egne"; tegn(); };
 function mmss(ms) { const s = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
 function tegnUr() {
   if (!D.st) return;
@@ -431,6 +466,105 @@ function tegnUr() {
 }
 function mitHold() { return D.st ? D.st.hold.find(h => h.med.some(x => x.id === D.id)) || null : null; }
 let sidstSig = "";
+
+/* ======================= v3: det fælles gulv ======================= */
+const G = window.GULV;
+const ME = {x: 0, y: 0, vx: 0, vy: 0, tx: null, ty: null, sti: [], n: -1};   /* egen figur (regnes lokalt – værten får retning/mål) */
+const AND = {};                                                          /* de andre: {x,y,vx,vy,tx,ty} fra værten + dx/dy (tegnet, glattet) */
+let LAY = null, naerKey = "", NAER = null, posSig = "0", sidstPos = 0, sidstPanel = 0, CAM = null, posMsSidst = 250, posJ = 1;
+const posLog = [];
+function layout() { const g = D.st && D.st.gulv; if (!g) return null; if (!LAY || LAY.k !== g.k || LAY.seed !== g.seed) LAY = G.lag(g.k, g.seed); return LAY; }
+function mitIdx() { return D.st ? D.st.hold.findIndex(h => h.med.some(x => x.id === D.id)) : -1; }
+const gulvAktiv = () => !!(D.st && D.st.fase === "runde" && D.P && !$("sSpil").hidden);
+function opdaterAndre(st) {
+  if (!st.g) return;
+  for (const id in st.g) {
+    if (id === D.id) { if (ME.n < 0) { const e = G.udpak(st.g[id]); if (e) Object.assign(ME, {x: e.x, y: e.y, n: 0}); } continue; }
+    const e = G.udpak(st.g[id]); if (!e) continue;
+    const o = AND[id] || (AND[id] = {dx: e.x, dy: e.y});
+    Object.assign(o, e);
+    if (Math.hypot(o.dx - e.x, o.dy - e.y) > 320) { o.dx = e.x; o.dy = e.y; }
+  }
+  for (const id in AND) if (!(id in st.g)) delete AND[id];
+}
+/* position, når man ser nogen: egen figur lokalt, de andre som værten senest sagde (regnet videre) */
+const posAf = id => id === D.id ? ME : AND[id] || null;
+function sig() { return ME.tx != null ? "t" + Math.round(ME.tx) + "," + Math.round(ME.ty) : (ME.vx || ME.vy) ? "v" + ME.vx.toFixed(2) + "," + ME.vy.toFixed(2) : "0"; }
+/* send kun, når retning/mål ændres (og hvert 2. sek. under gang); højst så tit værten tillader (≤ 4/sek.) */
+function sendPos(tving) {
+  if (!D.st || D.st.fase !== "runde" || !D.sk || !D.sk.klar || D.offline || ME.n < 0) return;
+  const t = Date.now(), s = sig(), gaar = s !== "0";
+  if (!tving && s === posSig && !(gaar && t - sidstPos > 2000)) return;
+  /* intervallet: det største af værtens nye og det, der gjaldt ved sidste afsendelse (× 0,9–1,2), så et lavere interval
+     ikke får alle elever til at sende i samme øjeblik */
+  const cur = Math.max(G.POS_MIN_MS, num(D.st.posMs) || G.POS_MIN_MS);
+  if (!tving && t - sidstPos < Math.max(G.POS_MIN_MS, Math.max(cur, posMsSidst) * posJ)) return;
+  sidstPos = t; posSig = s; posMsSidst = cur; posJ = .9 + Math.random() * .3; D.ps = (D.ps || 0) + 1; D.gem && D.gem();
+  if (!tving) { posLog.push(t); if (posLog.length > 500) posLog.shift(); }
+  sendRaa({t: "pos", ps: D.ps, pv: D.pV, g: G.pak(ME)});
+}
+/* taster: piletaster og WASD (ikke mens man skriver i et felt eller har tegnmenuen åben) */
+const TASTER = {arrowleft: [-1, 0], arrowright: [1, 0], arrowup: [0, -1], arrowdown: [0, 1], a: [-1, 0], d: [1, 0], w: [0, -1], s: [0, 1]};
+const nede = new Set();
+const skriver = el => !!(el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.tagName === "SELECT" || el.isContentEditable)) || !!$("menu");
+function retning() { let x = 0, y = 0; for (const k of nede) { x += TASTER[k][0]; y += TASTER[k][1]; } const n = Math.hypot(x, y); ME.vx = n ? x / n : 0; ME.vy = n ? y / n : 0; }
+document.addEventListener("keydown", e => {
+  const k = String(e.key || "").toLowerCase(); if (!TASTER[k] || !gulvAktiv() || skriver(e.target) || e.ctrlKey || e.metaKey || e.altKey) return;
+  e.preventDefault(); if (!nede.has(k)) { nede.add(k); ME.sti = []; ME.tx = ME.ty = null; retning(); }
+});
+document.addEventListener("keyup", e => { const k = String(e.key || "").toLowerCase(); if (nede.delete(k)) retning(); });
+addEventListener("blur", () => { nede.clear(); retning(); });
+/* klik/tryk på gulvet: gå derhen (uden om møblerne) */
+$("gulv").addEventListener("pointerdown", e => {
+  const L = layout(); if (!L || !CAM || !gulvAktiv()) return;
+  e.preventDefault(); $("gulv").focus({preventScroll: true});
+  const r = $("gulv").getBoundingClientRect(), px = (e.clientX - r.left) * CAM.dpr, py = (e.clientY - r.top) * CAM.dpr;
+  const wx = (px - CAM.ox) / CAM.sk, wy = (py - CAM.oy) / CAM.sk;
+  nede.clear(); ME.vx = ME.vy = 0;
+  ME.sti = G.sti(L, ME.x, ME.y, wx, wy); ME.tx = ME.ty = null; naesteMaal();
+});
+function naesteMaal() { const w = ME.sti.shift(); if (w) { ME.tx = w.x; ME.ty = w.y; } }
+let sidstF = 0;
+function ramme(t) {
+  requestAnimationFrame(ramme);
+  const dt = sidstF ? Math.min(.1, (t - sidstF) / 1000) : 0; sidstF = t;
+  if (!gulvAktiv()) return;
+  const L = layout(); if (!L || ME.n < 0) return;
+  if (ME.tx == null && ME.sti.length) naesteMaal();
+  G.skridt(L, ME, dt);
+  if (ME.tx == null && ME.sti.length) naesteMaal();
+  for (const id in AND) { const o = AND[id]; G.skridt(L, o, dt); const k = Math.min(1, dt * 7); o.dx += (o.x - o.dx) * k; o.dy += (o.y - o.dy) * k; }
+  sendPos(false);
+  const n = G.naer(L, ME.x, ME.y, mitIdx(), D.st.runde === D.st.smr), key = n ? n.slags + ":" + (n.t == null ? "" : n.t) + ":" + (n.k == null ? (n.i == null ? "" : n.i) : n.k) : "";
+  const nu = Date.now();
+  if (key !== naerKey) { naerKey = key; NAER = n; tegn(); }
+  else if (n && (n.slags === "doer" || n.slags === "smedje") && nu - sidstPanel > 400) { sidstPanel = nu; tegn(); }
+  tegnGulvElev(L);
+}
+requestAnimationFrame(ramme);
+function tegnGulvElev(L) {
+  const cv = $("gulv"); if (!cv || cv.offsetParent === null) return;
+  const dpr = window.devicePixelRatio || 1, bw = Math.round(cv.clientWidth * dpr), bh = Math.round(cv.clientHeight * dpr); if (!bw || !bh) return;
+  if (cv.width !== bw || cv.height !== bh) { cv.width = bw; cv.height = bh; }
+  const sk = Math.max(.42, Math.min(1.2, cv.clientWidth / 900)) * dpr, vw = bw / sk, vh = bh / sk;
+  const cx = vw >= G.W + 80 ? G.W / 2 : Math.max(vw / 2 - 40, Math.min(G.W - vw / 2 + 40, ME.x));
+  const cy = vh >= G.H + 80 ? G.H / 2 : Math.max(vh / 2 - 40, Math.min(G.H - vh / 2 + 40, ME.y));
+  CAM = {sk, dpr, ox: bw / 2 - cx * sk, oy: bh / 2 - cy * sk};
+  const st = D.st, ti = mitIdx(), P = D.P, spillere = [];
+  st.hold.forEach((h, i) => h.med.forEach(m => {
+    if (m.id === D.id) spillere.push({x: ME.x, y: ME.y, farve: G.FARVER[i % 12], navn: m.navn, on: true, mig: true, ret: ME.vx || (ME.tx != null ? Math.sign(ME.tx - ME.x) : 0)});
+    else { const o = AND[m.id]; if (o) spillere.push({x: o.dx, y: o.dy, farve: G.FARVER[i % 12], navn: m.navn, on: m.on, ret: o.vx || (o.tx != null ? Math.sign(o.tx - o.x) : 0)}); }
+  }));
+  const pile = [], h = st.hold[ti];
+  if (ti >= 0) {
+    (P.dele || []).filter(d => !d.loest && L.sedler[ti] && L.sedler[ti][d.dn]).forEach(d => pile.push(Object.assign({farve: "#ffd84d"}, L.sedler[ti][d.dn])));
+    if (h && h.laas && !h.laas.a && !h.laas.l && num(h.laas.n) >= 3) pile.push({x: L.baser[ti].dx, y: L.baser[ti].dy, farve: G.FARVER[ti % 12]});
+    if (st.runde === st.smr && P.smedje && num(P.smedje.n) < num(P.smedje.maks) && !(NAER && NAER.slags === "smedje")) pile.push({x: L.smedje.x, y: L.smedje.y, farve: "#fb923c"});
+  }
+  G.tegn(cv.getContext("2d"), L, {bw, bh, sk, cx, cy, tid: Date.now(), spillere, pile, mitHold: ti, mineDele: (P.dele || []).map(d => d.dn), smedjeAktiv: st.runde === st.smr,
+    hold: st.hold.map(x => ({navn: x.navn, aaben: x.laas && x.laas.a, lukket: x.laas && x.laas.l, dele: (x.dele || []).map(d => d.l)}))});
+}
+
 function tegn() {
   const st = D.st; if (!st) return;
   const h = mitHold(), f = st.fase;
@@ -439,65 +573,140 @@ function tegn() {
     vis("sVent");
     $("ventTitel").textContent = f === "klar" ? "Runde " + num(st.runde) + " begynder!" : erMed() ? "Du er med, " + (D.P ? D.P.navn : D.navn) + "!" : "Forbinder …";
     $("ventInfo").innerHTML = (h ? "<p>Dit hold: <b class=\"hl\">" + esc(h.navn) + "</b></p><p>" + h.med.map(x => esc(x.navn)).join(" · ") + "</p>" : "<p>Venter på, at læreren laver hold …</p>") +
-      (f === "klar" ? '<p class="stor" id="klarNed"></p><p>Løs jeres dele af holdteksten, sig ledetrådene højt til hinanden, og åbn låsen sammen. Lav egne opgaver resten af tiden.</p>' : '<p class="sub">Kig op på tavlen. Læreren starter kampen.</p>');
+      (f === "klar" ? '<p class="stor" id="klarNed"></p><p>Gå ud på gulvet og find dine sedler 📜. Sig ledetrådene højt, og saml hele holdet ved jeres dør 🚪 for at åbne låsen. Tekstkisterne 🧰 har egne opgaver.' + (num(st.runde) === num(st.smr) ? " <b>Smedjen ⚒ i midten er åben i denne runde!</b>" : "") + "</p>" : '<p class="sub">Kig op på tavlen. Læreren starter kampen.</p>');
     tegnUr(); return;
   }
   if (f === "tavle" || f === "slut") return tegnTavle(st, h);
   /* runde */
   vis("sSpil");
   $("hHold").textContent = h ? "🏷 " + h.navn : "Intet hold endnu";
+  $("hHold").style.borderColor = h ? G.FARVER[mitIdx() % 12] : "";
   $("hRunde").textContent = num(st.runde);
   $("hPoint").textContent = h ? num(h.point) : 0;
-  $("tMission").setAttribute("aria-selected", fane === "mission"); $("tEgne").setAttribute("aria-selected", fane === "egne");
-  $("pMission").hidden = fane !== "mission"; $("pEgne").hidden = fane !== "egne";
-  /* byg kun panelet om, når indholdet er ændret – så koden, eleven er ved at skrive, ikke forsvinder */
-  const el = fane === "mission" ? $("pMission") : $("pEgne"), html = fane === "mission" ? missionHTML(h) : egneHTML();
-  if (el.dataset.html !== html) {
-    const fokus = document.activeElement && document.activeElement.id === "kodeIn";
-    el.innerHTML = html; el.dataset.html = html;
-    const fk = $("kodeIn"); if (fk) { fk.value = kodeKladde; if (fokus) fk.focus(); }
-  }
+  /* byg kun panelerne om, når indholdet er ændret – så det, eleven er ved at skrive, ikke forsvinder */
+  sidstPanel = Date.now();
+  saetHTML($("pFelt"), feltHTML(h));
+  saetHTML($("pOversigt"), oversigtHTML(h));
 }
-let kodeKladde = "";
-function missionHTML(h) {
-  const P = D.P, mis = P && P.mission;
-  if (!h || !mis) return '<div class="card"><p>Du er ikke på et hold i denne runde. Løs egne opgaver – læreren sætter dig på et hold.</p></div>';
-  let s = '<div class="card"><h2>' + esc(mis.titel) + "</h2><p>" + esc(mis.intro) + "</p>" +
-    '<div class="status">' + (h.dele || []).map((d, k) => '<span class="' + (d.l ? "l" : "") + '">Del ' + (k + 1) + (d.l ? " ✓" : "") + " · " + esc(d.e.map(id => (h.med.find(x => x.id === id) || {}).navn || "?").join(" + ")) + "</span>").join("") + "</div></div>";
-  const mine = Object.values(T.dele).sort((a, b) => a.info.dn - b.info.dn);
-  if (!mine.length) s += '<div class="card"><p>Du har ingen del af holdteksten i denne runde. Hjælp dit hold med låsen – og løs egne opgaver.</p></div>';
-  mine.forEach(t => {
-    const d = t.info, titel = "<h3>Din del: del " + (d.dn + 1) + " af 4</h3><p class=\"sub\">" + esc(d.regel) + "</p>";
-    if (d.loest) s += '<div class="card"><h3>Del ' + (d.dn + 1) + ' er løst ✓</h3>' + (d.ledetraad ? '<p>Din ledetråd:</p><div class="ledetraad" data-dn="' + num(d.dn) + '">' + esc(d.ledetraad) + '</div><p><b>Sig ordet højt til dit hold.</b> Kun du kan se det.</p>' : "") + (t.res && t.res.ok && num(t.res.point) ? '<p class="sub">+' + num(t.res.point) + " point til holdet.</p>" : "") + "</div>";
-    else if (t.m) s += opgBlok(t, "del", titel);
-  });
-  const L = mis.laas;
-  s += '<div class="card"><h3>' + (L.aaben ? "🔓 Låsen er åben!" : "🔒 Holdets lås") + "</h3><p>" + esc(L.opgave) + "</p>";
-  if (L.aaben) s += "<p><b>+" + num(L.point) + " point til holdet.</b> Godt samarbejde! Brug resten af tiden på egne opgaver.</p>";
-  else if (L.lukket) s += '<div class="note"><b>Låsen er lukket i denne runde.</b> I har brugt jeres ' + num(L.maks) + ' forsøg. Godt forsøgt! Brug resten af tiden på egne opgaver – de giver også point til holdet.</div>';
-  else if (num(L.loeste) < num(L.kraevet)) s += '<div class="note">🧩 <b>Løs mindst ' + num(L.kraevet) + " af de 4 dele først.</b> Så åbner kodefeltet. I har løst " + num(L.loeste) + ". Hjælp hinanden – og sig ledetrådene højt.</div>";
-  else if (!num(L.mine)) s += '<div class="note">Du har brugt dine forsøg på låsen. Nu er det en makkers tur til at skrive koden – sig ledetrådene højt sammen.</div>';
-  else {
-    s += '<form id="fKode" class="row"><input id="kodeIn" autocomplete="off" maxlength="80" placeholder="Skriv koden" style="flex:1"><button class="main" type="submit">Prøv koden</button></form>' +
-      '<p class="sub">Holdet har <b>' + num(L.tilbage) + " forsøg</b> tilbage (du selv: " + num(L.mine) + "). Hver forkert kode koster 10 point. Skriv kun ét svar.</p>";
-    const r = L.res;
-    if (r && r.vent) s += '<p class="err">Vent et øjeblik mellem hvert forsøg.</p>';
-    else if (r && !r.ok && r.tekst) s += '<p class="err">»' + esc(r.tekst) + "« er ikke koden.</p>";
-    if (L.hint) s += '<div class="note"><b>Hint:</b> ' + esc(L.hint) + "</div>";
+let kodeKladde = "", smedKladde = "";
+function saetHTML(el, html) {
+  if (el.dataset.html === html) return;
+  const a = document.activeElement, fokus = a && (a.id === "kodeIn" || a.id === "smedIn") ? a.id : null, sel = fokus ? [a.selectionStart, a.selectionEnd] : null;
+  el.innerHTML = html; el.dataset.html = html;
+  const fk = $("kodeIn"); if (fk) fk.value = kodeKladde;
+  const sm = $("smedIn"); if (sm) sm.value = smedKladde;
+  if (fokus && $(fokus)) { $(fokus).focus(); try { $(fokus).setSelectionRange(sel[0], sel[1]); } catch (e) {} }
+}
+const kort = (indhold, cls) => '<div class="card' + (cls ? " " + cls : "") + '">' + indhold + "</div>";
+const navnAf = (h, id) => (h.med.find(x => x.id === id) || {}).navn || "?";
+/* panelet ændrer sig efter, hvad man står ved: sin seddel, en tekstkiste, døren eller smedjen */
+function feltHTML(h) {
+  const P = D.P, mis = P && P.mission, n = NAER;
+  if (!h || !mis) return kort("<p>Du er ikke på et hold i denne runde. Gå hen til en tekstkiste 🧰 og løs egne opgaver – læreren sætter dig på et hold.</p>") + (n && n.slags === "kiste" ? egneHTML() : "");
+  if (!n) {
+    const mine = Object.values(T.dele).filter(t => t.info && !t.info.loest).length, L = mis.laas, r3 = num(D.st.runde) === num(D.st.smr);
+    const punkter = [];
+    if (mine) punkter.push("📜 Gå hen til " + (mine === 1 ? "din seddel" : "dine " + mine + " sedler") + " – følg den <b>gule pil</b>.");
+    if (!L.aaben && !L.lukket) punkter.push(num(L.loeste) >= num(L.kraevet) ? "🚪 Saml <b>hele holdet</b> ved jeres dør, og skriv koden sammen." : "🚪 Når I har løst " + num(L.kraevet) + " af de 4 sedler, samles hele holdet ved jeres dør.");
+    if (r3) punkter.push("⚒ Smedjen i midten er åben: byg én lang sætning sammen (mindst 2 fra holdet).");
+    punkter.push("🧰 Tekstkisterne har egne opgaver – rigtigt i første forsøg giver point til holdet.");
+    return kort('<h3>🧭 Hvad nu?</h3><ul style="margin:0;padding-left:20px">' + punkter.map(x => "<li>" + x + "</li>").join("") + "</ul>");
   }
-  return s + "</div>";
+  if (n.slags === "seddel") {
+    const t = Object.values(T.dele).find(x => x.info && x.info.dn === n.k);
+    if (t) {
+      const d = t.info;
+      if (d.loest) return kort("<h3>📜 Seddel " + (d.dn + 1) + " er løst ✓</h3>" + (d.ledetraad ? '<p>Din ledetråd:</p><div class="ledetraad" data-dn="' + num(d.dn) + '">' + esc(d.ledetraad) + "</div><p><b>Sig ordet højt til dit hold.</b> Kun du kan se det.</p>" : "") + (t.res && t.res.ok && num(t.res.point) ? '<p class="sub">+' + num(t.res.point) + " point til holdet.</p>" : ""));
+      if (t.m) return opgBlok(t, "del", "<h3>📜 Din seddel: del " + (d.dn + 1) + " af 4</h3><p class=\"sub\">" + esc(d.regel) + (d.overtaget ? " · Du har overtaget sedlen fra en makker." : "") + "</p>");
+    }
+    const hd = (h.dele || [])[n.k] || {e: [], l: false};
+    return kort("<h3>📜 Seddel " + (n.k + 1) + "</h3>" + (hd.l ? "<p>Den er løst ✓</p>" : "<p>Kun <b>" + esc(hd.e.map(id => navnAf(h, id)).join(" og ") || "ejeren") + "</b> kan åbne den. Hjælp med at finde jeres andre sedler – eller gå til en tekstkiste 🧰.</p>"));
+  }
+  if (n.slags === "fremmed") return kort("<p>Den seddel tilhører holdet <b>" + esc((D.st.hold[n.t] || {}).navn || "") + "</b>. Find jeres egne – følg den gule pil.</p>");
+  if (n.slags === "kiste") return egneHTML();
+  if (n.slags === "doer") return doerHTML(h);
+  if (n.slags === "smedje") return smedjeHTML(h);
+  return "";
+}
+/* hvem fra holdet står ved døren / smedjen (online elever, beregnet lokalt – værten tjekker selv) */
+function hvemVed(h, ved) {
+  const L = layout(), ti = mitIdx(), online = h.med.filter(x => x.on || x.id === D.id);
+  const l = online.map(x => { const p = posAf(x.id); return {navn: x.navn, ja: !!(p && L && ved(L, ti, p.x, p.y))}; });
+  return {l, alle: l.every(x => x.ja), antal: l.filter(x => x.ja).length};
+}
+function doerHTML(h) {
+  const L = D.P.mission.laas, v = hvemVed(h, (Lg, ti, x, y) => G.vedDoer(Lg, ti, x, y));
+  let s = "<h3>" + (L.aaben ? "🔓 Døren er åben!" : "🚪 Holdets dør") + "</h3><p>" + esc(L.opgave) + "</p>";
+  if (L.aaben) return kort(s + "<p><b>+" + num(L.point) + " point til holdet.</b> Godt samarbejde! Brug resten af tiden ved tekstkisterne 🧰" + (num(D.st.runde) === num(D.st.smr) ? " og i smedjen ⚒" : "") + ".</p>");
+  if (L.lukket) return kort(s + '<div class="note"><b>Låsen er lukket i denne runde.</b> I har brugt jeres ' + num(L.maks) + " forsøg. Godt forsøgt! Brug resten af tiden på egne opgaver – de giver også point til holdet.</div>");
+  s += '<div class="hvem">' + v.l.map(x => '<span class="' + (x.ja ? "ja" : "") + '">' + (x.ja ? "✓ " : "… ") + esc(x.navn) + "</span>").join("") + "</div>";
+  if (num(L.loeste) < num(L.kraevet)) return kort(s + '<div class="note">🧩 <b>Løs mindst ' + num(L.kraevet) + " af de 4 sedler først.</b> Så åbner kodefeltet. I har løst " + num(L.loeste) + ". Hjælp hinanden – og sig ledetrådene højt.</div>");
+  if (!v.alle) return kort(s + '<div class="note">🚪 <b>Hele holdet skal stå ved døren</b>, før kodefeltet åbner. Kald på ' + esc(v.l.filter(x => !x.ja).map(x => x.navn).join(" og ")) + ".</div>");
+  if (!num(L.mine)) return kort(s + '<div class="note">Du har brugt dine forsøg på låsen. Nu er det en makkers tur til at skrive koden – sig ledetrådene højt sammen.</div>');
+  s += '<form id="fKode" class="row"><input id="kodeIn" autocomplete="off" maxlength="80" placeholder="Skriv koden" style="flex:1"><button class="main" type="submit">Prøv koden</button></form>' +
+    '<p class="sub">Holdet har <b>' + num(L.tilbage) + " forsøg</b> tilbage (du selv: " + num(L.mine) + "). Hver forkert kode koster 10 point. Skriv kun ét svar.</p>";
+  const r = L.res;
+  if (r && r.vent) s += '<p class="err">Vent et øjeblik mellem hvert forsøg.</p>';
+  else if (r && r.doer) s += '<p class="err">Ikke hele holdet stod ved døren, da koden kom frem. Prøv igen.</p>';
+  else if (r && !r.ok && r.tekst) s += '<p class="err">»' + esc(r.tekst) + "« er ikke koden.</p>";
+  if (L.hint) s += '<div class="note"><b>Hint:</b> ' + esc(L.hint) + "</div>";
+  return kort(s);
+}
+const STJ = n => '<span class="stjerner">' + "★".repeat(n) + '<span style="opacity:.25">' + "★".repeat(Math.max(0, 5 - n)) + "</span></span>";
+const stjAfPoint = b => b >= 8 ? 5 : b >= 5 ? 4 : b;
+function smedjeHTML(h) {
+  const S = D.P.smedje;
+  if (num(D.st.runde) !== num(D.st.smr) || !S) return kort("<h3>⚒ Sætningssmedjen</h3><p>Smedjen åbner i runde " + num(D.st.smr || 3) + ". Her skal holdet bygge én lang sætning sammen – og Sætningsretteren giver point for konstruktionen.</p>");
+  const v = hvemVed(h, (Lg, ti, x, y) => G.vedSmedje(x, y)), kraev = Math.max(1, Math.min(2, v.l.length)), brugt = new Set(S.s ? S.s.brugt : []);
+  let s = '<h3>⚒ Sætningssmedjen</h3><p>Emne: <b>' + esc(S.emne) + "</b></p>" +
+    "<p>Byg sammen <b>én lang sætning</b> om emnet. Brug mindst <b>2 ordkort</b>. Jo flere ledsætninger med rigtige kommaer, jo flere point – og husk <b>startkomma</b>!</p>" +
+    "<div>" + S.ord.map(o => '<span class="ordkort' + (brugt.has(o) ? " brugt" : "") + '">' + esc(o) + "</span>").join("") + "</div>" +
+    '<div class="hvem">' + v.l.map(x => '<span class="' + (x.ja ? "ja" : "") + '">' + (x.ja ? "✓ " : "… ") + esc(x.navn) + "</span>").join("") + '</div><p class="sub">Mindst ' + kraev + " fra holdet skal stå ved smedjen.</p>";
+  if (num(S.n) >= num(S.maks)) s += '<div class="note">I har brugt alle ' + num(S.maks) + " forsøg i smedjen.</div>";
+  else s += '<form id="fSmed" style="display:grid;gap:8px"><textarea id="smedIn" rows="3" maxlength="400" placeholder="Skriv holdets sætning her …"></textarea><div class="row"><button class="main" type="submit"' + (v.antal >= kraev ? "" : " disabled") + '>Smed sætningen ⚒</button><span class="sub">Forsøg ' + num(S.n) + "/" + num(S.maks) + "</span></div></form>";
+  const r = S.res;
+  if (r && r.faa) s += '<p class="err">Mindst ' + num(r.kraev) + " fra holdet skal stå ved smedjen.</p>";
+  else if (r && r.vent) s += '<p class="err">Vent et øjeblik mellem hvert forsøg.</p>';
+  else if (r && r.flere) s += '<p class="err">Skriv kun <b>én</b> sætning (ét punktum til sidst) – I skrev ' + num(r.flere) + ".</p>";
+  s += '<p>Holdets bedste: ' + STJ(stjAfPoint(num(S.b))) + " <b>+" + num(S.point) + " point</b></p>";
+  if (S.s) {
+    const x = S.s, A = x.S;
+    const punkter = (A.andreFejl || []).map(f => '<li class="fejl">' + esc(f.besked) + "</li>").concat((A.kommaFejl || []).map(f => '<li class="' + (f.sikker ? "fejl" : "spm") + '">' + esc(f.besked) + "</li>"), (A.spoergsmaal || []).map(q => '<li class="spm">' + esc(q.besked) + "</li>"));
+    s += '<div class="card" style="margin:10px 0 0;box-shadow:none"><p class="sub">Seneste sætning (smedet af ' + esc(x.af) + "):</p>" +
+      '<div class="smedtekst" id="smedFarvet">' + G.farv(x.tekst, A) + "</div>" +
+      '<div class="forkl"><span class="del HS">hovedsætning</span><span class="del LS">ledsætning</span><span class="del LS-indskudt">indskudt ledsætning</span><span class="del HS-sideordnet">hovedsætning med og/men …</span></div>' +
+      "<p>" + STJ(x.ordOK ? num(A.stjerner) : 0) + " <b>" + esc(A.ros) + "</b></p>" +
+      (x.ordOK ? "" : '<p class="err">Brug mindst 2 af ordkortene – I brugte ' + (x.brugt.length ? esc(x.brugt.join(", ")) : "ingen") + ". Ingen point for denne.</p>") +
+      (x.ordOK && num(x.pt) ? '<p class="sub">' + (x.ny ? "Ny bedste sætning! " : "") + "Konstruktionspoint: " + num(x.pt) + " × 10.</p>" : "") +
+      (punkter.length ? '<ul class="smedfb">' + punkter.join("") + "</ul>" : "") + "</div>";
+  }
+  return kort(s);
+}
+function oversigtHTML(h) {
+  const P = D.P, mis = P && P.mission; if (!h || !mis) return "";
+  const L = mis.laas, mine = Object.values(T.dele).filter(t => t.info && t.info.loest && t.info.ledetraad);
+  let s = "<h3>🧩 " + esc(mis.titel) + "</h3><p>" + esc(mis.intro) + "</p>" +
+    '<div class="status">' + (h.dele || []).map((d, k) => '<span class="' + (d.l ? "l" : "") + '">📜 ' + (k + 1) + (d.l ? " ✓" : "") + " · " + esc(d.e.map(id => navnAf(h, id)).join(" + ")) + "</span>").join("") + "</div>" +
+    '<p style="margin:4px 0"><b>' + (L.aaben ? "🔓 Låsen er åben! +" + num(L.point) : L.lukket ? "⛔ Låsen er lukket i denne runde" : "🔒 Låst · " + num(L.loeste) + "/4 sedler løst") + "</b></p>";
+  if (mine.length) s += '<p style="margin:6px 0 0">Dine ledetråde (kun du kan se dem):</p>' + mine.map(t => '<div class="ledetraad" data-dn="' + num(t.info.dn) + '">' + esc(t.info.ledetraad) + "</div>").join(" ");
+  if (P.smedje) s += '<p style="margin:6px 0 0">⚒ Smedjen: ' + STJ(stjAfPoint(num(P.smedje.b))) + " +" + num(P.smedje.point) + " point</p>";
+  return kort(s);
 }
 function egneHTML() {
   const t = T.opg, P = D.P;
-  if (!t || !P.opg) return '<div class="card"><p>Henter en opgave …</p></div>';
-  return opgBlok(t, "opg", "<h3>Opgave " + num(P.opg.nr) + '</h3><p class="sub">' + esc(P.opg.regel) + " · Rigtigt i første forsøg giver point til holdet.</p>");
+  if (!t || !P.opg) return kort("<p>🧰 Henter en opgave …</p>");
+  return opgBlok(t, "opg", "<h3>🧰 Tekstkiste · opgave " + num(P.opg.nr) + '</h3><p class="sub">' + esc(P.opg.regel) + " · Rigtigt i første forsøg giver point til holdet.</p>");
 }
 document.addEventListener("submit", e => {
-  if (e.target.id !== "fKode") return;
-  e.preventDefault(); const v = $("kodeIn").value.trim(); if (!v) return;
-  kodeKladde = ""; handling({t: "kode", tekst: v}); $("kodeIn").value = ""; flash("Koden er sendt …");
+  if (e.target.id === "fKode") {
+    e.preventDefault(); const v = $("kodeIn").value.trim(); if (!v) return;
+    kodeKladde = ""; handling({t: "kode", tekst: v}); $("kodeIn").value = ""; flash("Koden er sendt …");
+  } else if (e.target.id === "fSmed") {
+    e.preventDefault(); const v = $("smedIn").value.trim(); if (!v) return;
+    handling({t: "smed", tekst: v}); flash("⚒ Sætningen er sendt til smedjen …");
+  }
 });
-document.addEventListener("input", e => { if (e.target.id === "kodeIn") kodeKladde = e.target.value; });
+document.addEventListener("input", e => { if (e.target.id === "kodeIn") kodeKladde = e.target.value; if (e.target.id === "smedIn") smedKladde = e.target.value; });
 function tegnTavle(st, h) {
   vis("sTavle");
   const slut = st.fase === "slut";
@@ -534,7 +743,15 @@ $("fJoin").onsubmit = e => {
 if (TEST) window.__hk = {D, T, get P() { return D.P; }, get st() { return D.st; },
   svar: (kind, ans, sys, dn) => { const t = kind === "opg" ? T.opg : Object.values(T.dele).find(x => x.info && x.info.dn === dn); if (!t) return false; t.ans = ans.slice(); t.phase = "work"; aflever(t, kind); return true; },
   tomt: kind => { const t = kind === "opg" ? T.opg : Object.values(T.dele).find(x => x.m); if (!t) return false; t.ans = blank(t.m); aflever(t, kind); return true; },
-  naeste: () => handling({t: "naeste"}), kode: v => handling({t: "kode", tekst: v}), offline: v => { D.offline = !!v; }, tegn, ping: () => { næstePing = 0; sidstKl = ""; }, forlad: () => forlad(false)};
+  naeste: () => handling({t: "naeste"}), kode: v => handling({t: "kode", tekst: v}), smed: v => handling({t: "smed", tekst: v}), offline: v => { D.offline = !!v; }, tegn, ping: () => { næstePing = 0; sidstKl = ""; }, forlad: () => forlad(false),
+  get ME() { return ME; }, get AND() { return AND; }, get NAER() { return NAER; }, layout, mitIdx, posLog,
+  /* teleport til et sted på gulvet (kun testen) – sendes straks */
+  gaaTil: (slags, k) => { const L = layout(), ti = mitIdx(); if (!L) return null; let p;
+    if (slags === "seddel") p = L.sedler[ti][k]; else if (slags === "kiste") p = L.kister[k || 0];
+    else if (slags === "doer") { const b = L.baser[ti], o = 30 + 12 * (k || 0); p = {x: b.dx + (b.side === "l" ? o : b.side === "r" ? -o : (k || 0) * 14 - 20), y: b.dy + (b.side === "t" ? o : b.side === "b" ? -o : (k || 0) * 14 - 20)}; }
+    else if (slags === "smedje") p = {x: L.smedje.x + 75 * Math.cos(k || 0), y: L.smedje.y + 75 * Math.sin(k || 0)};
+    else p = {x: slags, y: k};
+    Object.assign(ME, {x: p.x, y: p.y, vx: 0, vy: 0, tx: null, ty: null, sti: []}); nede.clear(); sendPos(true); return {x: ME.x, y: ME.y}; }};
 /*/TEST*/
 </script>
 </body>

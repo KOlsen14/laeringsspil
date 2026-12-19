@@ -62,3 +62,25 @@ DESIGN_V3 §2 kræver, at sætningerne tjekkes af en anden. Det er **ikke sket**
 - VIDEN.md §3 (projektets regelgrundlag).
 - Middel sikkerhed: komma efter forholdsord foran at-sætning (*glæder mig til, at*) er markeret som sikker fejl efter startkomma-princippet. Komma ved sammenligning (*end jeg troede*) er bevidst kun et spørgsmål.
 - Grammatip og indidansk har jeg ikke slået op i denne runde. Fagbegreberne følger DSN og VIDEN.md.
+
+---
+## Runde 2 – efter uafhængig review (REVIEW_SAETNING.md), 19.12.2026
+Alle 5 forbedringer fra reviewen er lavet. Jeg har ikke tunet på reviewerens sæt. Hvert mønster har i stedet fået 37 nye sætninger, som jeg selv har skrevet.
+1. *om* efter et udsagnsord med fast forholdsord (*handler om en dreng, der …*) starter ikke længere en ledsætning. *så* + tillægsord eller biord (*så mange, så hurtigt*) starter ikke en helsætning.
+2. **Punktum + mellemrum + lille bogstav** deler nu i to sætninger og giver en sikker stort-bogstav-fejl. Det sker ikke efter forkortelser, ordenstal og forbogstaver eller efter replik med anførselstegn.
+3. **Indskud med *der/som* uden kommaer** findes nu også, når udsagnsleddet ender på -er (*fylder*). Det er sikkert for kendte verber og et spørgsmål for gættede. "Mangler der en hovedsætning?" vises kun, når hele sætningen er ledsætning(er).
+4. **Nye spørgsmål:** *, som* uden udsagnsled (sammenligning), *, for at* + navnemåde, komma mellem udsagnsled og genstandsled (*Jeg har, en hund*), punktum efter et spørgsmål (hv-ord eller udsagnsled først) og en egen besked ved komma foran *og* i en opremsning.
+5. **Ledsætning uden indleder** efter superlativ eller *den/det … + jeg/du/hun …* findes nu (HS+LS) både med og uden komma. Uden komma giver det et spørgsmål.
+6. **Point:** to korrekt kommaterede helsætninger giver 2 point (før 1). Sikre fejl i stort bogstav eller slut-tegn giver 0 point og "Næsten! Husk …".
+7. Initialt *hv*-ord kan være en ledsætning (*Hvad han sagde, var …*).
+
+### Tal efter runde 2
+| Sæt | Falske sikre | Fanget | Struktur | Spørgsmål på korrekte |
+|---|---|---|---|---|
+| Eget sæt (233, heraf 37 nye) | 0 | 95/95 | 233/233 | 0/154 |
+| Eget kontrolsæt (42) | 0 | 17/18 | 42/42 | 0 |
+| **Reviewerens blindsæt (100), kørt én gang med koer.js** | **0/50** | **63/63** fejl + 3/3 tvivl som spørgsmål | **98/100** (korrekte 48/50) | **0/50** (før 2/50) |
+
+Optællingen på blindsættet er min egen (`/home/claude/arbejde/saetning/score_uafh.js`) og er lidt mildere end reviewerens. Med samme optælling gav v1 57/63 fanget og struktur 92/100, mod reviewerens 55/63 og 93/100. Fremskridtet fra 57 til 63 er sammenlignet på samme måde. Reviewerens gamle resultat ligger i `resultat_v1.json`/`out_v1.txt`.
+
+Stadig ikke løst: lille bogstav i bynavne (*københavn*) kræver en navneliste.

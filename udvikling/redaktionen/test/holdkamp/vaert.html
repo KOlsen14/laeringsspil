@@ -61,6 +61,16 @@ input,select{font:600 18px Nunito,sans-serif;padding:10px 12px;border:3px solid 
 .note{border-left:6px solid #ffd84d;padding:6px 12px;margin:8px 0;background:var(--soft);border-radius:0 10px 10px 0}
 #klar{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:rgba(10,16,30,.75);color:#fff;text-align:center}
 #klar h1{font-size:clamp(60px,9vw,130px)}
+/* v3: fælles gulv på projektoren */
+.spilgrid.gulv{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px;align-items:start}
+.spilgrid.gulv .holdene{grid-template-columns:1fr;gap:8px}
+.spilgrid.gulv .hold{min-height:0;padding:8px 10px;box-shadow:3px 3px 0 var(--edge)}
+.spilgrid.gulv .hold h3{font-size:22px}
+#gulvBox{background:#2b3550;border:3px solid var(--edge);border-radius:16px;box-shadow:5px 5px 0 var(--edge);overflow:hidden;position:relative}
+#gulv{display:block;width:100%;aspect-ratio:16/10;touch-action:none}
+.hold .farve{display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid var(--edge);margin-right:6px;vertical-align:-1px}
+#smedjeFeed{display:grid;gap:6px;margin-top:10px}
+#smedjeFeed .s{background:var(--paper);border:2px solid var(--edge);border-radius:10px;padding:6px 10px;font-weight:800;font-size:16px}
 .flash{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;background:#ffd84d;color:#1d2b53;border:3px solid #1d2b53;border-radius:999px;padding:8px 18px;font-weight:900;transition:opacity .3s;pointer-events:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -133,7 +143,10 @@ input,select{font:600 18px Nunito,sans-serif;padding:10px 12px;border:3px solid 
       <div class="tavle" id="tavle"></div>
       <p class="sub" style="margin-top:8px">Kun holdenes point vises. Hold med 3 eller 5 elever får pointene fra egne opgaver omregnet til 4 personer.</p>
     </div>
-    <div class="holdene" id="holdene"></div>
+    <div class="spilgrid" id="spilGrid">
+      <div id="gulvWrap" hidden><div id="gulvBox"><canvas id="gulv" aria-label="Gulvet med alle elever"></canvas></div><div id="smedjeFeed"></div></div>
+      <div class="holdene" id="holdene"></div>
+    </div>
     <div class="hold vent" id="ventBox" data-h="" style="margin-top:14px"><h3>Venter på et hold</h3><div class="chips" id="ventChips"></div></div>
   </section>
 
@@ -702,6 +715,825 @@ if (typeof module !== "undefined" && module.exports) module.exports = API; else 
 
 </script>
 <script>
+/* Holdkampens fælles gulv (v3) – deles af værten (projektoren) og eleven. Ren logik + canvas-tegning, ingen netværk.
+   - lag(k, seed): kortet for k hold (deterministisk – værten sender kun k og seed, så kortet er ens hos alle).
+   - skridt(L, e, dt): flyt en figur (retning vx/vy fra taster eller mål tx/ty fra klik) med kollision mod væg og møbler.
+     Samme funktion kører hos eleven (egen figur), hos værten og hos de andre elever (dead reckoning: man sender kun,
+     når retning/mål ændres, og alle regner figuren videre selv).
+   - tegn(ctx, L, o): tegner gulvet, holdenes hjørner med dør, sedler, tekstkister, smedjen og figurerne.
+   - SMEDJE: emner + ordkort til Sætningssmedjen (runde 3). farv(tekst, S): sætningen farvet som i saetning_demo.html. */
+(function (root) {
+"use strict";
+const W = 1600, H = 1000, PR = 16, FART = 260;
+const R_SEDDEL = 75, R_KISTE = 75, R_DOER = 140, R_SMEDJE = 150;
+/* trafik (Supabase tæller 1 pr. afsendelse + 1 pr. modtager): */
+const POS_MIN_MS = 250;         /* højst 4 positioner/sek. pr. elev – og kun når retning/mål ændres (+ hvert 2. sek. under gang) */
+const POS_BUDGET = 6;           /* positioner/sek. i alt for hele klassen (= 12 beskeder/sek.); værten hæver intervallet, når mange går */
+const VAERT_BUDGET = 16;        /* beskeder/sek. til værtens samlede tilstand (1 + antal modtagere pr. udsendelse) */
+const TRAF_LOFT = 46;           /* værten udsætter sin samlede tilstand, hvis den sidste sekund allerede har talt så mange beskeder */
+const BW = 200, BH = 150;
+const FARVER = ["#e4572e", "#2e86de", "#16a34a", "#9333ea", "#f59e0b", "#0d9488", "#db2777", "#475569", "#65a30d", "#c2410c", "#0284c7", "#be123c"];
+/* 12 hjørner/pladser langs kanten: først de 4 hjørner, så midten af siderne, så resten af top og bund */
+const PLADS = [[0, 0, "t"], [W - BW, H - BH, "b"], [W - BW, 0, "t"], [0, H - BH, "b"], [700, 0, "t"], [700, H - BH, "b"], [0, 425, "l"], [W - BW, 425, "r"],
+  [350, 0, "t"], [1050, H - BH, "b"], [1050, 0, "t"], [350, H - BH, "b"]];
+const HIND = [
+  {x: 300, y: 255, w: 230, h: 34, s: "reol"}, {x: 1070, y: 255, w: 230, h: 34, s: "reol"},
+  {x: 300, y: 711, w: 230, h: 34, s: "reol"}, {x: 1070, y: 711, w: 230, h: 34, s: "reol"},
+  {x: 560, y: 430, w: 70, h: 140, s: "bord"}, {x: 970, y: 430, w: 70, h: 140, s: "bord"},
+  {x: 240, y: 470, w: 44, h: 44, s: "plante"}, {x: 1316, y: 470, w: 44, h: 44, s: "plante"},
+  {x: 766, y: 482, w: 68, h: 36, s: "ambolt"}];
+const SMEDJE_POS = {x: 800, y: 500};
+
+function rng(seed) { let a = (seed >>> 0) || 1; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const d2 = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+function iRekt(x, y, r, R, pad) { const p = pad || 0; const cx = Math.max(R.x - p, Math.min(x, R.x + R.w + p)), cy = Math.max(R.y - p, Math.min(y, R.y + R.h + p)); return (x - cx) * (x - cx) + (y - cy) * (y - cy) < r * r; }
+
+function lag(k, seed) {
+  k = Math.max(1, Math.min(12, k | 0));
+  const R = rng(seed || 1);
+  const baser = [];
+  for (let i = 0; i < k; i++) {
+    const [x, y, side] = PLADS[i], b = {x, y, w: BW, h: BH, side, farve: FARVER[i]};
+    b.dx = side === "l" ? x + BW : side === "r" ? x : x + BW / 2;
+    b.dy = side === "t" ? y + BH : side === "b" ? y : y + BH / 2;
+    baser.push(b);
+  }
+  const L = {W, H, k, seed, baser, hind: HIND, smedje: SMEDJE_POS, sedler: [], kister: []};
+  /* kandidater: frie punkter på gulvet (ikke i et hjørne, ikke ved smedjen, ikke i møbler) */
+  const kand = [];
+  for (let y = 70; y <= H - 70; y += 60) for (let x = 70; x <= W - 70; x += 60) {
+    const p = {x, y};
+    if (PLADS.some(([bx, by]) => iRekt(x, y, 1, {x: bx, y: by, w: BW, h: BH}, 40))) continue;
+    if (d2(p, SMEDJE_POS) < 210 || HIND.some(h => iRekt(x, y, 30, h, 0))) continue;
+    kand.push(p);
+  }
+  /* holdenes døre: kister og sedler ligger ikke lige ved en dør (døren skal være et tydeligt samlingssted) */
+  const doere = baser.map(b => ({x: b.dx, y: b.dy}));
+  const vaekFraDoer = (p, m) => doere.every(d => d2(p, d) > m);
+  const valgt = [];
+  /* tilfældigt frit punkt, der opfylder ok (kravene lempes undervejs); ellers det frie punkt længst fra alt det valgte */
+  const tag = ok => {
+    for (let f = 0; f < 600; f++) { const p = kand[Math.floor(R() * kand.length)]; if (ok(p, f)) { valgt.push(p); return {x: p.x, y: p.y}; } }
+    let best = kand[0], bd = -1; for (const p of kand) { const m = Math.min(1e9, ...valgt.map(q => d2(p, q)), ...doere.map(q => d2(p, q) * 1.3)); if (m > bd) { bd = m; best = p; } }
+    valgt.push(best); return {x: best.x, y: best.y};
+  };
+  for (let i = 0; i < 8; i++) L.kister.push(tag((p, f) => vaekFraDoer(p, 175) && valgt.every(q => d2(p, q) > (f < 400 ? 300 : 150))));
+  for (let t = 0; t < k; t++) {
+    const b = baser[t], s = [];
+    for (let j = 0; j < 4; j++) s.push(tag((p, f) => d2(p, {x: b.dx, y: b.dy}) > (f < 300 ? 420 : 250) && vaekFraDoer(p, 175) && valgt.every(q => d2(p, q) > (f < 450 ? 120 : 70)) && s.every(q => d2(p, q) > (f < 300 ? 260 : 120))));
+    L.sedler.push(s);
+  }
+  return L;
+}
+function kollider(L, x, y) {
+  if (x < PR || y < PR || x > W - PR || y > H - PR) return true;
+  for (const h of HIND) if (iRekt(x, y, PR, h, 0)) return true;
+  return false;
+}
+/* startplads: i en ring om smedjen, i retning af holdets hjørne – så man skal gå ud til sedlerne og hjem til døren */
+function start(L, t, j) {
+  const b = L.baser[t] || L.baser[0], a = Math.atan2(b.dy - SMEDJE_POS.y, b.dx - SMEDJE_POS.x);
+  const px = -Math.sin(a), py = Math.cos(a), off = ((j | 0) % 5 - 2) * 36;
+  for (let r = 180; r < 700; r += 20) { const x = SMEDJE_POS.x + Math.cos(a) * r + px * off, y = SMEDJE_POS.y + Math.sin(a) * r + py * off; if (!kollider(L, x, y) && !vedDoer(L, t, x, y) && !vedSmedje(x, y)) return {x: Math.round(x), y: Math.round(y)}; }
+  return {x: 800, y: 300};
+}
+/* ét skridt: retning (vx, vy) fra taster eller mål (tx, ty) fra klik/tryk; glider langs væggen (x og y hver for sig) */
+function skridt(L, e, dt) {
+  let dx = e.vx || 0, dy = e.vy || 0, maks = Infinity;
+  if (e.tx != null) {
+    const ax = e.tx - e.x, ay = e.ty - e.y, d = Math.hypot(ax, ay);
+    if (d < 3) { e.tx = e.ty = null; return false; }
+    dx = ax / d; dy = ay / d; maks = d;
+  }
+  const n = Math.hypot(dx, dy); if (!n || !(dt > 0)) return false;
+  dx /= n; dy /= n;
+  const s = Math.min(FART * Math.min(dt, 0.5), maks), trin = Math.max(1, Math.ceil(s / 6));
+  let flyttet = false;
+  const st = s / trin;
+  for (let i = 0; i < trin; i++) {
+    const sx = dx * st, sy = dy * st;
+    if (!kollider(L, e.x + sx, e.y + sy)) { e.x += sx; e.y += sy; flyttet = true; continue; }
+    let ok = false;
+    if (sx && !kollider(L, e.x + sx, e.y) && Math.abs(dx) > .25) { e.x += sx; ok = true; }
+    else if (sy && !kollider(L, e.x, e.y + sy) && Math.abs(dy) > .25) { e.y += sy; ok = true; }
+    /* på vej mod et mål: gå uden om møblet (prøv skrå retninger) */
+    if (!ok && e.tx != null) for (const v of [.6, -.6, 1.1, -1.1, 1.57, -1.57]) {
+      const rx = Math.cos(v) * dx - Math.sin(v) * dy, ry = Math.sin(v) * dx + Math.cos(v) * dy;
+      if (!kollider(L, e.x + rx * st, e.y + ry * st)) { e.x += rx * st; e.y += ry * st; ok = true; break; }
+    }
+    if (ok) flyttet = true; else break;
+  }
+  if (!flyttet && e.tx != null) e.tx = e.ty = null;   /* kørt fast i et møbel: stop */
+  return flyttet;
+}
+/* klik/tryk: korteste vej uden om møblerne (A* på et gitter à 20, derefter rettet ud), så figuren går med få knæk.
+   Eleven sender kun næste knæk som mål – de andre går bare lige mod det. */
+const G = 20, GW = W / G, GH = H / G;
+let FRI = null;
+function fri(L) { if (FRI) return FRI; FRI = new Uint8Array(GW * GH); for (let y = 0; y < GH; y++) for (let x = 0; x < GW; x++) FRI[y * GW + x] = kollider(L, x * G + G / 2, y * G + G / 2) ? 0 : 1; return FRI; }
+function frit(L, x0, y0, x1, y1) { const d = Math.hypot(x1 - x0, y1 - y0), n = Math.ceil(d / 6); for (let i = 1; i <= n; i++) if (kollider(L, x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n)) return false; return true; }
+function sti(L, x0, y0, x1, y1) {
+  x1 = Math.max(PR + 1, Math.min(W - PR - 1, x1)); y1 = Math.max(PR + 1, Math.min(H - PR - 1, y1));
+  if (frit(L, x0, y0, x1, y1)) return [{x: x1, y: y1}];
+  const F = fri(L), c = (x, y) => Math.max(0, Math.min(GW - 1, Math.floor(x / G))) + Math.max(0, Math.min(GH - 1, Math.floor(y / G))) * GW;
+  let s = c(x0, y0), m = c(x1, y1);
+  if (!F[m]) { let best = -1, bd = 1e9; for (let i = 0; i < F.length; i++) if (F[i]) { const d = Math.hypot((i % GW) * G + G / 2 - x1, Math.floor(i / GW) * G + G / 2 - y1); if (d < bd) { bd = d; best = i; } } if (best < 0) return []; m = best; x1 = (m % GW) * G + G / 2; y1 = Math.floor(m / GW) * G + G / 2; }
+  const g = new Float32Array(F.length).fill(1e9), fra = new Int32Array(F.length).fill(-1), luk = new Uint8Array(F.length);
+  g[s] = 0;
+  const h = i => Math.hypot((i % GW) - (m % GW), Math.floor(i / GW) - Math.floor(m / GW));
+  /* binær hob på f = g + h */
+  const hob = [], f = [];
+  const op = (n, v) => { hob.push(n); f.push(v); let i = hob.length - 1; while (i) { const p = (i - 1) >> 1; if (f[p] <= f[i]) break; [hob[p], hob[i]] = [hob[i], hob[p]]; [f[p], f[i]] = [f[i], f[p]]; i = p; } };
+  const ned = () => { const top = hob[0], ln = hob.pop(), lf = f.pop(); if (hob.length) { hob[0] = ln; f[0] = lf; let i = 0; for (;;) { const a = 2 * i + 1, b = a + 1; let k = i; if (a < hob.length && f[a] < f[k]) k = a; if (b < hob.length && f[b] < f[k]) k = b; if (k === i) break; [hob[k], hob[i]] = [hob[i], hob[k]]; [f[k], f[i]] = [f[i], f[k]]; i = k; } } return top; };
+  op(s, h(s));
+  const aaben = {push: n => op(n, g[n] + h(n))};
+  while (hob.length) {
+    const cur = ned(); if (cur === m) break; if (luk[cur]) continue; luk[cur] = 1;
+    const cx = cur % GW, cy = Math.floor(cur / GW);
+    for (const [ax, ay] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]]) {
+      const nx = cx + ax, ny = cy + ay; if (nx < 0 || ny < 0 || nx >= GW || ny >= GH) continue;
+      const n = ny * GW + nx; if (!F[n] || luk[n]) continue;
+      if (ax && ay && (!F[cy * GW + nx] || !F[ny * GW + cx])) continue;
+      const ng = g[cur] + (ax && ay ? 1.414 : 1); if (ng < g[n]) { g[n] = ng; fra[n] = cur; aaben.push(n); }
+    }
+  }
+  if (fra[m] < 0 && m !== s) return [];
+  const pkt = []; for (let i = m; i >= 0 && i !== s; i = fra[i]) pkt.unshift({x: (i % GW) * G + G / 2, y: Math.floor(i / GW) * G + G / 2});
+  pkt[pkt.length - 1] = {x: x1, y: y1};
+  /* ret ud: spring knæk over, når der er frit udsyn */
+  const ud = []; let ax = x0, ay = y0, i = 0;
+  while (i < pkt.length) { let j = pkt.length - 1; while (j > i && !frit(L, ax, ay, pkt[j].x, pkt[j].y)) j--; ud.push(pkt[j]); ax = pkt[j].x; ay = pkt[j].y; i = j + 1; }
+  return ud.map(p => ({x: Math.round(p.x), y: Math.round(p.y)}));
+}
+/* hvad står figuren ved? (tættest først) t = figurens hold-indeks */
+function naer(L, x, y, t, smedjeAktiv) {
+  const p = {x, y}, c = [];
+  (L.sedler[t] || []).forEach((s, k) => { const d = d2(p, s); if (d < R_SEDDEL) c.push({slags: "seddel", t, k, d}); });
+  L.sedler.forEach((ss, u) => { if (u !== t) ss.forEach((s, k) => { const d = d2(p, s); if (d < R_SEDDEL) c.push({slags: "fremmed", t: u, k, d: d + 5}); }); });
+  L.kister.forEach((s, i) => { const d = d2(p, s); if (d < R_KISTE) c.push({slags: "kiste", i, d}); });
+  const b = L.baser[t]; if (b) { const d = d2(p, {x: b.dx, y: b.dy}); if (d < R_DOER) c.push({slags: "doer", t, d: d - 200}); }   /* døren vinder altid */
+  { const d = d2(p, SMEDJE_POS); if (d < R_SMEDJE) c.push({slags: "smedje", d: d + (smedjeAktiv ? 0 : 40)}); }
+  c.sort((a, b) => a.d - b.d);
+  return c[0] || null;
+}
+const vedDoer = (L, t, x, y) => !!L.baser[t] && Math.hypot(x - L.baser[t].dx, y - L.baser[t].dy) < R_DOER;
+const vedSmedje = (x, y) => Math.hypot(x - SMEDJE_POS.x, y - SMEDJE_POS.y) < R_SMEDJE;
+/* pakning til netværket: [x, y, vx·100, vy·100, tx, ty] som heltal (tx = -1: intet mål) */
+const pak = e => [Math.round(e.x), Math.round(e.y), Math.round((e.vx || 0) * 100), Math.round((e.vy || 0) * 100), e.tx == null ? -1 : Math.round(e.tx), e.tx == null ? -1 : Math.round(e.ty)];
+function udpak(a) { if (!Array.isArray(a) || a.length < 6) return null; const n = a.map(Number); if (n.some(v => !Number.isFinite(v))) return null; return {x: n[0], y: n[1], vx: n[2] / 100, vy: n[3] / 100, tx: n[4] < 0 ? null : n[4], ty: n[4] < 0 ? null : n[5]}; }
+/* værens trafikstyring: interval mellem positioner pr. elev (ms) ud fra hvor mange der går, og mellem samlede tilstande */
+const posInterval = gaaere => Math.min(5000, Math.max(POS_MIN_MS, Math.round(gaaere * 1000 / POS_BUDGET)));
+const vaertInterval = modtagere => Math.min(2000, Math.max(250, Math.round((1 + modtagere) * 1000 / VAERT_BUDGET)));
+
+/* ---------------- tegning ---------------- */
+function rr(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+const INK = "#1d2b53";
+function etiket(c, txt, x, y, size, bg, fg) {
+  c.font = "800 " + size + "px Nunito, system-ui, sans-serif"; c.textAlign = "center"; c.textBaseline = "middle";
+  const w = c.measureText(txt).width + size * .8, h = size * 1.35;
+  rr(c, x - w / 2, y - h / 2, w, h, h / 2); c.fillStyle = bg || "rgba(255,255,255,.92)"; c.fill(); c.lineWidth = 1.5; c.strokeStyle = INK; c.stroke();
+  c.fillStyle = fg || INK; c.fillText(txt, x, y + 1);
+}
+/* o = {bw, bh, sk, cx, cy, tid, hold:[{navn, aaben, lukket, dele:[loest×4]}], mitHold, mineDele:[k], spillere:[{x,y,farve,navn,on,mig}], smedjeAktiv, smedjeTekst, pile:[{x,y}]} */
+function tegn(c, L, o) {
+  const sk = o.sk, ox = o.bw / 2 - o.cx * sk, oy = o.bh / 2 - o.cy * sk, t = o.tid || 0;
+  c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = "#2b3550"; c.fillRect(0, 0, o.bw, o.bh);
+  c.setTransform(sk, 0, 0, sk, ox, oy);
+  /* gulvbrædder */
+  c.fillStyle = "#f3e7cf"; c.fillRect(0, 0, W, H);
+  c.fillStyle = "#ecdcbc"; for (let y = 0; y < H; y += 50) if ((y / 50) % 2) c.fillRect(0, y, W, 50);
+  c.strokeStyle = "rgba(120,90,50,.18)"; c.lineWidth = 1; for (let y = 0; y <= H; y += 50) { c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); }
+  c.lineWidth = 8; c.strokeStyle = INK; c.strokeRect(-4, -4, W + 8, H + 8);
+  /* hjørner + døre */
+  L.baser.forEach((b, i) => {
+    const h = (o.hold || [])[i] || {};
+    c.globalAlpha = i === o.mitHold ? .42 : .26; c.fillStyle = b.farve; rr(c, b.x + 6, b.y + 6, b.w - 12, b.h - 12, 18); c.fill(); c.globalAlpha = 1;
+    c.lineWidth = i === o.mitHold ? 5 : 3; c.strokeStyle = b.farve; c.stroke();
+    etiket(c, h.navn || "Hold " + (i + 1), b.x + b.w / 2, b.side === "t" ? b.y + 36 : b.side === "b" ? b.y + b.h - 36 : b.y + 30, 17, "#fff", b.farve);
+    const v = b.side === "l" || b.side === "r", dw = v ? 16 : 70, dh = v ? 70 : 16;
+    c.fillStyle = h.aaben ? "#4cc985" : "#8a5a2b"; rr(c, b.dx - dw / 2, b.dy - dh / 2, dw, dh, 5); c.fill(); c.lineWidth = 3; c.strokeStyle = INK; c.stroke();
+    c.font = "26px sans-serif"; c.textAlign = "center"; c.textBaseline = "middle";
+    const ix = b.dx + (b.side === "l" ? 26 : b.side === "r" ? -26 : 0), iy = b.dy + (b.side === "t" ? 26 : b.side === "b" ? -26 : 0);
+    c.fillText(h.aaben ? "🔓" : h.lukket ? "⛔" : "🔒", ix, iy);
+  });
+  /* møbler */
+  HIND.forEach(h => {
+    if (h.s === "ambolt") return;
+    c.fillStyle = h.s === "reol" ? "#8d6e63" : h.s === "bord" ? "#b08968" : "#4f9d58";
+    rr(c, h.x, h.y, h.w, h.h, h.s === "plante" ? 22 : 6); c.fill(); c.lineWidth = 3; c.strokeStyle = INK; c.stroke();
+    if (h.s === "reol") { const farv = ["#e4572e", "#2e86de", "#f59e0b", "#16a34a", "#9333ea"]; for (let x = h.x + 8, i = 0; x < h.x + h.w - 10; x += 14, i++) { c.fillStyle = farv[i % 5]; c.fillRect(x, h.y + 6, 9, h.h - 12); } }
+  });
+  /* smedjen */
+  { const s = SMEDJE_POS, aktiv = !!o.smedjeAktiv;
+    if (aktiv) { const g = c.createRadialGradient(s.x, s.y, 10, s.x, s.y, R_SMEDJE); g.addColorStop(0, "rgba(255,140,40," + (.45 + .15 * Math.sin(t / 300)) + ")"); g.addColorStop(1, "rgba(255,140,40,0)"); c.fillStyle = g; c.beginPath(); c.arc(s.x, s.y, R_SMEDJE, 0, 7); c.fill(); }
+    c.setLineDash([10, 8]); c.lineWidth = 3; c.strokeStyle = aktiv ? "#c2410c" : "rgba(29,43,83,.35)"; c.beginPath(); c.arc(s.x, s.y, R_SMEDJE - 10, 0, 7); c.stroke(); c.setLineDash([]);
+    c.fillStyle = "#3f4756"; rr(c, 766, 482, 68, 36, 6); c.fill(); c.fillStyle = "#5b6577"; rr(c, 756, 478, 88, 14, 5); c.fill(); c.lineWidth = 3; c.strokeStyle = INK; rr(c, 766, 482, 68, 36, 6); c.stroke();
+    etiket(c, aktiv ? "⚒ Sætningssmedjen" : "⚒ Smedjen åbner i runde 3", s.x, s.y + 62, 15, aktiv ? "#ffd84d" : "rgba(255,255,255,.85)");
+  }
+  /* tekstkister */
+  L.kister.forEach(k => {
+    c.fillStyle = "#a0522d"; rr(c, k.x - 22, k.y - 14, 44, 30, 5); c.fill(); c.lineWidth = 3; c.strokeStyle = INK; c.stroke();
+    c.fillStyle = "#c46a3a"; rr(c, k.x - 22, k.y - 20, 44, 12, 5); c.fill(); c.stroke();
+    c.fillStyle = "#ffd84d"; c.fillRect(k.x - 4, k.y - 10, 8, 9);
+  });
+  /* sedler (alle kan se dem – kun den rette elev kan åbne sin) */
+  L.sedler.forEach((ss, i) => ss.forEach((s, k) => {
+    const h = (o.hold || [])[i] || {}, loest = h.dele && h.dele[k], mine = i === o.mitHold && (o.mineDele || []).includes(k);
+    const bob = mine && !loest ? Math.sin(t / 250 + k) * 3 : 0;
+    c.save(); c.translate(s.x, s.y + bob); c.rotate(((k * 37 + i * 11) % 20 - 10) * Math.PI / 180);
+    if (mine && !loest) { c.fillStyle = "rgba(255,216,77,.55)"; c.beginPath(); c.arc(0, 0, 30, 0, 7); c.fill(); }
+    c.fillStyle = loest ? "#d9f3e2" : "#fffdf5"; c.fillRect(-14, -18, 28, 36); c.lineWidth = 2.5; c.strokeStyle = INK; c.strokeRect(-14, -18, 28, 36);
+    c.fillStyle = L.baser[i] ? L.baser[i].farve : "#999"; c.fillRect(-14, -18, 28, 7);
+    c.fillStyle = INK; c.font = "900 15px Nunito, sans-serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(loest ? "✓" : String(k + 1), 0, 5);
+    c.restore();
+  }));
+  /* figurer */
+  (o.spillere || []).slice().sort((a, b) => a.y - b.y).forEach(p => {
+    c.globalAlpha = p.on === false ? .4 : 1;
+    c.fillStyle = "rgba(0,0,0,.18)"; c.beginPath(); c.ellipse(p.x, p.y + PR - 2, PR * .9, PR * .35, 0, 0, 7); c.fill();
+    if (p.mig) { c.lineWidth = 5; c.strokeStyle = "#ffd84d"; c.beginPath(); c.arc(p.x, p.y, PR + 6, 0, 7); c.stroke(); }
+    c.fillStyle = p.farve || "#888"; c.beginPath(); c.arc(p.x, p.y, PR, 0, 7); c.fill(); c.lineWidth = 3; c.strokeStyle = INK; c.stroke();
+    c.fillStyle = "#fff"; c.beginPath(); c.arc(p.x - 5, p.y - 3, 4, 0, 7); c.arc(p.x + 5, p.y - 3, 4, 0, 7); c.fill();
+    c.fillStyle = INK; c.beginPath(); c.arc(p.x - 5 + (p.ret || 0) * 1.5, p.y - 3, 2, 0, 7); c.arc(p.x + 5 + (p.ret || 0) * 1.5, p.y - 3, 2, 0, 7); c.fill();
+    etiket(c, (p.navn || "") + (p.on === false ? " 💤" : ""), p.x, p.y - PR - 14, o.navneStr || 14, p.mig ? "#ffd84d" : "rgba(255,255,255,.92)");
+    c.globalAlpha = 1;
+  });
+  /* pile: mål uden for skærmen vises som pil i kanten, mål på skærmen som en hoppende markør */
+  c.setTransform(1, 0, 0, 1, 0, 0);
+  (o.pile || []).forEach(m => {
+    const sx = ox + m.x * sk, sy = oy + m.y * sk, pad = 26;
+    if (sx > pad && sy > pad && sx < o.bw - pad && sy < o.bh - pad) {
+      const b = Math.sin(t / 200) * 4; c.fillStyle = m.farve || "#ffd84d"; c.strokeStyle = INK; c.lineWidth = 2;
+      c.beginPath(); c.moveTo(sx, sy - 30 * sk - 6 + b); c.lineTo(sx - 9, sy - 30 * sk - 20 + b); c.lineTo(sx + 9, sy - 30 * sk - 20 + b); c.closePath(); c.fill(); c.stroke();
+      return;
+    }
+    const cx = o.bw / 2, cy = o.bh / 2, a = Math.atan2(sy - cy, sx - cx);
+    const f = Math.min((o.bw / 2 - pad) / Math.abs(Math.cos(a) || 1e-6), (o.bh / 2 - pad) / Math.abs(Math.sin(a) || 1e-6));
+    const px = cx + Math.cos(a) * f, py = cy + Math.sin(a) * f;
+    c.save(); c.translate(px, py); c.rotate(a);
+    c.fillStyle = m.farve || "#ffd84d"; c.strokeStyle = INK; c.lineWidth = 3;
+    c.beginPath(); c.moveTo(16, 0); c.lineTo(-10, -13); c.lineTo(-4, 0); c.lineTo(-10, 13); c.closePath(); c.fill(); c.stroke();
+    c.restore();
+  });
+}
+
+/* ---------------- Sætningssmedjen ---------------- */
+const SMEDJE = [
+  {emne: "Den vildeste skoletur", ord: ["bussen", "fordi", "som", "regnen", "alle", "da"]},
+  {emne: "Et mærkeligt fund på loftet", ord: ["kassen", "der", "hvis", "støvet", "min bror", "at"]},
+  {emne: "Kampen i idrætshallen", ord: ["bolden", "selvom", "når", "træneren", "sidste minut", "som"]},
+  {emne: "Strømmen går midt i timen", ord: ["lyset", "mens", "at", "læreren", "mobilen", "fordi"]},
+  {emne: "En hemmelig besked", ord: ["sedlen", "som", "hvis", "skabet", "ingen", "da"]},
+  {emne: "Frikvarter i sneen", ord: ["sneboldene", "når", "der", "gården", "pedellen", "selvom"]},
+  {emne: "Den glemte madpakke", ord: ["madpakken", "fordi", "som", "køleskabet", "mor", "at"]},
+  {emne: "Lejrskolen ved havet", ord: ["teltet", "mens", "hvis", "stormen", "lommelygten", "der"]}];
+const normT = s => " " + String(s || "").toLowerCase().replace(/[^a-zæøåéü0-9 ]+/g, " ").replace(/\s+/g, " ") + " ";
+const ordBrugt = (tekst, ord) => ord.filter(o => normT(tekst).includes(normT(o)));
+const escH = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+/* farvet sætning (S = én sætning fra SAETNING.analyser; tekst = hele teksten): dele som spans, kommafejl som røde/gule markeringer */
+function farv(tekst, S) {
+  const marks = {};
+  (S.kommaFejl || []).forEach(f => { if (f.slags === "overflødigt") return; (marks[f.pos] = marks[f.pos] || []).push(f.sikker ? "fejl" : "spm"); });
+  const overfl = new Map((S.kommaFejl || []).filter(f => f.slags === "overflødigt").map(f => [f.pos, f.sikker ? "fejl" : "spm"]));
+  (S.spoergsmaal || []).filter(q => q.slags === "punktum-mulighed").forEach(q => overfl.set(q.pos, "spm"));
+  let h = "";
+  for (let i = S.start; i <= S.slut; i++) {
+    if (marks[i]) marks[i].forEach(k => h += '<b class="mark ' + k + '">,</b>');
+    if (i === S.slut) break;
+    const d = (S.dele || []).find(x => x.start === i);
+    if (d) h += '<span class="del ' + escH(d.type) + '">';
+    const ch = tekst[i];
+    h += overfl.has(i) ? '<b class="mark ' + overfl.get(i) + '">' + escH(ch) + "</b>" : escH(ch);
+    if ((S.dele || []).some(x => x.slut === i + 1)) h += "</span>";
+  }
+  return h;
+}
+const SMEDJE_PT = 10;   /* holdets point = 10 × sætningsretterens konstruktionspoint (1/2/3/5/8) for holdets bedste sætning */
+
+const API = {W, H, PR, FART, R_SEDDEL, R_KISTE, R_DOER, R_SMEDJE, POS_MIN_MS, POS_BUDGET, VAERT_BUDGET, TRAF_LOFT, FARVER, lag, kollider, start, skridt, naer, vedDoer, vedSmedje,
+  sti, pak, udpak, posInterval, vaertInterval, tegn, SMEDJE, ordBrugt, farv, SMEDJE_PT};
+if (typeof module !== "undefined" && module.exports) module.exports = API; else root.GULV = API;
+})(typeof window !== "undefined" ? window : this);
+
+</script>
+<script>
+/* Sætningsretteren – analyserer elevens egne sætninger (7.–8. kl.).
+   analyser(tekst) → {saetninger:[{tekst, start, slut, dele, struktur, kommaFejl, spoergsmaal, andreFejl, niveau, stjerner, point, ros}], point}
+   Ren logik – ingen DOM. Virker i node (require) og i browseren (window.SAETNING), samme UMD-mønster som motor.js.
+   Norm: DSN "Komma – basisreglerne" (sept. 2025) + spillets valg: STARTKOMMA KRÆVES altid (DESIGN_V3 §1–2).
+   Princip: kun sikre fejl er "fejl" (sikker:true); alt andet er spørgsmål (sikker:false). Hellere spørge end dømme forkert.
+   Metode: indledere + "grundled + udsagnsled"-tjek (DSN: en ledsætning har grundled og udsagnsled og kan ikke stå alene),
+   ordstilling (helsætning efter forfelt: udsagnsled før grundled = inversion) til at finde, hvor hovedsætningen fortsætter. */
+(function (root) {
+"use strict";
+const W = s => new Set(s.split(/\s+/).filter(Boolean));
+
+/* ---------- ordlister ---------- */
+const SUBJ = W("jeg du han hun vi de man den det der nogen ingen alle mange nogle begge");
+const PRON_STAERK = W("jeg du han hun vi de man");          /* grundled der aldrig er genstandsled */
+const DET = W("en et min mit mine din dit dine hans hendes dens dets vores jeres deres sin sit sine den det de denne dette disse alle mange nogle ingen hver hvert begge flere få nogen noget enhver vor vort hele");
+const ADV = W("nogensinde ikke aldrig også altid gerne bare lige kun jo nok allerede endnu stadig faktisk virkelig næsten ofte tit snart sjældent heller egentlig vist måske selv straks pludselig hellere bestemt slet nu godt dog vel sikkert netop endelig engang igen");
+const PRAEP = W("i på til fra med af om for ved under over efter før uden mod hos gennem langs omkring siden blandt bag inden indtil ad hen ud ind op ned hjem ude inde oppe nede hjemme rundt forbi mellem foran bagved");
+const KONJ_SIDE = W("og men eller for så");
+const FUNC = new Set([...SUBJ, ...DET, ...ADV, ...PRAEP, ...KONJ_SIDE, ...W("at som der her hvor hvad hvem hvis hvorfor hvordan hvornår hvilket hvilken hvilke når da fordi selvom mens hvis om end ligesom eftersom medmindre skønt idet mig dig ham hende os jer dem sig ja nej jo hej tak okay ok kære også meget mere mest mindre lidt så sådan")]);
+const VERB = W(`er var har havde kan kunne skal skulle vil ville må måtte tør turde bør burde gør gjorde går gik kommer kom tager tog får fik bliver blev
+ ser så ligger lå sidder sad står stod giver gav siger sagde ved vidste gider gad finder fandt løber løb drikker drak spiser spiste sover sov synger sang
+ skriver skrev læser læste beder bad dør døde falder faldt flyver fløj griner grinede hedder hed hjælper hjalp holder holdt hænger hang kører kørte lader lod
+ ler lo lyver løj nyder nød slår slog springer sprang stjæler stjal sælger solgte tæller trækker trak vinder vandt vælger valgte bringer bragte bærer bar
+ fryser frøs græder græd lyder lød skyder skød smider smed stiger steg sætter satte tier tav binder bandt brænder brændte hører hørte laver lavede
+ leger legede bor boede tror troede når nåede cykler cyklede spiller spillede træner trænede hopper hoppede elsker elskede hader hadede kender kendte
+ køber købte bruger brugte venter ventede tænker tænkte synes syntes mener mente håber håbede regner regnede sner blæser blæste skinner skinnede
+ bygger byggede taber tabte scorer scorede møder mødte lærer lærte viser viste rejser rejste flytter flyttede glemmer glemte husker huskede åbner åbnede
+ lukker lukkede starter startede slutter sluttede begynder begyndte prøver prøvede arbejder arbejdede snakker snakkede taler talte råber råbte hvisker
+ hviskede svarer svarede spørger spurgte fortæller fortalte forklarer forklarede lover lovede ringer ringede sender sendte henter hentede bager bagte
+ koster kostede betaler betalte mangler manglede passer passede virker virkede handler handlede ligner lignede føler følte savner savnede kaster kastede
+ griber greb fanger fangede sparker sparkede skubber skubbede gemmer gemte leder ledte vågner vågnede keder kedede glæder glædede hygger hyggede
+ danser dansede svømmer svømmede tegner tegnede maler malede vasker vaskede plejer plejede skete sker hilser hilste besøger besøgte øver øvede kæmper
+ kæmpede forstår forstod forsvinder forsvandt ankommer ankom findes fandtes lykkes lykkedes mødes mødtes slås skændes skændtes sidder kigger kiggede
+ bliver døde vokser voksede ender endte ønsker ønskede opdager opdagede tabte vinker vinkede kalder kaldte smiler smilede stopper stoppede dropper
+ ses sås høres hørtes skilles enes fylder fyldte ejer ejede droppede tjekker tjekkede klarer klarede sejler sejlede fisker fiskede rider red kravler kravlede ryster rystede bygger skynder skyndte står`);
+const NONVERB = W("efter over under sommer vinter lærer søster fætter datter kilometer meter liter teater monster computer hamburger super nummer eller heller der her hver aldrig senere andre nogensinde omkring sammen sidder lektier blomster numre");
+const SUPERL = W("bedste sidste næste første mindste største ældste yngste længste fleste eneste mest");
+const ADJ_TE = W("sorte korte otte flotte lette rette våde trætte søde hvide store gode søde kolde varme");
+const INF = W("være have gå komme se få spille vinde tage gøre lave spise sove løbe købe hjælpe lære læse skrive cykle svømme træne finde nå hente blive sige vide tro høre møde bo ses mødes snakke tale vente prøve starte stoppe besøge ringe sende tabe score sidde stå ligge ride danse synge drikke");
+const SIGE = W("siger sagde tror troede synes syntes ved vidste håber håbede mener mente fortalte fortæller lovede lover tænkte tænker skrev skriver svarede svarer hørte hører");
+const LSORD = W("at om når hvis fordi selvom mens da før inden eftersom medmindre skønt idet siden indtil ligesom end som der hvor hvad hvem hvorfor hvordan hvornår hvilket hvilken hvilke efter jo");
+const STAERK = W("at om når hvis fordi selvom mens eftersom medmindre skønt inden før hvorfor hvordan hvornår hvad hvem hvilket hvilken hvilke hvor som der indtil");
+const HV = W("hvad hvem hvor hvorfor hvordan hvornår hvilket hvilken hvilke");
+const GRAD = W("mange meget langt stor store gammel længe tit ofte godt hurtigt sjovt svært tidligt sent dårligt");
+const PRAEMOD = W("kun især netop lige bare også allerede selv længe kort straks endda specielt mest især");
+const HILSEN = W("hej hey hi halløj kære godmorgen godaften tak ja nej jo okay ok øv av wow nå");
+const ARTPOSS = W("en et min mit mine din dit dine hans hendes vores jeres deres sin sit sine denne dette disse hver hvert");
+const IMPER = W("spørg kom gå se hør tag giv lad husk pas stop skynd vent hjælp prøv sig ring skriv læs find tænk kig luk åbn sæt hold spis drik løb ryd");
+const KOMPAR = W("så samme lige ligeså såvel akkurat både");
+
+/* ---------- ordklasse-tjek ---------- */
+const isCap = w => /^\p{Lu}/u.test(w);
+const lc = w => w.toLowerCase();
+function verbForm(w, mode) {   /* mode "exp": på udsagnsleddets plads. "strict": uden for den plads */
+  const l = lc(w);
+  if (VERB.has(l)) return true;
+  if (FUNC.has(l) || NONVERB.has(l) || /\d/.test(l)) return false;
+  if (/ede$/.test(l) && l.length >= 5) return true;
+  if (/[^t]te$/.test(l) && l.length >= 4 && !/este$/.test(l) && !SUPERL.has(l) && !ADJ_TE.has(l)) return true;
+  if (mode === "exp" && /er$/.test(l) && !/ere$/.test(l) && l.length >= 4) return true;
+  return false;
+}
+function verbAt(ws, i, mode) {
+  const p = i > 0 ? ws[i - 1] : null;
+  const x = ws[i], n = ws[i + 1];
+  if (p && !x.cb && ARTPOSS.has(p.l)) return false;                       /* vores lærer */
+  if (p && !x.cb && p.l === "i" && /^(går|forgårs)$/.test(x.l)) return false;   /* i går */
+  if (x.l === "ved" && n && !n.cb && !/^(ikke|godt|det|at|om|hvad|hvor|hvem|hvorfor|hvordan|hvornår|jeg|du|han|hun|vi|de|man|alt|noget|ingenting|nok|jo|vel|bare|heller|også|aldrig|altid)$/.test(n.l) && n.w !== "I") return false;   /* ved siden af */
+  return verbForm(ws[i].w, mode);
+}
+const isDefNoun = w => !FUNC.has(lc(w)) && /(en|et|ne)$/.test(lc(w)) && w.length >= 4 && !verbForm(w, "strict");
+const isNounish = w => !FUNC.has(lc(w)) && !VERB.has(lc(w)) && /\p{L}/u.test(w);
+
+/* ---------- tekst → sætninger → ord ---------- */
+const FORK = /(^|[^\p{L}])(kl|fx|bl\.a|osv|ca|nr|evt|mht|dvs|f\.eks|pga|o\.l|tlf|s|kr|min|sek|t|km|m|kg|g|l|stk|kbh|d|jf|etc|mv|inkl|ekskl|vha|ift|bl|sml|ml|cm|mm|ang|vedr|mvh|hhv|resp|bd|nb|ps|jan|feb|mar|apr|jun|jul|aug|sep|sept|okt|nov|dec|man|tir|ons|tor|fre|lør|søn)\.$/iu;
+function splitSaetninger(t) {
+  const out = []; let start = 0;
+  const re = /[.?!]+["»«”“']?(?=\s|$)|\n/g; let m;
+  while ((m = re.exec(t))) {
+    const end = m.index + m[0].length;
+    if (m[0] !== "\n") {
+      const before = t.slice(0, m.index + 1), next = t.slice(end).match(/^\s*(\S)/);
+      const nc = next ? next[1] : "";
+      if (m[0][0] === "." && m[0].length === 1 && nc) {
+        const fork = /\d\.$/.test(before) || FORK.test(before), initial = /(^|\s)\p{Lu}\.$/u.test(before);
+        if (initial && /\p{Lu}/u.test(nc)) continue;
+        if (fork && !/\p{Lu}/u.test(nc)) continue;
+      }
+      const citat = /["»«”“']$/.test(m[0]);
+      if (nc === ",") continue;
+      if (nc && /\p{Ll}/u.test(nc) && (citat || m[0][0] !== ".")) continue;   /* "Kommer du?" spurgte hun. – anførende sætning hører med */
+    }
+    if (t.slice(start, end).trim()) out.push([start, end]);
+    start = end;
+  }
+  if (t.slice(start).trim()) out.push([start, t.length]);
+  return out.map(([s, e]) => { const raw = t.slice(s, e); const a = raw.search(/\S/), b = raw.replace(/\s+$/, "").length; return {s: s + a, e: s + b}; });
+}
+/* ord med flag: cb = komma lige foran, cbPos = kommaets plads, brk = anførselstegn/kolon/tankestreg foran (ny enhed) */
+function ordliste(t, s, e) {
+  const ws = []; let cb = -1, brk = false;
+  const re = /[\p{L}\p{N}][\p{L}\p{N}'’\-]*|[^\s\p{L}\p{N}]/gu; let m;
+  const sub = t.slice(s, e);
+  while ((m = re.exec(sub))) {
+    const x = m[0], p = s + m.index;
+    if (/^[\p{L}\p{N}]/u.test(x)) { ws.push({w: x, l: lc(x), s: p, e: p + x.length, cb: cb >= 0, cbPos: cb, brk}); cb = -1; brk = false; }
+    else if (x === ",") cb = p;
+    else if (/[:;"»«”“()–—]/.test(x) || (x === "-" && /\s-\s/.test(t.slice(p - 1, p + 2)))) { brk = true; cb = -1; }
+  }
+  return ws;
+}
+
+/* ---------- byggesten: grundled og udsagnsled ---------- */
+function finiteAt(ws, k, mode) {   /* spring op til 2 biord over */
+  let n = 0;
+  while (k < ws.length && ADV.has(ws[k].l) && n < 3) { k++; n++; }
+  if (k < ws.length && !ws[k].cb && verbForm(ws[k].w, mode || "exp")) return k;
+  return -1;
+}
+/* grundled ved j → {end, kind, verb} (verb = -1 hvis ikke fundet) eller null */
+function subjectAt(ws, j, unitStart) {
+  if (j >= ws.length || ws[j].cb && j > unitStart && false) return null;
+  const x = ws[j]; if (!x) return null;
+  const res = (end, kind) => {
+    const verb = end < ws.length && !ws[end].cb ? finiteAt(ws, end) : -1;
+    if (verb < 0 && end + 1 < ws.length && /^(og|eller)$/.test(ws[end].l) && !ws[end].cb && (PRON_STAERK.has(ws[end + 1].l) || (isCap(ws[end + 1].w) && !FUNC.has(ws[end + 1].l)))) {
+      const s2 = subjectAt(ws, end + 1, unitStart); if (s2 && s2.verb >= 0) return {end: s2.end, kind, verb: s2.verb};
+    }
+    return {end, kind, verb};
+  };
+  if (x.w === "I" || (SUBJ.has(x.l) && !/^(den|det|de|alle|mange|nogle|ingen|begge)$/.test(x.l))) return res(j + 1, "pron");
+  if (/^(den|det|de|alle|mange|nogle|ingen|begge)$/.test(x.l)) {
+    const r = res(j + 1, "pron"); if (r.verb >= 0) return r;
+  }
+  if (DET.has(x.l) || /^\d+$/.test(x.w)) {
+    let k = j + 1, c = 0;
+    while (k < ws.length && c < 3 && !ws[k].cb && !FUNC.has(ws[k].l)) {
+      if (c >= 1 && verbForm(ws[k].w, "exp")) return {end: k, kind: "np", verb: k};
+      k++; c++;
+    }
+    if (c === 0) return null;
+    const v = k < ws.length && !ws[k].cb ? finiteAt(ws, k) : -1;
+    return {end: k, kind: "np", verb: v};
+  }
+  if (isCap(x.w) && j > unitStart && !FUNC.has(x.l)) {
+    let k = j + 1; if (k < ws.length && isCap(ws[k].w) && !ws[k].cb && !FUNC.has(ws[k].l)) k++;
+    return res(k, "navn");
+  }
+  if (isCap(x.w) && j === unitStart) return null;
+  if (isNounish(x.w) && !verbForm(x.w, "strict")) {
+    const r = res(j + 1, isDefNoun(x.w) ? "def" : "noun");
+    if (r.verb >= 0 && (r.kind === "def" || VERB.has(ws[r.verb].l) || verbForm(ws[r.verb].w, "strict"))) return r;
+  }
+  return null;
+}
+const subjInv = (ws, k) => { if (k >= ws.length || ws[k].cb) return false; const x = ws[k]; return x.w === "I" || PRON_STAERK.has(x.l) || /^(det|der|de)$/.test(x.l) || (ARTPOSS.has(x.l) && !/^(en|et)$/.test(x.l)) || (isCap(x.w) && !FUNC.has(x.l)) || isDefNoun(x.w); };
+const subjLike = (ws, k) => { if (k >= ws.length || ws[k].cb) return false; const x = ws[k]; return x.w === "I" || SUBJ.has(x.l) || DET.has(x.l) || (isCap(x.w) && !FUNC.has(x.l)) || isDefNoun(x.w) || /^(mor|far|min|mit)$/.test(x.l); };
+
+/* ledsætning ved i → {n, intro, verb, sikker, sammenlign} eller null */
+function lsStart(ws, i, u0) {
+  const x = ws[i], l = x.l, nx = ws[i + 1] ? ws[i + 1].l : "";
+  const prev = i > u0 ? ws[i - 1] : null, first = i === u0;
+  let n = 1, intro = l;
+  /* sammensatte indledere */
+  if (l === "selv" && nx === "om") { n = 2; intro = "selv om"; }
+  else if ((l === "efter" || l === "for" || l === "uden" || l === "så") && nx === "at" && !(ws[i + 1].cb)) { n = 2; intro = l + " at"; }
+  else if (l === "som" && nx === "om") { n = 2; intro = "som om"; }
+  else if (l === "så" && (nx === "snart" || nx === "længe")) { n = 2; intro = "så " + nx; }
+  else if (!LSORD.has(l)) return null;
+  if (n > 1 && ws[i + 1].cb) return null;
+  const j = i + n, out = (verb, sikker, extra) => Object.assign({n, intro, verb, sikker}, extra || {});
+  if (l === "jo" && n === 1) {   /* jo … jo (jo mere vi træner, jo bedre …) */
+    if (!first || !ws.slice(i + 1).some(y => y.l === "jo")) return null;
+    const s = subjectAt(ws, i + 2, u0); return s && s.verb >= 0 ? out(s.verb, true) : null;
+  }
+  if (HV.has(l) && first) {                            /* Hvor bor du? = spørgende helsætning – men "Hvad han sagde, var …" er ledsætning */
+    const s = subjectAt(ws, j, u0), senere = ws.slice(j + 1).find(y => y.cb);
+    if (!(s && s.verb >= 0 && senere && verbForm(senere.w, "exp"))) return null;
+    return out(s.verb, false);
+  }
+  if ((l === "der" || l === "som") && first) return null;
+  if (l === "at" && prev && /^(for|efter|uden|så)$/.test(prev.l) && !x.cb) return null;   /* sammensat, tjekket ved prev */
+  if (l === "om" && prev && prev.l === "selv" && !x.cb) return null;
+  if (l === "om" && prev && prev.l === "som" && !x.cb) return null;
+
+  if (l === "der") {   /* henførende der: efter et navneord, lige før udsagnsled */
+    if (!prev || prev.cb === undefined) return null;
+    const pl = prev.l;
+    const ok = (isNounish(prev.w) && !verbAt(ws, i - 1, "strict") && !PRAEP.has(pl) && !ADV.has(pl)) || /^(mange|alle|nogle|nogen|dem|den|det|de|noget|en|ingen)$/.test(pl);
+    if (!ok && !(i - 2 >= u0 && ARTPOSS.has(ws[i - 2].l))) return null;
+    if (verbAt(ws, i - 1, "strict") && !(ws[i - 1].l === "lærer")) return null;
+    const v = finiteAt(ws, j); return v >= 0 ? out(v, true) : null;
+  }
+  if (l === "som" && n === 1) {
+    const back = ws.slice(Math.max(u0, i - 3), i).map(y => y.l);
+    const sammenlign = back.some(b => KOMPAR.has(b));
+    if (prev && verbAt(ws, i - 1, "strict") && !sammenlign) return null;   /* "arbejder som lærer" */
+    const v = finiteAt(ws, j); if (v >= 0) return out(v, !sammenlign, {sammenlign});
+    const s = subjectAt(ws, j, u0); if (s && s.verb >= 0) return out(s.verb, !sammenlign, {sammenlign});
+    return null;
+  }
+  if (HV.has(l)) {
+    let k = j;
+    if ((l === "hvor" || l === "hvordan") && k < ws.length && GRAD.has(ws[k].l)) k++;
+    if (k < ws.length && ws[k].l === "der" && !ws[k].cb) { const v = finiteAt(ws, k + 1); if (v >= 0) return out(v, true); }
+    if ((l === "hvem" || l === "hvad" || l === "hvilket" || l === "hvilke") && k === j) { const v = finiteAt(ws, j, "strict"); if (v >= 0 && !subjLike(ws, v + 1)) return out(v, true); }
+    const s = subjectAt(ws, k, u0); if (s && s.verb >= 0) return out(s.verb, true);
+    return null;
+  }
+  /* resten: indleder + grundled + udsagnsled */
+  const s = subjectAt(ws, j, u0);
+  if (!s) return null;
+  if (s.verb < 0) {
+    /* "at Sara, der går i 8.b, vinder": grundled efterfulgt af komma og indskud */
+    if (intro === "om" && s.kind !== "pron") return null;
+    if ((intro === "at" || intro === "om" || intro === "fordi" || intro === "hvis" || intro === "når" || intro === "selvom") && (s.kind === "pron" || s.kind === "navn" || s.kind === "np") && s.end < ws.length && ws[s.end].cb) return out(-1, false);
+    if (intro === "at" && (s.kind === "np") && s.end < ws.length && /^(som|der)$/.test(ws[s.end].l)) return out(-1, false);
+    return null;
+  }
+  /* ordstilling: navneord + udsagnsled + stedord = inversion → helsætning ("Om morgenen spiser vi") */
+  if (s.kind !== "pron" && PRON_STAERK.has((ws[s.verb + 1] || {}).l || "")) return null;
+  if (s.kind !== "pron" && s.kind !== "navn" && first && /^(efter|før|inden|siden|om|da|indtil)$/.test(intro) && subjLike(ws, s.verb + 1)) return null;
+  let sikker = STAERK.has(intro) || /^(selv om|efter at|for at|uden at|så at|som om|så snart|så længe)$/.test(intro);
+  if ((l === "da" || l === "siden") && (s.kind === "pron" || s.kind === "navn")) sikker = true;
+  if (l === "end" || l === "ligesom" || l === "idet" || (l === "efter" && n === 1)) sikker = false;
+  if (l === "at" && s.kind === "noun") sikker = false;
+  return out(s.verb, sikker);
+}
+/* ny helsætning efter bindeord ved j → udsagnsleddets plads eller -1 */
+function hsAfter(ws, j, u0) {
+  if (j >= ws.length) return -1;
+  if (LSORD.has(ws[j].l) && ws[j].l !== "der" && ws[j].l !== "da") return -1;
+  const s = subjectAt(ws, j, u0); if (s && s.verb >= 0) return s.verb;
+  if (ws[j].l !== "så" && verbForm(ws[j].w, "strict") && PRON_STAERK.has((ws[j + 1] || {}).l || "") && !(ws[j + 1] || {}).cb) return j;   /* eller vil du …? */
+  for (let k = j + 1; k <= j + 3 && k < ws.length; k++) {   /* inversion: og så gik vi / men i dag skal vi */
+    if (ws[k].cb) break;
+    if (verbAt(ws, k, "strict")) { if (subjInv(ws, k + 1) && (ws[k - 1].l === "så" || !verbForm(ws[k - 1].w, "strict"))) return k; break; }
+  }
+  return -1;
+}
+
+/* ---------- beskeder (elevsprog) ---------- */
+const NAVN = {"HS": "hovedsætning", "HS-sideordnet": "hovedsætning", "LS": "ledsætning", "LS-indskudt": "indskudt ledsætning"};
+const FORKLARING = {
+  "HS": "Hovedsætning: kan stå alene som en hel sætning.",
+  "HS-sideordnet": "Endnu en hovedsætning, bundet på med og, men, eller, for eller så.",
+  "LS": "Ledsætning: kan ikke stå alene. Den starter tit med et ord som at, fordi, når, hvis, som eller der.",
+  "LS-indskudt": "Indskudt ledsætning: en ledsætning midt i hovedsætningen. Den har komma på begge sider."
+};
+const B = {
+  "mangler-startkomma": (a) => `Sæt komma foran '${a}'. Her starter en ledsætning – og i spillet sætter vi altid startkomma.`,
+  "mangler-startkomma?": (a) => `Starter der en ledsætning ved '${a}'? Så skal der komma foran.`,
+  "mangler-slutkomma": (a, o) => `Ledsætningen '${a} …' står først. Sæt komma, hvor den slutter – foran '${o}'.`,
+  "mangler-slutkomma?": (a, o) => `Slutter ledsætningen '${a} …' foran '${o}'? Så skal der komma.`,
+  "mangler-komma-indskud": (a, o) => `Ledsætningen '${a} …' er skudt ind midt i sætningen. Den skal have komma på begge sider – sæt komma foran '${o}'.`,
+  "mangler-komma-indskud?": (a, o) => `Er '${a} …' skudt ind midt i sætningen? Så skal der også komma foran '${o}'.`,
+  "mangler-komma-bindeord": (a) => `Efter '${a}' kommer en ny hovedsætning med sit eget grundled og udsagnsled. Sæt komma foran '${a}'.`,
+  "mangler-komma-bindeord?": (a) => `Kommer der en ny hovedsætning efter '${a}'? Så skal der komma foran '${a}'.`,
+  "overfl-efter-indleder": (a) => `Der skal ikke være komma lige efter '${a}'. Kommaet står foran ledsætningen, ikke inde i den.`,
+  "overfl-og": (a) => `Kommer der et nyt grundled efter '${a}'? Hvis ikke (fx en opremsning, eller samme person gør to ting), skal der ikke komma foran '${a}'.`,
+  "overfl-at": () => `Kommer der et grundled efter 'at'? Hvis ikke (fx 'at vinde'), er det ikke en ledsætning – så skal der ikke komma.`,
+  "overfl-forfelt": () => `Står der en ledsætning før kommaet? Hvis ikke, skal der ikke komma her.`,
+  "overfl-som": () => `Kommer der et udsagnsled efter 'som'? Hvis ikke, er det en sammenligning – så skal der ikke komma.`,
+  "overfl-for-at": () => `'for at' + navnemåde (fx 'for at se') er ikke en ny sætning. Skal kommaet væk?`,
+  "overfl-genstand": (a) => `Står kommaet lige efter udsagnsleddet '${a}'? Mellem udsagnsled og genstandsled skal der ikke komma.`,
+  "overfl-opremsning": () => `I en opremsning skal der ikke komma foran 'og'.`,
+  "spm-tegn": () => `Er det et spørgsmål? Så skal det slutte med spørgsmålstegn.`,
+  "uden-indleder-rel": (a) => `Starter der en ledsætning ved '${a}' (som om der stod 'som' foran)? Så skal der komma.`,
+  "uden-indleder": (a) => `Starter der en ledsætning ved '${a}'? Skriv 'at' foran – eller sæt komma.`,
+  "punktum-mulighed": () => `Her kan du sætte punktum eller bruge et bindeord (og, men, for, så) – det gør sætningen tydeligere.`,
+  "mangler-hs": () => `Kan sætningen stå alene? Der er en ledsætning, men mangler der en hovedsætning?`,
+  "opremsning": () => `Er det en opremsning? Så skal der komma mellem leddene (men ikke foran det sidste 'og').`,
+  "stort-bogstav": () => `Sætningen skal starte med stort bogstav.`,
+  "slut-tegn": () => `Sætningen skal slutte med punktum, spørgsmålstegn eller udråbstegn.`
+};
+
+/* ---------- analyse af én enhed (sætning, eller replik/anførende del) ---------- */
+function analyserEnhed(ws, u0, u1, R) {
+  const clauses = [], own = new Array(ws.length).fill(null);
+  const mk = (type, extra) => { const c = Object.assign({type, hasVerb: false, verb: -1, words: 0, intro: null, introIdx: -1, parent: null, pending: false, id: clauses.length}, extra || {}); clauses.push(c); return c; };
+  let stack = [mk("HS", {first: u0})];
+  const top = () => stack[stack.length - 1];
+  const fejl = (pos, ord, slags, sikker, besked) => R.kommaFejl.push({pos, ord, slags, sikker, besked});
+  const spm = (pos, slut, slags, besked) => R.spoergsmaal.push({pos, slut, slags, besked});
+  const skip = new Set();
+  for (let i = u0; i < u1; i++) {
+    const x = ws[i];
+    let handled = false;
+    /* 1) fortsætter hovedsætningen efter en ledsætning, der står først eller er skudt ind? */
+    let pi = -1; for (let k = stack.length - 1; k >= 0; k--) if (stack[k].pending) { pi = k; break; }
+    if (pi >= 0 && !skip.has(i)) {
+      const P = stack[pi];
+      if (P.hasVerb && i > P.verb) {
+        const initial = P.type === "LS";
+        let hit = false, at = i;
+        if (P.intro === "jo") hit = x.l === "jo";
+        else if (x.cb) hit = verbForm(x.w, "exp") || (x.l === "så" && finiteAt(ws, i + 1, "exp") >= 0) || (initial && (() => { const s = subjectAt(ws, i, u0); return s && s.verb >= 0; })());
+        else if (x.l === "så" && initial && i + 1 < u1 && verbForm(ws[i + 1].w, "strict") && !ws[i + 1].cb) hit = true;
+        else if ((verbAt(ws, i, "strict") || (initial && verbAt(ws, i, "exp") && subjLike(ws, i + 1)) || (!initial && verbAt(ws, i, "exp") && /er$/.test(x.l) && i > P.verb + 1 && !subjLike(ws, i + 1))) && !(() => { for (let k = i + 1; k < u1; k++) if (ws[k].cb) return verbForm(ws[k].w, "exp") || ws[k].l === "så"; return false; })()) {
+          const pv = ws[i - 1].l;
+          const ok = !/^(og|eller|men|at|for|til|ikke)$/.test(pv) && !(ws[i - 1] && VERB.has(pv) && /^(kan|kunne|skal|skulle|vil|ville|må|måtte|tør|bør|gider|har|havde|er|var)$/.test(pv) && /e$/.test(x.l));
+          if (ok) hit = initial ? (subjLike(ws, i + 1) || (pi === 0 ? false : false)) : true;
+          if (initial && ok && !hit && pv !== "så" && x.l !== "så") hit = false;
+        }
+        if (hit) {
+          const parent = stack[pi - 1];
+          stack = stack.slice(0, pi);
+          parent.hasVerb = true; parent.verb = x.l === "så" ? i + 1 : i;
+          const typ = P.type === "LS-indskudt" ? "mangler-komma-indskud" : "mangler-slutkomma";
+          if (!x.cb) {
+            const sik = P.type === "LS-indskudt" ? (VERB.has(x.l) || verbForm(x.w, "strict")) && P.sikker : P.sikker && (VERB.has(x.l) || verbForm(x.w, "strict") || x.l === "så" || x.cb);
+            fejl(ws[i - 1].e, x.w, typ, !!sik, B[typ + (sik ? "" : "?")](P.intro || ws[P.introIdx].w, x.w));
+          }
+          P.pending = false; handled = true;
+        }
+      }
+    }
+    /* 2) ledsætning starter */
+    if (!handled && !skip.has(i)) {
+      const ls = lsStart(ws, i, u0);
+      if (ls) {
+        const T = top();
+        let pending = !T.hasVerb, type = "LS";
+        if (pending && T.words > 0) {
+          /* indskudt kun hvis det, der står foran, ligner et grundled (kort, uden udsagnsled) */
+          const pre = ws.slice(T.firstIdx, i);
+          if (pre.length <= 5 && !pre.some(y => verbForm(y.w, "exp") && !NONVERB.has(y.l))) type = "LS-indskudt"; else { pending = false; T.hasVerb = true; }
+        }
+        if (ls.intro === "jo") pending = true;
+        const C = mk(type, {intro: ls.intro, introIdx: i, verb: ls.verb, parent: T, pending, sikker: ls.sikker});
+        /* startkomma */
+        if (i > u0 && !x.cb) {
+          const pv = ws[i - 1];
+          if (KONJ_SIDE.has(pv.l) || LSORD.has(pv.l) || (stack.length > 1 && /^(og|eller|men)$/.test(pv.l))) { /* og at / men hvis: intet krav */ }
+          else if (PRAEMOD.has(pv.l) && (pv.cb || i - 1 === u0)) { /* især fordi */ }
+          else if (PRAEMOD.has(pv.l)) fejl(ws[i - 2] ? ws[i - 2].e : pv.s, pv.w, "mangler-startkomma", false, B["mangler-startkomma?"](pv.w + " " + ls.intro));
+          else fejl(pv.e, x.w, "mangler-startkomma", !!ls.sikker, B[ls.sikker ? "mangler-startkomma" : "mangler-startkomma?"](ls.intro));
+        }
+        for (let k = i; k < i + ls.n; k++) skip.add(k);
+        if (ls.verb >= 0) skip.add(ls.verb);
+        stack.push(C); handled = true;
+        if (ls.verb >= 0) { C.hasVerb = true; }
+      }
+    }
+    /* 3) sideordnende bindeord + ny helsætning */
+    if (!handled && KONJ_SIDE.has(x.l) && i > u0) {
+      const v = hsAfter(ws, i + 1, u0), T = top();
+      const pendingLS = stack.some(c => c.pending);
+      const venstreVerb = T.hasVerb && !(x.l === "så" && T.verb === i);
+      const gradSaa = x.l === "så" && i + 1 < u1 && (GRAD.has(ws[i + 1].l) || ADV.has(ws[i + 1].l) || /^(mange|meget|lidt|få|glad|glade|sur|træt|trætte|sjovt|sjov|dejligt|godt)$/.test(ws[i + 1].l) || /(ig|igt|t)$/.test(ws[i + 1].l) && !SUBJ.has(ws[i + 1].l) && !DET.has(ws[i + 1].l));
+      if (v >= 0 && venstreVerb && !gradSaa && i > T.verb && !(x.l === "for" && v !== i + 2 && !subjLike(ws, i + 1))) {
+        if (pendingLS) {   /* når vi har spist og vi har vasket op, … = to sideordnede ledsætninger */
+          const P = T; const C = mk("LS", {intro: x.l, introIdx: i, verb: v, parent: P.parent, pending: true, sikker: false, hasVerb: true});
+          stack[stack.length - 1] = C; P.pending = false;
+        } else {
+          const efterLS = T.type !== "HS" && T.type !== "HS-sideordnet";
+          const C = mk("HS-sideordnet", {intro: x.l, introIdx: i, verb: v, hasVerb: false});
+          stack = [C];
+          if (!x.cb) fejl(ws[i - 1].e, x.w, "mangler-komma-bindeord", !efterLS, B[efterLS ? "mangler-komma-bindeord?" : "mangler-komma-bindeord"](x.w));
+        }
+        skip.add(v); handled = true;
+      } else if (x.cb && /^(og|eller)$/.test(x.l) && v < 0 && !(i + 1 < u1 && LSORD.has(ws[i + 1].l))) {
+        const vp = i + 1 < u1 && verbForm(ws[i + 1].w, "strict");
+        fejl(x.cbPos, x.w, "overflødigt", false, vp ? B["overfl-og"](x.w) : B["overfl-opremsning"]());
+      }
+    }
+    /* 4) komma + nyt grundled og udsagnsled uden bindeord */
+    if (!handled && x.cb && i > u0 && !stack.some(c => c.pending) && !KONJ_SIDE.has(x.l) && !(top().introIdx >= 0 && i <= top().verb)) {
+      const T = top(); const s = subjectAt(ws, i, u0);
+      const inv = !s ? hsAfter(ws, i, u0) : -1;
+      if (T.hasVerb && ((s && s.verb >= 0) || inv >= 0) && !LSORD.has(x.l)) {
+        const pv = ws[i - 1];
+        const relativ = s && PRON_STAERK.has(x.l) && (ws.slice(Math.max(u0, i - 3), i).some(y => SUPERL.has(y.l) || /este$/.test(y.l) || /^(alt|noget|eneste)$/.test(y.l))
+          || (isNounish(pv.w) && !DET.has(pv.l) && ws.slice(Math.max(u0, i - 3), i - 1).some(y => /^(den|det|de)$/.test(y.l))));
+        if ((SIGE.has(pv.l) || relativ) && s) {   /* Hun sagde, han ville komme = ledsætning uden indleder */
+          const C = mk("LS", {intro: null, introIdx: i, verb: s.verb, parent: T, hasVerb: true}); stack.push(C); skip.add(s.verb);
+        } else {
+          const C = mk("HS-sideordnet", {intro: null, introIdx: i, verb: s ? s.verb : inv, splejs: true, hasVerb: true});
+          stack = [C]; skip.add(s ? s.verb : inv);
+          spm(x.cbPos, x.cbPos + 1, "punktum-mulighed", B["punktum-mulighed"]());
+        }
+        handled = true;
+      }
+    }
+    /* 5) ledsætning uden indleder efter sige/tro-udsagnsord, uden komma */
+    const relUden = !handled && !x.cb && i > u0 + 2 && PRON_STAERK.has(x.l) && top().hasVerb && top().verb < i - 2 && isNounish(ws[i - 1].w) && !verbForm(ws[i - 1].w, "strict")
+      && ws.slice(Math.max(u0, i - 4), i - 1).some(y => SUPERL.has(y.l) || /este$/.test(y.l) || /^(den|det|de|alt|noget|eneste)$/.test(y.l)) && !ws.slice(Math.max(u0, i - 4), i).some(y => y.cb);
+    if (relUden) {
+      const s = subjectAt(ws, i, u0);
+      if (s && s.verb >= 0) {
+        const C = mk("LS", {intro: null, introIdx: i, verb: s.verb, parent: top(), hasVerb: true}); stack.push(C); skip.add(s.verb);
+        fejl(ws[i - 1].e, x.w, "mangler-startkomma", false, B["uden-indleder-rel"](x.w)); handled = true;
+      }
+    }
+    if (!handled && !x.cb && i > u0 && SIGE.has(ws[i - 1].l) && top().hasVerb && top().verb === i - 1 && PRON_STAERK.has(x.l)) {
+      const s = subjectAt(ws, i, u0);
+      if (s && s.verb >= 0) {
+        const C = mk("LS", {intro: null, introIdx: i, verb: s.verb, parent: top(), hasVerb: true}); stack.push(C); skip.add(s.verb);
+        fejl(ws[i - 1].e, x.w, "mangler-startkomma", false, B["uden-indleder"](x.w));
+      }
+    }
+    /* overflødige kommaer */
+    if (x.cb && i > u0) {
+      const pv = ws[i - 1];
+      if (!handled && x.l === "som" && !lsStart(ws, i, u0)) fejl(x.cbPos, x.w, "overflødigt", false, B["overfl-som"]());
+      if (!handled && x.l === "for" && i + 1 < u1 && ws[i + 1].l === "at" && !lsStart(ws, i, u0)) fejl(x.cbPos, x.w, "overflødigt", false, B["overfl-for-at"]());
+      { const T0 = top(), nx = ws[i + 1];
+        if (!handled && (T0.type === "HS" || T0.type === "HS-sideordnet") && T0.verb === i - 1 && !LSORD.has(x.l) && !KONJ_SIDE.has(x.l) && !HILSEN.has(x.l) && !PRON_STAERK.has(x.l)
+            && !(isCap(x.w) && (!nx || nx.brk)) && !/^(her|der|nu|så|ja|nej)$/.test(x.l) && !SIGE.has(pv.l) && !IMPER.has(pv.l))
+          fejl(x.cbPos, x.w, "overflødigt", false, B["overfl-genstand"](pv.w)); }
+      if (/^(fordi|hvis|selvom|mens|når)$/.test(pv.l) && own[i - 1] && own[i - 1].introIdx === i - 1) fejl(x.cbPos, x.w, "overflødigt", true, B["overfl-efter-indleder"](pv.w));
+      if (x.l === "at" && !handled && i + 1 < u1 && !subjLike(ws, i + 1) && (INF.has(ws[i + 1].l) || /e$/.test(ws[i + 1].l))) fejl(x.cbPos, x.w, "overflødigt", false, B["overfl-at"]());
+      const T = top();
+      if (!handled && T.type === "HS" && !T.hasVerb && T.words >= 2 && !stack.some(c => c.pending) && verbForm(x.w, "exp")
+          && !ws.slice(T.firstIdx + 1, i).some(y => y.cb) && !HILSEN.has(ws[T.firstIdx].l) && clauses.length === 1) fejl(x.cbPos, x.w, "overflødigt", false, B["overfl-forfelt"]());
+    }
+    /* ordet tilhører øverste sætning */
+    const T = top();
+    if (T.words === 0) T.firstIdx = i;
+    T.words++; own[i] = T;
+    if (!T.hasVerb && !skip.has(i) && i > (T.introIdx >= 0 ? T.introIdx : -1)) {
+      const firstWord = i === T.firstIdx;
+      if (verbAt(ws, i, firstWord ? "strict" : "exp") || (firstWord && verbForm(x.w, "exp") && subjLike(ws, i + 1)) || (i === u0 && IMPER.has(x.l))) { T.hasVerb = true; T.verb = i; }
+    }
+    if (T.verb === i) T.hasVerb = true;
+  }
+  /* oprydning: ledsætning der aldrig blev afløst → ikke indskudt alligevel */
+  for (const c of clauses) if (c.pending && c.type === "LS-indskudt") c.type = "LS";
+  /* opremsning af navne uden komma: "Sara Ali og Emma" */
+  for (let i = u0; i + 3 < u1; i++) if (isCap(ws[i].w) && isCap(ws[i + 1].w) && ws[i + 2].l === "og" && isCap(ws[i + 3].w) && !ws[i + 1].cb && i > u0 && !FUNC.has(ws[i].l) && !FUNC.has(ws[i + 1].l)) spm(ws[i].e, ws[i + 1].s, "opremsning", B.opremsning());
+  return {clauses, own};
+}
+
+/* ---------- belønning ---------- */
+function vurder(clauses) {
+  const hs = clauses.filter(c => (c.type === "HS" || c.type === "HS-sideordnet") && !c.splejs && c.words > 0).length;
+  const ls = clauses.filter(c => c.type === "LS" || c.type === "LS-indskudt").length;
+  const ind = clauses.filter(c => c.type === "LS-indskudt").length;
+  let n;
+  if (ls === 0) n = 1;
+  else if (ls === 1) n = (ind ? 3 : 2) + (hs >= 2 ? 1 : 0);
+  else if (ls === 2) n = hs >= 2 ? 5 : 4;
+  else n = 5;
+  return {niveau: n, hs, ls, ind};
+}
+const POINT = [0, 1, 2, 3, 5, 8];   /* to korrekt kommaterede helsætninger (med bindeord) giver 2 i stedet for 1 */
+const ROS = ["", "klar og tydelig. Byg videre med en ledsætning (fx med 'fordi' eller 'når')", "god konstruktion!", "flot konstruktion!", "stærk konstruktion!", "mesterkonstruktion!"];
+
+function analyser(tekst) {
+  const t = String(tekst || "");
+  const out = {saetninger: [], point: 0};
+  for (const {s, e} of splitSaetninger(t)) {
+    const R = {tekst: t.slice(s, e), start: s, slut: e, dele: [], struktur: "", kommaFejl: [], spoergsmaal: [], andreFejl: [], niveau: 0, stjerner: 0, point: 0, ros: ""};
+    const ws = ordliste(t, s, e);
+    /* sikre: stort begyndelsesbogstav og slut-tegn */
+    const f = R.tekst.search(/\S/);
+    if (!ws.length) continue;   /* kun tegn – ingen sætning */
+    if (f >= 0 && /\p{Ll}/u.test(R.tekst[f])) { const m = R.tekst.slice(f).match(/^\p{L}+/u); R.andreFejl.push({pos: s + f, slut: s + f + (m ? m[0].length : 1), slags: "stort-bogstav", sikker: true, besked: B["stort-bogstav"]()}); }
+    if (!/[.?!]["»«”“')]*$/.test(R.tekst)) R.andreFejl.push({pos: e, slut: e, slags: "slut-tegn", sikker: true, besked: B["slut-tegn"]()});
+    if (/\.$/.test(R.tekst) && ws.length && !ws.some(y => y.cb || y.brk)) {
+      const w0 = ws[0];
+      if ((HV.has(w0.l) && ws.length > 2 && verbForm(ws[1].w, "strict")) || (!FUNC.has(w0.l) && VERB.has(w0.l) && ws.length > 1 && (PRON_STAERK.has(ws[1].l) || /^(det|der)$/.test(ws[1].l) || ws[1].w === "I")))
+        R.spoergsmaal.push({pos: e - 1, slut: e, slags: "spoergsmaalstegn", besked: B["spm-tegn"]()});
+    }
+    /* enheder: replik og anførende sætning analyseres hver for sig */
+    const units = []; let u = 0;
+    for (let i = 1; i <= ws.length; i++) if (i === ws.length || ws[i].brk) { units.push([u, i]); u = i; }
+    let alle = [];
+    for (const [a, b] of units) {
+      if (a >= b) continue;
+      const {clauses, own} = analyserEnhed(ws, a, b, R);
+      /* dele = sammenhængende stykker med samme ejer */
+      let i = a;
+      while (i < b) {
+        const c = own[i]; let k = i; while (k + 1 < b && own[k + 1] === c) k++;
+        const fortsat = R.dele.some(d => d._c === c);
+        R.dele.push({type: c.type, start: ws[i].s, slut: ws[k].e, indleder: c.intro || null, fortsat, _c: c});
+        i = k + 1;
+      }
+      alle = alle.concat(clauses.filter(c => c.words > 0).sort((p, q) => p.firstIdx - q.firstIdx));
+    }
+    R.dele.forEach(d => delete d._c);
+    R.struktur = alle.map(c => c.type).join("+");
+    if (alle.length && alle.every(c => c.type.startsWith("LS")) && !R.kommaFejl.length)
+      R.spoergsmaal.push({pos: s, slut: e, slags: "mangler-hs", besked: B["mangler-hs"]()});
+    /* point – kun når kommaerne er rigtige */
+    const v = vurder(alle);
+    R.niveau = v.niveau; R.stjerner = v.niveau;
+    const sikre = R.kommaFejl.filter(x => x.sikker);
+    const beskriv = alle.filter(c => !c.splejs).map(c => NAVN[c.type]).join(" + ");
+    if (!ws.length) { R.niveau = R.stjerner = 0; }
+    else if (!sikre.length && R.andreFejl.length) {
+      R.point = 0; R.stjerner = 0;
+      R.ros = "Næsten! " + R.andreFejl.map(a => a.slags === "stort-bogstav" ? "Husk stort bogstav først i sætningen." : "Husk tegnet til sidst.").join(" ");
+    }
+    else if (sikre.length) {
+      const k = sikre[0];
+      R.point = 0; R.stjerner = 0;   /* niveau bevares, så spillet kan vise "næsten 4 stjerner" */
+      R.ros = "Næsten! Tjek kommaet foran '" + (k.slags === "overflødigt" ? k.ord : k.ord) + "'" + (k.slags === "overflødigt" ? " – der skal ikke være et." : ".");
+    } else {
+      R.point = POINT[v.niveau] + (v.niveau === 1 && v.hs >= 2 ? 1 : 0);
+      R.ros = "Din sætning: " + beskriv + " – " + ROS[v.niveau];
+      if (R.kommaFejl.length) R.ros += " Kig lige på det gule spørgsmål.";
+    }
+    R.kommaFejl.sort((a, b) => a.pos - b.pos);
+    out.saetninger.push(R);
+    out.point += R.point;
+  }
+  return out;
+}
+
+const API = {analyser, FORKLARING, NAVN, _intern: {splitSaetninger, ordliste, lsStart, subjectAt, verbForm, hsAfter}};
+if (typeof module !== "undefined" && module.exports) module.exports = API; else root.SAETNING = API;
+})(typeof window !== "undefined" ? window : this);
+
+</script>
+<script>
 "use strict";
 /* ======================================================================
    HOLDKAMP – værten (lærerskærmen). Værten er autoritativ: den fordeler hold, styrer uret,
@@ -725,6 +1557,12 @@ const DEL_PAUSE = 5000;   /* ventetid efter 2. forkerte forsøg på samme del (i
 /* låsen: tastefejl kun i ord på mindst 5 bogstaver, tal præcist; nævnes en afleder (eller flere muligheder), afvises svaret */
 const KODE_OPT = {min: 5, taltPraecist: true, strengAfleder: true};
 const HOLDNAVNE = ["Kommakrigerne", "Punktumpatruljen", "Spørgsmålsjægerne", "Afsnitsagenterne", "Tegnsætterne", "Ordvogterne", "Sætningssmedene", "Kommaklanen", "Udråbsulvene", "Kolonkommandoen", "Bindeordsbanden", "Navnenørderne"];
+/* v3: fælles gulv + Sætningssmedjen (runde 3) */
+const G = window.GULV, SAET = window.SAETNING;
+const SMEDJE_RUNDE = 3, SMED_MAKS = 8, SMED_PAUSE = 3000;
+let LAY = null;
+const lay = () => { const k = Math.max(1, H.hold.length), seed = H.gseed || 1; if (!LAY || LAY.k !== k || LAY.seed !== seed) LAY = G.lag(k, seed); return LAY; };
+const smedjeEmne = h => G.SMEDJE[((H.misOff || 0) + H.hold.indexOf(h) + G.SMEDJE.length) % G.SMEDJE.length];
 const SB_URL = "https://psrhvryccxezmukmoawk.supabase.co", SB_KEY = "sb_publishable_GOW9k3lqGGJWg9gghCJP-g_qmkE1zVO";
 const M = window.MOTOR;
 const $ = id => document.getElementById(id);
@@ -751,7 +1589,7 @@ const now = () => Date.now();
 
 function nyH(kode, klasse, trin) {
   return {kode, kamp: kode + "-" + now().toString(36), run: 1, fase: "lobby", runde: 0, slutAt: 0, total: 0, rundeStart: 0,
-    klasse, trin, v: 0, sp: {}, noegler: {}, hold: [], rh: {}, misOff: Math.floor(Math.random() * 12), blok: [], gemt: false, gemFejl: "", krypto: null};
+    klasse, trin, v: 0, sp: {}, noegler: {}, hold: [], rh: {}, misOff: Math.floor(Math.random() * 12), blok: [], gemt: false, gemFejl: "", krypto: null, gseed: 1 + Math.floor(Math.random() * 1e9)};
 }
 function nyKode() { let c = ""; for (let i = 0; i < 5; i++) c += (i ? "0123456789" : "123456789")[Math.floor(Math.random() * (i ? 10 : 9))]; return c; }
 function gem() { if (!H) return; try { localStorage.setItem("rvhold-vaert", JSON.stringify(H)); } catch (e) {} }
@@ -767,25 +1605,42 @@ function forbind() {
   chHoved.subscribe(st => { if (st === "SUBSCRIBED") udsend(true); });
   chInd.subscribe();
 }
-let sidstUd = 0, udT = null;
+let sidstUd = 0, udT = null, posDirty = false;
+/* v3: trafikmåler – værten ser (næsten) alle beskeder, Supabase tæller: ind = 2 (afsender + værten), privat = 2, samlet tilstand = 1 + modtagere */
+const TRAF = [];
+const traf = n => TRAF.push([now(), n]);
+function trafSek() { const t = now() - 1000; while (TRAF.length && TRAF[0][0] < t) TRAF.shift(); let s = 0; for (const x of TRAF) s += x[1]; return s; }
+const nOn = () => H ? Object.values(H.sp).filter(x => x.on).length : 0;
+const plads = () => trafSek() + 1 + nOn() <= G.TRAF_LOFT;
+/* tilstande, der ikke haster (point, positioner), venter op til 1,5 sek., hvis sidste sekund allerede er fuldt */
+function udsendStyret(w) { if (H && (H.fase === "runde" || H.fase === "lobby") && w < 2500 && !plads()) { udT = setTimeout(() => { udT = null; udsendStyret(w + 250); }, 250); return; } udsend(true); }
+const UDLOG = [], POSLOG = [];
 /* hovedkanalen: tilstanden (hold, point, ur) – ved fase-skift straks, ellers højst hvert 2. sek. (kvoten) */
 function udsend(straks) {
   if (!H || !chHoved || !VK) return;
   const vent = (H.fase === "lobby" ? 5000 : 2000) - (now() - sidstUd);   /* lobby: højst hvert 5. sek. (join-storm; eleven får "du er med" privat) */
-  if (!straks && vent > 0) { if (!udT) udT = setTimeout(() => { udT = null; udsend(true); }, vent); return; }
-  clearTimeout(udT); udT = null; sidstUd = now();
+  if (!straks && vent > 0) { if (!udT) udT = setTimeout(() => { udT = null; udsendStyret(0); }, vent); return; }
+  /* v3: aldrig mere end 4 samlede tilstande pr. sek. – heller ikke ved fase-skift */
+  if (now() - sidstUd < 250) { clearTimeout(udT); udT = setTimeout(() => { udT = null; udsend(true); }, 250 - (now() - sidstUd)); return; }
+  clearTimeout(udT); udT = null; sidstUd = now(); posDirty = false;
+  /*TEST*/ if (TEST) UDLOG.push(sidstUd); /*/TEST*/
   const o = offentlig(), ch = chHoved, v = VK;
+  traf(1 + nOn());
   sendKaede = sendKaede.then(() => v.pak(o)).then(p => ch.send({type: "broadcast", event: "m", payload: p})).catch(() => {});
 }
 /* privat kanal pr. elev: kun den elev abonnerer, og indholdet er krypteret til eleven */
 function pch(id) { let c = PCH.get(id); if (!c) { c = sb.channel("rvhold-" + H.kode + "-p-" + id, {config: {broadcast: {self: false}}}); PCH.set(id, c); } return c; }
 function sendP(id) {
   if (!H || !VK || !H.sp[id]) return;
-  let s = PS.get(id); if (!s) { s = {busy: false, dirty: false, sidst: 0}; PS.set(id, s); }
+  let s = PS.get(id); if (!s) { s = {busy: false, dirty: false, sidst: 0, ventT: null}; PS.set(id, s); }
   if (s.busy) { s.dirty = true; return; }
+  /* v3: i lobbyen (join-storm) venter svaret op til 1,5 sek., hvis sidste sekund er fuldt – "du er med" haster ikke */
+  if (H.fase === "lobby" && trafSek() > 50 && !s.ventT && (s.udsat || 0) < 5) { s.udsat = (s.udsat || 0) + 1; s.ventT = setTimeout(() => { s.ventT = null; sendP(id); }, 300 + Math.random() * 300); return; }
+  if (s.ventT) return;
+  s.udsat = 0;
   s.busy = true; s.dirty = false;
   const kode = H.kode, obj = personlig(H.sp[id]);
-  VK.lukTil(id, obj).then(p => { if (p && H && H.kode === kode) return pch(id).send({type: "broadcast", event: "p", payload: p}); })
+  VK.lukTil(id, obj).then(p => { if (p && H && H.kode === kode) { traf(2); return pch(id).send({type: "broadcast", event: "p", payload: p}); } })
     .catch(() => {}).then(() => { s.busy = false; s.sidst = now(); if (s.dirty) sendP(id); });
 }
 function sendHold(h) { if (h) h.med.forEach(sendP); }
@@ -793,6 +1648,7 @@ function sendHold(h) { if (h) h.med.forEach(sendP); }
 /* ---------- elevernes beskeder ---------- */
 function modtagRaa(raa) {
   if (!H || !VK || !raa) return;
+  traf(2);
   const h = H;
   VK.aabn(raa, id => h.noegler[id] || null, () => Object.keys(h.sp).length < 60 && h.fase !== "slut").then(o => { if (o && H === h) modtag(o); });
 }
@@ -801,6 +1657,8 @@ function modtag(p) {
   const id = p.id;
   if (p.__jwk && !H.noegler[id]) { if (p.t !== "hello") return; H.noegler[id] = p.__jwk; }
   let sp = H.sp[id];
+  /* v3: positioner har deres eget løbenummer (ps) og påvirker ikke handlingernes seq */
+  if (p.t === "pos") { if (sp && !H.blok.includes(id)) modtagPos(sp, p); return; }
   if (sp && p.seq <= sp.seq) return;          /* REST-beskeder kan komme i forkert rækkefølge */
   if (H.blok.includes(id)) { if (p.t === "hello") sendFjernet(id); return; }
   if (!sp) {
@@ -808,9 +1666,9 @@ function modtag(p) {
     let navn = String(p.navn || "").replace(/\s+/g, " ").trim().slice(0, 16) || "Elev";
     const brugt = new Set(Object.values(H.sp).map(x => x.navn.toLowerCase()));
     for (let i = 2; brugt.has(navn.toLowerCase()); i++) navn = String(p.navn).trim().slice(0, 13) + " " + i;
-    sp = H.sp[id] = {id, navn, seq: 0, aid: 0, pv: 0, on: true, sidst: now(), opg: null, brugt: [], kodeRes: null, delRes: {}};
+    sp = H.sp[id] = {id, navn, seq: 0, aid: 0, pv: 0, on: true, sidst: now(), opg: null, brugt: [], kodeRes: null, delRes: {}, ps: 0, gn: 0, g: null};
     const h = mindsteHold();
-    if (h) { h.med.push(id); if (H.fase === "runde") nyOpgave(sp); if (H.fase !== "lobby") flash(navn + " er kommet med på " + h.navn); }
+    if (h) { h.med.push(id); if (H.fase === "runde") { nyOpgave(sp); placer(sp); } if (H.fase !== "lobby") flash(navn + " er kommet med på " + h.navn); }
     tegn(); udsend();   /* ikke straks: ved en join-storm samles mange nye elever i én tilstandsbesked */
   }
   sp.seq = p.seq;
@@ -833,7 +1691,84 @@ function modtag(p) {
   else if (p.t === "del") svarDel(sp, p);
   else if (p.t === "kode") proevKode(sp, p);
   else if (p.t === "naeste") { if (H.fase === "runde" && sp.opg) nyOpgave(sp); }
+  else if (p.t === "smed") proevSmed(sp, p);
   sendP(id);
+}
+
+/* ---------- v3: gulvet (positioner med dead reckoning – værten regner alle figurer videre selv) ---------- */
+function placer(sp) {
+  const h = holdAf(sp.id); if (!h) return;
+  const p = G.start(lay(), H.hold.indexOf(h), h.med.indexOf(sp.id));
+  sp.g = {x: p.x, y: p.y, vx: 0, vy: 0, tx: null, ty: null}; sp.gn = (sp.gn || 0) + 1; sp.gt = 0;
+}
+function modtagPos(sp, p) {
+  const ps = num(p.ps); if (ps <= (sp.ps || 0)) return;
+  sp.ps = ps;
+  const varOff = !sp.on; sp.on = true; sp.sidst = now();
+  if (varOff) { tegn(); udsend(); }
+  if (H.fase !== "runde" || !sp.g || !holdAf(sp.id)) return;
+  const e = G.udpak(p.g); if (!e) return;
+  /*TEST*/ if (TEST) POSLOG.push([sp.id, now()]); /*/TEST*/
+  simGulv();
+  const L = lay(), x = Math.max(G.PR, Math.min(G.W - G.PR, e.x)), y = Math.max(G.PR, Math.min(G.H - G.PR, e.y));
+  if (!G.kollider(L, x, y)) { sp.g.x = x; sp.g.y = y; }
+  const cl = v => Math.max(-1, Math.min(1, v));
+  sp.g.vx = cl(e.vx); sp.g.vy = cl(e.vy);
+  sp.g.tx = e.tx == null ? null : Math.max(0, Math.min(G.W, e.tx)); sp.g.ty = e.tx == null ? null : Math.max(0, Math.min(G.H, e.ty));
+  sp.gt = now(); posDirty = true;
+  /* positionen bærer også elevens version (pv) – så kan eleven springe pingen over, mens den går */
+  const ps2 = PS.get(sp.id), siden = ps2 ? now() - ps2.sidst : 1e9;
+  if (num(p.pv) < sp.pv && siden > 3000) sendP(sp.id);
+}
+let simT = 0;
+function simGulv() {
+  const t = now(), dt = simT ? (t - simT) / 1000 : 0; simT = t;
+  if (!H || H.fase !== "runde" || !(dt > 0)) return;
+  const L = lay();
+  for (const sp of Object.values(H.sp)) if (sp.g && (sp.g.vx || sp.g.vy || sp.g.tx != null)) G.skridt(L, sp.g, Math.min(dt, 0.5));
+}
+/* hvor mange går lige nu (positioner inden for 3 sek.) → hvor tit hver elev må sende sin position */
+/* en elev "går", når hendes seneste besked siger retning eller mål (eller kom inden for 3 sek.) – stabilt, også når intervallet er langt */
+const gaaere = () => Object.values(H.sp).filter(sp => sp.on && sp.g && ((sp.gt && now() - sp.gt < 3000) || (sp.gt && (sp.g.vx || sp.g.vy || sp.g.tx != null)))).length;
+const posMs = () => Math.min(5000, Math.round(G.posInterval(Math.max(1, gaaere())) * (trafSek() > 40 ? 1.5 : 1)));
+function vedDoer(h) {
+  const L = lay(), t = H.hold.indexOf(h), online = h.med.filter(id => H.sp[id] && H.sp[id].on);
+  return {alle: online.length > 0 && online.every(id => H.sp[id].g && G.vedDoer(L, t, H.sp[id].g.x, H.sp[id].g.y)), ved: online.filter(id => H.sp[id].g && G.vedDoer(L, t, H.sp[id].g.x, H.sp[id].g.y)).length, online: online.length};
+}
+function vedSmedje(h) {
+  const online = h.med.filter(id => H.sp[id] && H.sp[id].on);
+  return {ved: online.filter(id => H.sp[id].g && G.vedSmedje(H.sp[id].g.x, H.sp[id].g.y)).length, kraev: Math.max(1, Math.min(2, online.length))};
+}
+/* Sætningssmedjen: holdet skriver sammen én lang sætning ud fra emnet og mindst 2 ordkort; Sætningsretteren (saetning.js) analyserer.
+   Holdets point = 10 × konstruktionspoint for holdets BEDSTE sætning (1/2/3/5/8) – kun med rigtige kommaer. */
+function kompakt(S) {
+  const k = a => (a || []).slice(0, 12);
+  return {start: 0, slut: S.slut - S.start, struktur: S.struktur, niveau: S.niveau, stjerner: S.stjerner, point: S.point, ros: S.ros,
+    dele: k(S.dele).map(d => ({type: d.type, start: d.start - S.start, slut: d.slut - S.start})),
+    kommaFejl: k(S.kommaFejl).map(f => ({pos: f.pos - S.start, slags: f.slags, sikker: !!f.sikker, besked: f.besked})),
+    spoergsmaal: k(S.spoergsmaal).map(q => ({pos: q.pos - S.start, slut: q.slut - S.start, slags: q.slags, besked: q.besked})),
+    andreFejl: k(S.andreFejl).map(f => ({besked: f.besked}))};
+}
+function proevSmed(sp, p) {
+  const h = holdAf(sp.id), x = h && rk(h); if (!aaben() || !x || H.runde !== SMEDJE_RUNDE || !SAET) return;
+  const sm = x.sm = x.sm || {b: 0, n: 0, sidst: 0, s: null, log: []};
+  const tekst = String(p.tekst || "").replace(/\s+/g, " ").trim().slice(0, 400); if (!tekst) return;
+  if (sm.n >= SMED_MAKS) { sp.smRes = {lukket: true, k: num(p.aid)}; return; }
+  const v = vedSmedje(h);
+  if (v.ved < v.kraev) { sp.smRes = {faa: true, ved: v.ved, kraev: v.kraev, k: num(p.aid)}; return; }
+  if (now() - sm.sidst < SMED_PAUSE) { sp.smRes = {vent: true, k: num(p.aid)}; return; }
+  sm.sidst = now();
+  const emne = smedjeEmne(h), brugt = G.ordBrugt(tekst, emne.ord), R = SAET.analyser(tekst);
+  if (R.saetninger.length !== 1) { sp.smRes = {flere: R.saetninger.length, k: num(p.aid)}; return; }
+  sm.n++;
+  const S = R.saetninger[0], ordOK = brugt.length >= 2, pt = ordOK ? S.point : 0, foer = sm.b;
+  if (pt > sm.b) sm.b = pt;
+  x.smed = G.SMEDJE_PT * sm.b;
+  sm.s = {tekst: R.saetninger[0].tekst, af: sp.navn, S: kompakt(S), brugt, ordOK, pt, ny: sm.b > foer, n: sm.n};
+  sm.log.unshift({struktur: S.struktur, stjerner: ordOK ? S.stjerner : 0, pt}); sm.log = sm.log.slice(0, 3);
+  sp.smRes = {ok: true, k: num(p.aid)};
+  if (sm.b > foer) flash("⚒ " + h.navn + " smedede en sætning til " + "★".repeat(S.stjerner) + "!");
+  sendHold(h); tegn(); udsend();
 }
 
 /* ---------- hold ---------- */
@@ -905,7 +1840,8 @@ function startRunde() {
     for (let j = 4; j < med.length; j++) ny.d[(j - 4) % 4].ejere.push(med[j]);   /* hold med 5: én del deles af to */
     h.r[r] = ny;
   });
-  Object.values(H.sp).forEach(sp => { sp.opg = null; sp.delRes = {}; sp.delVent = {}; sp.kodeRes = null; if (holdAf(sp.id)) nyOpgave(sp); });
+  LAY = null; simT = 0;
+  Object.values(H.sp).forEach(sp => { sp.opg = null; sp.delRes = {}; sp.delVent = {}; sp.kodeRes = null; sp.smRes = null; if (holdAf(sp.id)) { nyOpgave(sp); placer(sp); } });
   H.hold.forEach(forældreløse);
   tegn(); udsend(true); spredP(Object.keys(H.sp)); gem();
 }
@@ -921,7 +1857,7 @@ function slut() {
   gemHighscore();
 }
 const rk = (h, r) => h.r[r || H.runde] || null;
-function rundePoint(h, r) { const x = h.r[r]; if (!x) return 0; return Math.round(x.egne * 4 / Math.max(1, x.n)) + x.dele + x.laas; }
+function rundePoint(h, r) { const x = h.r[r]; if (!x) return 0; return Math.round(x.egne * 4 / Math.max(1, x.n)) + x.dele + x.laas + (x.smed || 0); }
 function point(h) { let s = 0; for (let r = 1; r <= ANTAL_RUNDER; r++) s += rundePoint(h, r); return s; }
 function laase(h) { let n = 0; for (let r = 1; r <= ANTAL_RUNDER; r++) if (h.r[r] && h.r[r].aaben) n++; return n; }
 function laaseTid(h) { let t = 0; for (let r = 1; r <= ANTAL_RUNDER; r++) t += h.r[r] && h.r[r].aaben ? h.r[r].t : RUNDE_MS * 2; return t; }
@@ -1008,6 +1944,9 @@ function proevKode(sp, p) {
   const mis = MISSIONER.find(m => m.id === x.mid), n0 = sp.kodeRes ? sp.kodeRes.n : 0;
   if (x.d.filter(d => d.loest).length < DELE_FOER_KODE) { sp.kodeRes = {lukketForDele: true, n: n0 + 1}; return; }
   x.pr = x.pr || {};
+  /* v3: døren åbner kun kodefeltet, når hele holdet (alle online) står ved den – fysisk samling = samtale. Tæller ikke som forsøg. */
+  const vd = vedDoer(h);
+  if (!vd.alle) { sp.kodeRes = {doer: true, ved: vd.ved, online: vd.online, n: n0 + 1}; return; }
   if ((x.pr[sp.id] || 0) >= maksElev(mis)) { sp.kodeRes = {egneBrugt: true, n: n0 + 1}; return; }
   if (now() - x.sidstKode < 2000) { sp.kodeRes = {vent: true, n: n0 + 1}; return; }
   x.sidstKode = now();
@@ -1054,6 +1993,7 @@ function personlig(sp) {
   sp.pv++;
   const h = holdAf(sp.id), x = h && rk(h), mis = x && MISSIONER.find(m => m.id === x.mid);
   const o = {t: "p", v: sp.pv, kamp: H.kamp, fase: H.fase, runde: H.runde, aid: sp.aid, navn: sp.navn, hold: h ? h.id : null, holdnavn: h ? h.navn : null};
+  if (sp.g && H.fase === "runde") o.pos = {x: Math.round(sp.g.x), y: Math.round(sp.g.y), n: sp.gn};
   if (H.fase === "runde" || H.fase === "tavle") {
     if (sp.opg && H.fase === "runde") { const b = BYID[sp.opg.oid]; o.opg = {nr: sp.opg.nr, oid: sp.opg.oid, regel: BANENAVN[b.bane] || b.bane, m: san(model(sp.opg.oid)), forsog: sp.opg.forsog, done: sp.opg.done, res: sp.opg.res, log: sp.opg.log}; }
     if (mis) {
@@ -1064,6 +2004,7 @@ function personlig(sp) {
         const del = DELE[x.mid + "-D" + (k + 1)];
         return {dn: k, regel: BANENAVN[del.bane] || del.bane, m: d.loest ? null : san(model(del.id)), loest: d.loest, af: d.af === sp.id ? "dig" : d.af ? (H.sp[d.af] || {}).navn || "" : null, ledetraad: d.loest ? del.ledetraad : null, res: sp.delRes[k] || null, start: d.loest ? null : d.kladde, overtaget: !!d.overtaget};
       }).filter(Boolean);
+      if (H.runde === SMEDJE_RUNDE && SAET) { const e = smedjeEmne(h), sm = x.sm || {b: 0, n: 0, s: null}; o.smedje = {emne: e.emne, ord: e.ord, b: sm.b, point: x.smed || 0, n: sm.n, maks: SMED_MAKS, s: sm.s, res: sp.smRes || null}; }
     }
   }
   return o;
@@ -1072,9 +2013,16 @@ function offentlig() {
   H.v++;
   const r = H.runde;
   return {t: "st", v: H.v, kode: H.kode, kamp: H.kamp, fase: H.fase, runde: r, antal: ANTAL_RUNDER, rest: H.slutAt ? Math.max(0, H.slutAt - now()) : 0, total: H.total, gemt: H.gemt,
-    hold: H.hold.map(h => { const x = rk(h, r); return {id: h.id, navn: h.navn, point: point(h), rp: rundePoint(h, r), laas: x ? {a: x.aaben, f: x.forkert, l: x.lukket} : null, dele: x ? x.d.map(d => ({l: d.loest, e: d.ejere})) : [], med: h.med.map(id => ({id, navn: H.sp[id].navn, on: H.sp[id].on}))}; }),
+    hold: H.hold.map(h => { const x = rk(h, r); return {id: h.id, navn: h.navn, point: point(h), rp: rundePoint(h, r), laas: x ? {a: x.aaben, f: x.forkert, l: x.lukket, n: x.d.filter(d => d.loest).length} : null, sm: x && x.sm ? x.sm.b : 0, dele: x ? x.d.map(d => ({l: d.loest, e: d.ejere})) : [], med: h.med.map(id => ({id, navn: H.sp[id].navn, on: H.sp[id].on}))}; }),
     vent: Object.values(H.sp).filter(sp => !holdAf(sp.id)).map(sp => ({id: sp.id, navn: sp.navn, on: sp.on})),
-    rang: rangering().map(h => h.id)};
+    rang: rangering().map(h => h.id), ...gulvTilstand()};
+}
+/* v3: gulvet i den samlede tilstand – kortet (k + seed), alle figurer pakket, og hvor tit eleverne må sende position */
+function gulvTilstand() {
+  if (H.fase !== "runde") return {};
+  simGulv();
+  const g = {}; for (const sp of Object.values(H.sp)) if (sp.g && holdAf(sp.id)) g[sp.id] = G.pak(sp.g);
+  return {gulv: {k: lay().k, seed: lay().seed}, g, posMs: posMs(), smr: SMEDJE_RUNDE};
 }
 
 /* ---------- uret (Web Worker, så det ikke går i stå i en skjult fane) ---------- */
@@ -1089,6 +2037,9 @@ function tick() {
   else if (H.fase === "runde" && t >= H.slutAt + GRACE) afslutRunde();
   else if (H.fase === "tavle" && t >= H.slutAt) naesteFase(H.runde + 1);
   if (t - sidstUd > 5000) udsend(true);   /* hjerteslag: kun når intet er sendt i 5 sek. */
+  /* v3: nye positioner → samlet tilstand højst hvert vaertInterval (≤ 4/sek., færre jo flere modtagere) */
+  else if (H.fase === "runde" && posDirty && t - sidstUd >= G.vaertInterval(nOn()) && (plads() || t - sidstUd > 4500)) udsend(true);
+  simGulv();
   if (t - sidstGem > 2000) { sidstGem = t; gem(); }
   tegnUr();
 }
@@ -1125,9 +2076,12 @@ function tegn() {
   if (f === "lobby") tegnQR();
   if (f === "runde") { const mis = MISSIONER.filter(m => m.niveau === H.runde); $("rundeTitel").textContent = "Runde " + H.runde + " af " + ANTAL_RUNDER + " · niveau " + H.runde; $("rundeSub").textContent = "Holdmission: " + [...new Set(H.hold.map(h => (MISSIONER.find(m => rk(h) && m.id === rk(h).mid) || {}).titel).filter(Boolean))].join(" · ") + ". Løs jeres dele, sig ledetrådene højt, og åbn låsen!"; }
   if (f === "tavle") tegnTavle($("tavle"), true);
-  $("holdene").innerHTML = H.hold.map(h => {
+  const gulvVis = f === "runde";
+  $("gulvWrap").hidden = !gulvVis; $("spilGrid").classList.toggle("gulv", gulvVis);
+  if (gulvVis) tegnSmedjeFeed();
+  $("holdene").innerHTML = H.hold.map((h, hi) => {
     const x = rk(h), visRunde = (f === "runde" || f === "tavle") && x;
-    return '<div class="hold" data-h="' + esc(h.id) + '"><h3><span>' + esc(h.navn) + '</span>' + (f !== "lobby" ? '<span class="pt">' + num(point(h)) + "</span>" : '<span class="sub">' + h.med.length + " elever</span>") + "</h3>" +
+    return '<div class="hold" data-h="' + esc(h.id) + '"><h3><span>' + (f !== "lobby" ? '<i class="farve" style="background:' + G.FARVER[hi % 12] + '"></i>' : "") + esc(h.navn) + '</span>' + (f !== "lobby" ? '<span class="pt">' + num(point(h)) + "</span>" : '<span class="sub">' + h.med.length + " elever</span>") + "</h3>" +
       (visRunde ? '<div class="dele" title="Holdtekstens 4 dele">' + x.d.map(d => '<i class="' + (d.loest ? "l" : "") + '"></i>').join("") + '</div><div class="laas">' + (x.aaben ? "🔓 Låsen er åben (+" + num(x.laas) + ")" : x.lukket ? "🔒 Lukket – 5 forsøg brugt" : "🔒 Låst" + (x.forkert ? " · " + num(x.forkert) + " forkerte koder" : "")) + "</div>" : "") +
       '<div class="chips">' + h.med.map(chip).join("") + "</div></div>";
   }).join("");
@@ -1135,6 +2089,30 @@ function tegn() {
   $("ventBox").hidden = !vent.length && !!H.hold.length;
   $("ventChips").innerHTML = vent.length ? vent.map(sp => chip(sp.id)).join("") : '<span class="sub">' + (n ? "Tryk »Lav hold«." : "Venter på elever …") + "</span>";
 }
+/* projektoren: smedjens seneste sætninger (kun struktur og stjerner – elevernes egne ord vises ikke på tavlen) */
+function tegnSmedjeFeed() {
+  const el = $("smedjeFeed");
+  if (H.runde !== SMEDJE_RUNDE) { el.innerHTML = ""; return; }
+  const l = H.hold.map(h => ({h, x: rk(h)})).filter(o => o.x && o.x.sm && o.x.sm.n);
+  el.innerHTML = '<div class="s">⚒ <b>Sætningssmedjen er åben!</b> Saml mindst 2 fra holdet ved ambolten, og byg én lang sætning med ordkortene. Flot konstruktion + rigtige kommaer = point.</div>' +
+    l.map(o => '<div class="s">' + esc(o.h.navn) + ": " + esc(o.x.sm.log[0] ? o.x.sm.log[0].struktur.replace(/-sideordnet/g, "").replace(/LS-indskudt/g, "indskud") : "") + " · bedste " + "★".repeat(num(o.x.sm.b) >= 8 ? 5 : num(o.x.sm.b) >= 5 ? 4 : num(o.x.sm.b)) + " (+" + num(o.x.smed) + ")</div>").join("");
+}
+/* gulvet på projektoren: hele kortet, tegnet hver frame (positionerne regnes videre lokalt) */
+function tegnGulv() {
+  requestAnimationFrame(tegnGulv);
+  if (!H || H.fase !== "runde") return;
+  const cv = $("gulv"); if (!cv || cv.offsetParent === null) return;
+  const dpr = window.devicePixelRatio || 1, bw = Math.round(cv.clientWidth * dpr), bh = Math.round(cv.clientHeight * dpr);
+  if (!bw || !bh) return;
+  if (cv.width !== bw || cv.height !== bh) { cv.width = bw; cv.height = bh; }
+  simGulv();
+  const L = lay(), sk = Math.min(bw / G.W, bh / G.H) * .98, c = cv.getContext("2d");
+  const spillere = [];
+  H.hold.forEach((h, i) => h.med.forEach(id => { const sp = H.sp[id]; if (sp && sp.g) spillere.push({x: sp.g.x, y: sp.g.y, farve: G.FARVER[i % 12], navn: sp.navn, on: sp.on, ret: sp.g.vx || (sp.g.tx != null ? Math.sign(sp.g.tx - sp.g.x) : 0)}); }));
+  G.tegn(c, L, {bw, bh, sk, cx: G.W / 2, cy: G.H / 2, tid: now(), navneStr: 17, spillere, smedjeAktiv: H.runde === SMEDJE_RUNDE,
+    hold: H.hold.map(h => { const x = rk(h); return {navn: h.navn, aaben: x && x.aaben, lukket: x && x.lukket, dele: x ? x.d.map(d => d.loest) : []}; })});
+}
+requestAnimationFrame(tegnGulv);
 function chip(id) { const sp = H.sp[id]; return '<span class="chip' + (sp.on ? "" : " off") + (valgt === id ? " valgt" : "") + '" draggable="true" data-p="' + esc(id) + '" title="' + (sp.on ? "Træk til et andet hold" : "Frakoblet") + '">' + esc(sp.navn) + (sp.on ? "" : " 💤") + (valgt === id ? '<button class="mini" data-omdoeb="' + esc(id) + '" title="Omdøb">✎</button><button class="mini" data-fjern="' + esc(id) + '" title="Fjern fra kampen">✕</button>' : "") + "</span>"; }
 function tegnTavle(el, runde) {
   const l = rangering();
@@ -1237,7 +2215,7 @@ addEventListener("beforeunload", gem);
 boot();
 
 /*TEST*/
-if (TEST) window.__hk = {get H() { return H; }, tick, model, DELE, BYID, MISSIONER, point, rundePoint, laase, laaseTid, rangering, antalHold, lavHold, flyt, feedback, san, personlig,
+if (TEST) window.__hk = {get H() { return H; }, G, lay, UDLOG, POSLOG, simGulv, trafSek, vedDoer: hi => vedDoer(H.hold[hi]), vedSmedje: hi => vedSmedje(H.hold[hi]), smedjeEmne: hi => smedjeEmne(H.hold[hi]), posMs, tick, model, DELE, BYID, MISSIONER, point, rundePoint, laase, laaseTid, rangering, antalHold, lavHold, flyt, feedback, san, personlig,
   facit: (id, sys) => { const m = model(id); return m ? {ans: M.facit(m, sys == null ? 1 : sys), type: m.type} : null; },
   laasKode: mid => MISSIONER.find(m => m.id === mid).laas.kode[0], kodeTjek: (mid, t) => { const L = MISSIONER.find(m => m.id === mid).laas; return M.kodeOK(t, L.kode, L.afledere || [], KODE_OPT); }};
 /*/TEST*/

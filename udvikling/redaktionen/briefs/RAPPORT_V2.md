@@ -109,3 +109,74 @@ Min vurdering er, at byen virker indbydende for en 13-årig: klare farver, fodbo
 - **Gul:** komma, hvor facit er punktum mellem to helsætninger uden bindeord → `res = "gul"`, `ok = true`, `grade().gul = [indeks]`. Vises gult med "Her kan du sætte punktum eller bruge et bindeord – det gør sætningen tydeligere." (solo og holdkamp; værten sender `gul` i feedbacken). Point og mønter som for en rigtig tekst, men intet ekstra. Spillet har i dag ingen tidsbonus eller streak, så "ingen bonus" betyder bare, at der ikke kommer noget ekstra. Komma, hvor facit er ?, og komma til sidst er stadig forkert. Komma foran og/men/… (facit punktum) er helt rigtigt.
 - **Punktum foran og/men/eller/for/så**, hvor facit er komma, er godkendt i R2–R5 (`alt`). Punktum andre steder og ? i komma-baner er forkert. I en R1-runde før en komma-runde er komma rigtigt ved `(.)`-steder og neutralt ved de andre kommaer, som komma-runden bedømmer.
 - Tests: test_motor 10.211 tjek (inkl. nye unit-tests for punkt 1–3), test_v2 104 ✓ (menu, gul i UI, K2 uden systemvalg), test_holdkamp 89 ✓ (menu, værtens gul, elevens gule gengivelse). Hver kørt 2 gange med 0 fejl efter sidste ændring. `test_redaktionen.js` (v1) er ikke opdateret – den tester stadig v1-menuen og systemvalget.
+
+## v3 §4 – mere liv i byen (19.12.2026)
+Status: bygget og testet med mock. **Ikke committet.** v2 er bygget med `python3 build.py` (ikke `--live`). Den oprindelige version ligger som backup i `/home/claude/arbejde/by/`.
+
+### Hvad er nyt
+1. **Personer, der går rundt** (4 pr. kvarter, 20 i alt). Hver person har sin egen rute (`verden.js` `rute`/`gaaRute`), som er en løkke med 3 stop i personens eget kvarter. Ruterne regnes med alle porte lukket. Kommer spilleren tættere på end 2,3 felter, stopper personen og siger en kort replik i en taleboble (3 replikker pr. person, ny replik tidligst efter 11 sek.). Repliken læses også op for skærmlæsere. E hos en person uden opgave giver en ny replik uden pop-up. Klikker man på en person, venter personen. Personerne er **ikke med i kollisionen** og kan derfor aldrig spærre vejen. Når en ting og en person står tæt på hinanden, går tingen forud.
+   - Roller: ★ = quest-giver (2 pr. kvarter) · ✎ = lille opgave fra banken (kvarterets regler, adaptivt niveau og normale mønter; derefter 3 minutters pause) · resten siger kun noget.
+2. **Små quests, 2 pr. kvarter, i Blooket-stil:** ét kort med ikon, én forklaring, belønning og mærke. Questene er frivillige og har deres egen tilstand (`SV.by.q`). Missionens mål og gåde ændres ikke.
+   - **Sedler:** 3 sedler (★) dukker op i kvarteret, og hver er en bankopgave (K1, K2, K4, K5).
+   - **Skilt:** find skiltet, ret det, og gå tilbage til personen (K1, K3, K5).
+   - **Jagt med nedtælling:** 75 sek. til at samle 4 ting ved at gå hen over dem (aviser, lys, hashtags), derefter én tekst (K2, K3, K4). Når tiden løber ud, er der ingen belønning, og eleven kan prøve igen. Uret står kun stille, mens en opgave er åben.
+   - Belønning: 15 eller 12 mønter plus et 🏅 mærke i notesbogen. Notesbogen har nu "🏅 Mærker" og en quest-status pr. kvarter.
+3. **Sætningssmeden** (⚒, en station i hvert kvarter) er et **trin i missionen** efter den store tekst og før Din tur. Allerede åbnede låse genåbnes ikke. Eleven skriver én sætning med kvarterets konstruktion, og `SAETNING.analyser()` analyserer den. build.py indsætter saetning.js ved `/*SAETNING*/`, og jeg har ikke ændret i saetning.js.
+   - Krav pr. kvarter: K1 HS+LS → K2 LS først + HS → K3 HS + indskudt LS → K4 HS + 2 LS → K5 HS + indskudt + LS.
+   - **Feedback i farver:** hovedsætning blå, ledsætning orange, indskudt ledsætning lilla. Et manglende komma står som et rødt komma, og spørgsmål er gule. Eleven får også stjerner og forklaringer.
+   - **Godkendt kræver:** ingen sikre kommafejl, stort begyndelsesbogstav, et tegn til sidst og den krævede konstruktion.
+   - **Mønter:** +10 første gang. En ny korrekt sætning giver +3 (højst 6 gange). Er sætningen længere end kravet (højere niveau og ingen spørgsmål), får eleven +8 og mærket "Mestersmed".
+   - **Spærring for den dovne elev:** volapyk, for få ord, gentagne ord, smedens eget eksempel og flere sætninger afvises uden analyse og tæller ikke som forsøg. Efter 3 ægte forsøg kan eleven "Gå videre uden mønter", så en fejl i analysen aldrig låser missionen.
+   - Sætningen gemmes hos læreren med `rv_gem_tekst` som Din tur. Banen er R4 (K2: R3). Opgaveteksten er "⚒️ Sætningssmeden (kvarter) · krav · elevens konstruktion · resultat", og smedens spørgsmål står som markeringer.
+4. **Bevaret:** missioner, låse, store tekster, fremskridt på serveren (flet tager nu også quests, mærker og smedjen med), login, gul markering og fælles tegnmenu. motor.js, holdkamp_*.html og bank/ er ikke rørt.
+5. **Fejl i eksisterende kode rettet:** `kst()` lavede en ny kopi ved hvert kald, så en ændring via en gammel reference kunne gå tabt. Nu fyldes standardværdierne på stedet.
+
+### Påstande, som en test beviser
+- `test_motor` (10.211 tjek) og `test_v2` (175 tjek, før 105) er kørt 3 gange hver efter sidste ændring. Der var 0 fejl i alle kørsler.
+- **Personer:**
+  - Der er 4 personer pr. kvarter, og ruterne går kun på frie felter i eget kvarter (sammenhængende løkker).
+  - Personerne går (mindst n−1 har flyttet sig på 2,5 sek.).
+  - Når spilleren er tæt på, stopper personen og siger noget. Knappen viser "Tal med …", og repliken læses op for skærmlæsere.
+  - Når spilleren går væk, går personen videre.
+  - Spilleren går lige igennem en person.
+  - Klik på en person: spilleren går derhen, og samtalen starter. Den lille opgave giver mønter, og ✎ forsvinder.
+- **Quests:**
+  - Quest-kortet viser belønning, mærke og "frivillig".
+  - Sedler-questen: 3 sedler løst, mærke og mønter. Missionens mål og gåde er uændret undervejs.
+  - Skilt-questen: find → ret → tilbage til personen.
+  - Jagten: uret tæller ned, tingene samles op ved at gå over dem, og når tiden løber ud, er der ingen belønning. Et nyt forsøg med alle 4 fundet giver en tekst og mærket.
+  - Notesbogen viser mærker og quests.
+- **Smed i K1:**
+  - Kommer efter den store tekst. Gåden og Din tur-personen sender eleven derhen.
+  - Volapyk, "bla bla", for kort, eksemplet og samme ord igen afvises uden mønter, og volapyk tæller ikke som forsøg.
+  - Manglende startkomma giver "Næsten!", et rødt komma og 0 mønter.
+  - To sætninger afvises. HS+HS (og) afvises, fordi konstruktionen ikke passer. Lille begyndelsesbogstav og intet punktum er sikre fejl.
+  - Korrekt HS+LS giver +10. Samme sætning igen giver 0. HS+2 LS giver +3+8 og Mestersmed.
+  - K2 afviser HS+LS og godkender LS først.
+  - "Gå videre uden mønter" vises kun efter 3 ægte forsøg.
+- **Logget ind og øvrigt:**
+  - Logget ind: smedens sætning gemmes med `rv_gem_tekst` (R4, konstruktion i opgaveteksten) ved siden af Din tur.
+  - Alle 5 kvarterer kan spilles igennem med smedjen som trin.
+  - Der er ingen konsolfejl.
+
+### Skærmbilleder (set og vurderet)
+- `5_personer.png`: Lille Oscar stopper og siger "Se mig drible!". ★, ✎ og ⚒ kan skelnes fra missionens ? og !. Byen virker mere levende.
+- `6_quest.png`: quest-kortet er tydeligt og kort.
+- `7_smed.png`: den farvede analyse er let at læse.
+- Svagheder:
+  - Smedens navneskilt kan dækkes af "Tal med"-knappen.
+  - Testens teleport udløser kvarter-beskeden ("⚽ Sportsklubben") over smedens knapper på billedet. Det sker ikke ved almindelig gang.
+
+### Kendte svagheder, ikke løst
+- **Smedjen er et påkrævet trin** (min fortolkning af "Din tur bliver …" og Kims "eleverne skal anvende startkommaet"). Hvis Kim hellere vil have den frivillig, er det én linje i `maal()` (`SMED_TIL`).
+- **Analysen kan tage fejl:** saetning.js fanger ca. 85–90 % af fejlene på ukendte sætninger (RAPPORT_SAETNING). En korrekt, usædvanlig sætning kan blive afvist på konstruktionen. Derfor er der "Gå videre uden mønter".
+- saetning.js blev ændret af en anden agent samtidig. Testene er grønne mod den version, der lå der 19.12.
+- **Volapyk med rigtige småord** (fx "Jeg er glad, fordi jeg er glad i dag") kan godkendes. Grammatisk er det korrekt; en lærer ser sætningen.
+- **Personernes position gemmes ikke**, og de står samme sted efter genindlæsning. En jagt, der er i gang, nulstilles ved genindlæsning og ved log ud.
+- **Ikke testet:** rigtig Supabase (kun mock: `rv_gem_tekst` med samme parametre som Din tur), iPad/Safari og en klasse. Touch med personer er kun testet indirekte (mobiltesten med frosne personer).
+- Mange talebobler kan give mange skærmlæser-beskeder (aria-live polite).
+
+### Kilder (ekspertorientering)
+- **Nadolny m.fl., *Simulation & Gaming* 2018** (Iowa State University): i udskolingen motiverer udfordring, feedback, konkurrence og en kreativ fortælling. Quests og øjeblikkelig feedback virker på alle trin. Badges og ikke-faglige belønninger "may not be as effective". Sikkerhed: middel, for undersøgelsen bygger på lærernes spildesign, ikke på målt læring. Konsekvens: questene er korte med øjeblikkelig feedback og hænger sammen med fortællingen. Mærkerne er pynt; de faglige opgaver bærer.
+- **Mikkelson, "Adding life to worlds with dialogue barks"** (Game Developer, 2020): korte replikker, der reagerer på spilleren, giver hver person sin egen personlighed. De skal være diskrete, fordi de gentages. Sikkerhed: middel (praktiker). Konsekvens: 3 replikker pr. person, ny replik tidligst efter 11 sek. og tydelige roller.
+- DSN, *Komma – basisreglerne* (sept. 2025): startkomma er spillets norm (se v3 §1). Sikkerhed: høj.

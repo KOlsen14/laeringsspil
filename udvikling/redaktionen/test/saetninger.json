@@ -1143,5 +1143,236 @@
 "mangler-startkomma@at",
 "mangler-komma-bindeord@men"
 ]
+},
+{
+"t": "Filmen handler om en pige, der kan flyve.",
+"s": "HS+LS",
+"f": []
+},
+{
+"t": "Vi snakkede om en tur, som vi ville tage.",
+"s": "HS+LS",
+"f": []
+},
+{
+"t": "Han drømmer om en ny cykel.",
+"s": "HS",
+"f": []
+},
+{
+"t": "Jeg forstår ikke, hvorfor der er så mange regler.",
+"s": "HS+LS",
+"f": []
+},
+{
+"t": "Hun løb så hurtigt, at ingen kunne følge med.",
+"s": "HS+LS",
+"f": []
+},
+{
+"t": "Det var så sjovt, at vi grinede hele vejen hjem.",
+"s": "HS+LS",
+"f": []
+},
+{
+"t": "Vi havde så travlt i går.",
+"s": "HS",
+"f": []
+},
+{
+"t": "Bogen fortæller om en dreng, som flytter til Grønland.",
+"s": "HS+LS",
+"f": []
+},
+{
+"t": "Min farfar der bor i Kolding fylder 70 år i morgen.",
+"s": "HS+LS-indskudt",
+"f": [
+"mangler-startkomma@der",
+"mangler-komma-indskud@fylder"
+]
+},
+{
+"t": "Min farfar, der bor i Kolding, fylder 70 år i morgen.",
+"s": "HS+LS-indskudt",
+"f": []
+},
+{
+"t": "Naboen der ejer en hest rider hver dag.",
+"s": "HS+LS-indskudt",
+"f": [
+"mangler-startkomma@der",
+"mangler-komma-indskud@rider"
+]
+},
+{
+"t": "Drengen der købte blomster til sin mor, var glad.",
+"s": "HS+LS-indskudt",
+"f": [
+"mangler-startkomma@der"
+]
+},
+{
+"t": "Fordi jeg var træt.",
+"s": "LS",
+"f": [],
+"q": [
+"mangler-hs"
+]
+},
+{
+"t": "Hun er lige så klog, som sin søster.",
+"s": "HS",
+"f": [
+"overflødigt@som"
+]
+},
+{
+"t": "Han er lige så gammel, som jeg er.",
+"s": "HS+LS",
+"f": []
+},
+{
+"t": "Vi cyklede til byen, for at købe is.",
+"s": "HS",
+"f": [
+"overflødigt@for"
+]
+},
+{
+"t": "Vi cyklede til byen for at købe is.",
+"s": "HS",
+"f": []
+},
+{
+"t": "Jeg købte, en ny telefon i går.",
+"s": "HS",
+"f": [
+"overflødigt@en"
+]
+},
+{
+"t": "Hun spiste, et stort stykke kage.",
+"s": "HS",
+"f": [
+"overflødigt@et"
+]
+},
+{
+"t": "Kom nu, Sara.",
+"s": "HS",
+"f": []
+},
+{
+"t": "Jeg kan, desværre ikke komme.",
+"s": "HS",
+"f": [
+"overflødigt@desværre"
+]
+},
+{
+"t": "Vi købte tomater, agurker, og gulerødder.",
+"s": "HS",
+"f": [
+"overflødigt@og"
+]
+},
+{
+"t": "Hvor skal vi spise i aften.",
+"s": "HS",
+"f": [],
+"q": [
+"spoergsmaalstegn"
+]
+},
+{
+"t": "Kommer du til festen på fredag.",
+"s": "HS",
+"f": [],
+"q": [
+"spoergsmaalstegn"
+]
+},
+{
+"t": "Var det sjovt i Tivoli.",
+"s": "HS",
+"f": [],
+"q": [
+"spoergsmaalstegn"
+]
+},
+{
+"t": "Kom her med bolden.",
+"s": "HS",
+"f": []
+},
+{
+"t": "Hvad han sagde, var ikke rigtigt.",
+"s": "LS+HS",
+"f": []
+},
+{
+"t": "Det er den bedste film, jeg nogensinde har set.",
+"s": "HS+LS",
+"f": []
+},
+{
+"t": "Det er den bedste film jeg nogensinde har set.",
+"s": "HS+LS",
+"f": [
+"mangler-startkomma@jeg"
+]
+},
+{
+"t": "Hun købte den kjole, hun havde set i vinduet.",
+"s": "HS+LS",
+"f": []
+},
+{
+"t": "Hun købte den kjole hun havde set i vinduet.",
+"s": "HS+LS",
+"f": [
+"mangler-startkomma@hun"
+]
+},
+{
+"t": "Det var det sjoveste, vi lavede på lejrskolen.",
+"s": "HS+LS",
+"f": []
+},
+{
+"t": "Jeg gav den til min bror.",
+"s": "HS",
+"f": []
+},
+{
+"t": "Vi var trætte, men vi gik videre.",
+"s": "HS+HS-sideordnet",
+"f": [],
+"p": 2
+},
+{
+"t": "Vi gik en tur i skoven.",
+"s": "HS",
+"f": [],
+"p": 1
+},
+{
+"t": "vi gik en tur, fordi solen skinnede.",
+"s": "HS+LS",
+"f": [],
+"a": [
+"stort-bogstav"
+],
+"p": 0
+},
+{
+"t": "Vi gik en tur, fordi solen skinnede",
+"s": "HS+LS",
+"f": [],
+"a": [
+"slut-tegn"
+],
+"p": 0
 }
 ]

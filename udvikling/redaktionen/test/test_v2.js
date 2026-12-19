@@ -38,7 +38,7 @@ async function newPage(browser, url, opt) {
 const st = page => page.evaluate(() => {
   const $ = id => document.getElementById(id), r = window.__rv;
   const ov = !$("ov").hidden;
-  return {ov, md: ov ? $("md").innerText : "", sec: ["sPlay", "sWrite", "sLogin", "sWorld", "sShop"].find(id => !$(id).hidden), phase: r && r.T && r.T.phase, type: r && r.T && r.T.o.type, bane: r && r.T && r.T.o.bane, st: !!(r && r.T && r.T.s.st), spor: !!(r && r.T && r.T.s.isSpor)};
+  return {ov, md: ov ? $("md").innerText : "", sec: ["sPlay", "sWrite", "sSmed", "sLogin", "sWorld", "sShop"].find(id => !$(id).hidden), phase: r && r.T && r.T.phase, type: r && r.T && r.T.o.type, bane: r && r.T && r.T.o.bane, st: !!(r && r.T && r.T.s.st), spor: !!(r && r.T && r.T.s.isSpor)};
 });
 const pos = page => page.evaluate(() => window.__rv.pos());
 const clickText = (page, sel, txt) => page.evaluate(([s, t]) => { const b = [...document.querySelectorAll(s)].find(x => x.textContent === t && !x.disabled); if (b) b.click(); return !!b; }, [sel, txt]);
@@ -99,10 +99,27 @@ async function loesAlt(page, hooks, stats) {
     }
     if (s.sec === "sPlay" && s.phase === "done") { await page.click("#bNext"); await page.waitForTimeout(30); continue; }
     if (s.sec === "sWrite") { if (hooks.skriv) await hooks.skriv(page); else { const kv = await page.evaluate(() => window.__rv.KV.findIndex(K => document.getElementById("wTask").textContent.startsWith(K.dintur.ramme))); await skriv(page, kv === 0 ? TXT_K1 : TXT_KV[kv] || TXT_LANG); } continue; }
+    if (s.sec === "sSmed") { if (hooks.smed) await hooks.smed(page); else await smed(page); continue; }
     if (s.sec === "sWorld") return "by";
     await page.waitForTimeout(40);
   }
   return "timeout";
+}
+/* Sætningssmeden: en korrekt sætning med kvarterets konstruktion (K1 HS+LS … K5 HS+indskud+LS) */
+const SMED_TXT = ["Vi tog hjem fra træningen, fordi det begyndte at regne.", "Da trykkeriet stod stille, forsvandt alle tegnene fra avisen.", "Bogen, som lå på skrivebordet, var skrevet med rødt blæk.", "Jeg tror, at Liv kommer, når bussen holder ved stoppestedet.", "Kvinden, der sad ved kaffebordet, sagde, at hun kendte Skyggen."];
+async function smed(page, txt) {
+  const vi = await page.evaluate(() => window.__rv.KV.findIndex(K => document.getElementById("smKunde").textContent.endsWith(K.navn)));
+  await page.fill("#smText", txt || SMED_TXT[vi]); await page.click("#smCheck"); await page.waitForTimeout(30);
+  if (!(await page.$("#smVidere"))) { ok(false, "Sætningssmeden godkendte ikke: " + (await page.$eval("#sSmed", e => e.innerText)).slice(0, 300)); await page.click("#smBack"); return; }
+  await page.click("#smVidere"); await page.waitForTimeout(30);
+}
+/* løs ÉN opgave i opgave-laget (rigtigt i første forsøg) og tryk Videre – modaler bagefter lukkes IKKE */
+async function loesEn(page) {
+  const s = await st(page); if (s.sec !== "sPlay" || s.phase !== "work") return false;
+  if (s.type === "vaelg") await page.evaluate(() => document.querySelectorAll("#vc .choice")[window.__rv.vaelgFacit()].click());
+  else { await page.evaluate(() => { window.__rv.set(window.__rv.facit(1)); }); await page.click("#bAfl"); }
+  await page.waitForTimeout(30); if ((await st(page)).phase !== "done") return false;
+  await page.click("#bNext"); await page.waitForTimeout(40); return true;
 }
 async function skriv(page, txt) {
   await page.fill("#wText", txt); await page.click("#wCheck"); await page.waitForTimeout(20);
@@ -348,6 +365,8 @@ async function spilKvarter(page, vi, hooks, stats) {
   {
     const page = await newPage(browser, GAME + "?test=1");
     await page.click("#g8"); await okModal(page); await okModal(page);
+    /* personerne står stille langt fra de felter, testen klikker på (de er ikke med i kollisionen, men et klik PÅ en person går til personen) */
+    await page.evaluate(() => { const r = window.__rv; r.frysBeboere(true); r.BEB.filter(p => p.vi === 0).forEach((p, k) => r.flytPerson(p.id, 2.5 + k * 2, 13.5)); });
     await page.evaluate(() => { const r = window.__rv; r.G.p.x = 5.5; r.G.p.y = 8.5; });
     let p0 = await pos(page);
     await page.keyboard.down("ArrowRight"); await page.waitForTimeout(400); await page.keyboard.up("ArrowRight");
@@ -385,7 +404,7 @@ async function spilKvarter(page, vi, hooks, stats) {
     await page.tap("#g8"); await page.tap("#md [data-ok]"); await page.waitForTimeout(40); await page.tap("#md [data-ok]"); await page.waitForTimeout(40);
     ok(await page.evaluate(() => document.documentElement.scrollWidth) <= 390, "byen: ingen vandret rulning på 390 px");
     if (process.env.MOBILBILLEDE) { await page.waitForTimeout(2300); await page.screenshot({path: process.env.MOBILBILLEDE}); }
-    await page.evaluate(() => { const r = window.__rv; r.G.p.x = 3.5; r.G.p.y = 8.5; }); await page.waitForTimeout(60);
+    await page.evaluate(() => { const r = window.__rv; r.frysBeboere(true); r.BEB.filter(p => p.vi === 0).forEach((p, k) => r.flytPerson(p.id, 2.5 + k * 2, 13.5)); r.G.p.x = 3.5; r.G.p.y = 8.5; }); await page.waitForTimeout(60);
     const s = await page.evaluate(() => window.__rv.skaerm(7, 9)), box = await page.$eval("#cv", e => { const r = e.getBoundingClientRect(); return {x: r.left, y: r.top}; });
     await page.touchscreen.tap(box.x + s.x, box.y + s.y);
     await page.waitForFunction(() => { const p = window.__rv.pos(); return Math.floor(p.x) === 7 && Math.floor(p.y) === 9; }, null, {timeout: 4000}).catch(() => {});
@@ -415,7 +434,9 @@ async function spilKvarter(page, vi, hooks, stats) {
     ok(ra.some(a => a.p_qid === "S1-1" && a.p_bane === "R1"), "sporopgaver logges til læreren (qid S1-1, bane R1)");
     ok(ra.length >= 4 && ra.every(a => /^R([1-9]|10)$/.test(a.p_bane) && a.p_context), "alle svar har bane R1–R10 og delregel (" + ra.length + " svar)");
     const gt = calls.filter(c => c[0] === "rv_gem_tekst");
-    ok(gt.length === 1 && gt[0][1].p_bane === "R2" && Array.isArray(gt[0][1].p_markeringer), "Din tur gemt hos læreren (rv_gem_tekst, R2)");
+    const dt = gt.filter(c => !/Sætningssmeden/.test(c[1].p_opgave)), sm = gt.filter(c => /Sætningssmeden/.test(c[1].p_opgave));
+    ok(dt.length === 1 && dt[0][1].p_bane === "R2" && Array.isArray(dt[0][1].p_markeringer), "Din tur gemt hos læreren (rv_gem_tekst, R2)");
+    ok(sm.length === 1 && sm[0][1].p_bane === "R4" && sm[0][1].p_tekst === SMED_TXT[0] && /HS\+LS/.test(sm[0][1].p_opgave) && Array.isArray(sm[0][1].p_markeringer), "Sætningssmeden: sætningen gemt hos læreren som Din tur (rv_gem_tekst, R4, konstruktion i opgaveteksten)");
     ok((await page.evaluate(() => window.__mock.sigErr)).length === 0, "ingen ukendte/manglende parametre");
     const fr = await page.evaluate(() => window.__mock.fremskridt);
     ok(fr && fr.story && fr.story.laas && fr.story.laas[0] && fr.by && fr.by.k.K1 && fr.by.k.K1.stDone && JSON.stringify(fr).length < 20000, "fremskridt (by, ledetråde, lås) gemt på serveren (" + JSON.stringify(fr || {}).length + " tegn)");
@@ -434,6 +455,189 @@ async function spilKvarter(page, vi, hooks, stats) {
     const rep = await page.$eval("#rep", e => e.innerText);
     ok(rep.includes("Arbejd videre med") && rep.includes("Hold til Grammatip") && rep.includes("Elevprofiler"), "lærersiden virker (opsamling)");
     ok((await page.evaluate(() => window.__mock.sigErr)).length === 0, "lærersiden: ingen ukendte parametre");
+    await page.close();
+  }
+
+  console.log("v3 §4: personer, der går rundt (ruter, nærhed, ingen blokerer vejen)");
+  {
+    const page = await newPage(browser, GAME + "?test=1");
+    await page.click("#g8"); await okModal(page); await okModal(page);
+    const B = await page.evaluate(() => window.__rv.beb());
+    ok([0, 1, 2, 3, 4].every(vi => B.filter(b => b.vi === vi).length === 4), "4 personer i hvert kvarter (" + B.length + ")");
+    const rt = await page.evaluate(() => { const r = window.__rv, alle = r.BEB.map(p => p.m.rute.celler); return {fri: alle.every(c => c.every(([x, y]) => !r.V.fast(r.WD, x, y, []))), kv: r.BEB.every(p => p.m.rute.celler.every(([x, y]) => r.WD.dist[y * r.V.W + x] === p.vi)), naboer: alle.every(c => c.every((f, i) => { const g = c[(i + 1) % c.length]; return Math.abs(f[0] - g[0]) + Math.abs(f[1] - g[1]) === 1; })), lang: alle.every(c => c.length >= 6)}; });
+    ok(rt.fri && rt.kv, "ruterne går kun på frie felter og bliver i personens eget kvarter (porte lukket)");
+    ok(rt.naboer && rt.lang, "ruterne er sammenhængende løkker (felt til nabofelt)");
+    ok(await page.evaluate(() => { const r = window.__rv; return r.BEB.every(p => !r.fast(Math.floor(p.m.x), Math.floor(p.m.y))); }), "personerne er ikke med i kollisionen (deres felt er frit)");
+    await page.evaluate(() => { const r = window.__rv; r.G.p.x = 3.5; r.G.p.y = 7.5; });
+    const f0 = (await page.evaluate(() => window.__rv.beb())).filter(b => b.vi === 0 && Math.hypot(b.x - 3.5, b.y - 7.5) > 4);
+    await page.waitForTimeout(2500);
+    const f1 = await page.evaluate(() => window.__rv.beb());
+    const flyttet = f0.filter(b => { const n = f1.find(x => x.id === b.id); return Math.hypot(n.x - b.x, n.y - b.y) > .5; }).length;
+    ok(f0.length >= 2 && flyttet >= f0.length - 1, "personerne går rundt (" + flyttet + " af " + f0.length + " har flyttet sig på 2,5 sek.)");
+    /* nærhed: gå tæt på Lille Oscar → han stopper og siger noget */
+    await page.evaluate(() => window.__rv.tilPerson("K1-B3")); await page.waitForTimeout(300);
+    let o = (await page.evaluate(() => window.__rv.beb())).find(b => b.id === "K1-B3");
+    ok(o.staa && o.boble && /drible|Skyggen|stave/.test(o.boble), "tæt på en person: personen stopper og siger en kort replik (\"" + o.boble + "\")");
+    ok(await page.evaluate(() => window.__rv.naer()) === "K1-B3" && (await page.$eval("#bAct", b => b.textContent)).includes("Tal med Lille Oscar"), "knappen siger 'Tal med Lille Oscar'");
+    ok((await page.$eval("#sr", e => e.textContent)).startsWith("Lille Oscar:"), "repliken læses op for skærmlæsere");
+    await page.waitForTimeout(900); await page.screenshot({path: path.join(SHOTS, "5_personer.png")});
+    await page.keyboard.press("e"); await page.waitForTimeout(80);
+    ok(!(await st(page)).ov, "E hos en person uden opgave: ny replik i en taleboble – ingen pop-up");
+    await page.evaluate(() => { const r = window.__rv; r.G.p.x = 3.5; r.G.p.y = 7.5; }); await page.waitForTimeout(200);
+    o = (await page.evaluate(() => window.__rv.beb())).find(b => b.id === "K1-B3");
+    ok(!o.staa, "når spilleren går væk, går personen videre");
+    /* ingen blokerer vejen: spilleren går lige igennem en person */
+    const gen = await page.evaluate(() => { const r = window.__rv; for (const p of r.BEB.filter(p => p.vi === 0)) { const c = p.m.rute.celler; for (let i = 0; i < c.length; i++) { const [x, y] = c[i]; if ([1, 2, 3].every(d => !r.fast(x + d, y)) && !r.fast(x - 1, y)) return {id: p.id, x, y}; } } return null; });
+    if (gen) {
+      await page.evaluate(g => { const r = window.__rv; r.flytPerson(g.id, g.x + 1.5, g.y + .5); r.G.p.x = g.x + .5; r.G.p.y = g.y + .5; }, gen);
+      await page.keyboard.down("ArrowRight"); await page.waitForTimeout(550); await page.keyboard.up("ArrowRight");
+      ok((await pos(page)).x > gen.x + 2.2, "spilleren går lige igennem " + gen.id + " – ingen person spærrer vejen (x=" + (await pos(page)).x.toFixed(1) + ")");
+    } else ok(false, "fandt ingen ret strækning til gennemgangstesten");
+    /* klik på en person: spilleren går derhen, personen venter, og samtalen starter */
+    await page.evaluate(() => { const r = window.__rv; r.G.p.x = 3.5; r.G.p.y = 7.5; r.G.mini = false; });
+    /* et felt på Selmas rute, der er synligt på skærmen og mindst 3 felter fra spilleren */
+    const cel = await page.evaluate(() => { const r = window.__rv, p = r.beb().find(b => b.id === "K1-B2"); return p.celler.find(([x, y]) => { const s = r.skaerm(x, y); return s.x > 40 && s.y > 60 && s.x < r.G.w - 40 && s.y < r.G.h - 70 && Math.hypot(x + .5 - 3.5, y + .5 - 7.5) > 3; }); });
+    await page.evaluate(([x, y]) => window.__rv.flytPerson("K1-B2", x + .5, y + .5), cel);
+    const sk = await page.evaluate(([x, y]) => window.__rv.skaerm(x, y), cel); const box = await page.$eval("#cv", e => { const r = e.getBoundingClientRect(); return {x: r.left, y: r.top}; });
+    await page.mouse.click(box.x + sk.x, box.y + sk.y);
+    await page.waitForFunction(() => !document.getElementById("ov").hidden, null, {timeout: 6000}).catch(() => {});
+    ok((await st(page)).md.includes("Holdkaptajn Selma"), "klik på en person: spilleren går hen, og personen giver sin lille opgave");
+    /* lille opgave fra banken */
+    const c0 = await page.evaluate(() => window.__rv.SV.coins);
+    await okModal(page); ok((await st(page)).sec === "sPlay", "den lille opgave er en bankopgave (opgave-UI)");
+    ok(await loesAlt(page, {}, {}) === "by", "den lille opgave løst – tilbage i byen");
+    ok(await page.evaluate(() => window.__rv.SV.coins) > c0 && (await page.evaluate(() => window.__rv.beb())).find(b => b.id === "K1-B2").marker === null, "mønter for den lille opgave, og ✎ forsvinder (pause før næste)");
+    await page.close();
+  }
+
+  console.log("v3 §4: quests (sedler, skilt, jagt med nedtælling) – spærrer ikke missionen");
+  {
+    const page = await newPage(browser, GAME + "?test=1");
+    await page.click("#g8"); await okModal(page); await okModal(page);
+    const m0 = await page.evaluate(() => window.__rv.maal(0)), g0 = await page.$eval("#gTxt", e => e.textContent);
+    ok((await page.evaluate(() => window.__rv.beb())).find(b => b.id === "K1-B0").marker === "★", "quest-giveren har ★ over hovedet");
+    await page.evaluate(() => window.__rv.tilPerson("K1-B0")); await page.waitForTimeout(150); await page.keyboard.press("e"); await page.waitForTimeout(80);
+    let s = await st(page);
+    ok(s.md.includes("Sedler uden stop") && s.md.includes("Belønning") && s.md.includes("Fløjtemærket") && s.md.includes("frivillig"), "quest-kort (Blooket-stil): titel, én forklaring, belønning og mærke");
+    await page.waitForTimeout(300); await page.screenshot({path: path.join(SHOTS, "6_quest.png")});
+    await okModal(page);
+    let ting = (await page.evaluate(() => window.__rv.objs())).filter(o => o.type === "qting" && o.vi === 0);
+    ok(ting.length === 3 && ting.every(t => t.marker === "★"), "tre sedler (★) dukker op i kvarteret");
+    ok(await page.evaluate(() => window.__rv.maal(0)) === m0 && (await page.$eval("#gTxt", e => e.textContent)) === g0, "questen ændrer ikke missionens mål eller gåde");
+    const c0 = await page.evaluate(() => window.__rv.SV.coins);
+    for (const t of ting) { await undersoeg(page, t.id, "E"); await okModal(page); ok(await loesEn(page), "seddel " + t.id.split(":").pop() + " rettet"); if (t !== ting[ting.length - 1]) ok(!(await st(page)).ov, "efter seddel " + t.id.split(":").pop() + ": tilbage i byen"); }
+    s = await st(page);
+    ok(s.md.includes("Quest klaret") && s.md.includes("Fløjtemærket"), "tre sedler rettet: quest klaret med mærke");
+    await okModal(page);
+    const q1 = await page.evaluate(() => ({q: window.__rv.quest("K1-Q1"), m: window.__rv.SV.maerker, c: window.__rv.SV.coins}));
+    ok(q1.q.s === "done" && q1.m["K1-Q1"] && q1.c >= c0 + 15, "quest gemt som klaret; mærke i notesbogen; mønter (+" + (q1.c - c0) + ")");
+    ok((await page.evaluate(() => window.__rv.objs())).filter(o => o.type === "qting").length === 0 && await page.evaluate(() => window.__rv.maal(0)) === m0, "sedlerne er væk, og missionens mål er det samme");
+    /* skilt: find skiltet, ret det, gå tilbage */
+    await page.evaluate(() => window.__rv.tilPerson("K1-B1")); await page.waitForTimeout(150); await page.keyboard.press("e"); await page.waitForTimeout(60);
+    ok((await st(page)).md.includes("Kioskens skilt"), "Kioskdamen Ruth tilbyder questen 'Kioskens skilt'"); await okModal(page);
+    const sk = (await page.evaluate(() => window.__rv.objs())).filter(o => o.type === "qting" && o.vi === 0);
+    ok(sk.length === 1, "skiltet (★) står et sted i kvarteret");
+    await undersoeg(page, sk[0].id, "E"); await okModal(page); await loesEn(page);
+    ok((await page.evaluate(() => window.__rv.quest("K1-Q2"))).s === "klar" && (await page.evaluate(() => window.__rv.beb())).find(b => b.id === "K1-B1").marker === "★", "skiltet rettet → gå tilbage til Ruth (★)");
+    await page.evaluate(() => window.__rv.tilPerson("K1-B1")); await page.waitForTimeout(150); await page.keyboard.press("e"); await page.waitForTimeout(60);
+    ok((await st(page)).md.includes("Kioskhjælper") && (await page.evaluate(() => window.__rv.quest("K1-Q2"))).s === "done", "tilbage hos Ruth: quest klaret med mærket Kioskhjælper");
+    await okModal(page);
+    await page.keyboard.press("n"); await page.waitForTimeout(40);
+    { const nb = (await st(page)).md; ok(nb.includes("Mærker") && nb.includes("Fløjtemærket") && nb.includes("Kioskhjælper") && nb.includes("Sedler uden stop: ✓"), "notesbogen viser mærkerne og quests"); }
+    await okModal(page);
+    /* jagt med nedtælling (Avisen) */
+    ok(await page.evaluate(() => window.__rv.aabnKvarter(1)), "testkrog: Avisen åben");
+    await page.evaluate(() => window.__rv.tilPerson("K2-B0")); await page.waitForTimeout(150); await page.keyboard.press("e"); await page.waitForTimeout(60);
+    ok((await st(page)).md.includes("75 sekunder"), "Avisbuddet Bilal: jagt med nedtælling (75 sek.)"); await okModal(page);
+    await page.waitForTimeout(1200);
+    ok(/⏱ 7\d s · 📰 0\/4/.test(await page.$eval("#jagtHud", e => e.hidden ? "" : e.textContent)), "uret tæller ned over kortet (" + await page.$eval("#jagtHud", e => e.textContent) + ")");
+    let J = (await page.evaluate(() => window.__rv.objs())).filter(o => o.type === "jagtting");
+    ok(J.length === 4, "fire aviser ligger i kvarteret");
+    await page.evaluate(o => { const r = window.__rv; r.G.p.x = o.x + .5; r.G.p.y = o.y + .5; }, J[0]); await page.waitForTimeout(150);
+    ok((await page.evaluate(() => window.__rv.objs())).filter(o => o.type === "jagtting").length === 3, "gå hen over en avis: den samles op");
+    await page.evaluate(() => window.__rv.saetJagtTid(.4)); await page.waitForTimeout(600);
+    ok((await st(page)).md.includes("Tiden løb ud") && (await page.evaluate(() => window.__rv.quest("K2-Q1"))).s === "tilbud" && await page.$eval("#jagtHud", e => e.hidden), "tiden løber ud: ingen belønning, prøv igen hos Bilal");
+    await okModal(page);
+    await page.evaluate(() => window.__rv.tilPerson("K2-B0")); await page.waitForTimeout(150); await page.keyboard.press("e"); await page.waitForTimeout(60); await okModal(page);
+    J = (await page.evaluate(() => window.__rv.objs())).filter(o => o.type === "jagtting");
+    for (const o of J) { await page.evaluate(o => { const r = window.__rv; r.G.p.x = o.x + .5; r.G.p.y = o.y + .5; }, o); await page.waitForTimeout(120); }
+    ok((await st(page)).md.includes("Alle fundet"), "alle fire aviser fundet inden tiden: sidste skridt er en tekst");
+    await okModal(page); await loesEn(page);
+    ok((await st(page)).md.includes("Lynbud") && (await page.evaluate(() => window.__rv.quest("K2-Q1"))).s === "done" && await page.evaluate(() => !!window.__rv.SV.maerker["K2-Q1"]), "jagten klaret: mærket Lynbud");
+    await okModal(page);
+    ok(await page.$eval("#jagtHud", e => e.hidden), "uret er væk efter jagten");
+    await page.close();
+  }
+
+  console.log("v3 §4: Sætningssmeden (K1 HS+LS) – korrekt, forkert, længere end kravet og doven elev");
+  {
+    const page = await newPage(browser, GAME + "?test=1");
+    await page.click("#g8"); await okModal(page); await okModal(page);
+    ok(await page.evaluate(() => window.__rv.klarTilStor(0)) === "st", "testkrog: K1 klar til den store tekst");
+    await undersoeg(page, "st:0", "E"); await loesAlt(page, {}, {});
+    ok(await page.evaluate(() => window.__rv.maal(0)) === "smed" && (await page.$eval("#gTxt", e => e.textContent)).includes("Sætningssmeden"), "efter den store tekst: missionens næste mål er Sætningssmeden (gåden siger det)");
+    ok((await page.evaluate(() => window.__rv.objs())).find(o => o.id === "smed:0").marker === "!", "smeden har ! over sig");
+    { const sp = await page.evaluate(() => { const r = window.__rv; return r.SMEDPOS.map((p, vi) => p && !r.V.fast(r.WD, p[0], p[1], []) && r.WD.dist[p[1] * r.V.W + p[0]] === vi && !r.WD.slots.some(s => Math.abs(s.x - p[0]) <= 1 && Math.abs(s.y - p[1]) <= 1)); });
+      ok(sp.length === 5 && sp.every(Boolean), "smedjen står på et frit felt i hvert kvarter, ikke klos op ad et sted"); }
+    await undersoeg(page, "dintur:0", "E");
+    ok((await st(page)).md.includes("Sætningssmeden"), "Din tur-personen sender eleven til smeden først"); await okModal(page);
+    await undersoeg(page, "smed:0", "E");
+    ok((await st(page)).sec === "sSmed" && (await page.$eval("#smKrav", e => e.innerText)).includes("hovedsætning") && (await page.$eval("#smKrav", e => e.innerText)).includes("ledsætning"), "smeden viser kravet: hovedsætning + ledsætning");
+    const coins = () => page.evaluate(() => window.__rv.SV.coins);
+    const tjek = async t => { await page.fill("#smText", t); await page.click("#smCheck"); await page.waitForTimeout(40); return page.evaluate(() => ({err: document.getElementById("smErr").textContent, out: document.getElementById("smOut").innerText, fejl: document.querySelectorAll("#smOut .mark.fejl").length, hs: document.querySelectorAll("#smOut .smtxt .del.HS").length, ls: document.querySelectorAll("#smOut .smtxt .del.LS").length, videre: !!document.getElementById("smVidere"), spring: !!document.getElementById("smSpring")})); };
+    let c = await coins();
+    /* doven elev: volapyk, for kort, eksemplet, samme ord – ingen analyse, ingen mønter */
+    for (const [t, navn] of [["Asdf qwer, fordi zxcv ghjk lkjh poiu.", "volapyk"], ["Bla bla bla, fordi bla bla bla.", "bla bla"], ["Jeg er, at jeg er.", "for kort"], ["Vi blev på banen, fordi kampen ikke var slut.", "smedens eksempel"], ["Han løb og løb og løb, fordi han løb og løb.", "samme ord igen"]]) {
+      const r = await tjek(t); ok(r.err && !r.videre && !r.out, "doven elev (" + navn + "): afvist uden analyse – \"" + r.err + "\"");
+    }
+    ok(await coins() === c && !(await page.evaluate(() => window.__rv.SV.by.k.K1.sm)), "doven elev: ingen mønter, smeden er ikke klaret");
+    ok(!(await tjek("Asdf qwer, fordi zxcv ghjk lkjh poiu.")).spring, "volapyk tæller ikke som forsøg (ingen 'gå videre'-knap)");
+    /* forkert: manglende startkomma */
+    let r = await tjek("Vi tog hjem fra træningen fordi det begyndte at regne.");
+    ok(!r.videre && r.out.includes("Næsten") && /komma foran .fordi/.test(r.out) && r.fejl === 1, "forkert sætning (mangler startkomma): 'Næsten!', rødt komma-mærke og forklaring");
+    ok(r.hs >= 1 && r.ls >= 1 && r.out.includes("hovedsætning") && r.out.includes("ledsætning"), "analysen farver hovedsætning og ledsætning");
+    ok(await coins() === c, "forkert sætning: ingen mønter");
+    r = await tjek("Vi tog hjem fra træningen. Det begyndte at regne.");
+    ok(r.err.includes("én sætning"), "to sætninger: smeden beder om præcis én");
+    r = await tjek("Vi tog hjem fra træningen, og det begyndte at regne meget.");
+    ok(!r.videre && r.out.includes("anden konstruktion"), "korrekte kommaer, men uden ledsætning: smeden beder om konstruktionen");
+    r = await tjek("vi tog hjem fra træningen, fordi det begyndte at regne");
+    ok(!r.videre && /stort bogstav/.test(r.out) && r.spring, "lille begyndelsesbogstav og intet punktum: sikker fejl; efter 3 rigtige forsøg kan eleven gå videre uden mønter");
+    /* korrekt */
+    r = await tjek(SMED_TXT[0]);
+    ok(r.videre && r.out.includes("hovedsætning + ledsætning") && r.fejl === 0, "korrekt HS+LS: godkendt med ros (" + r.out.split("\n")[2] + ")");
+    ok(await coins() === c + 10 && await page.evaluate(() => window.__rv.SV.by.k.K1.sm), "korrekt: +10 mønter, smeden klaret");
+    await page.waitForTimeout(300); await page.screenshot({path: path.join(SHOTS, "7_smed.png")});
+    c = await coins();
+    r = await tjek(SMED_TXT[0]);
+    ok(r.videre && await coins() === c && r.out.includes("smedet før"), "samme sætning igen: ingen nye mønter");
+    /* længere end kravet: HS + 2 LS i K1 → ekstra mønter og mærket Mestersmed */
+    r = await tjek("Træneren sagde, at vi skulle løbe, fordi kampen var tæt.");
+    ok(r.out.includes("Mestersmed") && await coins() === c + 3 + 8 && await page.evaluate(() => !!window.__rv.SV.maerker["SM-K1"]), "længere korrekt konstruktion end krævet: +3 +8 mønter og mærket Mestersmed");
+    await page.click("#smVidere"); await page.waitForTimeout(40);
+    ok((await st(page)).md.includes("Næste skridt") && await page.evaluate(() => window.__rv.maal(0)) === "dintur", "videre: missionens næste skridt er Din tur");
+    await okModal(page);
+    /* K2 kræver ledsætningen først */
+    await page.evaluate(() => window.__rv.aabnKvarter(1));
+    await undersoeg(page, "smed:1", "E");
+    r = await tjek("Vi læste hele avisen i går, fordi forsiden var spændende.");
+    ok(!r.videre && r.out.includes("anden konstruktion") && r.out.includes("ledsætning først"), "Avisen: HS+LS er ikke nok – smeden vil have ledsætningen først");
+    r = await tjek(SMED_TXT[1]); ok(r.videre, "Avisen: ledsætning først + hovedsætning godkendt");
+    await page.click("#smVidere"); await page.waitForTimeout(40); while ((await st(page)).ov) await okModal(page);
+    await page.close();
+  }
+  { /* doven elev kan gå videre uden mønter efter 3 ægte forsøg – men aldrig med volapyk */
+    const page = await newPage(browser, GAME + "?test=1");
+    await page.click("#g7"); await okModal(page); await okModal(page);
+    await page.evaluate(() => window.__rv.klarTilStor(0)); await undersoeg(page, "st:0", "E"); await loesAlt(page, {}, {});
+    await undersoeg(page, "smed:0", "E");
+    for (let i = 0; i < 4; i++) { await page.fill("#smText", "Qwrt zxcv, fordi plkm nbvc trew."); await page.click("#smCheck"); await page.waitForTimeout(20); }
+    ok(!(await page.$("#smSpring")), "fire gange volapyk: ingen vej udenom");
+    for (const t of ["Vi gik hjem fra skolen fordi det regnede meget.", "Vi gik hjem fra skolen fordi det regnede rigtig meget.", "Vi gik hjem fra skolen fordi det sneede rigtig meget."]) { await page.fill("#smText", t); await page.click("#smCheck"); await page.waitForTimeout(20); }
+    const c = await page.evaluate(() => window.__rv.SV.coins);
+    ok(!!(await page.$("#smSpring")), "efter 3 ægte forsøg: 'Gå videre uden mønter'");
+    await page.click("#smSpring"); await page.waitForTimeout(40);
+    ok(await page.evaluate(() => window.__rv.SV.by.k.K1.sm && window.__rv.SV.by.k.K1.smSprang) && await page.evaluate(() => window.__rv.SV.coins) === c && await page.evaluate(() => window.__rv.maal(0)) === "dintur", "sprunget over: ingen mønter, missionen fortsætter");
     await page.close();
   }
 
