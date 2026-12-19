@@ -200,7 +200,7 @@ const DELE = {}; MISSIONER.forEach(m => m.dele.forEach((d, k) => { DELE[m.id + "
 const NAVNE = M.names(BANK.concat(Object.values(DELE)));
 const MODEL = new Map();
 const model = id => { if (!MODEL.has(id)) { const o = BYID[id] || DELE[id]; MODEL.set(id, o ? M.parse(o, NAVNE) : null); } return MODEL.get(id); };
-const BANENAVN = {R1: "Punktum og spørgsmålstegn", R2: "Komma mellem helsætninger", R3: "Komma efter ledsætning", R4: "Startkomma", R5: "Komma i opremsning og ved tiltale", R7: "Store bogstaver", R8: "Afsnit"};
+const BANENAVN = {R1: "Punktum og spørgsmålstegn", R2: "Komma mellem helsætninger", R3: "Komma efter ledsætning", R4: "Startkomma – sæt det hver gang", R5: "Komma i opremsning og ved tiltale", R7: "Store bogstaver", R8: "Afsnit"};
 
 /* ---------- forbindelse ---------- */
 let sb = null; try { sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY) : null; } catch (e) { sb = null; }
@@ -409,23 +409,24 @@ function rens(m, ans) {
   if (m.type === "afsnit") return ans.map((a, i) => !!a && m.gaps[i].click);
   return ans.map(a => !!a);
 }
-const SAT_FORKERT = new Set(["ekstra", "forkert", "splejs", "sys-ekstra", "stort-ekstra", "afsnit-ekstra", "system"]);
-const MANGLER = new Set(["mangler", "sys-mangler", "stort-mangler", "afsnit-mangler"]);
+const SAT_FORKERT = new Set(["ekstra", "forkert", "splejs", "stort-ekstra", "afsnit-ekstra"]);
+const MANGLER = new Set(["mangler", "stort-mangler", "afsnit-mangler"]);
 /* feedback som i Tekstværkstedet: kun tegn, eleven SELV har sat forkert, markeres; manglende tegn meldes som et antal.
    Står over halvdelen forkert, markeres intet (gæt overalt må ikke afsløre facit). */
+/* gul (v3): komma, hvor punktum/bindeord er tydeligere – godkendt (tæller som rigtigt), men markeret gult */
 function feedback(m, a, g) {
-  if (g.ok) return {ok: true, marks: [], miss: 0, blind: false};
+  const gul = (g.gul || []).slice(0, 40);
+  if (g.ok) return {ok: true, marks: [], miss: 0, blind: false, gul};
   const placed = a.filter(x => !!x).length;
-  const bad = g.res.map((r, i) => SAT_FORKERT.has(r) && (!!a[i] || r === "system") ? i : -1).filter(i => i >= 0);
+  const bad = g.res.map((r, i) => SAT_FORKERT.has(r) && !!a[i] ? i : -1).filter(i => i >= 0);
   const miss = g.res.filter(r => MANGLER.has(r)).length;
   const blind = bad.length * 2 > Math.max(1, placed);
-  return {ok: false, marks: blind ? [] : bad, miss, blind, tom: !g.unlocked};
+  return {ok: false, marks: blind ? [] : bad, miss, blind, tom: !g.unlocked, gul: blind ? [] : gul};
 }
 function bedoem(id, p) {
   const m = model(id); if (!m) return null;
   const a = rens(m, p.ans); if (!a) return null;
-  const sys = m.strict ? (p.sys === 1 ? 1 : p.sys === 0 ? 0 : null) : null;
-  const g = M.grade(m, a, sys);
+  const g = M.grade(m, a);   /* startkomma kræves altid (v3) – intet systemvalg */
   /* en tom eller ufærdig aflevering tæller som et forkert forsøg (doven elev = 0 point) */
   return {g, a, fb: feedback(m, a, g)};
 }
@@ -449,7 +450,7 @@ function svarDel(sp, p) {
   sp.delVent = sp.delVent || {};
   if (now() < (sp.delVent[k] || 0)) { sp.delRes[k] = Object.assign({}, sp.delRes[k] || {}, {pause: true}); return; }
   const did = x.mid + "-D" + (k + 1), b = bedoem(did, p); if (!b) return;
-  d.kladde = {ans: b.a, sys: p.sys === 1 ? 1 : p.sys === 0 ? 0 : null};
+  d.kladde = {ans: b.a};
   const first = !d.forsoegt; d.forsoegt = true;
   const del = DELE[did];
   if (b.g.ok) { d.loest = true; d.af = sp.id; if (first) x.dele += PT_DEL; }
@@ -483,7 +484,7 @@ function gemKladde(sp, kl) {
   const h = holdAf(sp.id), x = h && rk(h); if (!x || H.fase !== "runde") return;
   for (const k of Object.keys(kl).slice(0, 4)) {
     const d = x.d[+k]; if (!d || d.loest || !d.ejere.includes(sp.id) || !kl[k]) continue;
-    const a = rens(model(x.mid + "-D" + (+k + 1)), kl[k].ans); if (a) d.kladde = {ans: a, sys: kl[k].sys === 1 ? 1 : kl[k].sys === 0 ? 0 : null};
+    const a = rens(model(x.mid + "-D" + (+k + 1)), kl[k].ans); if (a) d.kladde = {ans: a};
   }
 }
 /* når alle ejere af en del er frakoblet eller flyttet, overtager en makker på holdet delen */
@@ -503,9 +504,8 @@ function forældreløse(h) {
 /* ---------- det, eleverne ser ---------- */
 function san(m) {
   if (!m) return null;
-  const nOpt = m.type === "klik" ? m.gaps.filter(g => g.click && g.opt).length : 0;
-  const need0 = M.grade(m, M.blank(m), 0).need, need1 = m.strict ? Math.max(1, Math.ceil(0.6 * (m.needed + nOpt))) : need0;
-  if (m.type === "klik") return {type: "klik", bane: m.bane, strict: !!m.strict, need: [need0, need1], words: m.words.map(w => ({base: w.base})), gaps: m.gaps.map(g => ({click: g.click}))};
+  const need0 = M.grade(m, M.blank(m)).need;
+  if (m.type === "klik") return {type: "klik", bane: m.bane, need: [need0, need0], words: m.words.map(w => ({base: w.base})), gaps: m.gaps.map(g => ({click: g.click}))};
   if (m.type === "afsnit") return {type: "afsnit", bane: m.bane, need: [need0, need0], words: m.words.map(w => ({t: w.t})), gaps: m.gaps.map(g => ({click: g.click}))};
   return {type: "stort", bane: m.bane, need: [need0, need0], words: m.words.map(w => ({t: w.t}))};
 }
@@ -697,7 +697,7 @@ boot();
 
 /*TEST*/
 if (TEST) window.__hk = {get H() { return H; }, tick, model, DELE, BYID, MISSIONER, point, rundePoint, laase, laaseTid, rangering, antalHold, lavHold, flyt, feedback, san, personlig,
-  facit: (id, sys) => { const m = model(id); return m ? {ans: M.facit(m, sys == null ? 1 : sys), strict: !!m.strict, type: m.type} : null; },
+  facit: (id, sys) => { const m = model(id); return m ? {ans: M.facit(m, sys == null ? 1 : sys), type: m.type} : null; },
   laasKode: mid => MISSIONER.find(m => m.id === mid).laas.kode[0], kodeTjek: (mid, t) => { const L = MISSIONER.find(m => m.id === mid).laas; return M.kodeOK(t, L.kode, L.afledere || [], KODE_OPT); }};
 /*/TEST*/
 </script>

@@ -142,23 +142,24 @@ const vent = (p, fn, arg, ms) => p.waitForFunction(fn, arg, {timeout: ms || 1500
     const resP = (i, kind, dn) => S[i].evaluate(([k, dn]) => { const P = __hk.P; if (!P) return null; if (k === "opg") return P.opg && P.opg.res; const d = (P.dele || []).find(x => x.dn === dn); return d && (d.res || (d.loest ? {ok: true} : null)); }, [kind, dn]);
     async function loesDel(i, h, r, dn, ui) {
       const f = await facitDel(h, r, dn);
-      if (!ui) { await S[i].evaluate(([a, s, dn]) => __hk.svar("del", a, s, dn), [f.ans, f.strict ? 1 : null, dn]); }
+      if (!ui) { await S[i].evaluate(([a, s, dn]) => __hk.svar("del", a, s, dn), [f.ans, null, dn]); }
       else {
         await S[i].click("#tMission");
         const kort = `#pMission [data-kind=del]`;
         await S[i].waitForSelector(kort);
-        if (f.strict) await S[i].click(kort + ' [data-sys="1"]');
+        ok(!(await S[i].$(kort + " [data-sys]")), "holdtekst: intet systemvalg (startkomma kræves)");
         for (let g = 0; g < f.ans.length; g++) {
           const a = f.ans[g]; if (!a) continue;
           if (f.type === "stort") await S[i].click(kort + ` .wb[data-w="${g}"]`);
           else if (f.type === "afsnit") await S[i].click(kort + ` .gap[data-g="${g}"]`);
-          else { await S[i].click(kort + ` .gap[data-g="${g}"]`); await S[i].click(`#menu button[data-v="${a}"]`); }
+          else { await S[i].click(kort + ` .gap[data-g="${g}"]`); if (!menuSet) menuSet = (await S[i].$$eval("#menu button", bs => bs.map(b => b.textContent))).join(","); await S[i].click(`#menu button[data-v="${a}"]`); }
         }
         await S[i].click(kort + " [data-afl]");
       }
       await vent(S[i], dn => { const d = (__hk.P.dele || []).find(x => x.dn === dn); return d && d.loest; }, dn);
     }
-    async function opgRigtig(i) { const f = await facitOpg(i); await S[i].evaluate(f => { const t = __hk.T.opg; return t && __hk.svar("opg", f.ans, f.strict ? 1 : null); }, f); await vent(S[i], () => __hk.P.opg && __hk.P.opg.res && __hk.P.opg.forsog >= 1); }
+    let menuSet = "";
+    async function opgRigtig(i) { const f = await facitOpg(i); await S[i].evaluate(f => { const t = __hk.T.opg; return t && __hk.svar("opg", f.ans, null); }, f); await vent(S[i], () => __hk.P.opg && __hk.P.opg.res && __hk.P.opg.forsog >= 1); }
 
     // ---------- runde 1 ----------
     await v.click("#bStart");
@@ -172,6 +173,20 @@ const vent = (p, fn, arg, ms) => p.waitForFunction(fn, arg, {timeout: ms || 1500
     for (const i of A) { const d = await dele(i); delAf[i] = d[0]; }
     await loesDel(A[0], hA, 1, delAf[A[0]], true);
     ok(true, "elev 1 løser sin del med klik i mellemrummene og menuen");
+    ok(!menuSet || menuSet === "intet,komma,punktum,?", "fælles tegnmenu i holdteksten: intet · komma · punktum · ? (" + (menuSet || "ingen klik-del") + ")");
+    /* v3 §1: værten godkender komma i stedet for punktum (uden bindeord) som rigtigt, men gult; punktum foran 'men' er rigtigt */
+    { const r = await v.evaluate(() => { const M = window.MOTOR, m = M.parse({bane: "R1", type: "klik", tekst: "Vi kom for sent. Bussen var kørt."}), a = M.facit(m); a[3] = ",";
+        const fb = __hk.feedback(m, a, M.grade(m, a)), m2 = M.parse({bane: "R2", type: "klik", tekst: "Det regnede, men vi gik en tur."}), b = M.facit(m2); b[1] = ".";
+        const m4 = M.parse({bane: "R4", type: "klik", tekst: "Jeg tror(,) at hun kommer."}), c = M.facit(m4); c[1] = "";
+        return {fb, r2: M.grade(m2, b).ok, r4: M.grade(m4, c).ok, san: __hk.san(m4)}; });
+      ok(r.fb.ok && JSON.stringify(r.fb.gul) === "[3]", "værten: komma i stedet for punktum = rigtigt med gul markering");
+      ok(r.r2 && !r.r4 && !("strict" in r.san) && r.san.need[0] === r.san.need[1], "værten: punktum foran 'men' godkendt; startkomma kræves; intet systemvalg sendes til eleven"); }
+    /* elevsiden tegner gul markering og beskeden (gengivelse) */
+    { let g = null; for (const i of [...B, ...A]) { if (g) break; await S[i].click("#tEgne"); await S[i].waitForTimeout(30); g = await S[i].evaluate(() => { const t = __hk.T.opg; if (!t || !t.m || t.m.type !== "klik") return null; const gem = JSON.stringify({ans: t.ans, res: t.res, phase: t.phase});
+        const k = t.m.gaps.findIndex(x => x.click); t.ans[k] = ","; t.res = {ok: true, gul: [k], forsog: 1, point: 10, marks: []}; t.phase = "done"; __hk.tegn();
+        const kort = document.querySelector('[data-kind="opg"]'); const out = {gul: kort ? kort.querySelectorAll(".gap.st-gul").length : 0, txt: kort ? kort.innerText : ""};
+        Object.assign(t, JSON.parse(gem)); __hk.tegn(); return out; }); await S[i].click("#tMission"); }
+      ok(g !== null && (g.gul === 1 && g.txt.includes("Her kan du sætte punktum eller bruge et bindeord")), "elevsiden: gul markering + besked (" + (g ? g.gul : "ingen klik-opgave") + ")"); }
     for (const i of A.slice(1)) await loesDel(i, hA, 1, delAf[i], false);
     // ledetråde kun hos den rette elev
     const clue = {};
@@ -200,7 +215,7 @@ const vent = (p, fn, arg, ms) => p.waitForFunction(fn, arg, {timeout: ms || 1500
     await S[A[1]].evaluate(() => __hk.tomt("opg")); await vent(S[A[1]], () => __hk.P.opg.res);
     ok(!(await resP(A[1], "opg")).ok && (await resP(A[1], "opg")).point === 0, "egen opgave forkert = 0 point");
     // ret og prøv igen → rigtigt, men 0 point
-    { const f = await facitOpg(A[1]); await S[A[1]].evaluate(f => __hk.svar("opg", f.ans, f.strict ? 1 : null), f); await vent(S[A[1]], () => __hk.P.opg.forsog === 2); ok((await resP(A[1], "opg")).ok && (await resP(A[1], "opg")).point === 0, "rettet i 2. forsøg: rigtigt, men 0 point"); }
+    { const f = await facitOpg(A[1]); await S[A[1]].evaluate(f => __hk.svar("opg", f.ans, null), f); await vent(S[A[1]], () => __hk.P.opg.forsog === 2); ok((await resP(A[1], "opg")).ok && (await resP(A[1], "opg")).point === 0, "rettet i 2. forsøg: rigtigt, men 0 point"); }
     // næste opgave
     const nr0 = await S[A[0]].evaluate(() => __hk.P.opg.nr); await S[A[0]].click("#pEgne [data-naeste]"); await vent(S[A[0]], n => __hk.P.opg.nr === n + 1, nr0);
     ok(true, "»Næste opgave« giver en ny opgave");

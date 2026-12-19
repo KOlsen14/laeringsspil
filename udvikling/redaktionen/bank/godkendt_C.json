@@ -485,7 +485,7 @@
   "niveau": 1,
   "type": "afsnit",
   "verden": "Feedet",
-  "tekst": "Lørdag var jeg til min første koncert i Aarhus. Musikken var så høj(,) at gulvet rystede. ¶ Søndag lå jeg på sofaen hele dagen. Mine ører susede stadig, men det var det hele værd.",
+  "tekst": "Lørdag var jeg til min første koncert i Aarhus. Musikken var så høj, at gulvet rystede. ¶ Søndag lå jeg på sofaen hele dagen. Mine ører susede stadig, men det var det hele værd.",
   "forklaring": "Blogindlægget hopper til en ny dag. Nyt afsnit, når tiden skifter.",
   "delregel": "afsnit-tid"
  },
@@ -505,7 +505,7 @@
   "niveau": 1,
   "type": "afsnit",
   "verden": "Feedet",
-  "tekst": "Emma skrev til mig(,) at hun havde glemt sin nøgle. Jeg svarede(,) at hun kunne komme hjem til mig. ¶ En time senere ringede det på døren. Det var Emma med en pose slik og et stort smil.",
+  "tekst": "Emma skrev til mig, at hun havde glemt sin nøgle. Jeg svarede, at hun kunne komme hjem til mig. ¶ En time senere ringede det på døren. Det var Emma med en pose slik og et stort smil.",
   "forklaring": "Efter beskederne springer teksten frem i tid. Et tidsspring giver nyt afsnit.",
   "delregel": "afsnit-tid"
  },
@@ -515,7 +515,7 @@
   "niveau": 1,
   "type": "afsnit",
   "verden": "Feedet",
-  "tekst": "Vi tog tidligt af sted mod stranden. Solen skinnede, og vandet var helt roligt. ¶ Om eftermiddagen trak skyerne pludselig ind. Vi nåede lige at pakke tæppet sammen(,) før regnen kom.",
+  "tekst": "Vi tog tidligt af sted mod stranden. Solen skinnede, og vandet var helt roligt. ¶ Om eftermiddagen trak skyerne pludselig ind. Vi nåede lige at pakke tæppet sammen, før regnen kom.",
   "forklaring": "Beretningen skifter fra morgen til eftermiddag. Nyt tidspunkt giver nyt afsnit.",
   "delregel": "afsnit-tid"
  },
@@ -545,7 +545,7 @@
   "niveau": 1,
   "type": "afsnit",
   "verden": "Feedet",
-  "tekst": "Den nye pizzabar på torvet har de lækreste pizzaer. Dejen er sprød, og osten trækker lange tråde. ¶ Desværre var ventetiden lang. Vi sad i over en time(,) før maden kom på bordet.",
+  "tekst": "Den nye pizzabar på torvet har de lækreste pizzaer. Dejen er sprød, og osten trækker lange tråde. ¶ Desværre var ventetiden lang. Vi sad i over en time, før maden kom på bordet.",
   "forklaring": "Anmeldelsen går fra det gode til det dårlige. Et nyt emne får sit eget afsnit.",
   "delregel": "afsnit-emne"
  },
@@ -585,7 +585,7 @@
   "niveau": 2,
   "type": "afsnit",
   "verden": "Feedet",
-  "tekst": "Sidste sommer fik jeg mit første skateboard. Jeg faldt hele tiden og havde skrammer på knæene. ¶ I efteråret begyndte jeg at gå til skate i en hal. Træneren viste mig(,) hvordan man holder balancen. ¶ Nu kan jeg lave mit første trick. Min lillesøster siger(,) at jeg er verdens sejeste storebror.",
+  "tekst": "Sidste sommer fik jeg mit første skateboard. Jeg faldt hele tiden og havde skrammer på knæene. ¶ I efteråret begyndte jeg at gå til skate i en hal. Træneren viste mig, hvordan man holder balancen. ¶ Nu kan jeg lave mit første trick. Min lillesøster siger, at jeg er verdens sejeste storebror.",
   "forklaring": "Blogindlægget bevæger sig gennem tre tidspunkter. Hvert tidspunkt får sit eget afsnit.",
   "delregel": "afsnit-tid"
  },
@@ -595,7 +595,7 @@
   "niveau": 2,
   "type": "afsnit",
   "verden": "Feedet",
-  "tekst": "Oliver skrev(,) at bussen var forsinket. Han spurgte(,) om vi kunne vente på ham ved kiosken. (¶) Imens stod Ida og jeg og frøs ved kiosken. Vi delte en pose chips og talte om weekenden. ¶ Tyve minutter senere kom Oliver løbende. Han havde taget den forkerte bus.",
+  "tekst": "Oliver skrev, at bussen var forsinket. Han spurgte, om vi kunne vente på ham ved kiosken. (¶) Imens stod Ida og jeg og frøs ved kiosken. Vi delte en pose chips og talte om weekenden. ¶ Tyve minutter senere kom Oliver løbende. Han havde taget den forkerte bus.",
   "forklaring": "Find stedet, hvor teksten springer frem i tid. Der skal nyt afsnit. Det første skift er valgfrit.",
   "delregel": "afsnit-tid"
  },
@@ -615,7 +615,7 @@
   "niveau": 2,
   "type": "afsnit",
   "verden": "Feedet",
-  "tekst": "Første aften på lejrskolen var vi alle nervøse. Ingen kunne sove(,) fordi nogen hele tiden fniste. ¶ Dagen efter skulle vi i kano på søen. Min kano væltede, og jeg blev gennemblødt. ¶ Den sidste aften holdt vi fest i hytten. Vi dansede, sang og spiste kage(,) indtil lærerne sagde stop.",
+  "tekst": "Første aften på lejrskolen var vi alle nervøse. Ingen kunne sove, fordi nogen hele tiden fniste. ¶ Dagen efter skulle vi i kano på søen. Min kano væltede, og jeg blev gennemblødt. ¶ Den sidste aften holdt vi fest i hytten. Vi dansede, sang og spiste kage, indtil lærerne sagde stop.",
   "forklaring": "Beretningen går gennem lejrskolens dage. Hver gang en ny dag eller aften begynder, kommer nyt afsnit.",
   "delregel": "afsnit-tid"
  },
@@ -635,7 +635,7 @@
   "niveau": 2,
   "type": "afsnit",
   "verden": "Feedet",
-  "tekst": "I køkkenet stod far og brændte pandekagerne på. Røgalarmen hylede, og katten løb under sofaen. ¶ Ude i haven legede min lillesøster med vandslangen. Hun sprøjtede vand på naboens vasketøj. ¶ Oppe på mit værelse sad jeg med høretelefoner på. Jeg havde ingen anelse om(,) hvad der foregik.",
+  "tekst": "I køkkenet stod far og brændte pandekagerne på. Røgalarmen hylede, og katten løb under sofaen. ¶ Ude i haven legede min lillesøster med vandslangen. Hun sprøjtede vand på naboens vasketøj. ¶ Oppe på mit værelse sad jeg med høretelefoner på. Jeg havde ingen anelse om, hvad der foregik.",
   "forklaring": "Teksten besøger tre steder i huset. Hvert nyt sted får sit eget afsnit.",
   "delregel": "afsnit-sted"
  },
@@ -655,7 +655,7 @@
   "niveau": 2,
   "type": "afsnit",
   "verden": "Feedet",
-  "tekst": "Da vi vågnede, var hele vejen dækket af sne. Det var begyndt at sne(,) mens vi sov. ¶ Om eftermiddagen byggede min bror og jeg en kæmpe snemand. Vi gav den fars gamle hat på. ¶ Om aftenen kom tøvejret. Da vi kiggede ud, var snemanden blevet til en lille bunke med en hat.",
+  "tekst": "Da vi vågnede, var hele vejen dækket af sne. Det var begyndt at sne, mens vi sov. ¶ Om eftermiddagen byggede min bror og jeg en kæmpe snemand. Vi gav den fars gamle hat på. ¶ Om aftenen kom tøvejret. Da vi kiggede ud, var snemanden blevet til en lille bunke med en hat.",
   "forklaring": "Historien følger én dag fra nat til aften. Nyt afsnit, når tiden tager et tydeligt spring.",
   "delregel": "afsnit-tid"
  },
@@ -665,7 +665,7 @@
   "niveau": 2,
   "type": "afsnit",
   "verden": "Feedet",
-  "tekst": "Mathias elsker gyserfilm. Han ser dem alene(,) når hans forældre er ude. ¶ Jeg er det modsatte. Jeg kan ikke engang se en trailer(,) uden at jeg må kigge væk. ¶ I weekenden lavede vi en aftale. Vi så en sjov film først og en uhyggelig film bagefter.",
+  "tekst": "Mathias elsker gyserfilm. Han ser dem alene, når hans forældre er ude. ¶ Jeg er det modsatte. Jeg kan ikke engang se en trailer, uden at jeg må kigge væk. ¶ I weekenden lavede vi en aftale. Vi så en sjov film først og en uhyggelig film bagefter.",
   "forklaring": "Teksten skifter mellem to personer og slutter med noget, der sker senere. Skift giver nyt afsnit.",
   "delregel": "afsnit-person-tid"
  },
@@ -675,7 +675,7 @@
   "niveau": 2,
   "type": "afsnit",
   "verden": "Feedet",
-  "tekst": "I går aftes forsvandt en papegøje fra en lejlighed i Odense. Den fløj ud gennem et åbent vindue. ¶ I nat hørte flere naboer en stemme sige hej oppe i træerne. Nogle troede(,) at det var et spøgelse. ¶ I morges sad papegøjen på en altan tre gader væk. Nu er den hjemme igen.",
+  "tekst": "I går aftes forsvandt en papegøje fra en lejlighed i Odense. Den fløj ud gennem et åbent vindue. ¶ I nat hørte flere naboer en stemme sige hej oppe i træerne. Nogle troede, at det var et spøgelse. ¶ I morges sad papegøjen på en altan tre gader væk. Nu er den hjemme igen.",
   "forklaring": "Nyheden følger papegøjen over tre tidspunkter. Hvert nyt tidspunkt begynder et nyt afsnit.",
   "delregel": "afsnit-tid"
  },
@@ -685,7 +685,7 @@
   "niveau": 3,
   "type": "afsnit",
   "verden": "Feedet",
-  "tekst": "Klokken var mange(,) da Sofie skrev til gruppechatten. Hun havde fundet en hundehvalp i en papkasse ved containerne. ¶ Mikkel svarede med det samme. Han ville komme med et tæppe og noget vand. ¶ Asta var mere fornuftig. Hun skrev(,) at de skulle ringe til dyreinternatet først.",
+  "tekst": "Klokken var mange, da Sofie skrev til gruppechatten. Hun havde fundet en hundehvalp i en papkasse ved containerne. ¶ Mikkel svarede med det samme. Han ville komme med et tæppe og noget vand. ¶ Asta var mere fornuftig. Hun skrev, at de skulle ringe til dyreinternatet først.",
   "forklaring": "Her skal du ikke gå efter tidsord. Hver gang en ny person i chatten skriver, begynder et nyt afsnit.",
   "delregel": "afsnit-person"
  },
@@ -695,7 +695,7 @@
   "niveau": 3,
   "type": "afsnit",
   "verden": "Feedet",
-  "tekst": "Skolens elevråd har samlet penge ind til nye bordtennisborde. Pengene kom fra et loppemarked i gymnastiksalen. ¶ Skolens kor har også travlt. De øver på en julekoncert(,) som skal holdes i kirken. ¶ Hittegodskassen bliver tømt på fredag. Alt(,) hvad der ikke er hentet, bliver givet til genbrug.",
+  "tekst": "Skolens elevråd har samlet penge ind til nye bordtennisborde. Pengene kom fra et loppemarked i gymnastiksalen. ¶ Skolens kor har også travlt. De øver på en julekoncert, som skal holdes i kirken. ¶ Hittegodskassen bliver tømt på fredag. Alt, hvad der ikke er hentet, bliver givet til genbrug.",
   "forklaring": "Nyhedsbrevet har tre sager. Find stederne, hvor emnet skifter til en ny sag.",
   "delregel": "afsnit-emne"
  },
@@ -705,7 +705,7 @@
   "niveau": 3,
   "type": "afsnit",
   "verden": "Feedet",
-  "tekst": "Jeg stod ved startlinjen og rystede. Hele klassen så på(,) mens jeg bandt mine sko. ¶ Oppe på tribunen kunne min mor se(,) at jeg var nervøs. Hun vinkede med et stort flag med mit navn på. ¶ Da skuddet lød, glemte jeg alt om nerverne. Jeg løb af sted og kom i mål som nummer to.",
+  "tekst": "Jeg stod ved startlinjen og rystede. Hele klassen så på, mens jeg bandt mine sko. ¶ Oppe på tribunen kunne min mor se, at jeg var nervøs. Hun vinkede med et stort flag med mit navn på. ¶ Da skuddet lød, glemte jeg alt om nerverne. Jeg løb af sted og kom i mål som nummer to.",
   "forklaring": "Beretningen skifter synsvinkel til en anden person og springer derefter i tid. Begge skift giver nyt afsnit.",
   "delregel": "afsnit-person-tid"
  },
@@ -735,7 +735,7 @@
   "niveau": 3,
   "type": "afsnit",
   "verden": "Feedet",
-  "tekst": "Det nye racerspil er flot og hurtigt. Banerne går gennem ørkener, jungler og store byer. ¶ Styringen er derimod svær at lære. Jeg kørte ud over kanten(,) hver gang jeg skulle dreje. ¶ Alt i alt får spillet fire ud af seks stjerner. Det er sjovt(,) hvis man har tålmodighed.",
+  "tekst": "Det nye racerspil er flot og hurtigt. Banerne går gennem ørkener, jungler og store byer. ¶ Styringen er derimod svær at lære. Jeg kørte ud over kanten, hver gang jeg skulle dreje. ¶ Alt i alt får spillet fire ud af seks stjerner. Det er sjovt, hvis man har tålmodighed.",
   "forklaring": "Anmeldelsen går fra det gode til det svære og ender med en samlet vurdering. Nyt emne, nyt afsnit.",
   "delregel": "afsnit-emne"
  },
@@ -745,7 +745,7 @@
   "niveau": 3,
   "type": "afsnit",
   "verden": "Feedet",
-  "tekst": "Far skrev(,) at aftensmaden var klar. Det var hans berømte lasagne. ¶ Mor skrev noget helt andet. Hun spurgte(,) hvem der havde spist den sidste is. ¶ Min lillebror svarede ikke. Han sad allerede ved bordet med is i hele ansigtet.",
+  "tekst": "Far skrev, at aftensmaden var klar. Det var hans berømte lasagne. ¶ Mor skrev noget helt andet. Hun spurgte, hvem der havde spist den sidste is. ¶ Min lillebror svarede ikke. Han sad allerede ved bordet med is i hele ansigtet.",
   "forklaring": "Teksten genfortæller familiens chat. Gå ikke efter tidsord. Hver gang en ny person er i fokus, kommer nyt afsnit.",
   "delregel": "afsnit-person"
  },
@@ -755,7 +755,7 @@
   "niveau": 3,
   "type": "afsnit",
   "verden": "Feedet",
-  "tekst": "I dag fandt jeg en gammel dagbog på loftet. Den havde tilhørt min oldemor. ¶ Da hun var tretten år, boede hun på en gård ved Ribe. Hun skrev om at malke køer klokken fem om morgenen. ¶ Nu sidder jeg på mit værelse med min telefon. Jeg tror(,) at hun ville grine ad mine problemer.",
+  "tekst": "I dag fandt jeg en gammel dagbog på loftet. Den havde tilhørt min oldemor. ¶ Da hun var tretten år, boede hun på en gård ved Ribe. Hun skrev om at malke køer klokken fem om morgenen. ¶ Nu sidder jeg på mit værelse med min telefon. Jeg tror, at hun ville grine ad mine problemer.",
   "forklaring": "Indlægget hopper fra nu til oldemorens barndom og tilbage igen. Hvert tidsspring giver nyt afsnit.",
   "delregel": "afsnit-tid"
  },
@@ -765,7 +765,7 @@
   "niveau": 3,
   "type": "afsnit",
   "verden": "Feedet",
-  "tekst": "Elever fra en skole i Vejle har bygget en robot(,) der kan sortere affald. Robotten kan kende forskel på plastik og pap. ¶ Skolens leder er meget stolt. Hun håber(,) at robotten kan komme med i en konkurrence i Tyskland. ¶ Eleverne selv tænker mest på det næste projekt. De vil bygge en robot(,) som kan rydde op på deres værelser.",
+  "tekst": "Elever fra en skole i Vejle har bygget en robot, der kan sortere affald. Robotten kan kende forskel på plastik og pap. ¶ Skolens leder er meget stolt. Hun håber, at robotten kan komme med i en konkurrence i Tyskland. ¶ Eleverne selv tænker mest på det næste projekt. De vil bygge en robot, som kan rydde op på deres værelser.",
   "forklaring": "Nyheden skifter mellem personer: først eleverne, så lederen, så eleverne igen. Nyt fokus på en person giver nyt afsnit.",
   "delregel": "afsnit-person"
  },
@@ -775,7 +775,7 @@
   "niveau": 3,
   "type": "afsnit",
   "verden": "Feedet",
-  "tekst": "Min første dag som avisbud begyndte klokken halv seks. Det var mørkt og koldt, og min cykel havde fladt dæk. ¶ Halvvejs gennem ruten begyndte det at regne. Aviserne blev våde(,) selvom de lå i plastik. ¶ Da jeg kom hjem, havde mor lavet varm kakao. Jeg faldt i søvn ved bordet med koppen i hånden.",
+  "tekst": "Min første dag som avisbud begyndte klokken halv seks. Det var mørkt og koldt, og min cykel havde fladt dæk. ¶ Halvvejs gennem ruten begyndte det at regne. Aviserne blev våde, selvom de lå i plastik. ¶ Da jeg kom hjem, havde mor lavet varm kakao. Jeg faldt i søvn ved bordet med koppen i hånden.",
   "forklaring": "Beretningen følger én morgen fra start til slut. Find de steder, hvor handlingen tager et tydeligt spring.",
   "delregel": "afsnit-tid-sted"
  }

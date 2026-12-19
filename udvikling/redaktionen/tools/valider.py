@@ -48,8 +48,11 @@ def tjek(o, fejl, set_tekster):
             if "," in t: f("R1 må ikke indeholde komma")
             if len(re.findall(r"[.?!]", t)) < 2: f("R1 skal have mindst 2 sætninger")
         if b in ("R2", "R3", "R5") and t.count(",") - t.count("(,)") < 1: f("skal have mindst ét obligatorisk komma")
+        if "(,)" in t: f("(,) er udgået – startkomma kræves, skriv ,")
         if b == "R4":
-            if "(,)" not in t: f("R4 skal have mindst ét (,)")
+            # Startkomma kræves (Kims beslutning 19.12.2026): mindst ét komma foran en ledsætningsindleder
+            if not re.search(r",\s+(at|om|når|da|hvis|fordi|selvom|mens|som|der|hvor|hvad|hvem|hvorfor)\b", t):
+                f("R4 skal have mindst ét startkomma (komma foran en ledsætningsindleder)")
         if b == "R7":
             caps = [w for w in t.split() if w[:1].isupper()]
             if len(caps) < 3: f("R7 skal have mindst 3 ord med stort")

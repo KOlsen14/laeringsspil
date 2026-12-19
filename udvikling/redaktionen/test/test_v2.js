@@ -93,7 +93,7 @@ async function loesAlt(page, hooks, stats) {
       else {
         /* replikvalg i teksten (💬) først */
         for (let k = 0; k < 4 && await page.$("#area button.rv:not(.ok)"); k++) { await page.click("#area button.rv:not(.ok)"); await page.waitForTimeout(30); const f = await page.evaluate(() => { const r = window.__rv; const x = r.T.rvList.find(x => !r.T.rv[x.id]); return x && x.facit; }); await clickText(page, "#rvc .choice", f); await page.click("#rvGo"); }
-        await page.evaluate(() => { window.__rv.sys(1); window.__rv.set(window.__rv.facit(1)); }); await page.click("#bAfl");
+        await page.evaluate(() => { window.__rv.set(window.__rv.facit(1)); }); await page.click("#bAfl");
       }
       await page.waitForTimeout(20); continue;
     }
@@ -224,7 +224,7 @@ async function spilKvarter(page, vi, hooks, stats) {
       const o = await page.evaluate(() => ({id: window.__rv.T.o.id, bane: window.__rv.T.o.bane, d: window.__rv.T.o.delregel, task: document.getElementById("task").textContent, rv: window.__rv.T.rvList.length, phs: window.__rv.T.m.words ? window.__rv.T.m.words.filter((w, i) => /^\{RV\d+\}$/.test(w.base) && !window.__rv.T.m.gaps[i].click).length : 0}));
       seen.runder.push(o.id); seen.rv += o.phs;
       if (/^ST-K[35]-/.test(o.id)) { const bg = await page.$eval("#task", e => getComputedStyle(e).backgroundColor); seen.kontrast = (seen.kontrast || 0) + (/^rgba?\(255, 255, 255/.test(bg) ? 1 : 0); }
-      if (o.id === "ST-K2-R3") seen.k2 = await page.evaluate(() => !!document.querySelector(".sysbox") && window.__rv.T.m.strict);
+      if (o.id === "ST-K2-R3") seen.k2 = await page.evaluate(() => !document.querySelector(".sysbox") && !window.__rv.T.m.strict && /vælg intet, komma, punktum eller \?/.test(document.getElementById("task").textContent));
       if (o.id === "ST-K5-R2") { await page.click("#bWhy"); const kort = (await st(page)).md; await okModal(page);
         seen.r2r3 = o.bane === "R2" && o.d === "stor tekst R2+R3" && o.task.includes("Komma mellem helsætninger + Komma efter ledsætning") && kort.includes("Runde 2 af 4") && kort.includes("Komma efter en ledsætning"); }
       if (o.rv) { const b = await page.$("#bAfl"); seen.laastUdenRv = b && await b.isDisabled(); }
@@ -234,7 +234,7 @@ async function spilKvarter(page, vi, hooks, stats) {
       ok(await spilKvarter(page, vi, hooks, {}), "kvarter " + (vi + 1) + " (" + (await page.evaluate(vi => window.__rv.KV[vi].navn, vi)) + ") spillet igennem");
     }
     ok(seen.runder.join(",") === "ST-K1-R1,ST-K1-R2,ST-K2-R3,ST-K3-R5,ST-K4-R7,ST-K4-R8,ST-K5-R1,ST-K5-R2,ST-K5-R7,ST-K5-R8", "alle runder i de store tekster: " + seen.runder.join(","));
-    ok(seen.k2, "K2: én samlet runde R3+R4 med systemvalg (ingen runde 2, der fjerner runde 1's kommaer)");
+    ok(seen.k2, "K2: én samlet runde R3+R4 UDEN systemvalg (startkomma kræves), fælles instruktion");
     ok(seen.kontrast === 5, "instruktionslinjen står på hvid baggrund i K3 og K5 (kontrast)");
     ok(seen.r2r3, "regel 2: Studiets runde 2 dækker R2+R3, logges som R2 og viser rundens forklaring (under ❓ Reglen)");
     ok(seen.rv === 2 && seen.laastUdenRv, "regel 3: {RV1}/{RV2} er replikvalg i teksten (ikke mellemrum); Aflever er låst, til de er valgt");
@@ -323,6 +323,17 @@ async function spilKvarter(page, vi, hooks, stats) {
       const valg = await page.$$("#menu button"); if (valg.length) { await valg[tilf(valg.length)].click(); klik++; }
     }
     ok((await st(page)).phase !== "done", "150 tilfældige klik løser ikke K1's store tekst (" + klik + " klik)");
+    /* v3 §1: fælles tegnmenu i R1-runden, og komma i stedet for punktum (uden bindeord) = godkendt, men gult */
+    await page.evaluate(() => { const r = window.__rv; r.T.phase = "work"; r.T.gr = null; r.set(r.T.m.gaps.map(() => "")); });
+    await page.click("#txt .gap.c"); await page.waitForTimeout(40);
+    ok((await page.$$eval("#menu button", bs => bs.map(b => b.textContent))).join(",") === "intet,komma,punktum,?", "fælles tegnmenu i R1-runden: intet · komma · punktum · ?");
+    await page.keyboard.press("Escape");
+    const gk = await page.evaluate(() => { const r = window.__rv, f = r.facit(1), k = r.T.m.gaps.findIndex(g => (g.gul || []).includes(",")); if (k >= 0) f[k] = ","; r.set(f); return k; });
+    ok(gk >= 0, "K1's R1-runde har et sted, hvor komma bliver gult");
+    await page.click("#bAfl"); await page.waitForTimeout(60);
+    { const g = await page.evaluate(() => ({first: window.__rv.T.first, phase: window.__rv.T.phase, gul: [...document.querySelectorAll("#txt .gap.st-gul")].map(x => +x.dataset.g), bad: document.querySelectorAll("#txt .gap.st-bad").length, fb: document.getElementById("fb").innerText}));
+      ok(g.first === true && g.phase === "done" && g.bad === 0, "komma i stedet for punktum mellem helsætninger: teksten er rigtig");
+      ok(g.gul.length === 1 && g.gul[0] === gk && g.fb.includes("Her kan du sætte punktum eller bruge et bindeord – det gør sætningen tydeligere."), "kommaet markeres gult med beskeden"); }
     await page.close();
   }
   { /* elevversionen: ?test=1 virker ikke */

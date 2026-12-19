@@ -10,7 +10,7 @@ Elevspil: `redaktionen/index.html` (bygget). Lærerside: `redaktionen/laerer.htm
 | `build.py` | `python3 build.py` → skriver `../../redaktionen/index.html`. Tager `bank/godkendt_X.json` frem for `bank/X_bank.json`; `bank/historie.json` er valgfri (mangler den, spilles banerne uden spor). Data kodes, så facit ikke står læsbart i kildeteksten. |
 | `bank/` | Opgavebanker og historien (skrives af producent/censor). |
 | `tools/valider.py` | Formtjek af bankfiler. |
-| `test/test_motor.js` | Unit-test: hele banken (facit = rigtigt, ét påkrævet tegn fjernet = forkert, blandet startkomma = forkert, intet facit i det viste) + 47 tekstretter-sætninger. |
+| `test/test_motor.js` | Unit-test: hele banken (facit = rigtigt, ét påkrævet tegn fjernet = forkert, startkomma kræves – `(,)` og `,` virker ens, fælles tegnmenu, gul markering, intet facit i det viste) + 47 tekstretter-sætninger. |
 | `test/test_redaktionen.js` + `mock_supabase.js` | Playwright mod falsk Supabase (bygger elevversion + testversion og kører unit-testen): `node test/test_redaktionen.js`. Inkl. "doven elev"-test. |
 | `test/index_test.html` | Testversion fra `python3 build.py --test` (med `?test=1`, `window.__rv`). Elevversionen bygges UDEN testkrog. |
 

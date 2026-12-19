@@ -59,12 +59,12 @@ textarea{min-height:160px;line-height:1.6;resize:vertical}
 .gap:not(.c){border-color:transparent}
 /* touch: trykfladen er mindst 24 px (WCAG 2.5.8), men fylder visuelt som et smalt mellemrum (negativ margen) */
 @media (pointer:coarse){.gap{min-width:24px;min-height:24px;margin:0 -7px;position:relative;z-index:1;background:radial-gradient(circle at 50% 88%,color-mix(in srgb,var(--muted) 55%,transparent) 1.5px,transparent 2px)}.gap.c:hover,.gap.c:focus-visible,.gap.c.st-tip{min-width:24px}.gap{min-width:24px}.gap.set,.gap.st-ok,.gap.st-bad{margin:0 1px}}
-.sysbox{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 10px}
-.sysbox button[aria-pressed=true]{background:#ffd84d;color:#1d2b53}
 .menu.sheet{position:fixed;left:0;right:0;bottom:0;max-width:none;border-radius:16px 16px 0 0;justify-content:center;padding:10px 10px calc(10px + env(safe-area-inset-bottom))}
 .menu.sheet button{min-width:64px;min-height:48px}
 .st-ok{background:var(--okbg)!important;border-color:var(--ok)!important;border-style:solid!important;color:var(--ok)!important}
-.gap.st-ok,.gap.st-bad{min-width:18px}
+.gap.st-ok,.gap.st-bad,.gap.st-gul{min-width:18px}
+.st-gul{background:var(--hint)!important;border-color:#c99a06!important;border-style:solid!important;color:var(--ink)!important}
+.fb .gulnote{margin:6px 0 0;padding:6px 8px;border-radius:8px;background:var(--hint);border:2px solid #c99a06}
 .st-bad{background:var(--badbg)!important;border-color:var(--bad)!important;border-style:solid!important;animation:wob .4s}
 .st-tip{box-shadow:0 0 0 4px #ffd84d}
 .gap .gh{opacity:.5}
@@ -247,16 +247,16 @@ const VERDENER = [
 ];
 const BANER = [
   {b: "R1", navn: "Sætningsgrænser", v: 0}, {b: "R2", navn: "Komma mellem helsætninger", v: 0},
-  {b: "R3", navn: "Komma efter ledsætning", v: 1}, {b: "R4", navn: "Startkomma", v: 1},
+  {b: "R3", navn: "Komma efter ledsætning", v: 1}, {b: "R4", navn: "Startkomma – sæt det hver gang", v: 1},
   {b: "R5", navn: "Opremsning og særlige led", v: 2}, {b: "R6", navn: "Replikker", v: 2},
   {b: "R7", navn: "Store bogstaver", v: 3}, {b: "R8", navn: "Afsnit", v: 3},
   {b: "R9", navn: "Sætningsværkstedet", v: 4}, {b: "R10", navn: "Tegn og betydning", v: 4}
 ];
 const HVORFOR = {
-  R1: ["En sætning er en hel tanke. Den slutter med punktum, spørgsmålstegn eller udråbstegn.", "Næste sætning begynder med stort – det sætter spillet selv, når du har sat tegnet.", "Vi kom for sent. Bussen var kørt."],
+  R1: ["En sætning er en hel tanke. Den slutter med punktum, spørgsmålstegn eller udråbstegn.", "Næste sætning begynder med stort – det sætter spillet selv. Komma mellem to hele sætninger uden bindeord bliver gult: godkendt, men punktum eller et bindeord er tydeligere.", "Vi kom for sent. Bussen var kørt. · Vi kom for sent, for bussen var kørt."],
   R2: ["Når og, men, eller, for eller så binder to hele sætninger sammen, sætter du komma foran bindeordet.", "En hel sætning har sit eget grundled og udsagnsled. Kommer der ikke et nyt grundled, er der intet komma.", "Det regnede, men vi gik en tur. · Hun købte en is og spiste den."],
   R3: ["En ledsætning kan ikke stå alene. Den begynder tit med da, når, hvis, fordi, selvom eller mens.", "Står ledsætningen først, sætter du komma, hvor den slutter.", "Hvis det regner, bliver vi inde."],
-  R4: ["Komma foran en ledsætning hedder startkomma. Det er valgfrit.", "Men du skal vælge ét system og holde det i hele teksten: komma alle steder eller ingen steder.", "Jeg tror, at hun kommer. · Jeg tror at hun kommer."],
+  R4: ["Komma foran en ledsætning hedder startkomma. Sæt det hver gang – foran at, om, som, der, når, hvis, fordi …", "Vi bruger altid startkomma i spillet (det er korrekt efter Sprognævnet – uden startkomma er også tilladt i dansk, men ikke her).", "Jeg tror, at hun kommer. · Hun spurgte, om vi var klar."],
   R5: ["Sæt komma mellem led i en opremsning – men ikke foran det sidste og.", "Komma om tiltale (Kom her, Sara) og efter ja og nej, når de står for sig selv.", "Vi skal bruge mel, sukker, æg og smør. · Nej, det gør jeg ikke."],
   R6: ["Replikker står i anførselstegn. Står den anførende sætning før, sætter du kolon, og replikken begynder med stort.", "Står den efter, bliver punktum til komma inde i anførselstegnet. Spørgsmålstegn og udråbstegn bliver.", "Hun sagde: \"Jeg kommer nu.\" · \"Jeg kommer nu,\" sagde hun."],
   R7: ["Stort bogstav: første ord i en sætning og navne på personer, byer, lande, gader og firmaer.", "Lille bogstav: ugedage, måneder, højtider, sprog og nationaliteter.", "På mandag kører Sara til Vejle for at holde jul."],
@@ -760,22 +760,25 @@ function hudPlay() {
 let T = null;
 function play(s) {
   const o = s.o, m = M.parse(o, NAMES);
-  T = {s, o, m, ans: M.blank(m), phase: "work", tries: {}, t0: Date.now(), tip: -1, locked: null, vTries: 0, sys: null, rv: {}, rvList: (s.rv || []).filter(x => String(o.tekst).includes("{" + x.id + "}"))};
+  T = {s, o, m, ans: M.blank(m), phase: "work", tries: {}, t0: Date.now(), tip: -1, locked: null, vTries: 0, rv: {}, rvList: (s.rv || []).filter(x => String(o.tekst).includes("{" + x.id + "}"))};
   const b = o.bane;
   /* instruktionen er én kort linje – detaljer (rundens forklaring, regel 1) står under "❓ Reglen" */
-  const instr = o.type === "vaelg" ? o.opgave : o.type === "stort" ? "Klik på de ord, der skal have stort." : o.type === "afsnit" ? "Klik mellem sætningerne, hvor et nyt afsnit begynder." : b === "R1" ? "Klik i mellemrummene, og sæt punktum eller ?" : m.strict ? "Vælg system, og sæt komma." : "Klik i mellemrummene, og sæt komma.";
+  const instr = o.type === "vaelg" ? o.opgave : o.type === "stort" ? "Klik på de ord, der skal have stort." : o.type === "afsnit" ? "Klik mellem sætningerne, hvor et nyt afsnit begynder." : "Klik i mellemrummene, og vælg intet, komma, punktum eller ?";
   $("task").textContent = s.isSpor ? "🔎 Spor: " + instr + " Der kommer et spørgsmål bagefter." : s.st ? R.runde.regler.map(baneNavn).join(" + ") + ": " + instr + (T.rvList.length ? " Vælg også replikkerne 💬." : "") : instr;
   $("fb").innerHTML = "";
   if (o.type === "vaelg") return playVaelg();
   render();
   /* fokus på teksten med det samme (tastatur): første mellemrum/ord/valg (REVIEW_V2 hul 15) */
-  const f = $("area").querySelector(".sysbox button, .gap.c, .wb, button.rv"); if (f) try { f.focus({preventScroll: true}); } catch (e) {}
+  const f = $("area").querySelector(".gap.c, .wb, button.rv"); if (f) try { f.focus({preventScroll: true}); } catch (e) {}
 }
 /* Feedback, der ikke kan klikkes igennem (REVIEW_V2 hul 3): i ret til-fasen markeres KUN tegn, eleven selv har sat
    forkert/i overskud. Manglende tegn meldes som et antal pr. linje. Grønt vises først, når teksten er rettet. */
-const SAT_FORKERT = new Set(["ekstra", "forkert", "splejs", "sys-ekstra", "stort-ekstra", "afsnit-ekstra", "system"]);
-const MANGLER = new Set(["mangler", "sys-mangler", "stort-mangler", "afsnit-mangler"]);
-function stOf(i) { if (T.phase === "work" || !T.gr) return null; if (T.phase === "done") return T.gr.res[i] === "ok" ? "ok" : null; return T.marks && T.marks.has(i) ? T.gr.res[i] : null; }
+const SAT_FORKERT = new Set(["ekstra", "forkert", "splejs", "stort-ekstra", "afsnit-ekstra"]);
+const MANGLER = new Set(["mangler", "stort-mangler", "afsnit-mangler"]);
+/* "gul" (v3): komma, hvor et punktum eller et bindeord var tydeligere – godkendt, men markeret gult */
+function stOf(i) { if (T.phase === "work" || !T.gr) return null; const r = T.gr.res[i]; if (r === "gul" && T.ans[i] === ",") return "gul"; if (T.phase === "done") return r === "ok" ? "ok" : null; return T.marks && T.marks.has(i) ? r : null; }
+const stCls = st => st === "ok" ? " st-ok" : st === "gul" ? " st-gul" : st ? " st-bad" : "";
+const gulNote = g => g && g.gul && g.gul.length ? '<p class="gulnote">🟨 ' + esc(M.HVORFOR.gul) + "</p>" : "";
 function render() {
   const m = T.m, a = T.ans, fbMode = T.phase !== "work";
   let h = "";
@@ -787,7 +790,7 @@ function render() {
       const g = m.gaps[i];
       if (g.click) {
         const st = stOf(i), editable = T.phase !== "done";
-        const cls = "gap" + (editable ? " c" : "") + (a[i] ? " set" : "") + (st === "ok" ? " st-ok" : st ? " st-bad" : "") + (T.tip === i ? " st-tip" : "") + (a[i] && /[.?!]/.test(a[i]) ? "" : " p");
+        const cls = "gap" + (editable ? " c" : "") + (a[i] ? " set" : "") + stCls(st) + (T.tip === i ? " st-tip" : "") + (a[i] && /[.?!]/.test(a[i]) ? "" : " p");
         h += '<button class="' + cls + '" data-g="' + i + '" aria-label="Mellemrum ' + (i + 1) + '"' + (editable ? "" : " tabindex=\"-1\"") + ">" + esc(a[i] || "") + "</button>";
       }
       h += "</span> ";
@@ -807,9 +810,7 @@ function render() {
       } else h += " ";
     });
   }
-  const sysBox = m.type === "klik" && m.strict ? '<div class="sysbox"><b>Dit system:</b><button data-sys="1" aria-pressed="' + (T.sys === 1) + '"' + (fbMode ? " disabled" : "") + '>Med startkomma</button><button data-sys="0" aria-pressed="' + (T.sys === 0) + '"' + (fbMode ? " disabled" : "") + ">Uden startkomma</button></div>" : "";
-  $("area").innerHTML = sysBox + '<div class="txt" id="txt">' + h + "</div>";
-  $("area").querySelectorAll(".sysbox button").forEach(b => b.onclick = () => { if (T.phase !== "work") return; T.sys = +b.dataset.sys; SND.klik(); render(); });
+  $("area").innerHTML = '<div class="txt" id="txt">' + h + "</div>";
   $("area").querySelectorAll(".gap.c").forEach(b => b.onclick = ev => { ev.stopPropagation(); clickGap(+b.dataset.g, b); });
   $("area").querySelectorAll(".wb").forEach(b => { const f = () => clickWord(+b.dataset.w); b.onclick = f; b.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); f(); } }; });
   $("area").querySelectorAll("button[data-rv]").forEach(b => b.onclick = ev => { ev.stopPropagation(); replikValg(b.dataset.rv); });
@@ -865,7 +866,7 @@ document.addEventListener("click", e => { if (!e.target.closest("#menu")) closeM
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeMenu(); });
 $("sPlay").addEventListener("scroll", closeMenu);
 function controls() {
-  const g = M.grade(T.m, T.ans, T.sys);
+  const g = M.grade(T.m, T.ans);
   const rvMangler = T.rvList.filter(x => !T.rv[x.id]).length;
   let h = "";
   if (T.phase === "work") {
@@ -874,7 +875,7 @@ function controls() {
     h = '<div class="meter" title="Arbejd dig igennem teksten"><i style="width:' + pct + '%"></i></div>' +
       (SV.tips > 0 ? '<button id="bTip" title="Brug én hjælp">💡 ' + SV.tips + "</button>" : "") +
       '<button class="main" id="bAfl" ' + (unlocked ? "" : "disabled") + ">Aflever</button>" +
-      (unlocked ? "" : '<span class="sub" id="lockTxt">' + (!g.chosen ? "Vælg først dit system: med eller uden startkomma." : !g.unlocked ? (T.m.type === "afsnit" ? "Sæt mindst ét afsnit for at aflevere." : "Sæt mindst " + g.need + (T.m.type === "stort" ? " store bogstaver" : " tegn") + " for at aflevere.") : "Vælg først " + rvMangler + (rvMangler === 1 ? " replik" : " replikker") + " (💬).") + "</span>");
+      (unlocked ? "" : '<span class="sub" id="lockTxt">' + (!g.unlocked ? (T.m.type === "afsnit" ? "Sæt mindst ét afsnit for at aflevere." : "Sæt mindst " + g.need + (T.m.type === "stort" ? " store bogstaver" : " tegn") + " for at aflevere.") : "Vælg først " + rvMangler + (rvMangler === 1 ? " replik" : " replikker") + " (💬).") + "</span>");
   } else if (T.phase === "fix") {
     h = '<button class="main" id="bFix">Tjek igen</button>';
   } else {
@@ -884,12 +885,12 @@ function controls() {
   if ($("bAfl")) $("bAfl").onclick = submit;
   if ($("bFix")) $("bFix").onclick = recheck;
   if ($("bNext")) $("bNext").onclick = afterText;
-  if ($("bTip")) $("bTip").onclick = () => { const k = M.tip(T.m, T.ans, null, T.sys); if (k < 0) { flash("Du har sat noget alle de steder, hvor der skal stå noget"); return; } SV.tips--; save(); T.tip = k; render(); flash("💡 Her skal der stå noget"); };
+  if ($("bTip")) $("bTip").onclick = () => { const k = M.tip(T.m, T.ans, null); if (k < 0) { flash("Du har sat noget alle de steder, hvor der skal stå noget"); return; } SV.tips--; save(); T.tip = k; render(); flash("💡 Her skal der stå noget"); };
 }
 function vurder(g) {
   const sat = i => T.m.type === "klik" ? !!T.ans[i] : !!T.ans[i];
   const placed = g.res.map((r, i) => i).filter(i => sat(i)).length;
-  const bad = g.res.map((r, i) => SAT_FORKERT.has(r) && (sat(i) || r === "system") ? i : -1).filter(i => i >= 0);
+  const bad = g.res.map((r, i) => SAT_FORKERT.has(r) && sat(i) ? i : -1).filter(i => i >= 0);
   const miss = g.res.map((r, i) => MANGLER.has(r) ? i : -1).filter(i => i >= 0);
   /* står over halvdelen af elevens tegn forkert, markeres intet – så gæt overalt afslører ikke facit */
   T.blind = bad.length * 2 > Math.max(1, placed);
@@ -897,12 +898,12 @@ function vurder(g) {
   T.miss = miss;
 }
 function submit() {
-  const g = M.grade(T.m, T.ans, T.sys); if (!g.unlocked || T.rvList.some(x => !T.rv[x.id])) return;
+  const g = M.grade(T.m, T.ans); if (!g.unlocked || T.rvList.some(x => !T.rv[x.id])) return;
   closeMenu(); T.tip = -1;
   const secs = (Date.now() - T.t0) / 1000;
   T.first = g.ok; T.gr = g;
   firstResult(g.ok, secs);
-  if (g.ok) { T.phase = "done"; render(); $("fb").innerHTML = '<div class="fb good pop"><b>' + praise() + "</b> " + coinTxt() + "</div>"; return; }
+  if (g.ok) { T.phase = "done"; render(); $("fb").innerHTML = '<div class="fb good pop"><b>' + praise() + "</b> " + coinTxt() + gulNote(g) + "</div>"; return; }
   T.phase = "fix"; vurder(g);
   T.marks.forEach(i => T.tries[i] = 1);
   render(); fbFix(g);
@@ -926,11 +927,11 @@ function fbFix(g) {
     (T.blind ? "Mange af dine tegn står forkert. Læs teksten højt for dig selv, og ret, hvor du hører en pause – så markerer vi de forkerte." :
       (n ? n + (n === 1 ? " af dine tegn står" : " af dine tegn står") + " forkert – de er markeret med rødt. " : "")) +
     (mt && !T.blind ? " " + esc(mt) : "") +
-    (kinds.length && !T.blind ? "<ol>" + kinds.map(k => "<li>" + esc(M.HVORFOR[k]) + "</li>").join("") + "</ol>" : "") + '<p class="sub" style="margin-top:6px">Brug ❓ Reglen, hvis du er i tvivl.</p></div>';
+    (kinds.length && !T.blind ? "<ol>" + kinds.map(k => "<li>" + esc(M.HVORFOR[k]) + "</li>").join("") + "</ol>" : "") + gulNote(g) + '<p class="sub" style="margin-top:6px">Brug ❓ Reglen, hvis du er i tvivl.</p></div>';
 }
 function recheck() {
-  const g = M.grade(T.m, T.ans, T.sys); closeMenu();
-  if (g.ok) { T.phase = "done"; T.gr = g; render(); SND.ok(); $("fb").innerHTML = '<div class="fb good pop"><b>Rettet! Teksten går i tryk.</b> <span class="sub">Point tæller kun første forsøg – men nu sidder reglen bedre.</span></div>'; return; }
+  const g = M.grade(T.m, T.ans); closeMenu();
+  if (g.ok) { T.phase = "done"; T.gr = g; render(); SND.ok(); $("fb").innerHTML = '<div class="fb good pop"><b>Rettet! Teksten går i tryk.</b> <span class="sub">Point tæller kun første forsøg – men nu sidder reglen bedre.</span>' + gulNote(g) + "</div>"; return; }
   T.gr = g; vurder(g);
   T.marks.forEach(i => T.tries[i] = (T.tries[i] || 0) + 1);
   SND.hm(); render(); fbFix(g);
@@ -1126,9 +1127,9 @@ if (!KV.length) { $("le").textContent = "Byen mangler (verden.json). Spørg din 
 if (TEST) window.__rv = {
   get T() { return T; }, get R() { return R; }, get SV() { return SV; }, G, S, M, V, WD, KV, BANK, H, NAMES,
   facit: sys => M.facit(T.m, sys == null ? 1 : sys),
+  grade: () => M.grade(T.m, T.ans),
   set(a) { T.ans = a.slice(); render(); },
   vaelgFacit: () => T.order.indexOf(T.o.facit),
-  sys(k) { const b = document.querySelector('.sysbox button[data-sys="' + k + '"]'); if (b) b.click(); },
   objs: () => objs().map(o => ({type: o.type, vi: o.vi, x: o.x, y: o.y, id: o.sted ? o.sted.id : o.type + ":" + o.vi + (o.ch ? ":" + o.ch : ""), label: o.label, marker: o.marker, skjult: !!o.skjult})),
   maal: vi => { const m = maal(vi); return m && (m.type === "sted" ? m.sted.id : m.type); },
   gaade: vi => gaade(vi),

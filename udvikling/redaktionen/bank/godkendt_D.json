@@ -652,7 +652,7 @@
    "Jeg spurgte, om han var nervøs!"
   ],
   "facit": "Jeg spurgte, om han var nervøs.",
-  "forklaring": "Sætningen fortæller om et spørgsmål, men stiller det ikke selv. Derfor slutter den med punktum. Kommaet foran om er valgfrit.",
+  "forklaring": "Sætningen fortæller om et spørgsmål, men stiller det ikke selv. Derfor slutter den med punktum. Foran om står startkomma.",
   "delregel": "indirekte-spoergsmaal"
  },
  {
@@ -876,7 +876,7 @@
    "Ved du, hvem der vandt kagekonkurrencen?"
   ],
   "facit": "Ved du, hvem der vandt kagekonkurrencen?",
-  "forklaring": "Hele sætningen begynder med ved du og spørger lytterne. Derfor slutter den med spørgsmålstegn. Kommaet foran hvem er valgfrit.",
+  "forklaring": "Hele sætningen begynder med ved du og spørger lytterne. Derfor slutter den med spørgsmålstegn. Foran hvem står startkomma.",
   "delregel": "spoergsmaal"
  },
  {
