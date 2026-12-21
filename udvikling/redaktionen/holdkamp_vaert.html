@@ -312,8 +312,11 @@ function sendP(id) {
   s.spV = 0; spand(); SPAND.t -= 2;
   s.udsat = 0;
   s.busy = true; s.dirty = false;
-  const kode = H.kode, obj = personlig(H.sp[id]);
-  VK.lukTil(id, obj).then(p => { if (p && H && H.kode === kode) { traf(2); return pch(id).send({type: "broadcast", event: "p", payload: p}); } })
+  const kode = H.kode, obj = personlig(H.sp[id]), spx = H.sp[id];
+  VK.lukTil(id, obj).then(p => { if (p && H && H.kode === kode) { traf(2);
+      /* fartkontrol: en ny placering kan eleven først gå fra, når den er sendt (private svar kan vente et par sek.) */
+      if (obj.pos && spx && spx.gr && spx.gr.m === "start" && !spx.gr.sendt && obj.pos.n === spx.gn) { spx.gr.t = Math.max(spx.gr.t, now()); spx.gr.sendt = true; }
+      return pch(id).send({type: "broadcast", event: "p", payload: p}); } })
     .catch(() => {}).then(() => { s.busy = false; s.sidst = now(); if (s.dirty) sendP(id); });
 }
 function sendHold(h) { if (h) h.med.forEach(sendP); }
@@ -382,7 +385,7 @@ function modtag(p) {
 function placer(sp) {
   const h = holdAf(sp.id); if (!h) return;
   const p = G.start(lay(), H.hold.indexOf(h), h.med.indexOf(sp.id));
-  sp.g = {x: p.x, y: p.y, vx: 0, vy: 0, tx: null, ty: null, sti: []}; sp.gn = (sp.gn || 0) + 1; sp.gt = 0; sp.gr = {x: p.x, y: p.y, t: now()};
+  sp.g = {x: p.x, y: p.y, vx: 0, vy: 0, tx: null, ty: null, sti: []}; sp.gn = (sp.gn || 0) + 1; sp.gt = 0; sp.gr = {x: p.x, y: p.y, t: now(), m: "start"};
 }
 function modtagPos(sp, p) {
   const ps = num(p.ps); if (ps <= (sp.ps || 0)) return;
@@ -399,7 +402,7 @@ function modtagPos(sp, p) {
   const L = lay(), x = Math.max(G.PR, Math.min(G.W - G.PR, e.x)), y = Math.max(G.PR, Math.min(G.H - G.PR, e.y));
   /* v3.1 (B4): fartkontrol – ingen kan flytte sig længere end farten tillader siden sidste melding (+ ½ sek. net og 40 px) */
   if (!muligt(sp, x, y)) { retPos(sp); return; }
-  if (!G.kollider(L, x, y)) { sp.g.x = x; sp.g.y = y; sp.gr = {x, y, t: now()}; }
+  if (!G.kollider(L, x, y)) { sp.g.x = x; sp.g.y = y; sp.gr = {x, y, t: now(), m: e.tx != null ? "klik" : e.vx || e.vy ? "gaar" : "stille"}; }
   const cl = v => Math.max(-1, Math.min(1, v));
   sp.g.vx = cl(e.vx); sp.g.vy = cl(e.vy);
   sp.g.tx = e.tx == null ? null : Math.max(0, Math.min(G.W, e.tx)); sp.g.ty = e.tx == null ? null : Math.max(0, Math.min(G.H, e.ty));
@@ -410,11 +413,26 @@ function modtagPos(sp, p) {
   if (num(p.pv) < sp.pv && siden > 3000) sendP(sp.id);
 }
 /* kan eleven være nået hertil siden sidste godkendte melding? */
-function muligt(sp, x, y) { if (FRI || !sp.gr) return true; return Math.hypot(x - sp.gr.x, y - sp.gr.y) <= G.FART * ((now() - sp.gr.t) / 1000 + 0.5) + 40; }
+/* opfølgning runde 2 (snyd A): tiden regnes fra den seneste mulige bevægelse, ikke kun fra sidste godkendte melding.
+   Eleven sender straks, når den begynder at gå (dog højst hvert posMs × 1,2, og først 0–3 sek. efter en ny placering).
+   - stille: er der gået mere end ét interval, ville en rigtig elev have meldt starten – så kun net-tillægget
+   - start (ny placering/rettelse): samme regel, men med de 0–3 sek. ekstra (+ 1 sek. net), regnet fra da placeringen blev sendt
+   - går (fast retning): en gående elev melder sig mindst hvert max(2 sek., interval) – loft derefter
+   - klik: værten regner selv figuren frem ad stien – som før */
+let posMsHist = {v: 0, t: 0}; const RETLOG = [];
+const notePosMs = ms => { const t = now(); if (ms >= posMsHist.v || t - posMsHist.t > 15000) posMsHist = {v: ms, t}; return ms; };
+function muligt(sp, x, y) {
+  if (FRI || !sp.gr) return true;
+  const I = Math.max(G.POS_MIN_MS, posMsHist.v, posMs()) * 1.2 / 1000, dt = (now() - sp.gr.t) / 1000, m = sp.gr.m;
+  const de = m === "stille" ? (dt <= I + 0.6 ? dt : 0) : m === "start" ? (dt <= I + 4.1 ? dt : 0) : m === "gaar" ? Math.min(dt, Math.max(2, I) + 0.6) : dt;
+  const d = Math.hypot(x - sp.gr.x, y - sp.gr.y), ok = d <= G.FART * (de + 0.5) + 40;
+  /*TEST*/ if (TEST && !ok) RETLOG.push({m, dt: +dt.toFixed(2), I: +I.toFixed(2), d: Math.round(d), maks: Math.round(G.FART * (de + 0.5) + 40)}); /*/TEST*/
+  return ok;
+}
 /* umulig position: værten beholder sin – og retter elevens figur (ny placering = nyt nummer, så gamle positioner afvises) */
 function retPos(sp) {
   if (sp.retT && now() - sp.retT < 1500) return; sp.retT = now();
-  simGulv(); sp.g.vx = sp.g.vy = 0; sp.g.tx = sp.g.ty = null; sp.g.sti = []; sp.gn++; sp.gr = {x: sp.g.x, y: sp.g.y, t: now()}; posDirty = true; sendP(sp.id);
+  simGulv(); sp.g.vx = sp.g.vy = 0; sp.g.tx = sp.g.ty = null; sp.g.sti = []; sp.gn++; sp.gr = {x: sp.g.x, y: sp.g.y, t: now(), m: "start"}; posDirty = true; sendP(sp.id);
 }
 /* B14: koden/smedjen bærer elevens egen position – godtages, hvis den er mulig (så værtens forsinkede figur ikke spærrer døren) */
 function snap(sp, g, gn) {
@@ -422,7 +440,7 @@ function snap(sp, g, gn) {
   const e = G.udpak(g); if (!e || (gn != null && num(gn) !== sp.gn)) return;
   simGulv();
   const ok = FRI || Math.hypot(e.x - sp.g.x, e.y - sp.g.y) <= G.FART * Math.min(6, (now() - (sp.gt || sp.gr && sp.gr.t || now())) / 1000 + 0.5) + 40;
-  if (ok && muligt(sp, e.x, e.y) && !G.kollider(lay(), e.x, e.y)) { Object.assign(sp.g, {x: e.x, y: e.y, vx: 0, vy: 0, tx: null, ty: null, sti: []}); sp.gr = {x: e.x, y: e.y, t: now()}; sp.gt = now(); posDirty = true; }
+  if (ok && muligt(sp, e.x, e.y) && !G.kollider(lay(), e.x, e.y)) { Object.assign(sp.g, {x: e.x, y: e.y, vx: 0, vy: 0, tx: null, ty: null, sti: []}); sp.gr = {x: e.x, y: e.y, t: now(), m: "stille"}; sp.gt = now(); posDirty = true; }
 }
 let simT = 0;
 function simGulv() {
@@ -744,7 +762,7 @@ function gulvTilstand() {
   if (H.fase !== "runde") return {};
   simGulv();
   const g = {}; for (const sp of Object.values(H.sp)) if (sp.g && holdAf(sp.id)) g[sp.id] = G.pak(sp.g);
-  return {gulv: {k: lay().k, seed: lay().seed}, g, posMs: posMs(), smr: SMEDJE_RUNDE};
+  return {gulv: {k: lay().k, seed: lay().seed}, g, posMs: notePosMs(posMs()), smr: SMEDJE_RUNDE};
 }
 
 /* ---------- uret (Web Worker, så det ikke går i stå i en skjult fane) ---------- */
@@ -966,7 +984,7 @@ addEventListener("beforeunload", gem);
 boot();
 
 /*TEST*/
-if (TEST) window.__hk = {get H() { return H; }, G, lay, fri: v => { FRI = !!v; }, rydFrakoblede, elevLink: () => elevLink(), aktivElev, UDLOG, POSLOG, simGulv, trafSek, vedDoer: hi => vedDoer(H.hold[hi]), vedSmedje: hi => vedSmedje(H.hold[hi]), smedjeEmne: hi => smedjeEmne(H.hold[hi]), posMs, tick, model, DELE, BYID, MISSIONER, point, rundePoint, laase, laaseTid, rangering, antalHold, lavHold, flyt, feedback, san, personlig,
+if (TEST) window.__hk = {get H() { return H; }, G, lay, fri: v => { FRI = !!v; }, rydFrakoblede, elevLink: () => elevLink(), RETLOG, aktivElev, UDLOG, POSLOG, simGulv, trafSek, vedDoer: hi => vedDoer(H.hold[hi]), vedSmedje: hi => vedSmedje(H.hold[hi]), smedjeEmne: hi => smedjeEmne(H.hold[hi]), posMs, tick, model, DELE, BYID, MISSIONER, point, rundePoint, laase, laaseTid, rangering, antalHold, lavHold, flyt, feedback, san, personlig,
   facit: (id, sys) => { const m = model(id); return m ? {ans: M.facit(m, sys == null ? 1 : sys), type: m.type} : null; },
   laasKode: mid => MISSIONER.find(m => m.id === mid).laas.kode[0], kodeTjek: (mid, t) => { const L = MISSIONER.find(m => m.id === mid).laas; return M.kodeOK(t, L.kode, L.afledere || [], KODE_OPT); }};
 /*/TEST*/

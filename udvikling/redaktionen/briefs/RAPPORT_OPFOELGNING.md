@@ -23,3 +23,12 @@ test_motor 10211 ok · test_saetning BESTÅET · blind_c 0 falske · test_v2 206
 - b7.js (nu rettet til at teste repoet; rb.js/lib.js taster hele koden): 0 af 3 fanget – alle 3 kommer ind hos den rigtige vært, mens angriberen sender hvert 300 ms. b7_kuncifre.js (kun 5 cifre): 0 af 3 låst, alle får beskeden.
 - test_holdkamp: 143 ✓ (4 nye tjek: tavlens 3 tegn, taste med 3 tegn, kun cifre, forkerte tegn).
 - Kendt grænse: 3 tegn = 15 bit. En angriber, der ser tavlen, kan i princippet generere nøgler, til de 3 tegn passer (~30.000 forsøg i snit). Kræver kode, der kører i minutter; QR-linket (48 bit) er stadig det sikre.
+
+## 4. Fartkontrol i modtagPos (MINDRE) – rettet
+`muligt()` regner nu fra den seneste *mulige* bevægelse efter, hvad den sidst godkendte melding viste (`sp.gr.m`):
+- stille: er der gået mere end ét interval (posMs × 1,2, max over 15 s), ville en ærlig elev have meldt starten → kun net-tillæg (½ s + 40 px).
+- start (ny placering/rettelse): samme, men + 0–3 s spredning + 1 s net, regnet fra da placeringen faktisk blev sendt (private svar kan vente i spanden).
+- går: loft max(2 s, interval) + 0,6 s. klik: som før (værten regner stien frem).
+TEST-krog `__hk.RETLOG` logger afviste positioner.
+- snyd A (R2/snyd_A.js): teleport afvist (holdet når aldrig døren). Før: hele holdet ved døren efter 552 ms.
+- Falske afvisninger (R2/aerlig.js, ærlige elever med piletaster + klik, 70 s, net 40–500 ms): 6, 6, 15, 15, 15, 30 elever → 0 rettelser. (Første udkast uden "regnet fra afsendelse" gav 1 falsk rettelse ved 15.)
