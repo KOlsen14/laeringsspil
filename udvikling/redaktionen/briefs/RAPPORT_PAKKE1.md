@@ -25,6 +25,7 @@ Status: FÆRDIG. Alle punkter A1–A11 er rettet og testet mod mocken. SQL'en er
 
 ## Afhænger af pakke 2 (lead-besked 21.12)
 `smedTjek` bruger `S0.pointOk` og `S0.aabneSpoergsmaal` fra pakke 2's saetning.js (c4f6a1f): `opnaaet = pointOk && !sikre.length && k.ok(S0)`. Åbne kommaspørgsmål vises som gule spørgsmål ("Smeden har et spørgsmål til dig"), og eleven får hverken mønter eller "Videre", før de er løst. Mangler felterne (ældre saetning.js i denne gren), falder koden tilbage til `pointOk = ingen sikre fejl`, så grenen virker alene. **Den fulde virkning forudsætter, at pakke 2 er merget.**
+Prøve-merge med c4f6a1f (lokal, ikke pushet): ingen konflikter, test_v2 206 ok, test_motor ok. I byen giver "Viggo og Asta, fandt boldene …, fordi de ledte." nu et gult spørgsmål, 0 mønter, intet "Videre", og smeden er ikke klaret.
 
 ## Test
 - `python3 build.py && python3 build.py --test`: ok (300 opgaver).
