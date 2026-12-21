@@ -1,10 +1,22 @@
 /* Sætningsretteren – analyserer elevens egne sætninger (7.–8. kl.).
-   analyser(tekst) → {saetninger:[{tekst, start, slut, dele, struktur, kommaFejl, spoergsmaal, andreFejl, niveau, stjerner, point, ros}], point}
+   analyser(tekst) → {saetninger:[{tekst, start, slut, dele, struktur, kommaFejl, spoergsmaal, andreFejl, niveau, stjerner, point, ros, pointOk, aabneSpoergsmaal, pointHvisRigtigt, stjernerHvisRigtigt}], point}
    Ren logik – ingen DOM. Virker i node (require) og i browseren (window.SAETNING), samme UMD-mønster som motor.js.
    Norm: DSN "Komma – basisreglerne" (sept. 2025) + spillets valg: STARTKOMMA KRÆVES altid (DESIGN_V3 §1–2).
    Princip: kun sikre fejl er "fejl" (sikker:true); alt andet er spørgsmål (sikker:false). Hellere spørge end dømme forkert.
    Metode: indledere + "grundled + udsagnsled"-tjek (DSN: en ledsætning har grundled og udsagnsled og kan ikke stå alene),
-   ordstilling (helsætning efter forfelt: udsagnsled før grundled = inversion) til at finde, hvor hovedsætningen fortsætter. */
+   ordstilling (helsætning efter forfelt: udsagnsled før grundled = inversion) til at finde, hvor hovedsætningen fortsætter.
+
+   v3 PAKKE 2 – felter pr. sætning, som byens smed og holdkampens smedje skal bruge (REVIEW_V3 C1/C2):
+     pointOk            true  = ingen sikre fejl OG ingen åbne spørgsmål → point/stjerner/krav må gives.
+                        false = der er en sikker fejl, eller et spørgsmål står åbent. Så er point = 0 og stjerner = 0.
+     aabneSpoergsmaal   [{pos, slut, slags, besked}] – de spørgsmål, der spærrer for point (kommaspørgsmål, komma mellem
+                        grundled og udsagnsled, opremsning, bynavn med lille bogstav, mangler hovedsætning).
+                        Det gule "punktum-mulighed" (komma mellem to helsætninger uden bindeord) spærrer IKKE (Kims regel: godkendt, gul).
+     pointHvisRigtigt   de point, sætningen giver, hvis eleven har tjekket spørgsmålene og de viser sig at være i orden
+     stjernerHvisRigtigt  ditto for stjerner (= niveau, når der ingen sikre fejl er).
+   Brug: giv kun stjerner, mønter, smedje-point og "krav opfyldt", når S.pointOk er true. Byen: opnaaet = S.pointOk && k.ok(S).
+   Holdkampen bruger S.point, som allerede er 0, når pointOk er false.
+   En ledsætning tæller kun i belønningen, når den har et udsagnsled og indhold efter det (eller mindst 3 ord): "som er," tæller ikke. */
 (function (root) {
 "use strict";
 const W = s => new Set(s.split(/\s+/).filter(Boolean));
@@ -47,6 +59,18 @@ const HILSEN = W("hej hey hi halløj kære godmorgen godaften tak ja nej jo okay
 const ARTPOSS = W("en et min mit mine din dit dine hans hendes vores jeres deres sin sit sine denne dette disse hver hvert");
 const IMPER = W("spørg kom gå se hør tag giv lad husk pas stop skynd vent hjælp prøv sig ring skriv læs find tænk kig luk åbn sæt hold spis drik løb ryd");
 const KOMPAR = W("så samme lige ligeså såvel akkurat både");
+const AUX = W("er var har havde kan kunne skal skulle vil ville må måtte bliver blev får fik gør gjorde");   /* kræver noget efter sig */
+const TILTALE = W("lillebror lillesøster storebror storesøster bror søster mor far mormor morfar farmor farfar skat ven venner makker søs alle allesammen");
+const DU_ORD = W("du dig din dit dine jer jeres");
+/* byer og lande, der ikke også er almindelige ord (ikke fx skive, give, greve, rom, hals, vejen, odder) → spørgsmål ved lille bogstav */
+const BYER = W(`danmark sverige norge tyskland england frankrig spanien italien grækenland tyrkiet polen holland belgien finland island grønland
+ færøerne usa amerika kina japan indien rusland ukraine portugal schweiz østrig skotland irland irak iran syrien afghanistan somalia egypten
+ canada mexico brasilien argentina australien afrika europa asien london paris berlin stockholm oslo hamborg madrid barcelona
+ københavn kbh aarhus århus odense aalborg ålborg esbjerg randers kolding horsens vejle fredericia silkeborg herning roskilde næstved viborg
+ holstebro køge slagelse hillerød svendborg hjørring haderslev sønderborg aabenraa åbenrå billund grindsted varde ringkøbing thisted
+ kalundborg helsingør hørsholm lyngby glostrup ishøj skanderborg hedensted juelsminde børkop ikast tønder fanø rømø bornholm rønne
+ samsø ærø skagen frederikshavn middelfart nyborg faaborg fåborg ribe struer lemvig skjern grenaa grenå ebeltoft hobro nakskov maribo
+ holbæk ringsted sorø vordingborg frederikssund taastrup ballerup legoland`);
 
 /* ---------- ordklasse-tjek ---------- */
 const isCap = w => /^\p{Lu}/u.test(w);
@@ -82,8 +106,8 @@ function splitSaetninger(t) {
       const before = t.slice(0, m.index + 1), next = t.slice(end).match(/^\s*(\S)/);
       const nc = next ? next[1] : "";
       if (m[0][0] === "." && m[0].length === 1 && nc) {
-        const fork = /\d\.$/.test(before) || FORK.test(before), initial = /(^|\s)\p{Lu}\.$/u.test(before);
-        if (initial && /\p{Lu}/u.test(nc)) continue;
+        const fork = /\d\.$/.test(before) || FORK.test(before), initial = /(^|[\s.])\p{Lu}\.$/u.test(before);
+        if (initial) continue;   /* forbogstav + punktum (H.C., A.P., Anna B.) deler aldrig sætningen */
         if (fork && !/\p{Lu}/u.test(nc)) continue;
       }
       const citat = /["»«”“']$/.test(m[0]);
@@ -257,10 +281,15 @@ const B = {
   "mangler-komma-bindeord": (a) => `Efter '${a}' kommer en ny hovedsætning med sit eget grundled og udsagnsled. Sæt komma foran '${a}'.`,
   "mangler-komma-bindeord?": (a) => `Kommer der en ny hovedsætning efter '${a}'? Så skal der komma foran '${a}'.`,
   "overfl-efter-indleder": (a) => `Der skal ikke være komma lige efter '${a}'. Kommaet står foran ledsætningen, ikke inde i den.`,
-  "overfl-og": (a) => `Kommer der et nyt grundled efter '${a}'? Hvis ikke (fx en opremsning, eller samme person gør to ting), skal der ikke komma foran '${a}'.`,
+  "overfl-og": (a) => `Kommer der et nyt grundled efter '${a}'? Hvis ikke (fx en opremsning eller samme person, der gør to ting), skal der ikke komma foran '${a}'.`,
   "overfl-at": () => `Kommer der et grundled efter 'at'? Hvis ikke (fx 'at vinde'), er det ikke en ledsætning – så skal der ikke komma.`,
   "overfl-forfelt": () => `Står der en ledsætning før kommaet? Hvis ikke, skal der ikke komma her.`,
-  "overfl-som": () => `Kommer der et udsagnsled efter 'som'? Hvis ikke, er det en sammenligning – så skal der ikke komma.`,
+  "overfl-som": () => `Starter der en ledsætning ved 'som' (fx 'som jeg læste', 'som bor her')? Hvis ikke – fx 'lige så høj som', 'arbejder som lærer' – skal der ikke komma.`,
+  "overfl-grundled": (a, o) => `Står kommaet mellem grundleddet '${a}' og udsagnsleddet '${o}'? Der skal ikke komma mellem grundled og udsagnsled.`,
+  "navn": (a) => `Er '${a}' navnet på en by eller et land? Så skal det skrives med stort.`,
+  "svarord": (a) => `Står '${a}' for sig selv som svar? Så skal der komma efter '${a}'.`,
+  "tiltale": (a) => `Taler du til '${a}'? Så skal der komma efter navnet.`,
+  "aabent": () => `Næsten! Læs spørgsmålet, ret kommaet, hvis det er forkert, og tryk igen.`,
   "overfl-for-at": () => `'for at' + navnemåde (fx 'for at se') er ikke en ny sætning. Skal kommaet væk?`,
   "overfl-genstand": (a) => `Står kommaet lige efter udsagnsleddet '${a}'? Mellem udsagnsled og genstandsled skal der ikke komma.`,
   "overfl-opremsning": () => `I en opremsning skal der ikke komma foran 'og'.`,
@@ -274,6 +303,12 @@ const B = {
   "slut-tegn": () => `Sætningen skal slutte med punktum, spørgsmålstegn eller udråbstegn.`
 };
 
+/* "Læg dig ned, lillebror, og sluk lyset": kommaet foran og lukker en tiltale – ikke et overflødigt komma */
+function tiltaleFoer(ws, i, u0) {
+  const p = ws[i - 1]; if (!p || !p.cb || i - 1 <= u0) return false;
+  if (!((isCap(p.w) && !FUNC.has(p.l)) || TILTALE.has(p.l))) return false;
+  return IMPER.has(ws[u0].l) || ws.slice(u0, i - 1).some(y => DU_ORD.has(y.l) || y.w === "I");
+}
 /* ---------- analyse af én enhed (sætning, eller replik/anførende del) ---------- */
 function analyserEnhed(ws, u0, u1, R) {
   const clauses = [], own = new Array(ws.length).fill(null);
@@ -320,14 +355,16 @@ function analyserEnhed(ws, u0, u1, R) {
       const ls = lsStart(ws, i, u0);
       if (ls) {
         const T = top();
-        let pending = !T.hasVerb, type = "LS";
+        let pending = !T.hasVerb, type = "LS", flyt = 0;
         if (pending && T.words > 0) {
           /* indskudt kun hvis det, der står foran, ligner et grundled (kort, uden udsagnsled) */
           const pre = ws.slice(T.firstIdx, i);
-          if (pre.length <= 5 && !pre.some(y => verbForm(y.w, "exp") && !NONVERB.has(y.l))) type = "LS-indskudt"; else { pending = false; T.hasVerb = true; }
+          if (pre.every(y => PRAEMOD.has(y.l)) && !x.cb) { type = "LS"; flyt = pre.length; }   /* "Lige da jeg kom ind, …" = ledsætning først */
+          else if (pre.length <= 5 && !pre.some(y => verbForm(y.w, "exp") && !NONVERB.has(y.l))) type = "LS-indskudt"; else { pending = false; T.hasVerb = true; }
         }
         if (ls.intro === "jo") pending = true;
         const C = mk(type, {intro: ls.intro, introIdx: i, verb: ls.verb, parent: T, pending, sikker: ls.sikker});
+        if (flyt) { for (let k = i - flyt; k < i; k++) own[k] = C; C.firstIdx = i - flyt; C.words = flyt; T.words = 0; }   /* "Lige" hører til ledsætningen */
         /* startkomma */
         if (i > u0 && !x.cb) {
           const pv = ws[i - 1];
@@ -356,10 +393,15 @@ function analyserEnhed(ws, u0, u1, R) {
           const efterLS = T.type !== "HS" && T.type !== "HS-sideordnet";
           const C = mk("HS-sideordnet", {intro: x.l, introIdx: i, verb: v, hasVerb: false});
           stack = [C];
-          if (!x.cb) fejl(ws[i - 1].e, x.w, "mangler-komma-bindeord", !efterLS, B[efterLS ? "mangler-komma-bindeord?" : "mangler-komma-bindeord"](x.w));
+          /* efter en at-ledsætning: "at det er svært men jeg øver mig" – komma foran men kræves, hvad enten men binder til hovedsætningen
+             eller til ledsætningen (to sætninger med hvert sit grundled). Derfor sikker. ("og" holdes som spørgsmål.) */
+          const nyS = ws[i + 1] && (PRON_STAERK.has(ws[i + 1].l) || ws[i + 1].w === "I" || (isCap(ws[i + 1].w) && !FUNC.has(ws[i + 1].l)));
+          const sikkerEfterAt = efterLS && x.l === "men" && T.intro === "at" && T.hasVerb && nyS && v === i + 2;
+          const sik = !efterLS || sikkerEfterAt;
+          if (!x.cb) fejl(ws[i - 1].e, x.w, "mangler-komma-bindeord", sik, B[sik ? "mangler-komma-bindeord" : "mangler-komma-bindeord?"](x.w));
         }
         skip.add(v); handled = true;
-      } else if (x.cb && /^(og|eller)$/.test(x.l) && v < 0 && !(i + 1 < u1 && LSORD.has(ws[i + 1].l))) {
+      } else if (x.cb && /^(og|eller)$/.test(x.l) && v < 0 && !(i + 1 < u1 && LSORD.has(ws[i + 1].l)) && !tiltaleFoer(ws, i, u0)) {
         const vp = i + 1 < u1 && verbForm(ws[i + 1].w, "strict");
         fejl(x.cbPos, x.w, "overflødigt", false, vp ? B["overfl-og"](x.w) : B["overfl-opremsning"]());
       }
@@ -392,7 +434,8 @@ function analyserEnhed(ws, u0, u1, R) {
         fejl(ws[i - 1].e, x.w, "mangler-startkomma", false, B["uden-indleder-rel"](x.w)); handled = true;
       }
     }
-    if (!handled && !x.cb && i > u0 && SIGE.has(ws[i - 1].l) && top().hasVerb && top().verb === i - 1 && PRON_STAERK.has(x.l)) {
+    const inversion = () => { const f = ws[top().firstIdx]; return f && (/^(det|den|dette|her|der|nu|så|da|derfor|bagefter)$/.test(f.l) || PRAEP.has(f.l)); };   /* "Det ved jeg ikke" */
+    if (!handled && !x.cb && i > u0 && SIGE.has(ws[i - 1].l) && top().hasVerb && top().verb === i - 1 && PRON_STAERK.has(x.l) && !inversion()) {
       const s = subjectAt(ws, i, u0);
       if (s && s.verb >= 0) {
         const C = mk("LS", {intro: null, introIdx: i, verb: s.verb, parent: top(), hasVerb: true}); stack.push(C); skip.add(s.verb);
@@ -426,6 +469,36 @@ function analyserEnhed(ws, u0, u1, R) {
   }
   /* oprydning: ledsætning der aldrig blev afløst → ikke indskudt alligevel */
   for (const c of clauses) if (c.pending && c.type === "LS-indskudt") c.type = "LS";
+  /* svarord og tiltale først uden komma: "Ja jeg kommer", "Sara kan du …?" → spørgsmål */
+  if (u1 - u0 >= 3 && !ws[u0 + 1].cb) {
+    const a0 = ws[u0], a1 = ws[u0 + 1];
+    if (/^(ja|nej)$/.test(a0.l) && (PRON_STAERK.has(a1.l) || a1.w === "I" || /^(det|den|der)$/.test(a1.l)) && verbForm(ws[u0 + 2].w, "exp"))
+      fejl(a0.e, a1.w, "mangler-komma-svarord", false, B["svarord"](a0.w));
+    else if (isCap(a0.w) && !FUNC.has(a0.l) && !VERB.has(a0.l) && !IMPER.has(a0.l) && VERB.has(a1.l) && /^(du|i)$/.test(ws[u0 + 2].l) && /\?/.test(R.tekst))
+      fejl(a0.e, a1.w, "mangler-komma-tiltale", false, B["tiltale"](a0.w));
+  }
+  /* C2: snyd med afbrudte ledsætninger og komma mellem grundled og udsagnsled */
+  for (const c of clauses) {
+    const v = c.verb;
+    if (c.type.startsWith("LS")) {
+      let efter = 0; for (let k = u0; k < u1; k++) if (own[k] === c && k > v) efter++;
+      if (!c.hasVerb || v < 0) c.tom = true;                                   /* "da vi," – intet udsagnsled */
+      else if (efter === 0 && AUX.has(ws[v].l) && (c.words < 3 || (/^(er|var|bliver|blev)$/.test(ws[v].l) && c.intro && !HV.has(c.intro) && !/^(som|der|end|ligesom|jo)$/.test(c.intro)))) {   /* "som er," / "at det er," – udsagnsled uden indhold */
+        c.tom = true;
+        spm(ws[c.introIdx].s, ws[v].e, "tom-ledsaetning", `Ledsætningen '${ws[c.introIdx].w} ${ws[v].w}' virker ufærdig. Mangler der noget efter '${ws[v].w}'?`);
+      }
+    }
+    if (v > u0 && v < u1 && ws[v].cb) {
+      const pI = v - 1, p = ws[pI];
+      const erGrundled = own[pI] === c && (SUBJ.has(p.l) || p.w === "I" || (isCap(p.w) && !FUNC.has(p.l) && pI > u0)
+        || (pI - 1 >= u0 && own[pI - 1] === c && DET.has(ws[pI - 1].l) && isNounish(p.w)));
+      const intro = pI === c.introIdx && !/^(der|som)$/.test(p.l);
+      let indskud = false; for (let k = pI; k > u0 && own[k] === c && k > c.introIdx; k--) if (ws[k].cb) { indskud = true; break; }   /* "Min ven, Emil, bor" */
+      if (indskud) continue;
+      if (erGrundled && !intro && !PRON_STAERK.has((ws[v + 1] || {}).l || "") && !R.kommaFejl.some(f => f.pos === ws[v].cbPos))
+        fejl(ws[v].cbPos, ws[v].w, "overflødigt", false, B["overfl-grundled"](p.w, ws[v].w));
+    }
+  }
   /* opremsning af navne uden komma: "Sara Ali og Emma" */
   for (let i = u0; i + 3 < u1; i++) if (isCap(ws[i].w) && isCap(ws[i + 1].w) && ws[i + 2].l === "og" && isCap(ws[i + 3].w) && !ws[i + 1].cb && i > u0 && !FUNC.has(ws[i].l) && !FUNC.has(ws[i + 1].l)) spm(ws[i].e, ws[i + 1].s, "opremsning", B.opremsning());
   return {clauses, own};
@@ -434,8 +507,8 @@ function analyserEnhed(ws, u0, u1, R) {
 /* ---------- belønning ---------- */
 function vurder(clauses) {
   const hs = clauses.filter(c => (c.type === "HS" || c.type === "HS-sideordnet") && !c.splejs && c.words > 0).length;
-  const ls = clauses.filter(c => c.type === "LS" || c.type === "LS-indskudt").length;
-  const ind = clauses.filter(c => c.type === "LS-indskudt").length;
+  const ls = clauses.filter(c => (c.type === "LS" || c.type === "LS-indskudt") && !c.tom).length;   /* tomme ledsætninger tæller ikke (C2) */
+  const ind = clauses.filter(c => c.type === "LS-indskudt" && !c.tom).length;
   let n;
   if (ls === 0) n = 1;
   else if (ls === 1) n = (ind ? 3 : 2) + (hs >= 2 ? 1 : 0);
@@ -443,6 +516,7 @@ function vurder(clauses) {
   else n = 5;
   return {niveau: n, hs, ls, ind};
 }
+const SPAERRER = W("opremsning navn mangler-hs tom-ledsaetning");   /* spørgsmål (ud over kommaFejl), der spærrer for point; ikke punktum-mulighed og spoergsmaalstegn */
 const POINT = [0, 1, 2, 3, 5, 8];   /* to korrekt kommaterede helsætninger (med bindeord) giver 2 i stedet for 1 */
 const ROS = ["", "klar og tydelig. Byg videre med en ledsætning (fx med 'fordi' eller 'når')", "god konstruktion!", "flot konstruktion!", "stærk konstruktion!", "mesterkonstruktion!"];
 
@@ -456,6 +530,7 @@ function analyser(tekst) {
     const f = R.tekst.search(/\S/);
     if (!ws.length) continue;   /* kun tegn – ingen sætning */
     if (f >= 0 && /\p{Ll}/u.test(R.tekst[f])) { const m = R.tekst.slice(f).match(/^\p{L}+/u); R.andreFejl.push({pos: s + f, slut: s + f + (m ? m[0].length : 1), slags: "stort-bogstav", sikker: true, besked: B["stort-bogstav"]()}); }
+    for (let i = 1; i < ws.length; i++) if (BYER.has(ws[i].w) && !ws[i].brk) R.spoergsmaal.push({pos: ws[i].s, slut: ws[i].e, slags: "navn", besked: B.navn(ws[i].w)});
     if (!/[.?!]["»«”“')]*$/.test(R.tekst)) R.andreFejl.push({pos: e, slut: e, slags: "slut-tegn", sikker: true, besked: B["slut-tegn"]()});
     if (/\.$/.test(R.tekst) && ws.length && !ws.some(y => y.cb || y.brk)) {
       const w0 = ws[0];
@@ -500,8 +575,13 @@ function analyser(tekst) {
     } else {
       R.point = POINT[v.niveau] + (v.niveau === 1 && v.hs >= 2 ? 1 : 0);
       R.ros = "Din sætning: " + beskriv + " – " + ROS[v.niveau];
-      if (R.kommaFejl.length) R.ros += " Kig lige på det gule spørgsmål.";
     }
+    /* C1: et åbent spørgsmål spærrer for point og stjerner, til eleven har rettet (eller tjekket) det */
+    R.aabneSpoergsmaal = R.kommaFejl.filter(x => !x.sikker).map(x => ({pos: x.pos, slut: x.pos + 1, slags: x.slags, besked: x.besked}))
+      .concat(R.spoergsmaal.filter(q => SPAERRER.has(q.slags)).map(q => ({pos: q.pos, slut: q.slut, slags: q.slags, besked: q.besked})));
+    R.pointHvisRigtigt = R.point; R.stjernerHvisRigtigt = R.stjerner;
+    R.pointOk = !sikre.length && !R.andreFejl.length && !R.aabneSpoergsmaal.length;
+    if (!R.pointOk && R.point > 0) { R.point = 0; R.stjerner = 0; R.ros = B.aabent(); }
     R.kommaFejl.sort((a, b) => a.pos - b.pos);
     out.saetninger.push(R);
     out.point += R.point;

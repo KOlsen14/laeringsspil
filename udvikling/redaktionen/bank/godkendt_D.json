@@ -140,7 +140,7 @@
    "Batteriet er ladet op. Kameraet står rigtigt. Nu mangler vi kun dig."
   ],
   "facit": "Batteriet er ladet op. Kameraet står rigtigt. Nu mangler vi kun dig.",
-  "forklaring": "Teksten har tre selvstændige sætninger uden bindeord. Hver af dem skal slutte med punktum.",
+  "forklaring": "Opgaven beder om tre sætninger – derfor punktum mellem alle tre.",
   "delregel": "del-op-punktum"
  },
  {
@@ -252,7 +252,7 @@
    "Vi startede optagelsen. Så gik strømmen. Malte skreg og så grinede alle."
   ],
   "facit": "Vi startede optagelsen. Så gik strømmen. Malte skreg, og så grinede alle.",
-  "forklaring": "Del op med punktum, så der bliver tre sætninger. Bliver to helsætninger bundet med og, skal der komma foran.",
+  "forklaring": "Opgaven beder om tre sætninger – derfor punktum to steder. Bliver to helsætninger bundet med og, skal der komma foran.",
   "delregel": "del-op-kaede"
  },
  {
@@ -300,7 +300,7 @@
    "Hvis du vil være med i quizzen, så skriv i kommentarerne, vi trækker en vinder på søndag."
   ],
   "facit": "Hvis du vil være med i quizzen, så skriv i kommentarerne. Vi trækker en vinder på søndag.",
-  "forklaring": "Efter ledsætningen med hvis kommer komma. Den sidste sætning har intet bindeord og skal stå for sig selv efter punktum.",
+  "forklaring": "Efter ledsætningen med hvis kommer komma. Opgaven beder om to sætninger – derfor punktum før den sidste.",
   "delregel": "del-op-slutkomma"
  },
  {
@@ -428,7 +428,7 @@
    "Når lampen lyser, er vi live, og ingen må sige noget. Det gælder også dig."
   ],
   "facit": "Når lampen lyser, er vi live, og ingen må sige noget. Det gælder også dig.",
-  "forklaring": "Komma efter ledsætningen og foran og med nyt grundled. Den sidste sætning har intet bindeord og skal stå alene.",
+  "forklaring": "Komma efter ledsætningen og foran og med nyt grundled. Opgaven beder om to sætninger – derfor punktum før den sidste.",
   "delregel": "del-op-slutkomma"
  },
  {
@@ -476,7 +476,7 @@
    "Vores klipper, Freja, har lavet en fejl. Introen mangler. Vi uploader i morgen."
   ],
   "facit": "Vores klipper, Freja, har lavet en fejl. Introen mangler. Vi uploader i morgen.",
-  "forklaring": "Tilføjelsen om Freja skal have komma på begge sider. Sætninger uden bindeord adskilles med punktum.",
+  "forklaring": "Tilføjelsen om Freja skal have komma på begge sider. Opgaven beder om tre sætninger – derfor punktum.",
   "delregel": "del-op-tilfoejelse"
  },
  {

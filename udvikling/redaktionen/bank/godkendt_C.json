@@ -169,10 +169,10 @@
   "svar": [
    "\"Vi skal ud herfra. Lommelygten virker ikke.\" sagde Noah.",
    "\"Vi skal ud herfra. Lommelygten virker ikke,\" sagde Noah.",
-   "\"Vi skal ud herfra, lommelygten virker ikke,\" sagde Noah."
+   "\"Vi skal ud herfra. lommelygten virker ikke,\" sagde Noah."
   ],
   "facit": "\"Vi skal ud herfra. Lommelygten virker ikke,\" sagde Noah.",
-  "forklaring": "Replikken har to sætninger med punktum imellem. Kun det sidste punktum bliver til komma, fordi den anførende sætning følger.",
+  "forklaring": "Replikken har to sætninger: punktum og stort bogstav imellem. Kun det sidste punktum bliver til komma, fordi den anførende sætning følger.",
   "delregel": "replik-efter"
  },
  {
@@ -377,10 +377,10 @@
   "svar": [
    "\"Jeg har tjekket loftet. Der er ingen.\" sagde far, men han lød ikke sikker.",
    "\"Jeg har tjekket loftet. Der er ingen,\" sagde far, men han lød ikke sikker.",
-   "\"Jeg har tjekket loftet, der er ingen,\" sagde far, men han lød ikke sikker."
+   "\"Jeg har tjekket loftet. der er ingen,\" sagde far, men han lød ikke sikker."
   ],
   "facit": "\"Jeg har tjekket loftet. Der er ingen,\" sagde far, men han lød ikke sikker.",
-  "forklaring": "To sætninger i replikken holdes adskilt med punktum. Det sidste punktum bliver til komma, fordi den anførende sætning følger.",
+  "forklaring": "Efter punktum i replikken kommer stort bogstav. Det sidste punktum bliver til komma, fordi den anførende sætning følger.",
   "delregel": "replik-efter"
  },
  {

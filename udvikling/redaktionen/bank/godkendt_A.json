@@ -46,7 +46,7 @@
   "type": "klik",
   "verden": "Sportsklubben",
   "tekst": "Klubben har fået nye mål. De står på den store bane. Trænerne er meget glade. Pas godt på dem.",
-  "forklaring": "Hvor en ny tanke begynder med et nyt grundled, sætter du punktum. Komma er ikke nok.",
+  "forklaring": "Her slutter en hel tanke. Sæt punktum – så bliver det tydeligst.",
   "delregel": "kommasplejsning"
  },
  {
@@ -176,7 +176,7 @@
   "type": "klik",
   "verden": "Sportsklubben",
   "tekst": "Start med at løbe to omgange rundt om banen. Lav derefter ti armbøjninger. Hold en pause på et minut. Gentag det hele tre gange. Til sidst strækker I ud sammen.",
-  "forklaring": "Hver instruktion er en hel sætning. Sæt punktum mellem dem, ikke komma.",
+  "forklaring": "Her slutter en hel tanke. Sæt punktum – så bliver det tydeligst.",
   "delregel": "kommasplejsning"
  },
  {

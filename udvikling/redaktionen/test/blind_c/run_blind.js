@@ -1,5 +1,6 @@
-const S=require('/tmp/revC/udvikling/redaktionen/saetning.js');
-const b=require('/tmp/revC_scripts/blind.json');
+/* Blindtest (REVIEW_V3_C, 80 sætninger) – fast regressionstest. Kør: node test/blind_c/run_blind.js [-v]. Krav: 0 falske "forkert", 0 forkerte opdelinger, ≥ 43/45 fejl fanget. Indgår også i test_saetning.js. */
+const S=require('../../saetning.js');
+const b=require('./blind.json');
 const V=process.argv.includes('-v');
 let falsk=0,korSpm=0,split=0;
 const fin=(t)=>{const r=S.analyser(t);return r;};
@@ -24,3 +25,4 @@ for(const [t,exp] of b.fejl){const r=fin(t);const s=r.saetninger[0];
   console.log(h?'  ok ':'MISSET',e.padEnd(10),JSON.stringify(t),'→',JSON.stringify(all.map(f=>f.slags+'@'+f.ord+(f.sikker?'!':'?'))),spm.map(x=>x.slags).join(','),af.map(x=>x.slags).join(','),'| pt',s.point,'|',s.ros);}}
 console.log(`\nKorrekte: ${b.korrekte.length}, falske forkert: ${falsk}, korrekte m. spørgsmål: ${korSpm}, split-fejl: ${split}`);
 console.log(`Fejl fanget: ${hit}/${tot} (sikre ${hitSik})`);
+process.exit(falsk===0&&split===0&&korSpm===0&&hit>=43?0:1);
