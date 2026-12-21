@@ -6,14 +6,22 @@
 --      To faner/computere overskrev hinanden (sidste skrivning vandt).
 -- Nu:  den gemte og den nye stilling flettes med samme regler som klientens flet()/fletK() i spil_skabelon.html:
 --   * Grundstilling (mønter, niveauer, udseende, position …) = den, der er nået længst (point(): låse ×100,
---     fundne steder ×3, runder ×2, Din tur/smedje ×2, ankomst ×1). Lige point → den NYE (så køb i butikken tæller;
---     max(mønter) ville give eleven mønterne tilbage efter et køb).
+--     fundne steder ×3, runder ×2, Din tur/smedje ×2, ankomst ×1).
+--     Lige point (opfølgning efter review runde 2): den NYE vinder kun, hvis den ikke er bagud på
+--       1) akt  – en tæller, som v3-klienten øger ved hver gemning (en tom/gammel stilling har en lavere akt), og ved lige akt
+--       2) rv_fremskridt_maal – sum(stjerner) + ejede ting + baner med niveau + mærker (falder aldrig ved normalt spil;
+--          tips og niveau-tal er udeladt, fordi de falder, når et tip bruges, eller eleven rykker et niveau ned).
+--     Så kan en tom stilling (fejlet hentning, ny computer) ikke nulstille mønter, tips, udseende og historik,
+--     og en gammel fane kan ikke få mønterne tilbage efter et køb i en anden fane (køb øger ejede ting).
+--     Køb i butikken på samme stade går stadig igennem (ejede ting stiger, akt stiger).
+--   * akt = max af de to.
 --   * Foreningsmængde: låse (sand, hvis sand i én af dem), kapitler, spor, fundne steder, set, mærker, ejede ting,
 --     lille-opgaver, smedje-sætninger (smT, sidste 10).
 --   * Max: stjerner pr. bane, forkert-tællere, runder (st), smN, smBest.
 --   * Eller: intro, slut, ank, stDone, dt, sm.
 --   * Quests: den, der er nået længst (done > klar > aktiv > tilbud).
 -- Afvisning som før: ugyldigt/udløbet token, ikke-objekt eller > 20000 tegn.
+-- Loft: bliver den flettede stilling > 40000 tegn (fx mange nye mærke-nøgler), afvises gemningen, og den gamle beholdes.
 -- Rækken låses (for update), så to samtidige gemninger ikke taber hinandens fletning.
 -- Mocken (test/mock_supabase.js, fletFremskridt) er en 1:1-oversættelse af denne fil; test/test_flet_sql.js
 -- sammenligner dem på tilfældige stillinger mod en lokal Postgres.
@@ -69,6 +77,24 @@ language sql immutable set search_path = '' as $$
      from jsonb_each(public.rv_jobj(public.rv_jobj(o -> 'by') -> 'k')) k), 0)
 $$;
 
+-- uafgjort på point: et mål, der ikke falder ved normalt spil (som klientens maal())
+create or replace function public.rv_fremskridt_maal(o jsonb) returns numeric
+language sql immutable set search_path = '' as $$
+  select coalesce((select sum(public.rv_jnum(s.value)) from jsonb_each(public.rv_jobj(o -> 'stars')) s), 0)
+       + jsonb_array_length(public.rv_jarr(o -> 'owned'))
+       + (select count(*) from jsonb_object_keys(public.rv_jobj(o -> 'lvl')))
+       + (select count(*) from jsonb_object_keys(public.rv_jobj(o -> 'maerker')))
+$$;
+
+-- vinder den nye stilling n over den gemte g? (som klientens nyVinder())
+create or replace function public.rv_ny_vinder(g jsonb, n jsonb) returns boolean
+language sql immutable set search_path = '' as $$
+  select case
+    when public.rv_fremskridt_point(n) <> public.rv_fremskridt_point(g) then public.rv_fremskridt_point(n) > public.rv_fremskridt_point(g)
+    when public.rv_jnum(n -> 'akt') <> public.rv_jnum(g -> 'akt') then public.rv_jnum(n -> 'akt') > public.rv_jnum(g -> 'akt')
+    else public.rv_fremskridt_maal(n) >= public.rv_fremskridt_maal(g) end
+$$;
+
 -- som klientens fletK(): ét kvarter
 create or replace function public.rv_flet_kvarter(a0 jsonb, b0 jsonb) returns jsonb
 language plpgsql immutable set search_path = '' as $$
@@ -104,7 +130,7 @@ declare g jsonb := public.rv_jobj(g0); win jsonb; o jsonb; sg jsonb; sn jsonb; b
   stars jsonb := '{}'::jsonb; laas jsonb := '{}'::jsonb; kk jsonb := '{}'::jsonb; qq jsonb := '{}'::jsonb; k text; x jsonb; y jsonb;
 begin
   if g = '{}'::jsonb then return n; end if;
-  win := case when public.rv_fremskridt_point(n) >= public.rv_fremskridt_point(g) then n else g end;
+  win := case when public.rv_ny_vinder(g, n) then n else g end;
   o := win;
   for k in select jsonb_object_keys(public.rv_jobj(g -> 'stars')) union select jsonb_object_keys(public.rv_jobj(n -> 'stars')) loop
     stars := stars || jsonb_build_object(k, greatest(public.rv_jnum(public.rv_jobj(g -> 'stars') -> k), public.rv_jnum(public.rv_jobj(n -> 'stars') -> k)));
@@ -137,7 +163,8 @@ begin
       'k', kk, 'q', qq,
       'lille', public.rv_jobj(bg -> 'lille') || public.rv_jobj(bn -> 'lille')),
     'maerker', public.rv_jobj(g -> 'maerker') || public.rv_jobj(n -> 'maerker'),
-    'owned', public.rv_union(g -> 'owned', n -> 'owned'));
+    'owned', public.rv_union(g -> 'owned', n -> 'owned'),
+    'akt', greatest(public.rv_jnum(g -> 'akt'), public.rv_jnum(n -> 'akt')));
   -- som klienten (pushNow): bliver det for stort, ryger historikken først
   if length(o::text) > 20000 then o := o - 'hist'; end if;
   return o;
@@ -145,19 +172,23 @@ end $$;
 
 create or replace function public.rv_gem_fremskridt(p_token uuid, p_fremskridt jsonb)
 returns json language plpgsql security definer set search_path = '' as $$
-declare sid uuid; gl jsonb;
+declare sid uuid; gl jsonb; ny jsonb;
 begin
   select ss.student_id into sid from public.student_sessions ss where ss.token = p_token and ss.expires_at > now();
   if sid is null then raise exception 'Sessionen er udløbet. Log ind igen'; end if;
   if jsonb_typeof(p_fremskridt) is distinct from 'object' or length(p_fremskridt::text) > 20000 then raise exception 'Ugyldigt fremskridt'; end if;
   select st.fremskridt into gl from public.students st where st.id = sid for update;
-  update public.students set fremskridt = public.rv_flet_fremskridt(gl, p_fremskridt) where id = sid;
+  ny := public.rv_flet_fremskridt(gl, p_fremskridt);
+  -- loft: rækken må ikke kunne vokse ubegrænset (den gamle beholdes, da undtagelsen ruller tilbage)
+  if length(ny::text) > 40000 then raise exception 'Fremskridtet er for stort'; end if;
+  update public.students set fremskridt = ny where id = sid;
   return json_build_object('ok', true);
 end $$;
 
 -- hjælperne er rene funktioner; de skal ikke kunne kaldes via API'et
 revoke execute on function public.rv_jtrue(jsonb), public.rv_jobj(jsonb), public.rv_jnum(jsonb), public.rv_jarr(jsonb),
-  public.rv_union(jsonb, jsonb, int), public.rv_fremskridt_point(jsonb), public.rv_flet_kvarter(jsonb, jsonb),
+  public.rv_union(jsonb, jsonb, int), public.rv_fremskridt_point(jsonb), public.rv_fremskridt_maal(jsonb), public.rv_ny_vinder(jsonb, jsonb),
+  public.rv_flet_kvarter(jsonb, jsonb),
   public.rv_flet_fremskridt(jsonb, jsonb) from public, anon, authenticated;
 
 commit;

@@ -1862,15 +1862,21 @@ const TING_IC = {opslagstavle: "📌", seddel: "📄", "bænk": "🪑", skilt: "
 /* ---------- lagring (kun i browseren; alt i try/catch) ---------- */
 let LS = "rv-gaest", SV;
 const freshBy = () => ({pos: null, k: {}, q: {}, lille: {}});
-const fresh = () => ({coins: 0, stars: {}, lvl: {}, hist: {}, seen: [], tips: 0, kl: 8, sound: true, look: {cap: "blaa", glas: "ingen", kop: "hvid"}, owned: ["blaa", "ingen", "hvid"], maerker: {}, story: {intro: false, kap: {}, spor: {}, laas: {}, slut: false}, by: freshBy()});
+const fresh = () => ({coins: 0, stars: {}, lvl: {}, hist: {}, seen: [], tips: 0, kl: 8, sound: true, look: {cap: "blaa", glas: "ingen", kop: "hvid"}, owned: ["blaa", "ingen", "hvid"], maerker: {}, akt: 0, story: {intro: false, kap: {}, spor: {}, laas: {}, slut: false}, by: freshBy()});
 function loadSV() { let s = null; try { s = JSON.parse(localStorage.getItem(LS) || "null"); } catch (e) { s = null; } SV = Object.assign(fresh(), s || {}); SV.story = Object.assign(fresh().story, SV.story || {}); SV.by = Object.assign(freshBy(), SV.by || {}); }
 function saveLocal() { try { localStorage.setItem(LS, JSON.stringify(SV)); } catch (e) {} }
-function save() { saveLocal(); if (typeof S !== "undefined" && S.token) pushSoon(); OBJ = null; }
+/* akt: gemningstæller – ved lige point vinder den stilling, der er gemt flest gange (se flet og sql/v3_flet_fremskridt.sql) */
+function save() { SV.akt = (+SV.akt || 0) + 1; saveLocal(); if (typeof S !== "undefined" && S.token) pushSoon(); OBJ = null; }
 /* ---------- fremskridt på serveren (kun loggede ind; gæster bruger localStorage) ---------- */
-const PROG_KEYS = ["coins", "stars", "lvl", "hist", "tips", "kl", "sound", "look", "owned", "maerker", "story", "by"];
+const PROG_KEYS = ["coins", "stars", "lvl", "hist", "tips", "kl", "sound", "look", "owned", "maerker", "story", "by", "akt"];
 function progOf(o) { const p = {}; PROG_KEYS.forEach(k => { if (o[k] != null) p[k] = o[k]; }); return p; }
 /* hvor langt er eleven nået: låse vægter mest, så fundne steder og runder */
 const point = o => { const b = (o && o.by && o.by.k) || {}; let n = Object.values((o && o.story && o.story.laas) || {}).filter(Boolean).length * 100; for (const k of Object.values(b)) n += Object.keys(k.fundet || {}).length * 3 + (k.st || 0) * 2 + (k.dt ? 2 : 0) + (k.sm ? 2 : 0) + (k.ank ? 1 : 0); return n; };
+/* lige point: akt, derefter et mål, der ikke falder ved normalt spil (stjerner + ejede ting + baner med niveau + mærker).
+   Samme regel som serveren (rv_ny_vinder) og mocken: den nye vinder kun, hvis den ikke er bagud. */
+const fremMaal = o => Object.values((o && o.stars) || {}).reduce((s, v) => s + (typeof v === "number" ? v : 0), 0) + ((o && Array.isArray(o.owned)) ? o.owned.length : 0) + Object.keys((o && o.lvl) || {}).length + Object.keys((o && o.maerker) || {}).length;
+const aktOf = o => (o && typeof o.akt === "number") ? o.akt : 0;
+const nyVinder = (g, n) => point(n) !== point(g) ? point(n) > point(g) : aktOf(n) !== aktOf(g) ? aktOf(n) > aktOf(g) : fremMaal(n) >= fremMaal(g);
 function fletK(a, b) {
   a = a || {}; b = b || {};
   const vg = (a.st || 0) >= (b.st || 0) ? a : b;
@@ -1878,11 +1884,11 @@ function fletK(a, b) {
   return {ank: !!(a.ank || b.ank), fundet: Object.assign({}, a.fundet, b.fundet), forkert: f, set: Object.assign({}, a.set, b.set), st: Math.max(a.st || 0, b.st || 0), valg: vg.valg || [], stDone: !!(a.stDone || b.stDone), dt: !!(a.dt || b.dt),
     sm: !!(a.sm || b.sm), smSprang: !!(a.sm && b.sm ? a.smSprang && b.smSprang : (a.sm ? a.smSprang : b.smSprang)), smN: Math.max(a.smN || 0, b.smN || 0), smBest: Math.max(a.smBest || 0, b.smBest || 0), smT: [...new Set((a.smT || []).concat(b.smT || []))].slice(-10)};
 }
-/* flet lokalt og server: fundne steder, runder og låse lægges sammen; resten fra den, der er nået længst (lige: flest mønter) */
+/* flet lokalt (den nye) og server (den gemte): fundne steder, runder og låse lægges sammen; resten fra den, der er nået længst (lige: se nyVinder) */
 function flet(lok, srv) {
   if (!srv || typeof srv !== "object" || !Object.keys(srv).length) return lok;
   const a = Object.assign(fresh(), lok), b = Object.assign(fresh(), srv);
-  const win = point(b) > point(a) || (point(b) === point(a) && (b.coins || 0) > (a.coins || 0)) ? b : a;
+  const win = nyVinder(srv, lok) ? a : b;
   const out = Object.assign(fresh(), win, {seen: a.seen || []});
   out.stars = {}; for (const k of new Set(Object.keys(a.stars || {}).concat(Object.keys(b.stars || {})))) out.stars[k] = Math.max(+(a.stars || {})[k] || 0, +(b.stars || {})[k] || 0);
   const sa = Object.assign(fresh().story, a.story || {}), sbb = Object.assign(fresh().story, b.story || {});
@@ -1895,6 +1901,7 @@ function flet(lok, srv) {
   for (const id of new Set(Object.keys(ba.q || {}).concat(Object.keys(bb.q || {})))) { const x = (ba.q || {})[id] || {}, y = (bb.q || {})[id] || {}; out.by.q[id] = (QR[x.s] || 0) >= (QR[y.s] || 0) ? x : y; }
   out.maerker = Object.assign({}, a.maerker, b.maerker);
   out.owned = [...new Set((a.owned || []).concat(b.owned || []))];
+  out.akt = Math.max(aktOf(a), aktOf(b));
   return out;
 }
 let pushT = 0;

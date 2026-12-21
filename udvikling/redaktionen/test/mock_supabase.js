@@ -13,6 +13,9 @@
   const point = o => { let n = Object.values(jobj(jobj(jobj(o).story).laas)).filter(jtrue).length * 100;
     for (const k of Object.values(jobj(jobj(jobj(o).by).k))) { const q = jobj(k); n += Object.keys(jobj(q.fundet)).length * 3 + jnum(q.st) * 2 + (jtrue(q.dt) ? 2 : 0) + (jtrue(q.sm) ? 2 : 0) + (jtrue(q.ank) ? 1 : 0); }
     return n; };
+  /* uafgjort på point: akt (v3-klientens gemningstæller), derefter et mål, der ikke falder ved normalt spil */
+  const maal = o => { o = jobj(o); return Object.values(jobj(o.stars)).reduce((s, v) => s + jnum(v), 0) + jarr(o.owned).length + Object.keys(jobj(o.lvl)).length + Object.keys(jobj(o.maerker)).length; };
+  const nyVinder = (g, n) => point(n) !== point(g) ? point(n) > point(g) : jnum(jobj(n).akt) !== jnum(jobj(g).akt) ? jnum(jobj(n).akt) > jnum(jobj(g).akt) : maal(n) >= maal(g);
   function fletKvarter(a0, b0) {
     const a = jobj(a0), b = jobj(b0), vg = jnum(a.st) >= jnum(b.st) ? a : b, f = {};
     for (const k of keys(a.forkert, b.forkert)) f[k] = Math.max(jnum(jobj(a.forkert)[k]), jnum(jobj(b.forkert)[k]));
@@ -25,7 +28,7 @@
   const QR = {aktiv: 1, klar: 2, done: 3};
   function fletFremskridt(g0, n) {
     const g = jobj(g0); if (!Object.keys(g).length) return n;
-    const win = point(n) >= point(g) ? n : g, stars = {}, laas = {}, kk = {}, qq = {};
+    const win = nyVinder(g, n) ? n : g, stars = {}, laas = {}, kk = {}, qq = {};
     for (const k of keys(g.stars, n.stars)) stars[k] = Math.max(jnum(jobj(g.stars)[k]), jnum(jobj(n.stars)[k]));
     const sg = jobj(g.story), sn = jobj(n.story);
     for (const k of keys(sg.laas, sn.laas)) laas[k] = jtrue(jobj(sg.laas)[k]) || jtrue(jobj(sn.laas)[k]);
@@ -36,11 +39,11 @@
     const o = Object.assign({}, win, {stars,
       story: Object.assign({}, sg, sn, {intro: jtrue(sg.intro) || jtrue(sn.intro), slut: jtrue(sg.slut) || jtrue(sn.slut), kap: Object.assign({}, jobj(sg.kap), jobj(sn.kap)), spor: Object.assign({}, jobj(sg.spor), jobj(sn.spor)), laas}),
       by: Object.assign({}, bw, {pos: nn(bw.pos) ?? nn(bg.pos) ?? nn(bn.pos) ?? null, k: kk, q: qq, lille: Object.assign({}, jobj(bg.lille), jobj(bn.lille))}),
-      maerker: Object.assign({}, jobj(g.maerker), jobj(n.maerker)), owned: union(g.owned, n.owned)});
+      maerker: Object.assign({}, jobj(g.maerker), jobj(n.maerker)), owned: union(g.owned, n.owned), akt: Math.max(jnum(g.akt), jnum(n.akt))});
     if (JSON.stringify(o).length > 20000) delete o.hist;
     return o;
   }
-  if (typeof window === "undefined") { module.exports = {fletFremskridt, point}; return; }
+  if (typeof window === "undefined") { module.exports = {fletFremskridt, point, maal, nyVinder}; return; }
 
   /* Tekstværkstedets eget Supabase-projekt: præcis de signaturer, lead har oprettet ("påkrævede", "valgfrie") */
   const SIG = {
@@ -112,7 +115,10 @@
         if (!tokOK(a.p_token)) return err("P0001: Sessionen er udløbet. Log ind igen");
         const f = a.p_fremskridt; if (!f || typeof f !== "object" || Array.isArray(f) || JSON.stringify(f).length > 20000) return err("P0001: Ugyldigt fremskridt");
         /* v3 (sql/v3_flet_fremskridt.sql): flet med det gemte – aldrig blind overskrivning */
-        st.fremskridt = fletFremskridt(st.fremskridt, JSON.parse(JSON.stringify(f))); st.gemt++; return ok({ok: true});
+        const ny = fletFremskridt(st.fremskridt, JSON.parse(JSON.stringify(f)));
+        /* loft som SQL'en: over 40000 tegn afvises gemningen, og den gamle beholdes */
+        if (JSON.stringify(ny).length > 40000) return err("P0001: Fremskridtet er for stort");
+        st.fremskridt = ny; st.gemt++; return ok({ok: true});
       }
       default: return err("PGRST202 ukendt rpc " + n);
     }
