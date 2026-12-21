@@ -1,0 +1,2194 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Signalet fra Fyrøen · Tekstværkstedet</title>
+  <style>*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#061918;--pane:#102c29;--line:#305049;--fg:#f8f4e9;--soft:#b6ccc5;--mint:#89e3bc;--gold:#ffcf80;font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+body{margin:0;color:var(--fg);background:radial-gradient(ellipse at 30% 0,#123b36,transparent 58%),var(--bg);min-height:100vh}
+h1,h2,h3,p,blockquote{margin:0}
+h1,h2,.brand{font-family:Georgia,serif;font-weight:normal;line-height:1.12;letter-spacing:-.03em}
+h1{font-size:clamp(2rem,4vw,3.55rem)}h2{font-size:clamp(1.7rem,2.4vw,2.25rem)}
+h3{font-size:1.05rem;font-weight:600}
+p{color:var(--soft)}small,footer{font-size:.84rem;color:var(--soft)}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button,textarea{font:inherit;color:inherit}
+button,.brand,.cap,.counter,.actions,.tools,.mapline{display:flex;gap:.55rem;align-items:center}
+button{border:1px solid var(--line);background:#143631;min-height:44px;justify-content:center;padding:.65rem 1rem;cursor:pointer;border-radius:10px;font-weight:600;transition:background .16s,border-color .16s}
+button:hover:enabled,.picked,.active{background:#1b4840;border-color:var(--mint);color:var(--mint)}
+button:disabled{opacity:.6;cursor:not-allowed}
+button:focus-visible,textarea:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+a{color:var(--mint)}main:focus{outline:none}
+header,footer,.intro,nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{background:#071d1ad9;border-bottom:1px solid #ffffff1a;padding:14px max(4vw,calc((100vw - 1410px)/2))}
+.brand{font-size:1.45rem;color:var(--fg);text-decoration:none}
+#logo{display:grid;place-items:center;border:1px solid #71bda377;border-radius:50%;width:42px;height:42px;color:var(--mint)}
+#logo svg{width:28px;height:28px}
+nav{gap:4px}nav button,.bare,.back{border-color:transparent;background:none;font-size:.92rem;color:var(--soft)}
+nav .active{color:var(--mint);border-color:#447465;background:#163931}
+#menu{padding:10px}
+main,footer{width:min(92%,1410px);margin:auto}
+footer{padding:1.3rem 0 1.8rem;flex-wrap:wrap;color:#94afa6;font-size:.8rem}
+#status:before{content:"";display:inline-block;width:7px;height:7px;border-radius:100%;margin-right:8px;background:var(--mint)}
+.intro{padding:clamp(1rem,3vh,2.7rem) 0 1.45rem;align-items:end}
+.cap{color:var(--mint);font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
+.intro .cap{margin-bottom:6px}
+.counter{font-size:1rem;white-space:nowrap;margin-bottom:6px;font-weight:600}
+.counter i{height:10px;width:10px;transform:rotate(45deg);border:1px solid #78b9a2}
+.counter i:last-child{margin-right:6px}.lit{background:var(--mint)}
+.world{display:grid;grid-template-columns:minmax(0,1fr) clamp(295px,25vw,370px);gap:clamp(16px,2vw,30px)}
+.atlas,aside,.station,dialog{border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:0 12px 40px #0002}
+.atlas{position:relative;isolation:isolate;min-height:450px;aspect-ratio:1.5;width:100%;align-self:center;max-height:76vh}
+.atlas img{position:absolute;width:100%;height:100%;object-fit:fill;z-index:-2}
+.atlas:before,.scene:before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 65%,#001615a1);z-index:-1}
+.pin{position:absolute;transform:translate(-50%,-50%);background:transparent!important;border:0;padding:0;min-height:48px;white-space:nowrap}
+.pin span{display:flex;align-items:center;gap:8px;padding:.54rem .9rem;border-radius:100px;border:1px solid #7be2bcba;background:#062521f5;box-shadow:0 4px 14px #0009;font-size:clamp(.86rem,1.2vw,1.05rem);transition:transform .2s}
+.pin svg{color:var(--mint)}
+.pin span:before{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:#aaffd8;box-shadow:0 0 0 5px #8af0c445,0 0 14px #82ffcb;left:calc(50% - 5px);top:-10px}
+.pin:hover span,.pin:focus-visible span{transform:translateY(-3px);background:#153b32;border-color:white}
+.tower span{border-color:var(--gold);color:var(--gold);background:#292719}
+.tower svg{color:var(--gold)}.tower span:before{background:var(--gold);box-shadow:0 0 15px #ffd891}
+.won span,.won svg{background:var(--mint);color:#08241b}.won span:before{display:none}
+.north{position:absolute;left:4%;top:4%;display:grid;justify-items:center;line-height:1;font:600 13px Georgia;color:#fff4d8}
+.north span{font-size:40px;line-height:1}
+.mapline{position:absolute;bottom:4%;justify-content:center;width:100%;color:#fff;font-size:.95rem;font-weight:600;text-shadow:0 2px 6px black}
+.beam{position:absolute;top:4.6%;left:54%;width:60%;height:30%;transform-origin:0 0;clip-path:polygon(0 0,100% 0,100% 95%);background:linear-gradient(90deg,#ffdfa68a,transparent);animation:sweep 12s infinite alternate ease-in-out;pointer-events:none}
+.rescued .beam{background:linear-gradient(90deg,#fff1ad,transparent)}
+@keyframes sweep{0%{transform:rotate(-30deg)}100%{transform:rotate(168deg)}}
+aside,.paper,dialog{background:linear-gradient(155deg,#123530,#0b2421)}
+aside{padding:clamp(1.15rem,2vw,2rem);display:flex;flex-direction:column;gap:.85rem;justify-content:center}
+aside p{font-size:.98rem}
+.row{width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;justify-content:start;padding:.8rem .35rem;gap:.9rem;background:none;text-align:left}
+.row span{flex:1}.row small{display:block;font-weight:400}.row b{font-size:.88rem;color:var(--gold)}.row svg,.found b,.lesson{color:var(--mint)}
+.list{margin:0 0 .45rem}.list .row:last-child{border:0}
+.wide{width:100%}.wide svg:last-child{margin-left:auto}.note-tip{text-align:center}
+.station{max-width:920px;margin:2rem auto 0}
+.scene{position:relative;isolation:isolate;background:url("fyroen.png") var(--crop)/155% auto;padding:1.2rem 2rem;display:flex;align-items:end;justify-content:space-between;min-height:165px}
+.scene:before{background:linear-gradient(#00151622,#001516d9)}
+.scene h1{font-size:clamp(2rem,4vw,3rem)}.back{width:fit-content;padding:.4rem .8rem;background:#061918de;color:var(--fg);border-color:#ffffff40}
+.paper,dialog{padding:clamp(1.1rem,3vw,2.5rem)}
+.paper>*+*,#modal>*+*,#confirm>*+*{margin-top:1rem}
+.paper .cap{color:var(--gold)}
+.actions,.tools{flex-wrap:wrap}
+.primary,.tools button[aria-pressed=true]{color:#05201b;background:var(--mint);border-color:var(--mint)}
+.primary:hover:enabled,.tools button[aria-pressed=true]:hover{color:#05201b;background:#adfbd9}
+blockquote,.text,.slots,textarea{display:block;width:100%;background:#fbf2de;color:#1b302c;border-radius:12px;padding:1.15rem 1.35rem;font:1.24rem/1.65 Georgia,serif;white-space:pre-wrap;overflow-wrap:anywhere}
+textarea{resize:vertical;border:0}
+.text{white-space:normal;line-height:2;font-size:1.31rem;word-spacing:-.12em}
+.text button,.slot{display:inline-block;background:transparent;color:inherit;border:0;padding:0 .16rem;font:inherit;min-height:36px;border-radius:5px}
+.text button:hover:enabled,.text button:focus-visible,.slot:hover:enabled{color:#063128;background:#cae2ce;outline-color:#a04a08}
+.text b{color:#ac4318;font-size:1.18em;line-height:1}
+.break{height:18px;border-bottom:1px dashed #99754270;margin-bottom:10px}
+.tools button{min-width:46px;font-size:1.2rem;padding:.3rem .6rem}
+.tools .undo{font-size:.88rem;margin-left:auto}
+#tip{display:block;margin-top:.45rem}
+#feedback:not(:empty),.lesson{padding:.9rem 1rem;background:#82cfb310;border-left:3px solid currentColor}
+#feedback:not(:empty),.yellow{color:var(--gold)}
+#feedback button{margin-top:.7rem}
+summary{cursor:pointer;color:var(--mint);padding:.5rem 0}
+details{color:var(--soft)}
+.choices,.bookgrid{display:grid;gap:.8rem}
+.choices button{text-align:left;justify-content:start}
+.bookgrid{grid-template-columns:1fr 1fr;gap:2rem}
+.clock,.pad,.compass{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.65rem;margin:1.7rem auto}
+.clock strong,output{letter-spacing:.14em;font:600 1.45rem monospace;color:var(--gold)}
+.pad button{width:48px}
+.compass{display:grid;grid-template-columns:repeat(3,76px);width:fit-content;background:radial-gradient(circle,#386857 0 7%,transparent 8% 42%,#305049 43% 44%,transparent 45%)}
+.compass button{text-transform:capitalize}.compass button:first-child,.compass button:last-child{grid-column:2}.compass button:nth-child(2){grid-column:1}.compass button:nth-child(3){grid-column:3}
+.slot{color:#874411;min-width:70px;border-bottom:2px solid #91682a;border-radius:0}
+.tile{color:var(--gold);min-width:80px}
+dialog{max-width:min(580px,94vw);color:var(--fg)}dialog::backdrop{background:#001110ba;backdrop-filter:blur(5px)}
+.close{float:right;padding:.3rem .8rem;font-size:1.4rem}
+.keep{white-space:pre-wrap}
+@media(max-width:1050px){
+  .world{grid-template-columns:1fr}.atlas{max-height:none;min-height:0}aside{display:grid;grid-template-columns:1fr 1fr;align-content:center;column-gap:2rem}
+  aside .list{grid-column:2;grid-row:1/6;margin:0}aside .wide{align-self:start}
+}
+@media(max-width:680px){
+  header{flex-direction:column;gap:8px;padding:10px 0}nav{width:96%;justify-content:center}nav button,#menu{font-size:.82rem;padding:.45rem;min-height:40px;gap:5px}
+  .brand{font-size:1.15rem}#logo{width:30px;height:30px}#logo svg{width:21px}
+  .intro{padding:1rem 0;align-items:start;gap:8px;flex-direction:column}.intro h1{font-size:1.9rem}.cap{font-size:.7rem}
+  .counter{font-size:.83rem;margin:0}.counter i{height:8px;width:8px}
+  .atlas{aspect-ratio:1.1}.pin span{font-size:.78rem;padding:.45rem .6rem;gap:4px}.pin svg{width:15px;height:15px}
+  .pin:not(.tower){left:clamp(20%,var(--x),80%)!important}.pin span:before{top:-3px;width:7px;height:7px}
+  .mapline{font-size:.77rem;bottom:2%}.north{font-size:11px}.north span{font-size:26px}
+  aside{display:flex;gap:.55rem}.row{padding:.6rem .3rem}.list{width:100%}
+  .scene{padding:1rem;min-height:110px}.scene h1{font-size:1.65rem}.station{margin-top:1rem}
+  .bookgrid{grid-template-columns:1fr}.tools{gap:4px}.tools button{min-width:37px}.tools .undo{margin-left:0}
+  .text,blockquote,.slots,textarea{font-size:1.13rem;padding:.9rem}.clock{gap:5px}.clock button{padding:.5rem}
+  footer{gap:3px}.actions{gap:.4rem}
+}
+@media(max-width:380px){nav button svg,.pin:not(.tower) svg{display:none}#menu svg{display:block}.pin span{font-size:.74rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.atlas{cursor:crosshair;user-select:none;container-type:inline-size}
+.atlas img,.north,.beam{pointer-events:none}
+[hidden]{display:none!important}
+.actor,#walker,#destination{position:absolute;transform:translate(-50%,-92%);height:clamp(34px,6.6cqw,65px);width:clamp(30px,5.6cqw,55px);min-height:0;padding:0;display:grid;place-items:center;isolation:isolate}
+.actor,.actor:hover:enabled{background:none;border:none;color:white;z-index:2}
+.sprite{width:100%;height:100%;stroke:none;filter:drop-shadow(0 1px 1px #000) drop-shadow(0 0 2px #fff9)}
+.actor:before,#walker:before,#destination{content:"";position:absolute;bottom:-4%;border-radius:50%;width:92%;height:23%;background:#102529dc;box-shadow:0 3px 6px #000a;z-index:-1}
+.actor span,#walker span{position:absolute;bottom:101%;background:#fcf7e8;border-radius:10px;padding:2px 9px;color:#0b2421;font:bold clamp(11px,1.55cqw,14px)/1.35 "Segoe UI",sans-serif;box-shadow:0 2px 6px #001a}
+.actor span:after,#walker span:after{content:"";position:absolute;left:45%;top:94%;border:4px solid transparent;border-top-color:#fcf7e8}
+.actor.met span{background:var(--mint)}
+.actor:hover .sprite,.actor:focus-visible .sprite{transform:translateY(-3px)}
+#walker{pointer-events:none;z-index:3}
+#walker:before{border:2px solid #fff6a2;box-shadow:0 0 12px 4px #ffae25aa}
+#walker span{background:#ffcf62;opacity:0}
+#walker.spawn span{animation:label 3s forwards}
+#walker .sprite{filter:drop-shadow(0 0 1px #fff) drop-shadow(0 1px 4px #000)}
+#walker.west .sprite{scale:-1 1}
+#walker.walking .sprite{animation:stride .19s infinite alternate}
+#walker.walking .boot{animation:step .19s infinite alternate}
+#walker.walking .other{animation-direction:alternate-reverse}
+@keyframes label{0%,75%{opacity:1}100%{opacity:0}}
+@keyframes stride{to{transform:translateY(-3px) rotate(3deg)}}
+@keyframes step{to{transform:translateY(-5px)}}
+#destination{pointer-events:none;z-index:1;bottom:auto;width:20px;height:13px;border:2px solid var(--gold);background:#ffd26477;transform:translate(-50%,-50%);animation:pulse-go .55s infinite alternate}
+@keyframes pulse-go{to{width:28px;height:18px}}
+.pin.hidden-site:not(.won) span{border-color:var(--gold);color:var(--gold);background:#362c16}
+.pin.hidden-site:not(.won) span:before{background:#ffd885;box-shadow:0 0 14px 5px #ffbb55aa}
+.mapline{pointer-events:none;bottom:1.6%;height:42px}
+#near{pointer-events:auto;background:#ffe2a5;color:#182b21;min-height:40px;padding:.4rem 1rem;border-radius:30px}
+#guide{display:flex;align-items:center;gap:8px;font-size:clamp(13px,1.65cqw,16px);text-align:center}
+.field-guide,.portrait{display:flex;gap:1rem;align-items:center}
+.field-guide{justify-content:space-between;margin-top:1rem;font-size:.94rem;color:var(--soft)}
+.field-guide strong{color:var(--gold)}
+.field-guide button{flex:none}
+.portrait .sprite{width:54px;height:71px}
+.speech{display:flex;gap:.45rem;flex-wrap:wrap}
+.speech button{padding:.5rem .75rem;font-size:1.1rem}
+@container(max-width:600px){
+  .actor,#walker{height:clamp(28px,8cqw,40px);width:34px}
+  .actor span{bottom:83%;left:76%;padding:1px 5px}
+  .actor span:after{left:10%}
+  .actor[data-person="noa"] span{left:auto;right:80%}
+  .actor[data-person="noa"] span:after{left:73%}
+  .actor[data-person="liv"] span{bottom:10%;left:89%}
+  .actor[data-person="liv"] span:after{display:none}
+  .actor[data-person="liv"]{margin-top:-1%}
+  .mapline{bottom:.6%;height:32px}
+  #near{font-size:.8rem;min-height:32px;padding:.25rem .7rem}
+  #guide{font-size:0;gap:0}
+  #guide svg{display:none}
+  #guide:after{content:"Tryk på øen for at gå og på personer for at tale";font-size:clamp(11px,3.4cqw,14px)}
+  .pin.hidden-site span{font-size:.73rem;padding:.28rem .5rem}
+  .pin[data-go="hide"]{margin-left:-5%;margin-top:-4%}
+  .pin[data-go="cave"]{margin-top:-1%}
+}
+@media(max-width:680px){.field-guide{flex-direction:column;text-align:center;gap:.5rem;font-size:.85rem}}
+.actor:after{content:"";position:absolute;inset:-4px}
+#near{position:relative;z-index:4}
+#walker.spawn span{pointer-events:none}
+@container(max-width:600px){
+  .actor[data-person="liv"] span{bottom:1%;left:85%}
+  .actor[data-person="ida"] span,.actor[data-person="noa"] span{bottom:66%}
+}
+/* Interiører */
+.room-top,.room-controls,.inspect-title,.inventory{display:flex;align-items:center;gap:14px}
+.room-top{margin:1.2rem 0}
+.room-top h1{font-size:clamp(1.7rem,3.2vw,2.95rem);margin:.1em 0 0}
+.room-top .counter{margin-left:auto}
+.room-top .back{margin:0}
+.interior{display:grid;grid-template-columns:minmax(0,1fr) clamp(340px,28vw,404px);gap:20px;align-items:start}
+.room-board{background:#102824;overflow:hidden;border-radius:20px;border:1px solid var(--line);box-shadow:0 20px 36px #0003}
+.floor{position:relative;isolation:isolate;container-type:inline-size;overflow:hidden;aspect-ratio:1.5;cursor:crosshair;user-select:none;}
+.room-art{background-image:url("interior.png");background-position:var(--rx) var(--ry);background-size:200% 200%}
+.other-room{background-image:url("interior2.png")}
+.floor:before{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 -12px 52px #240f055e,inset 0 0 7px 3px #311b10}
+.floor #walker{width:clamp(31px,8cqw,82px);height:clamp(41px,10.7cqw,110px)}
+.floor #walker .sprite{filter:drop-shadow(0 3px 4px #391c0f80)}
+.floor #walker:before{background:#451f0f99;box-shadow:0 1px 5px #36160699;border-color:#ffc56e88}
+.prop,.prop:hover:enabled{position:absolute;background:transparent;border:0;padding:0;width:17%;aspect-ratio:1.08;min-height:0;transform:translate(-50%,-95%);color:#fff3dc;border-radius:10%;z-index:1;display:grid;place-items:center}
+.relic{display:block;width:100%;height:auto;fill:none;stroke:none;filter:drop-shadow(1px 4px 3px #1a080838)}
+.prop .relic{transition:filter .25s;filter:drop-shadow(2px 6px 4px #28120497)}
+.prop:hover .relic,.prop.selected .relic,.prop:focus-visible .relic{filter:drop-shadow(0 0 2px #fff3ac) drop-shadow(0 1px 9px #ffae36)}
+.prop span,.prop b{position:absolute;bottom:95%;background:#102422f5;color:#ffdd91;font-size:clamp(10px,1.7cqw,16px);border:1px solid #ffdc97;border-radius:20px;box-shadow:0 2px 8px #0008;white-space:nowrap;line-height:1.4}
+.prop span{display:grid;place-items:center;width:clamp(18px,3.4cqw,32px);aspect-ratio:1;background:#38260c;color:#ffdc91;animation:flicker 2.6s ease infinite alternate}
+.prop.read span{color:#abf7df;border-color:#89e3bc;background:#123c33;animation:none}
+.prop b{padding:3px 10px;display:none}
+.prop:hover b,.prop:focus-visible b,.prop.selected b{display:block}
+.prop.awake span{background:#fed788;color:#472504;box-shadow:0 0 20px 5px #ffd074d9}
+.prop.awake .relic{filter:drop-shadow(0 0 9px #ffecad)}
+.dust{position:absolute;inset:0;pointer-events:none}
+.dust i{position:absolute;width:3px;height:3px;border-radius:100%;opacity:.25;background:#fff2b0;box-shadow:0 0 4px #ffb13a;animation:drift 6s ease-in-out infinite alternate}
+@keyframes flicker{to{transform:translateY(-4px);box-shadow:0 0 14px #ffee9c}}
+@keyframes drift{to{transform:translate(12px,-23px);opacity:.85}}
+.room-controls{min-height:62px;padding:8px;justify-content:center;text-align:center}
+.room-controls #guide{font-size:.92rem;color:var(--soft)}
+.inspection{display:flex;gap:16px;justify-content:flex-start;align-items:stretch;min-height:100%;padding:clamp(18px,2vw,29px)}
+.inspection .cap{font-size:.73rem}
+.inspection h2{margin:.25rem 0 0;font-size:clamp(1.45rem,2.1vw,2rem)}
+.inspection p{font-size:1rem;margin:0}
+.inspection .instruction{color:var(--gold);font-weight:600}
+.inspection blockquote{margin:0;font-size:1.18rem;line-height:1.5}
+.inspect-title .relic{width:60px;height:60px;border-radius:14px;background:#08201d;border:1px solid var(--line)}
+.scrap{padding:.75rem;background:#f9e8c1;color:#332113;border-radius:6px;box-shadow:0 4px 10px #0003;display:flex;flex-wrap:wrap;gap:1px}
+.scrap button,.scrap button:hover:enabled{display:inline;padding:2px 5px;min-height:38px;border:0;background:transparent;border-radius:5px;font:1.24rem Georgia,serif;color:#332113}
+.scrap button.try-again,.scrap button:hover:enabled,.scrap button:focus-visible{background:#efbf81}
+.inspection .whisper{font-size:.9rem;color:var(--soft)}
+.inventory{margin-top:auto;border-top:1px solid var(--line);padding-top:1rem;gap:4px}
+.inventory button{display:block;color:var(--soft);font-weight:500;flex:1;min-width:0;background:#051a184d;border:1px solid var(--line);border-radius:8px;text-align:center;padding:5px 0}
+.inventory .selected{border-color:var(--gold);color:var(--gold)}
+.inventory svg{width:43px;margin:auto}
+.inventory small{display:block;font-size:.73rem;overflow-wrap:anywhere}
+@media(max-width:980px){
+  .interior{grid-template-columns:1fr;gap:12px}
+  .inspection{min-height:0;gap:12px}
+  .inventory{margin-top:4px}
+  .room-top .counter{display:none}
+}
+@media(max-width:600px){
+  .room-top .cap{font-size:.58rem}
+  .room-top .back{font-size:.82rem;padding:.45rem}
+  .room-top h1{font-size:1.36rem}
+  .room-top{gap:10px;margin-bottom:12px}
+  .room-controls{min-height:48px}
+  .room-controls #guide{font-size:.78rem}
+  .room-controls #near{font-size:.87rem;min-height:34px}
+  .prop:before{content:"";position:absolute;inset:-12%}
+  .inspection p{font-size:.94rem}
+}
+.controls-row{display:flex;flex-wrap:wrap;gap:6px}
+.controls-row button{padding:.35rem .7rem;flex:auto;font-size:.94rem}
+/* Stedet følger med ind i den fundne tekst */
+.document-scene{overflow:hidden;background:none;min-height:135px;gap:12px}
+.document-scene:before{z-index:-1;background:linear-gradient(transparent,#041617da)}
+.doc-art{position:absolute;inset:0 auto auto 0;width:100%;aspect-ratio:1.5;z-index:-2;transform:translateY(-8%)}
+.document-scene h1{text-align:right}
+.device{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-radius:14px;background:linear-gradient(#2f4d45,#071d1c);padding:.55rem;border:1px solid #53675b;box-shadow:inset 0 0 0 3px #03151288}
+.device button{flex-direction:column;gap:6px;min-width:0;background:#081d1c9e;padding:.6rem .2rem;line-height:1.2;font-size:.88rem}
+.device i{display:block;position:relative;transition:transform .2s}
+.device button.tried{opacity:.68}
+.device button:hover i{transform:translateY(3px)}
+.device.port i{width:26px;height:26px;border-radius:100%;background:radial-gradient(circle at 35% 30%,white,var(--lamp) 32%,#452d15);box-shadow:0 0 0 3px #151b18,0 0 0 5px #ad9166,0 0 18px var(--lamp);margin:.35rem auto;animation:lamp 3.9s ease infinite both}
+.port button:first-child i{--lamp:#ff453f}
+.port button:nth-child(2) i{--lamp:#60ff8e;animation-delay:-2.6s}
+.port button:last-child i{--lamp:#ffce32;animation-delay:-1.3s}
+@keyframes lamp{0%,32%,100%{filter:brightness(.7)}12%,24%{filter:brightness(1.2)}}
+.device.glass i{width:9px;height:30px;background:repeating-linear-gradient(45deg,#0005 0 2px,transparent 2px 6px),var(--cord);box-shadow:0 -4px 0 2px #121e19}
+.glass button:first-child i{--cord:#5daeff}
+.glass button:nth-child(2) i{--cord:#ffcf49}
+.glass button:last-child i{--cord:#ff6960}
+.device.glass i:after{content:"";position:absolute;left:-5px;bottom:0;background:var(--cord);width:19px;height:12px;border-radius:7px;box-shadow:0 3px 4px #0006}
+.device.mast i{width:21px;height:38px;border-radius:7px;background:#020c0b;border:2px solid #72664e;box-shadow:inset 0 4px 5px #000}
+.device.mast i:after{content:"";display:block;width:28px;height:16px;position:absolute;bottom:1px;left:-5px;border-radius:4px;background:linear-gradient(#ffbd77,#bd352a 49%,#811312 50%,#511c1a);box-shadow:0 3px 4px #0008;transition:transform .2s}
+.device.mast button:hover i:after{transform:translateY(-10px)}
+.device.boat i{width:40px;height:32px;background:linear-gradient(#f79640 0 26%,#91351f 27% 32%,#e56324 36% 100%);border-radius:3px 3px 10px 10px;border:2px dashed #843e2599;box-shadow:0 3px 5px #0006}
+.device.boat button:nth-child(2) i{border-radius:100% 100% 12px 12px;background:radial-gradient(ellipse at 50% 85%,#51261d 43%,#e97533 46%)}
+.device.boat button{font-size:.77rem}
+.last-call{font:clamp(1.15rem,2vw,1.55rem)/2.3 Georgia,serif;padding:.8rem 1rem;background:#061d1a;border-radius:12px}
+.last-call button{display:inline-flex;font:inherit;line-height:1.25;color:var(--gold);min-width:64px;min-height:40px;border:1px dashed #c09255;padding:.3rem}
+.last-call button.picked{background:#ffde9a;color:#261c0b}
+.night-watch{position:relative;overflow:hidden;isolation:isolate;border-radius:13px;width:100%;height:clamp(155px,21vw,246px);background:linear-gradient(#071524,#295567 42%,#688e95 48%,#112f41 49%,#073442 70%,#071f2c);border:1px solid #49717a}
+.skyline{position:absolute;inset:0;background:radial-gradient(ellipse at 32% 43%,#bbd9cc45,transparent 49%),repeating-linear-gradient(178deg,#a1c9c912 0 1px,transparent 2px 11px);mask-image:linear-gradient(transparent,#000)}
+.shore{position:absolute;right:-2%;top:35%;width:30%;height:25%;background:#0b1c25;clip-path:polygon(0 100%,11% 70%,20% 73%,30% 45%,37% 50%,46% 28%,48% 0,53% 0,56% 30%,69% 24%,78% 53%,90% 33%,100% 48%,100% 100%)}
+.shine{width:9px;height:9px;border-radius:100%;position:absolute;left:87%;top:35%;transform:translate(-50%,-50%);background:#fff;box-shadow:0 0 10px 4px #fff5c3,0 0 32px 13px #fffed788;animation:warning 3.2s ease-in-out infinite}
+@keyframes warning{0%,75%,100%{opacity:1}28%,58%{opacity:.18}}
+.reef,.buoy span,.time{position:absolute;font-size:.82rem;font-weight:600;text-shadow:0 2px 4px #001c}
+.reef{top:62%;left:81%}
+.buoy{position:absolute;left:50%;top:74%;width:22px;height:12px;background:#d86239;border-radius:2px 2px 12px 12px;box-shadow:0 4px 0 #7090a050}
+.buoy i{position:absolute;left:8px;top:-19px;background:#d6502e;width:6px;height:21px;border-top:8px solid #fff}
+.buoy span{top:15px;left:-7px}
+.time{left:16px;top:14px;letter-spacing:1px;color:#c5e0d7}
+.cutter{position:absolute;width:18%;max-width:130px;height:auto;left:13%;bottom:23%;stroke:#1d2526;animation:floatBoat 3s ease-in-out infinite alternate}
+.safe .cutter{left:31%}
+@keyframes floatBoat{to{transform:translateY(-4px) rotate(2deg)}}
+@media(min-width:1051px) and (max-height:850px){
+  header{padding-block:7px}.intro{padding:.6rem 0 .7rem}.intro h1{font-size:2.25rem}.intro .cap{font-size:.67rem;margin-bottom:3px}
+  .world aside{padding:1rem 1.25rem;gap:.45rem}.world aside .row{padding-block:.47rem}
+  .atlas{max-height:calc(100vh - 220px)}.field-guide{margin-top:.55rem}.room-top{margin:.65rem 0}.room-top h1{font-size:2.15rem}
+  .room-board{max-width:calc((100vh - 224px)*1.5);margin:auto;width:100%}.inspection{gap:.7rem;padding:1.15rem}
+}
+@media(max-width:680px){
+  .document-scene{flex-wrap:wrap;min-height:108px;padding:.7rem .8rem}.document-scene h1{font-size:1.35rem}
+  .document-scene .back{font-size:.82rem}.device{padding:.35rem}.device button{font-size:.78rem}
+}
+.device.glass button{justify-content:start;gap:3px}
+.device.glass button:first-child i{height:20px}
+.device.glass button:nth-child(2) i{height:54px}
+.device.glass button:last-child i{height:37px}
+.device.glass small{font-size:.77rem}
+.device.mast button{position:relative;padding-bottom:24px;align-self:stretch}
+.device.mast small{position:absolute;bottom:5px;font-size:.81rem;color:#ffe197}
+.text mark{color:#682c09;background:#ffc365;border-radius:4px;padding:.05em;font-weight:700}
+.clue-strip{display:flex;flex-wrap:wrap;gap:.45rem}
+.clue-strip span{font-size:.92rem;padding:.4rem .8rem;border-radius:.5rem;background:#061918;color:var(--soft)}
+.clue-strip b{color:var(--gold);margin-left:.3em}
+@media(min-width:1051px) and (max-height:850px){
+  .station:has(.night-watch){margin-top:.65rem}
+  .station:has(.night-watch) .paper{padding:1.2rem 1.65rem}
+  .station:has(.night-watch) .paper>*+*{margin-top:.65rem}
+  .station:has(.night-watch) .scene{min-height:75px;padding:.75rem 1.5rem}
+  .station:has(.night-watch) .scene h1{font-size:2rem}
+  .station:has(.night-watch) .night-watch{height:170px}
+  .station:has(.night-watch) .last-call{padding:.35rem 1rem}
+  .station:has(.night-watch) .lesson{padding:.45rem .8rem}
+}
+.request{display:grid;gap:.7rem;padding:1rem;background:#051e1b8c;border:1px solid var(--line);border-radius:14px}
+.request.compact{gap:.4rem;padding:0;background:none;border:0}
+.request .cap{font-size:.77rem;color:var(--gold)}
+.request button{white-space:normal;line-height:1.28}
+.note-tip{font-size:.82rem;line-height:1.4}
+/* Ekspeditioner og lokale rekorder */
+.starting nav{display:none}
+.starting header{justify-content:center}
+.starting footer{justify-content:center}
+.starting #status{display:none}
+.launch{display:grid;grid-template-columns:1.13fr 1fr;width:min(1140px,100%);margin:clamp(16px,4vh,52px) auto 0;border-radius:26px;overflow:hidden;border:1px solid #346057;box-shadow:0 24px 75px #00151266;background:#0d2825}
+.poster{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(1.5rem,3.8vw,3.5rem);min-height:570px;overflow:hidden}
+.poster img,.poster:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:53% center;z-index:-2}
+.poster:after{content:"";z-index:-1;background:linear-gradient(180deg,#061b1b70,transparent 28%,#0619172b 44%,#031312ef 85%)}
+.poster .cap{color:#fff3ce;text-shadow:0 1px 5px #000;background:#071e20af;padding:.5rem .85rem;border-radius:20px;align-self:start;border:1px solid #ffffff3b}
+.poster h1{font-size:clamp(3.2rem,5vw,5.25rem);line-height:1;text-shadow:0 3px 12px #051510ad}
+.poster p{max-width:390px;margin-top:1rem;color:#ecf4e8;font-size:1.06rem}
+.pick-mode{padding:clamp(1.4rem,3vw,2.7rem);background:linear-gradient(150deg,#143b34,#0c2524)}
+.pick-mode h2{margin-bottom:1.1rem}
+.modes,#enrol{display:grid;gap:.65rem}
+.modes button{justify-content:flex-start;text-align:left;gap:14px;padding:.85rem 1rem;background:#0b2421;font-size:1.09rem;border-radius:14px}
+.modes svg{width:26px;height:26px;color:var(--mint)}
+.modes small{display:block;font-weight:400;font-size:.86rem}
+.modes i{margin-left:auto;border-radius:100%;width:17px;height:17px;flex:none;border:1px solid #6c978d}
+.modes button[aria-pressed=true],#size [aria-pressed=true]{color:var(--mint);border-color:var(--mint);background:#19483d}
+.modes [aria-pressed=true] i{border:4px solid #19483d;background:var(--mint);outline:1px solid var(--mint)}
+#enrol{margin-top:1.15rem}
+#size{display:flex;padding:0;gap:8px;border:0;margin:0}
+#size legend{font-weight:600;margin-bottom:.5rem}
+#size button{flex:1}
+.players{display:flex;gap:12px}
+.players label{flex:1;min-width:0;font-size:.91rem;font-weight:600}
+.players input{width:100%;display:block;background:#061e1b;color:var(--fg);border:1px solid #42746a;border-radius:9px;font:inherit;font-size:1rem;padding:.65rem .85rem;margin-top:.25rem}
+.players input:focus-visible{outline:2px solid var(--gold)}
+#enrol p{font-size:.92rem}
+#enrol p:empty{display:none}
+#enrol-status{color:var(--gold)}
+#times{display:grid;grid-template-columns:1fr 1fr;gap:.45rem 1rem;margin-bottom:.7rem}
+#times label{display:flex;align-items:center;gap:4px;cursor:pointer;font-size:.82rem}
+#times label span{flex:1}
+#times input{width:17px;height:17px;accent-color:var(--mint)}
+#sail{padding:.86rem}
+#playbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;justify-content:flex-start;padding:5px max(4vw,calc((100vw - 1410px)/2));background:#0b2825;border-bottom:1px solid var(--line);font-size:.88rem}
+#playbar button{background:transparent;border:0;padding:4px;min-height:35px;font-size:inherit}
+#playbar button:hover{color:var(--gold)}
+.switch-mode{color:var(--mint)}
+.points{margin-left:auto;color:var(--gold)}
+.crew-hands span{display:inline-flex;align-items:center;gap:.4rem;border:1px solid transparent;padding:4px 8px;border-radius:9px;overflow-wrap:anywhere;flex-wrap:wrap}
+.crew-hands i{color:var(--soft)}
+.crew-hands .turn{background:#21493d;color:#b1ffda;border-color:#487b68}
+.crew-hands small{font-weight:400}
+.countdown{display:flex;color:var(--gold);align-items:center;gap:.3rem;letter-spacing:.015em;font-variant-numeric:tabular-nums}
+.countdown.low{color:#ffb494}
+.award{display:grid;gap:.25rem;background:#071f1d;border:1px solid var(--line);border-radius:14px;padding:.85rem 1.15rem;margin-bottom:1.25rem}
+.award strong,.award div{color:var(--gold)}
+.award p{margin-top:.3rem;color:var(--fg)}
+.award .bare{justify-self:start;padding:0;color:var(--mint);min-height:30px}
+.scoretable{overflow-x:auto}
+.scoretable table{font-variant-numeric:tabular-nums;border-collapse:collapse;font-size:.88rem;width:100%}
+.scoretable td,.scoretable th{padding:.56rem .34rem;border-bottom:1px solid var(--line);text-align:right}
+.scoretable th:first-child{text-align:left}
+.scoretable thead th{color:var(--mint)}
+.scoretable tbody tr:nth-child(6){border-top:2px solid var(--mint)}
+.duo-cue summary{font-weight:600;font-size:.92rem;color:var(--gold)}
+.duo-cue p{font-size:.92rem}
+@media(min-width:1051px) and (max-height:850px){
+  .atlas{max-height:calc(100vh - 264px)}
+  .room-board{max-width:calc((100vh - 276px)*1.5)}
+  .intro{padding-block:.45rem}.intro h1{font-size:2rem}
+  .launch{margin-top:14px}.pick-mode{padding:1.45rem 2rem}.modes button{padding:.6rem 1rem}
+  .world aside{padding-block:.76rem;gap:.32rem}
+}
+@media(max-width:980px){
+  .launch{grid-template-columns:1fr;max-width:680px}
+  .poster{min-height:285px}
+  .poster img{object-position:center 25%}
+  .poster h1{font-size:2.65rem}
+  .poster h1 br{display:none}
+  .poster h1 br:after{content:" "}
+  .poster p{margin-top:.4rem}
+}
+@media(max-width:680px){
+  .starting header{flex-direction:row}
+  .poster{min-height:208px;padding:1.1rem}
+  .poster h1{font-size:2.1rem}.poster p{font-size:.88rem}
+  .poster .cap{font-size:.58rem}
+  .pick-mode{padding:1rem}
+  .modes button{padding:.58rem .7rem;gap:10px;font-size:1rem}
+  .modes small{font-size:.79rem}
+  #times{grid-template-columns:1fr}
+  #playbar{gap:4px;font-size:.8rem}
+  #playbar button{min-height:32px}
+  .crew-hands{order:5;flex:1 0 100%;max-width:100%}
+  .crew-hands span{font-size:.77rem;gap:3px;justify-content:center}
+  .crew-hands small,.points small{font-size:.72rem}
+  .points small{display:none}
+  .call-name{display:none}
+  .scoretable table{font-size:.76rem}
+  .scoretable td,.scoretable th{padding:.45rem .18rem}
+}
+#playbar{position:sticky;top:0;z-index:8;box-shadow:0 6px 12px #04201b33}
+html{scroll-padding-top:62px}
+@media(max-width:680px){html{scroll-padding-top:110px}}
+@media(max-height:500px){#playbar{position:static}html{scroll-padding-top:0}}
+.pass{display:block;color:var(--gold);line-height:1.45;font-size:.93rem;overflow-wrap:anywhere}
+#inspect .cap,#playbar,.award p{overflow-wrap:anywhere}
+
+
+
+
+
+
+
+
+
+
+
+
+</style>
+  <link rel="preload" href="fyroen.png" as="image">
+</head>
+<body>
+  <header>
+    <a class="brand" href="#kort" data-go="kort"><span id="logo"></span>Tekstværkstedet</a>
+    <nav aria-label="Spilmenu">
+      <button data-go="kort" id="home">Økort</button>
+      <button data-go="bog" id="book">Notesbog</button>
+      <button id="rules">Regelblik</button>
+      <button id="menu" aria-label="Indstillinger"></button>
+    </nav>
+  </header>
+  <div id="playbar" hidden></div>
+  <main id="game" tabindex="-1"></main>
+  <footer><span id="status" role="status">Gemmer på denne enhed</span><span>Dansk · 7.–8. klasse · Startkomma</span></footer>
+  <dialog aria-labelledby="modal-title"><form method="dialog"><button class="close" aria-label="Luk">×</button></form><div id="modal"></div></dialog>
+  <script>(function (root, factory) {
+  const api = factory();
+  if (typeof module === "object" && module.exports) module.exports = api;
+  root.TekstEngine = api;
+})(typeof globalThis !== "undefined" ? globalThis : this, function () {
+  "use strict";
+
+  const WORD_RE = /\p{L}+(?:[’'-]\p{L}+)*|\d+(?:[.:]\d+)*/gu;
+  const MARK_RE = /[.,!?]/g;
+
+  function normalizeText(value) {
+    return String(value || "").normalize("NFC").replace(/\r\n?/g, "\n").trim();
+  }
+
+  function normalizeWord(value) {
+    return value.normalize("NFC").toLocaleLowerCase("da-DK");
+  }
+
+  function isUpperWord(value) {
+    const firstLetter = Array.from(value).find((character) => /\p{L}/u.test(character));
+    return Boolean(firstLetter && firstLetter === firstLetter.toLocaleUpperCase("da-DK") && firstLetter !== firstLetter.toLocaleLowerCase("da-DK"));
+  }
+
+  function parseText(value) {
+    const text = normalizeText(value);
+    const tokens = [];
+    let match;
+    WORD_RE.lastIndex = 0;
+    while ((match = WORD_RE.exec(text)) !== null) {
+      tokens.push({ value: match[0], index: match.index, end: WORD_RE.lastIndex });
+    }
+
+    const punctuationAfter = tokens.map(() => "");
+    const paragraphStarts = [];
+    for (let index = 0; index < tokens.length; index += 1) {
+      const end = tokens[index].end;
+      const nextStart = index + 1 < tokens.length ? tokens[index + 1].index : text.length;
+      const between = text.slice(end, nextStart);
+      punctuationAfter[index] = (between.match(MARK_RE) || []).join("");
+      if (index + 1 < tokens.length && /\n\s*\n/.test(between)) paragraphStarts.push(index + 1);
+    }
+
+    return {
+      text,
+      words: tokens.map((token) => token.value),
+      normalizedWords: tokens.map((token) => normalizeWord(token.value)),
+      capitals: tokens.map((token) => isUpperWord(token.value)),
+      punctuationAfter,
+      paragraphStarts
+    };
+  }
+
+  function sameArray(left, right) {
+    return left.length === right.length && left.every((value, index) => value === right[index]);
+  }
+
+  function compareStructures(answer, target) {
+    const errors = [];
+    const maxLength = Math.max(answer.words.length, target.words.length);
+
+    for (let index = 0; index < maxLength; index += 1) {
+      if ((answer.punctuationAfter[index] || "") !== (target.punctuationAfter[index] || "")) {
+        const nextWord = target.normalizedWords[index + 1] || "";
+        const startCommaWords = new Set(["at", "da", "der", "fordi", "hvad", "hvem", "hvis", "når", "som"]);
+        const subtype = (target.punctuationAfter[index] || "").includes(",") && startCommaWords.has(nextWord)
+          ? "start-comma"
+          : "punctuation";
+        errors.push({
+          type: "punctuation",
+          subtype,
+          index,
+          expected: target.punctuationAfter[index] || "",
+          actual: answer.punctuationAfter[index] || "",
+          nextWord
+        });
+      }
+      if (target.words[index] && /\p{L}/u.test(target.words[index]) && answer.capitals[index] !== target.capitals[index]) {
+        errors.push({ type: "capital", index });
+      }
+    }
+
+    const targetParagraphs = new Set(target.paragraphStarts);
+    const answerParagraphs = new Set(answer.paragraphStarts);
+    for (const index of targetParagraphs) {
+      if (!answerParagraphs.has(index)) errors.push({ type: "paragraph", index });
+    }
+    for (const index of answerParagraphs) {
+      if (!targetParagraphs.has(index)) errors.push({ type: "paragraph", index });
+    }
+
+    const targetPunctuationCount = target.punctuationAfter.filter(Boolean).length;
+    const targetCapitalCount = target.capitals.filter(Boolean).length;
+    const totalTargets = Math.max(1, targetPunctuationCount + targetCapitalCount + target.paragraphStarts.length);
+    const score = Math.max(0, Math.min(1, (totalTargets - errors.length) / totalTargets));
+    return { errors, totalTargets, score };
+  }
+
+  function summarizeErrors(errors) {
+    return errors.reduce((summary, error) => {
+      summary[error.type] = (summary[error.type] || 0) + 1;
+      return summary;
+    }, {});
+  }
+
+  function validateContextText(rawText, answerText, variants) {
+    const raw = parseText(rawText);
+    const answer = parseText(answerText);
+    const changed = normalizeText(rawText) !== normalizeText(answerText);
+
+    if (!sameArray(raw.normalizedWords, answer.normalizedWords)) {
+      return {
+        validAttempt: false,
+        changed,
+        solved: false,
+        score: 0,
+        totalTargets: 0,
+        errors: [{ type: "words", index: -1 }],
+        summary: { words: 1 },
+        message: "Ordene skal blive stående i samme rækkefølge. Du må kun ændre tegn, store bogstaver og afsnit."
+      };
+    }
+
+    const comparisons = variants.map((variant) => {
+      const target = parseText(variant);
+      const comparison = compareStructures(answer, target);
+      return { variant, target, ...comparison };
+    }).sort((left, right) => left.errors.length - right.errors.length || right.score - left.score);
+
+    const best = comparisons[0];
+    return {
+      validAttempt: true,
+      changed,
+      solved: best.errors.length === 0,
+      score: best.score,
+      totalTargets: best.totalTargets,
+      errors: best.errors,
+      summary: summarizeErrors(best.errors),
+      closestVariant: best.variant
+    };
+  }
+
+  function sentenceCount(value) {
+    const parsed = parseText(value);
+    return parsed.punctuationAfter.filter((marks) => /[.!?]/.test(marks)).length;
+  }
+
+  function paragraphCount(value) {
+    const text = normalizeText(value);
+    if (!text) return 0;
+    return text.split(/\n\s*\n/).filter((paragraph) => paragraph.trim()).length;
+  }
+
+  function analyzeTransfer(value, rules) {
+    const text = normalizeText(value);
+    const sentences = sentenceCount(text);
+    const paragraphs = paragraphCount(text);
+    const questions = [];
+    const structureErrors = [];
+
+    if (sentences < rules.minSentences) {
+      structureErrors.push("sentences-low");
+      questions.push(`Jeg kan finde ${sentences} tydelige ${sentences === 1 ? "sætning" : "sætninger"}. Hvad mangler læseren, før du når ${rules.minSentences}?`);
+    }
+    if (sentences > rules.maxSentences) {
+      structureErrors.push("sentences-high");
+      questions.push(`Jeg kan finde ${sentences} sætninger. Hvilke tanker kan samles, så du højst har ${rules.maxSentences}?`);
+    }
+    if (paragraphs < rules.minParagraphs) {
+      structureErrors.push("paragraphs-low");
+      questions.push("Hvor skifter teksten fokus eller funktion, så et nyt afsnit kan hjælpe læseren?");
+    }
+    if (paragraphs > rules.maxParagraphs) {
+      structureErrors.push("paragraphs-high");
+      questions.push(`Du har ${paragraphs} afsnit. Hvilke afsnit hænger så tæt sammen, at de kan samles?`);
+    }
+    if (text && !/[.!?]$/.test(text)) {
+      structureErrors.push("ending");
+      questions.push("Hvilket tegn skal vise, at din sidste tanke er afsluttet?");
+    }
+
+    const parsed = parseText(text);
+    const sentenceLengths = [];
+    let currentLength = 0;
+    parsed.words.forEach((word, index) => {
+      currentLength += 1;
+      if (/[.!?]/.test(parsed.punctuationAfter[index] || "")) {
+        sentenceLengths.push(currentLength);
+        currentLength = 0;
+      }
+    });
+    if (sentenceLengths.some((length) => length > 25)) {
+      questions.push("En af dine sætninger er længere end 25 ord. Er der et naturligt sted, hvor tanken kan deles?");
+    }
+
+    const starts = text.split(/(?<=[.!?])\s+/).map((sentence) => (parseText(sentence).normalizedWords[0] || "")).filter(Boolean);
+    if (starts.length >= 3 && new Set(starts).size === 1) {
+      questions.push(`Flere sætninger begynder med “${starts[0]}”. Vil du beholde rytmen eller variere den?`);
+    }
+
+    if (!questions.length) questions.push("Strukturen passer til opgaven. Er forbindelsen mellem dine spor og din konklusion tydelig for en ny læser?");
+    return { passed: Boolean(text) && structureErrors.length === 0, sentences, paragraphs, questions, structureErrors };
+  }
+
+  function readingComplete(quest, answers) {
+    return quest.reading.every((question, index) => Number(answers[index]) === question.correct);
+  }
+
+  function combinationComplete(quest, state) {
+    return Number(state.combineAnswer) === quest.combine.correct && Number(state.whyAnswer) === quest.combine.whyCorrect;
+  }
+
+  function canOpenRepair(quest, questState, validation) {
+    return Boolean(
+      validation.validAttempt &&
+      validation.changed &&
+      validation.score >= 0.5 &&
+      readingComplete(quest, questState.readingAnswers || {}) &&
+      combinationComplete(quest, questState)
+    );
+  }
+
+  function cluePlacementComplete(quest, questState) {
+    return quest.clues.every((clue) => questState.clueAnswers && questState.clueAnswers[clue.slot] === clue.value);
+  }
+
+  function escapeComplete(quest, questState) {
+    if (!quest.escape) return true;
+    return quest.escape.fields.every((field) => questState.escapeAnswers && questState.escapeAnswers[field.key] === field.correct);
+  }
+
+  return {
+    normalizeText,
+    parseText,
+    validateContextText,
+    sentenceCount,
+    paragraphCount,
+    analyzeTransfer,
+    readingComplete,
+    combinationComplete,
+    canOpenRepair,
+    cluePlacementComplete,
+    escapeComplete
+  };
+});
+</script>
+  <script>(function (root) {
+  "use strict";
+  const places = [
+    {
+      id:"port", name:"Færgelejet", icon:"ship", x:23, y:76, crop:"12% 87%",
+      find:"Kanal", item:"En våd billet", kind:"Billetkontrollørens notat",
+      riddle:"Jeg viser, at du må sejle med. Hver gang tangen bider, mister jeg en lille cirkel. Hvad ligger på bænken?",
+      objects:["En køreplan","En billet","Et søkort"], pick:1,
+      nudge:"Hvad får du klippet, når du går om bord?",
+      text:"Tangen satte tre mærker, men kun ét blev til et hul. På bagsiden tegnede jeg fire stjerner.",
+      assignment:"Skriv to sætninger. Behold modsætningen med »men« i den første.",
+      rule:"»Tangen satte« og »ét blev« har hver sit grundled og udsagnsled. Sæt komma mellem helsætningerne.",
+      puzzle:"På billetmaskinen står der »Mærker · huller · stjerner«. Tryk på de tre cifre i den rækkefølge.",
+      format:"pad", answer:"314", hint:"Tæl først alle mærkerne. Hvor mange af dem blev til huller? Slut med antallet af stjerner.",
+      reveal:"Billetten er også et kort til radioen. De tre cifre angiver den kanal, båden lytter på.",
+      route:"Ved radiomasten kan du finde ud af, hvornår båden lytter.", next:"mast"
+    },
+    {
+      id:"glass", name:"Drivhuset", icon:"leaf", x:22, y:38, crop:"12% 23%",
+      find:"Retning", item:"En skjult pil", kind:"Gartnerens feltbog",
+      riddle:"Jeg har en hals, men intet hoved. Jeg har en tud, men ingen næse. Min regn falder kun, når du vipper mig.",
+      objects:["En urtepotte","En glasflaske","En vandkande"], pick:2,
+      nudge:"Hvilken genstand kan du få til at regne over planterne?",
+      text:"Da jeg løftede kanden, så jeg en pil. Jeg stod med ansigtet mod øst, og pilen pegede til venstre.",
+      variants:["Da jeg løftede kanden, så jeg en pil, jeg stod med ansigtet mod øst, og pilen pegede til venstre."],
+      assignment:"Skil fundet og retningen ad. Hold de to sidste oplysninger sammen med »og«.",
+      rule:"»Da jeg løftede kanden« angiver tidspunktet. Slutkommaet viser, hvor den indledende ledsætning slutter.",
+      puzzle:"Pilen på gulvet er mærket »Antenne«. Stil dig som gartneren. Hvilken vej peger pilen? Vælg på kompasset.",
+      format:"compass", answer:"nord", hint:"Forestil dig, at du ser mod højre på kortet. Drej en kvart omgang til venstre.",
+      reveal:"Under kanden lå fyrpasserens tegning. Nu ved du, hvilken vej antennen skal pege.",
+      route:"Bådhusets logbog kan fortælle dig, hvem du skal kalde.", next:"boat"
+    },
+    {
+      id:"mast", name:"Radiomasten", icon:"radio", x:84, y:37, crop:"98% 20%",
+      find:"Sendetid", item:"Et afbrudt kald", kind:"Optagelse fra båden",
+      riddle:"Jeg har ingen mund, men gemmer stemmer. To små hjul løber rundt, når du lytter til mig. Hvad sætter du i afspilleren?",
+      objects:["Et kassettebånd","En sikring","En mikrofon"], pick:0,
+      nudge:"På de to hjul sidder et langt, brunt bånd.",
+      text:"Kan nogen høre os? Vores ur viser 21.00. Vi lytter igen, når der er gået en time.",
+      variants:["Kan nogen høre os? Vores ur viser 21.00, vi lytter igen, når der er gået en time."],
+      assignment:"Find det direkte spørgsmål. Afslut derefter beskeden om det næste kald. Punktummet inde i klokkeslættet er en del af tallet.",
+      rule:"Et direkte spørgsmål slutter med spørgsmålstegn. Vi bruger startkomma før tidsledsætningen med »når«.",
+      puzzle:"Det er den første optagelse fra i aften. Hvilken del af teksten fortæller, hvor længe der går? Indstil uret til det næste kald.",
+      format:"clock", answer:"22", hint:"Brug 24-timersuret. Læg én time til klokkeslættet i optagelsen.",
+      reveal:"Stemmen er stadig derude. Du har fundet det korte tidsrum, hvor nogen lytter.",
+      route:"Se efter kanalnummeret ved færgelejet.", next:"port"
+    },
+    {
+      id:"boat", name:"Bådhuset", icon:"anchor", x:81, y:76, crop:"93% 85%",
+      find:"Bådens navn", item:"En hemmelig logbog", kind:"Nattevagtens logbog",
+      riddle:"Jeg har en ryg og mange blade, men ingen grene. I mig står alt, hvad nattevagten så.",
+      objects:["En redningsvest","En bog","Et træskilt"], pick:1,
+      nudge:"Hvad kan du bladre i og skrive i?",
+      text:"Månen steg. Alle sov. Jeg hørte en motor. Agterlygten forsvandt i tågen.",
+      assignment:"Vagten har skrevet fire korte sætninger. Find dem, og giv hver sætning sit eget punktum.",
+      rule:"Se efter fire par af grundled og udsagnsled. Hver ny sætning begynder med stort.",
+      puzzle:"»Navnet står først, fire gange.« Tryk på fire ord i logbogen.",
+      format:"letters", answer:"Maja", hint:"Vælg det første ord i hver sætning fra venstre mod højre. Begynd med »Månen«.",
+      reveal:"Maja er navnet på den eneste båd, der mangler i havnen. Nu kan du kalde den ved navn.",
+      route:"Find den retning, antennen skal pege i, ved drivhuset.", next:"glass"
+    }
+  ];
+  const lake = {
+    id:"lake", name:"Skovsøen", icon:"eye", x:51, y:53, crop:"52% 48%",
+    kind:"En flaskepost fra Liv, øens fyrpasser", item:"Lyset under vandet",
+    text:"Når det er tåget, ligner lampen på revet et havnelys. Jeg frygter, at nogen følger det.",
+    assignment:"Skriv to sætninger. Hvor slutter den indledende ledsætning? Hvilke ord fortæller, hvad fyrpasseren frygter?",
+    rule:"Den første ledsætning slutter efter »tåget«. I den næste sætning sætter vi startkomma før »at«.",
+    puzzle:"Hvorfor har Liv mon sendt den samme advarsel i flere flasker?",
+    options:["Hun vil have flere både til at finde lampen.","Hun håber, at nogen når at advare bådene om det vildledende lys.","Hun vil have havnen til at tænde endnu en lampe."],
+    answer:"1", hint:"Forestil dig, hvad der sker, hvis en båd styrer mod det forkerte lys.",
+    reveal:"Revets lampe kan forveksles med havnens. Nu har du en grund til at bede båden vente. Brug den i din rapport."
+  };
+  const finale = {
+    id:"light", name:"Fyret", icon:"lock", x:54, y:23, crop:"55% 0%",
+    kind:"Fyrpasserens radiobesked",
+    text:"Her er Fyrøen. Vi kalder Maja på kanal 314. Vi ved, at tågen skjuler revet.\n\nDrej antennen mod nord, når klokken bliver 22. Hvis I ser tre blink, skal I vente ved bøjen. Kan I høre os?",
+    variants:[
+      "Her er Fyrøen. Vi kalder Maja på kanal 314.\n\nVi ved, at tågen skjuler revet. Drej antennen mod nord, når klokken bliver 22. Hvis I ser tre blink, skal I vente ved bøjen. Kan I høre os?",
+      "Her er Fyrøen, vi kalder Maja på kanal 314. Vi ved, at tågen skjuler revet.\n\nDrej antennen mod nord, når klokken bliver 22. Hvis I ser tre blink, skal I vente ved bøjen. Kan I høre os?"
+    ],
+    assignment:"Gør kaldet klar i to afsnit. Skift efter præsentationen eller lige før instrukserne. Slut med et direkte spørgsmål. Husk navne og stedordet »I«.",
+    rule:"Sæt startkomma før »at« og »når«. Sæt slutkomma efter betingelsen med »Hvis«. Stedordet »I« skrives med stort.",
+    puzzle:"Du kan sende én sætning mere. Sæt »Bliv ved bøjen« og »revet ligger skjult« sammen, så mandskabet får en begrundelse.",
+    options:["Bliv ved bøjen, selvom revet ligger skjult.","Bliv ved bøjen, fordi revet ligger skjult.","Bliv ved bøjen, indtil revet ligger skjult."],
+    why:["Ordene angiver et tidspunkt.","Ordene stiller to ting i modsætning til hinanden.","Ledsætningen forklarer, hvorfor båden skal vente."],
+    correct:1, reason:2
+  };
+  const notes = [
+    {unlock:1, title:"Første fund", prompt:"Skriv to sætninger om et fund. Hvad så du, og hvad undrer du dig over?", minSentences:2,maxSentences:2,minParagraphs:1,maxParagraphs:1, ask:"Kan Liv se, hvad du har fundet, og hvad du stadig undrer dig over?"},
+    {unlock:3, title:"Din teori", prompt:"Forbind to fund i 3–4 sætninger. Brug fx »fordi« eller »men« til at vise, hvordan de hænger sammen.", minSentences:3,maxSentences:4,minParagraphs:1,maxParagraphs:2, ask:"Hvilket ord viser sammenhængen mellem dine spor?"},
+    {unlock:4, title:"Rapport fra øen", prompt:"Skriv 4–6 sætninger i to afsnit til næste vagt. Beskriv først to spor. Forklar derefter, hvad båden skal gøre og hvorfor. Brug en tom linje mellem afsnittene.", minSentences:4,maxSentences:6,minParagraphs:2,maxParagraphs:2, ask:"Hvorfor hjælper afsnitsskiftet den næste vagt?"}
+  ];
+  const secrets=[
+    {
+      id:"cave",secret:true,name:"Grotten",icon:"eye",x:51,y:82,crop:"50% 100%",needs:"port",
+      kind:"Hemmelig passage · Indskrift i klippen",item:"Et mærke i saltet",
+      text:"Jeg kan se, at glasset er rødt. Hvor er det hvide glas?",
+      assignment:"Skriv først en iagttagelse og derefter et direkte spørgsmål.",
+      rule:"Brug startkomma før »at glasset er rødt«. Det direkte spørgsmål begynder med »Hvor«.",
+      puzzle:"På gulvet ligger en ramme med ordet »Havn«. I rammen sidder en rød splint. Hvilket glas har siddet i havnens lampe?",
+      options:["Det hvide glas","Det røde glas","Begge glas på samme tid"],answer:"1",
+      hint:"Brug det, der sidder tilbage i rammen, som bevis.",
+      reveal:"Havnens lampe lyste rødt. Du tager den røde glassplint med til Liv."
+    },
+    {
+      id:"hide",secret:true,name:"Udkigget",icon:"eye",x:29,y:19,crop:"22% 10%",needs:"mast",
+      kind:"Hemmeligt udkig · En kikkert med en seddel",item:"To lys i mørket",
+      text:"Når tågen letter, ser jeg to lys. Det hvide lys blinker, mens det røde lyser konstant.",
+      assignment:"Skriv to sætninger. Behold beskrivelsen af begge lys i anden sætning.",
+      rule:"Sæt slutkomma efter »Når tågen letter« og startkomma før »mens det røde lyser konstant«.",
+      puzzle:"På kikkerten står der »Revet blinker«. Hvilket lys må derfor komme fra revet?",
+      options:["Det røde lys","Begge lys","Det hvide lys"],answer:"2",
+      hint:"Hvad gør det hvide lys ifølge sedlen?",
+      reveal:"Det hvide lys på revet blinker. Du tager kikkertens seddel med til Liv."
+    }
+  ];
+  const people=[
+    {
+      id:"ida",name:"Ida",job:"Færgevagt",x:20,y:58,coat:"#e86249",hat:"#b6312b",skin:"#fcc18b",place:"cave",
+      intro:"Jeg hørte glas splintre under klippen. På min billet står der en besked. Saltet har ædt et komma.",
+      ask:"Hvad var det for en lyd?",story:"Først et klirr. Så rullede der røde skår ud på stranden. Klippen lød hul, da jeg bankede på den.",
+      line:"Jeg tror at der er en dør under klippen.",after:1,
+      hint:"Spørg »Hvad tror jeg?« Sæt komma lige før svaret ved at trykke på ordet foran.",
+      why:"»at der er en dør under klippen« er en ledsætning. Vi sætter startkomma før »at«.",
+      clue:"Under sydklippen sidder en lås. Koden står på billetten ved færgelejet."
+    },
+    {
+      id:"noa",name:"Noa",job:"Radiotekniker",x:78,y:57,coat:"#56baff",hat:"#2969c7",skin:"#bb7448",place:"hide",
+      intro:"Jeg fandt en seddel i radioen. Den fortæller, hvordan vi åbner en skjult lem. Kan du genskabe kommaet?",
+      ask:"Hvem har skrevet sedlen?",story:"Det ligner nattevagtens skrift. Han plejede at gå mod nordvest med en kikkert under armen.",
+      line:"Den gamle lem åbner når uret slår.",after:3,
+      hint:"Tidsledsætningen begynder med »når«. Tryk på ordet lige foran.",
+      why:"»når uret slår« fortæller, hvornår lemmen åbner. Vi sætter startkomma før »når«.",
+      clue:"Lemmen nord for drivhuset har et ur. Stil det til sendetiden fra radiomasten."
+    },
+    {
+      id:"liv",name:"Liv",job:"Fyrpasser",x:39,y:34,coat:"#b894ff",hat:"#7451aa",skin:"#e09c70",
+      intro:"På en gammel optagelse kalder en sømand ét af lysene for havnen. Jeg vil vide, om han tog fejl.",
+      ask:"Hvor skal jeg lede?",story:"Spørg Ida på veststien om glasset og Noa på øststien om sedlen. Kom med begge fund, så lytter vi sammen."
+    }
+  ];
+  const data = {places,finale,notes,lake,secrets,people};
+  root.Island = data;
+  if (typeof module !== "undefined") module.exports = data;
+})(globalThis);
+</script>
+  <script>(function(root){
+  "use strict";
+  const {places,finale,notes,lake,secrets} = root.Island || require("./island.js");
+  const engine = root.TekstEngine || require("./engine.js");
+  const all = [...places,lake,finale,...secrets];
+  function tokens(text) {
+    const p = engine.parseText(text);
+    return p.words.map((word,i)=>({word,mark:p.punctuationAfter[i],br:p.paragraphStarts.includes(i+1)}));
+  }
+  const raw = p => tokens(p.text.toLowerCase()).map(t=>({...t,mark:"",br:false}));
+  const join = a => a.map(t=>t.word+t.mark+(t.br?"\n\n":" ")).join("").trim();
+  const variants = p => [p.text,...(p.variants||[])];
+  function check(p,a){
+    const val=engine.validateContextText(join(raw(p)),join(a),variants(p));
+    if(!val.validAttempt) return val;
+    val.solved=variants(p).includes(join(a));
+    val.yellow=val.solved && join(a)!==p.text && a.filter(t=>t.mark===",").length>tokens(p.text).filter(t=>t.mark===",").length;
+    return val;
+  }
+  function hint(p,a,detail){
+    const v=check(p,a);
+    if(v.solved) return "Teksten er klar. Gå videre til gåden.";
+    const e=v.errors[0];
+    if(!e || !v.validAttempt) return "Hent teksten igen via »Forfra«.";
+    const i=e.index, target=tokens(v.closestVariant), t=target[i];
+    if(e.type==="paragraph"){
+      if(a[i-1]?.br) return "Fjern afsnitsskiftet efter »"+a[i-1].word+"« med ¶. Vælg et nyt sted, hvor beskeden skifter fokus.";
+      return "Brug ¶ efter »"+target[i-1].word+"« for at dele beskeden i to afsnit.";
+    }
+    const where="Se på »"+a[i].word+"«"+(a[i+1]?" før »"+a[i+1].word+"«":" sidst i teksten")+". ";
+    if(e.type==="capital"){
+      const name=["Maja","Fyrøen"].includes(t.word);
+      return where+(detail?"Vælg Aa, så der står »"+t.word+"«.":name?"Hvordan skriver man et navn?":t.word==="I"?"Her taler du til flere personer. Hvordan skrives stedordet I?":"Begynder en sætning her? Tjek det første bogstav.");
+    }
+    if(detail) return where+(t.mark?"Sæt "+({".":"punktum",",":"komma","?":"spørgsmålstegn"})[t.mark]+" efter ordet.":"Fjern tegnet efter ordet.");
+    return where+(!t.mark?"Hører ordene så tæt sammen, at tegnet kan undværes?":e.subtype==="start-comma"?"Her begynder en ledsætning. Husk startkomma.":t.mark===","?p.rule:t.mark==="?"?"Hvilket tegn afslutter et direkte spørgsmål?":"Hvor slutter denne sætning?");
+  }
+  function fresh(){
+    return {player:{x:50,y:71},clues:[],mystery:false,areas:Object.fromEntries(all.map(p=>[p.id,{a:raw(p),switchOn:false,seen:[],player:{x:50,y:89},found:false,opened:false,decoded:false,entry:"",tries:0}])),
+      logs:notes.map(()=>({text:"",reviewed:false,saved:false})), panel:{}, tuned:false, phrase:null, reason:null, confirmed:false, calling:false,negation:null,lastFind:null,sent:false};
+  }
+  const done=(s,p)=>s.areas[p.id].found && s.areas[p.id].decoded && !s.areas[p.id].pending && check(p,s.areas[p.id].a).solved;
+  const count=s=>places.filter(p=>done(s,p)).length;
+  const unlocked=(s,p)=>p===lake?count(s)>=2:!p.secret||
+    (s.clues.includes(p.id)&&done(s,places.find(q=>q.id===p.needs)));
+  const evidence=(s,p)=>unlocked(s,p)&&done(s,p);
+  // To oplysninger hører til observationen, men skal ikke med i det nye kald.
+  const signals=[{id:"oldtime",answer:"21"},places[0],places[1],places[3],{id:"facing",answer:"øst"},places[2]];
+  const dialed=s=>count(s)===4 && places.every(p=>s.panel[p.id]===p.answer);
+  const matched=s=>s.phrase===finale.correct && s.reason===finale.reason;
+  const united=s=>s.confirmed && matched(s);
+  function analyze(i,text){
+    const result=engine.analyzeTransfer(text,notes[i]);
+    const paragraphs=text.trim().split(/\n\s*\n/);
+    if(paragraphs.some(a=>!/\p{L}/u.test(a)||!/[.!?]$/.test(a.trim()))||engine.parseText(text).words.filter(w=>/\p{L}/u.test(w)).length<result.sentences*2){
+      result.passed=false;
+      result.questions.unshift("Kan du give hver tanke lidt mere indhold og afslutte hvert afsnit med et tegn?");
+    }
+    if(result.passed) result.questions=result.questions.filter(q=>!q.startsWith("Strukturen passer"));
+    if(/(^|[.!?]\s+)\p{Ll}/u.test(text.trim())) result.questions.push("Begynder dine sætninger med stort?");
+    if(/\b(?:fyrøen|maja)\b/u.test(text)) result.questions.push("Skal stednavnet eller bådens navn begynde med stort?");
+    // Undgå at forveksle infinitivmærket i fx »at vente« med en ledsætning.
+    if(/[\p{L}\d]\s+(?:(?:fordi|når|hvis|som|mens|selvom|da)\s|at\s+(?:jeg|du|vi|de|han|hun|den|det|båden|maja|fyret|tågen|lyset|vagten)\b)/iu.test(text))
+      result.questions.push("Er der en ledsætning her, og hvor skal startkommaet i så fald stå?");
+    if(result.passed) result.questions.push(notes[i].ask);
+    return result;
+  }
+  const ready=s=>dialed(s)&&s.tuned&&united(s)&&check(finale,s.areas.light.a).solved &&
+    notes.every((n,i)=>s.logs[i].saved && s.logs[i].reviewed && analyze(i,s.logs[i].text).passed);
+  function restore(data){
+    const s=fresh();
+    if(!data) return s;
+    for(const p of all){
+      const f=data.areas?.[p.id], a=s.areas[p.id];
+      if(!f || !Array.isArray(f.a)|| f.a.length!==a.a.length || !a.a.every((t,i)=>{
+        const u=f.a[i];
+        return u && [t.word,t.word[0].toUpperCase()+t.word.slice(1)].includes(u.word) && ["",",",".","?"].includes(u.mark) && typeof u.br==="boolean" && (!u.br||i<a.a.length-1);
+      })) continue;
+      if(p.secret)a.unsealed=f.unsealed===true;
+      a.a=f.a; a.found=f.found===true&&(!p.secret||a.unsealed); a.opened=!!f.opened && a.found;
+      // Ældre spil kan fortsætte fra en allerede åbnet tekst.
+      a.switchOn=f.switchOn===true||a.found||p===finale&&!!data.tuned;
+      a.repaired=a.switchOn||places.includes(p)&&f.repaired===true;
+      a.seen=[0,1,2].filter(i=>Array.isArray(f.seen)&&f.seen.includes(i));
+      if(Number.isFinite(f.player?.x)&&Number.isFinite(f.player?.y))a.player={x:f.player.x,y:f.player.y};
+      a.tries=Number.isInteger(f.tries)?Math.min(3,Math.max(0,f.tries)):0;
+      a.entry=typeof f.entry==="string" && /^[\p{L}\d]{0,4}$/u.test(f.entry)?f.entry:"";
+      a.decoded=a.opened && a.entry===p.answer && f.decoded===true;
+      a.pending=a.decoded&&f.pending===true;
+      const piece=data.panel?.[p.id];
+      if(places.includes(p)&&signals.some(o=>o.answer===piece)&&!Object.values(s.panel).includes(piece))s.panel[p.id]=piece;
+    }
+    if(Number.isFinite(data.player?.x)&&Number.isFinite(data.player?.y))s.player={x:data.player.x,y:data.player.y};
+    s.clues=secrets.filter(p=>Array.isArray(data.clues)&&data.clues.includes(p.id)).map(p=>p.id);
+    s.mystery=data.mystery===true&&secrets.every(p=>evidence(s,p));
+    s.tuned=dialed(s)&&!!data.tuned;
+    s.areas.light.opened=s.tuned&&!!data.areas?.light?.opened&&check(finale,s.areas.light.a).solved;
+    if(s.areas.light.opened){s.phrase=data.phrase;s.reason=data.reason;s.confirmed=!!data.confirmed&&matched(s);}
+    s.logs.forEach((log,i)=>{
+      const old=data.logs?.[i];
+      if(typeof old?.text!=="string") return;
+      log.text=old.text;
+      log.reviewed=!!old.reviewed && analyze(i,log.text).passed;
+      log.saved=log.reviewed&&!!old.saved;
+    });
+    s.sent=!!data.sent && ready(s);
+    s.calling=!s.sent && data.calling===true && ready(s);
+    if((s.calling||s.sent)&&[0,1].includes(data.negation))s.negation=data.negation;
+    if(places.some(p=>p.id===data.lastFind&&done(s,p)))s.lastFind=data.lastFind;
+    return s;
+  }
+  const api={all,signals,tokens,raw,join,check,hint,fresh,done,unlocked,evidence,count,dialed,matched,united,analyze,ready,restore};
+  if(typeof module!=="undefined") module.exports=api;
+  root.Voyage=api;
+})(globalThis);
+</script>
+  <script>(function(root){
+"use strict";
+const {people}=Island;
+const border=[[9,40,52],[17,28,65],[23,24,76],[29,19,73],[38,27,73],[51,15,84],[58,16,82],[70,26,69],[81,33,76],[91,35,65],[94,39,58]];
+const clamp=(v,l,h)=>Math.max(l,Math.min(v,h));
+function land(x,y){
+  x=clamp(x,9,94);
+  const i=border.findIndex((b,j)=>j>0&&x<=b[0]),a=border[i-1],b=border[i];
+  const at=k=>a[k]+(b[k]-a[k])*(x-a[0])/(b[0]-a[0]);
+  return {x,y:clamp(y,at(1),at(2))};
+}
+function sprite(person){
+  const {coat,hat,skin}=person||{coat:"#ffc332",hat:"#f6a412",skin:"#ffc995"};
+  return `<svg class="sprite" viewBox="0 0 42 57" aria-hidden="true">
+    <g stroke="#12282a" stroke-width="2.1" stroke-linejoin="round">
+      <path class="boot" fill="#28474e" d="M12 43h8v11H9v-4l3-1z"/>
+      <path class="boot other" fill="#28474e" d="M23 43h7v6l4 2v3H23z"/>
+      <path fill="${hat}" d="M8 27h15v17H6V31z"/>
+      <path fill="${coat}" d="M14 26l-6 7-3 9 6 2 3-5-2 8h20l-2-9 3 6 5-3-4-10-6-5z"/>
+      <path fill="#fff5ce" d="M13 28l9 8 8-8M22 35v11"/>
+      <path fill="#293437" d="M8 22Q4 4 22 5q16 0 14 18l-3 7-20-1z"/>
+      <rect x="11" y="12" width="23" height="18" rx="8" fill="${skin}"/>
+      <path fill="${coat}" d="M8 16Q8 3 21 3q13 0 14 13z"/>
+      <path fill="${hat}" d="M${person?"7 13h29v5H7z":"7 13h28l5 5H3z"}"/>
+      <path d="M17 7h6" stroke="#fff4c2"/>
+      <path d="M18 21v2m11-2v2m-7 3q2 1 4 0"/>
+      <path d="M15 31l-2 10" stroke="${person?"#fbe6cc":"#0b7173"}" stroke-width="3"/>
+    </g></svg>`;
+}
+function cast(s){
+  const actors=people.map(n=>{
+    const met=n.place?s.clues.includes(n.place):s.mystery;
+    return `<button class="actor ${met?'met':''}" data-person="${n.id}" style="left:${n.x}%;top:${n.y}%" aria-label="Tal med ${n.name}"><span>${n.name}</span>${sprite(n)}</button>`;
+  }).join("");
+  return actors+`<div id="walker" aria-label="Din figur i gul regnjakke"><span>Dig</span>${sprite()}</div><div id="destination" hidden></div>`;
+}
+function mount(s,save,visit,talk,room){
+  const limit=room?.limit||land;
+  const board=document.querySelector(room?".floor":".atlas"),hero=board.querySelector("#walker"),target=board.querySelector("#destination");
+  const prompt=document.querySelector("#near"),guide=document.querySelector("#guide");
+  const ctrl=new AbortController(),on=(el,k,fn)=>el.addEventListener(k,fn,{signal:ctrl.signal});
+  const options=room?.objects||[...people,...Voyage.all.filter(p=>Voyage.unlocked(s,p))];
+  const keys=new Set(),vectors={arrowleft:[-1,0],a:[-1,0],arrowright:[1,0],d:[1,0],arrowup:[0,-1],w:[0,-1],arrowdown:[0,1],s:[0,1]};
+  let aim=null,frame=0,last=0,near=null;
+  let scale=board.clientWidth/board.clientHeight;
+  const distance=(a,b)=>Math.hypot((a.x-b.x)*scale,a.y-b.y);
+  const approach=p=>room?limit(p.x,p.y+9):land(p.x+(p.x>50?-1:1)*9/scale,p.y+2);
+  on(window,"resize",()=>{scale=board.clientWidth/board.clientHeight;render();});
+  const position=(el,p)=>{el.style.left=p.x+"%";el.style.top=p.y+"%";};
+  function render(){
+    position(hero,s.player);
+    const closest=options.reduce((a,b)=>distance(s.player,a)<distance(s.player,b)?a:b);
+    const next=distance(s.player,closest)<(room?16:11)?closest:null;
+    if(next===near)return;
+    near=next;
+    prompt.hidden=!next;guide.hidden=!!next;
+    if(next)prompt.textContent=room?"Undersøg "+next.name.toLowerCase()+" · E":(next.job?"Tal med ":"Besøg ")+next.name+" · E";
+  }
+  function stop(){
+    cancelAnimationFrame(frame);frame=0;last=0;aim=null;keys.clear();target.hidden=true;
+    if(hero.classList.contains("walking"))save();
+    hero.classList.remove("walking");
+  }
+  function interact(p){
+    stop();
+    if(room)visit(p.i);else if(p.job)talk(p);else visit(p.id);
+  }
+  function tick(now){
+    if(document.querySelector("dialog").open||!board.isConnected)return stop();
+    const d=Math.min(0.055,(now-last)/1000)*43;last=now;
+    let dx=0,dy=0;
+    for(const k of keys){dx+=vectors[k][0];dy+=vectors[k][1];}
+    const pos=s.player;
+    if(aim){
+      dx=(aim.x-pos.x)*scale;dy=aim.y-pos.y;
+      if(Math.hypot(dx,dy)<=d+0.12){
+        const {x,y,item}=aim;
+        s.player={x,y};render();stop();
+        if(item)interact(item);
+        return;
+      }
+    }
+    const length=Math.hypot(dx,dy);
+    if(!length)return stop();
+    if(dx)hero.classList.toggle("west",dx<0);
+    s.player=limit(pos.x+dx*d/length/scale,pos.y+dy*d/length);
+    render();frame=requestAnimationFrame(tick);
+  }
+  function start(){
+    if(frame)return;
+    hero.classList.add("walking");hero.classList.remove("spawn");
+    last=performance.now()-16;tick(performance.now());
+  }
+  on(document,"keydown",e=>{
+    if(e.defaultPrevented||e.ctrlKey||e.altKey||e.metaKey||document.querySelector("dialog").open)return;
+    const k=e.key.toLowerCase();
+    if(Object.hasOwn(vectors,k)){
+      e.preventDefault();aim=null;target.hidden=true;keys.add(k);start();
+    }else if(k==="e"&&near&&!e.repeat){e.preventDefault();interact(near);}
+    else if(k==="escape")stop();
+  });
+  on(document,"keyup",e=>keys.delete(e.key.toLowerCase()));
+  on(window,"blur",stop);on(window,"pagehide",stop);
+  on(prompt,"click",()=>{if(near)interact(near);});
+  on(board,"click",e=>{
+    const b=e.target.closest("button");
+    const item=b&&room?options.find(p=>String(p.i)===b.dataset.prop):b&&options.find(p=>p.id===(b.dataset.person||b.dataset.go));
+    if(b&&!item)return;
+    // Tastaturaktivering og genveje fører direkte til stedet.
+    if(item&&e.detail===0){
+      if(room||item.job){s.player=approach(item);render();save();interact(item);}
+      return;
+    }
+    e.stopPropagation();
+    const r=board.getBoundingClientRect();
+    const goal=item?approach(item):limit(100*(e.clientX-r.left)/r.width,100*(e.clientY-r.top)/r.height);
+    aim={...goal,item};keys.clear();target.hidden=false;position(target,aim);
+    start();
+  });
+  s.player=limit(s.player.x,s.player.y);render();if(!room&&s.player.x===50&&s.player.y===71)hero.classList.add("spawn");
+  return ()=>{stop();ctrl.abort();};
+}
+root.Walking={mount,cast,sprite,land};
+})(globalThis);
+</script>
+  <script>(function(root){
+"use strict";
+// Object order is spatial. The marked fragment is the only required edit.
+const rooms={
+  port:{
+    title:"Billetkontoret",scene:0,props:["table","maskine","kort"],names:["Køreplan","Billetmaskine","Søkort"],key:0,goal:1,
+    intro:"En billet sidder fast i maskinen. På væggen står der »Læs den sidste afgang, før du trækker i håndtaget.«",
+    blocked:"Håndtaget sidder fast. Undersøg den sidste afgang på køreplanen.",
+    find:"Mellem to overstregede afgange ligger en strimmel med en besked fra vagten.",
+    line:"Vent med at trække, indtil lampen mellem den røde og den gule lyser.",why:"»indtil lampen mellem den røde og den gule lyser« er en tidsledsætning. Sæt startkomma før »indtil«. »at« hører sammen med »trække«.",
+    win:"Tre lamper lyser på skift. Ved hvilken lampe skal du trække i håndtaget?",use:"Træk billetten fri",
+    extra:"En rute ender brat ved et rev. På kortets bagside står der »Tæl først alle mærker. Tæl så dem, der går helt igennem.«"
+  },
+  glass:{
+    title:"Gartnerens drivhus",scene:1,props:["potte","flaske","kande"],names:["Urtepotte","Glasflaske","Vandkande"],key:1,goal:2,
+    intro:"Gartneren har gemt en vejviser. Noget rasler bag det grønne glas.",
+    blocked:"Kanden er fuld af vand og alt for tung. Gartneren har lagt en vejledning i flasken.",
+    find:"Du fisker en krøllet seddel op af flasken. Den viser, hvordan kanden kan tømmes.",
+    line:"Når du trækker i den korteste snor, løber vandet fra kanden.",why:"»Når du trækker i den korteste snor« er en tidsledsætning. Slutkommaet står efter »snor«.",
+    win:"Tre snore hænger fra kanden. Hvilken trækker du i?",use:"Løft vandkanden",
+    extra:"Der er ridset et kompas i leret. Øst er til højre. Vend dig mod øst, og forestil dig, hvor din venstre hånd peger hen."
+  },
+  mast:{
+    title:"Radiohytten",scene:2,props:["baand","mikrofon","sikring"],names:["Båndoptager","Mikrofon","Sikringsboks"],key:2,goal:0,
+    intro:"Et bånd sidder i afspilleren. Der er intet lys i knapperne. Hvor kommer strømmen fra?",
+    blocked:"Båndet rører sig ikke. Tjek sikringsboksen i den anden ende af hytten.",
+    find:"Under et dæksel finder du tre kontakter og en besked fra Noa.",
+    line:"Strømmen vender tilbage, hvis du løfter kontakten lige til venstre for lynet.",why:"»hvis du løfter kontakten lige til venstre for lynet« er en betingelse. Brug startkomma før »hvis«.",
+    win:"Du ser tre kontakter i boksen. Hvilken vil du løfte?",use:"Afspil det sidste kald",
+    extra:"Du banker let på mikrofonen. Intet svar. En lille seddel siger, at bådens ur og uret i fyret følges ad."
+  },
+  boat:{
+    title:"Bådhuset",scene:3,props:["vest","bog","skilt"],names:["Redningsvest","Logbog","Træskilt"],key:0,goal:1,
+    intro:"En hængelås holder logbogen lukket. Nattevagten har skrevet »Nøglen ligger i det, der holder dig flydende.«",
+    blocked:"Bogen er låst. Find nøglen i noget, du kan bære på kroppen.",
+    find:"Der klirrer noget i lommen. På indersiden af vesten står en besked.",
+    line:"Jeg lagde kortet i venstre lomme, og min makker gemte nøglen i den anden.",why:"»Jeg lagde« og »min makker gemte« har hver sit grundled og udsagnsled. Kommaet står før »og«.",
+    win:"Hvor på vesten vil du lede?",use:"Lås logbogen op",
+    extra:"Træet er slidt. Du kan lige læse »Når mørket falder på, er begyndelsen vigtigere end slutningen.«"
+  },
+  light:{
+    title:"Fyrkammeret",scene:4,props:["bog","radio","kort"],names:["Vagtjournal","Sender","Søkort"],key:0,goal:1,
+    intro:"En enkelt linje i vagtjournalen afgør, om du må tænde senderen. Søkortet viser faren i tågen.",
+    blocked:"Kontrollér først proceduren i vagtjournalen.",
+    find:"Sidste vagt har efterladt en regel for nødkald.",
+    line:"Før du sender, skal du kontrollere alle fire spor.",why:"»Før du sender« er en indledende ledsætning. Brug slutkomma efter »sender«.",
+    win:"Knapperne på senderen lyser. Brug de fire spor til at genskabe kaldet.",use:"Betjen senderen",
+    extra:"Et kryds ved det hvide blink markerer revet. Den sikre bøje ligger mellem båden og revet. I kanten står der »Kald på båden. Vælg kanal og retning. Gem tidspunktet til sidst.«"
+  },
+  lake:{
+    title:"Broen ved skovsøen",scene:5,props:["kiste","flaske","lampe"],names:["Fiskekasse","Flaskepost","Lygte"],key:2,goal:1,
+    intro:"Noget glimter ved rækværket. Lygten kan måske vise dig, hvad der ligger i vandet.",
+    blocked:"Det er for mørkt. Undersøg lygten først.",find:"Du finder en seddel på lygtens håndtag.",
+    line:"Lyset bliver stærkere, når du drejer på hjulet.",why:"Sæt startkomma før »når du drejer på hjulet«. Ledsætningen fortæller, hvornår det sker.",
+    win:"Lysstriben rammer en flaske. I den ligger en seddel fra fyrpasseren.",use:"Træk flasken op",
+    extra:"Kassen er fuld af ens propper. Hvorfor mon nogen har sendt den samme besked mange gange?"
+  },
+  cave:{
+    title:"Grotten",scene:6,props:["kiste","ramme","lampe"],names:["Skibskiste","Ramme","Lygte"],key:0,goal:1,
+    intro:"Idas stemme giver genlyd. »Find det, der engang holdt glasset på plads.« Kistens låg står på klem.",
+    blocked:"Et lag salt dækker rammen. Måske er der noget i skibskisten, du kan bruge.",
+    find:"Der ligger en børste i kisten. På skaftet er der ridset en besked.",
+    line:"Jeg ved, at saltet skjuler et mærke.",why:"Ledsætningen »at saltet skjuler et mærke« fortæller, hvad personen ved. Sæt startkomma før »at«.",
+    win:"Du har fundet en blød børste. Brug den på rammen med salt.",use:"Børst saltet af",
+    extra:"Glasset på lygten er helt. Mellem stenene ligger et stykke af noget rødt."
+  },
+  hide:{
+    title:"Udkigget",scene:7,props:["lampe","kort","kikkert"],names:["Lygte","Søkort","Kikkert"],key:1,goal:2,
+    intro:"Noa har ridset en gåde i gelænderet. »Jeg trækker horisonten tæt på.« På søkortet er der et kryds.",
+    blocked:"Linsen er rettet mod skoven. Søkortet viser, hvor du skal kigge hen.",
+    find:"Ved krydset har nogen skrevet en vejledning.",
+    line:"Drej kikkerten, indtil du ser begge lys.",why:"»indtil du ser begge lys« er en ledsætning. Sæt startkomma før »indtil«.",
+    win:"Du følger stregen på kortet. Nu peger kikkerten mod to lys i mørket.",use:"Se gennem kikkerten",
+    extra:"Du skærmer lygten med hånden. I det fjerne blinker et hvidt lys stadig."
+  }
+};
+const discovery={
+  port:"Maskinen klikker. Gennem en sprække kan du se en våd billet med mærker fra en tang.",
+  glass:"Ved kandens fod stikker et hjørne af et ark op. Der er tegnet en pil på papiret.",
+  boat:"Messingnøglen passer. En seddel hænger i en snor fra bogens ryg. »Fire begyndelser. Ét navn.«",
+  mast:"Hjulene snurrer. En stemme bryder gennem støjen. Du kan lige skelne et klokkeslæt.",
+  cave:"Rammen er dækket af salt. Du har børsten fra kisten. Måske skjuler der sig et mærke under saltet.",
+  hide:"To lys dukker op mellem grenene. Der sidder en seddel under kikkertens rem."
+};
+const mechanisms={
+  port:{choices:["Rød","Grøn","Gul"],answer:1,success:"Den grønne lampe lyser. Gå til billetmaskinen, og træk i håndtaget.",hint:"Find den røde og den gule lampe. Hvilken sidder imellem dem?"},
+  glass:{choices:["Blå","Gul","Rød"],answer:0,success:"Proppen springer ud, og vandet løber væk. Nu kan du løfte kanden.",hint:"Hold øje med snorenes længde. Hvilken ender højest oppe?"},
+  mast:{choices:["Venstre","Midten","Højre"],answer:1,success:"Båndoptageren summer. Du kan nu afspille beskeden.",hint:"Find først lynet. Gå så én kontakt til venstre."},
+  boat:{choices:["Venstre lomme","Hætte","Højre lomme"],answer:2,success:"Du trækker en lille messingnøgle frem. Prøv den i logbogens lås.",hint:"Den første helsætning fortæller, hvor kortet ligger. Hvilken lomme er så tilbage?"}
+};
+const hints=["Hvornår må du trække? Find ordet, der indleder svaret.","Hvor slutter beskrivelsen af det, du skal gøre?","Hvilket ord indleder betingelsen for at få strøm?","Find udsagnsleddene »lagde« og »gemte«. Hvem udfører hver handling?","Hvor slutter den del, der fortæller hvornår?","Hvilket ord indleder forklaringen på, hvornår lyset ændrer sig?","Hvilket ord indleder det, som personen ved?","Hvilket ord viser, hvor længe du skal dreje?"];
+for(const [id,r] of Object.entries(rooms)){
+  r.mechanism=mechanisms[id];
+  r.hint=hints[r.scene];
+  r.after=r.line.split(",")[0].split(" ").length-1;
+}
+const layout=[
+  [[20,61],[55,52],[82,73]],[[18,72],[47,54],[81,62]],[[20,61],[50,52],[80,55]],[[19,59],[52,55],[82,74]],
+  [[20,69],[50,52],[80,69]],[[17,71],[50,55],[80,62]],[[19,66],[50,52],[82,72]],[[19,61],[48,58],[80,72]]
+];
+function objects(r){
+  return layout[r.scene].map(([x,y],i)=>({x,y,i,name:r.names[i]}));
+}
+const art={
+  table:'<path fill="#422319" d="M17 16h66v63H17z"/><path fill="#f3ce89" d="M21 21h58v53H21z"/><path fill="#a54323" d="M21 21h58v13H21z"/><path stroke="#825b38" d="M26 41h48M26 49h48M26 57h48M26 65h48M43 34v39M64 34v39"/><path stroke="#fff4cf" d="M32 27h36"/>',
+  maskine:'<path fill="#2b5d5a" d="M17 36l7-21h53l6 21v40H17z"/><rect x="24" y="31" width="52" height="42" rx="4" fill="#184041"/><path fill="#dfa254" d="M30 35h40v15H30z"/><path stroke="#522d16" d="M34 43h32M40 39v8m10-8v8m10-8v8"/><path fill="#eaca91" d="M36 58h27l4 14H32z"/><path stroke="#ffc669" d="M82 55l9-27"/><circle cx="91" cy="27" r="6" fill="#ca4234"/>',
+  kort:'<path fill="#f8d08c" d="M9 35l25-9 30 7 22-10 6 46-26 8-29-7-28 9z"/><path stroke="#a47648" d="M34 26l3 44m27-37 2 44"/><path fill="#699987" stroke="#997143" d="M13 44l19-9 4 15 15-1 1 11-27-4-10 13z"/><path stroke="#a53823" stroke-width="4" d="M67 40l13 12m0-14L67 53"/><path stroke-dasharray="3 5" d="M24 64q42 3 48-15"/>',
+  potte:'<path fill="#668530" d="M50 46Q3 45 14 17q25 0 36 29Q27 11 53 5q16 12-3 41 16-37 39-30-4 30-39 30Z"/><path fill="#b44e29" d="M23 41h54L67 79H33z"/><path fill="#ef9450" d="M20 39h60v13H20z"/><path stroke="#fbba6c" d="M36 56l5 16"/>',
+  flaske:'<path fill="#296347" d="M41 14h18v21q16 7 16 22v18q-23 10-50 0V55q0-12 16-20z"/><path fill="#e8aa60" d="M41 6h18v11H41z"/><path fill="#eaca8f" d="M34 48l30-4 4 20-30 4z"/><path stroke="#bce6a0" stroke-width="4" d="M46 23v15L34 47v9"/>',
+  kande:'<path fill="none" stroke="#3d4341" stroke-width="7" d="M30 43q12-69 41-9 37 0 4 32"/><path fill="#729d95" d="M27 33h50v41q-22 8-50 0v-8L8 32l10-4 14 20z"/><path fill="#f9c779" d="M3 32l16-10 2 8-14 8z"/><path stroke="#d7ddba" d="M32 40h41M36 46v22M32 69h41"/>',
+  baand:'<rect x="9" y="26" width="82" height="52" rx="6" fill="#38383d"/><rect x="14" y="30" width="72" height="34" rx="3" fill="#eac37f"/><path stroke="#bb4a29" stroke-width="6" d="M16 36h66"/><path stroke="#311e1e" stroke-width="9" d="M31 49h37"/><circle cx="30" cy="49" r="9" fill="#a57847"/><circle cx="69" cy="49" r="9" fill="#a57847"/><path stroke="#eeddbf" d="M26 49h8m-4-4v8m35-4h8m-4-4v8M29 70h40"/>',
+  mikrofon:'<path fill="#937154" d="M42 54h16v16l18 3v6H24v-6l18-3z"/><path fill="none" stroke="#c5894f" stroke-width="6" d="M23 33q0 32 27 32t27-32"/><rect x="30" y="8" width="40" height="47" rx="17" fill="#b8b2a1"/><path stroke="#493832" stroke-width="4" d="M38 20h24M35 28h30M35 36h30M39 44h22"/>',
+  sikring:'<rect x="17" y="12" width="66" height="66" rx="3" fill="#404d4c"/><path fill="#efd99c" d="M23 18h54v24H23z"/><path stroke="#b0451f" d="M49 38l16-15"/><path fill="#191c22" d="M24 48h52v23H24z"/><path fill="#eb522a" d="M41 49h18l8 13H33z"/>',
+  vest:'<path fill="#ec6229" d="M20 18l19-6 10 23 12-23 19 6-5 24 11 33H14l11-33z"/><path stroke-width="6" d="M17 57h66M49 34v41"/><path stroke="#ffe59e" stroke-width="9" d="M28 34h10m22 0h10"/>',
+  bog:'<path fill="#733427" d="M18 28l54-12 14 50-54 15-12-5z"/><path fill="#ffe4af" d="M25 67l56-15 4 12-56 14z"/><path fill="#9d4125" d="M15 22l56-12 11 45-56 15z"/><path fill="none" stroke="#ebaf56" d="M24 28l42-10 8 32-43 11zM34 34l26-6m-20 13 19-4"/><path fill="#d59431" d="M65 36l17-4 3 10-17 4z"/>',
+  skilt:'<path fill="#67391d" d="M44 21h12v60H44z"/><path fill="#ae6331" d="M6 22h68l20 18-20 17H6z"/><path stroke="#fdd895" d="M15 32h53M24 39h47M14 47h38"/>',
+  radio:'<rect x="5" y="22" width="90" height="56" rx="6" fill="#584434"/><rect x="12" y="29" width="76" height="22" rx="3" fill="#9fe7bd"/><path stroke="#235b49" d="M16 42h17l4-7 9 10 8-11 5 8h26"/><circle cx="22" cy="64" r="9" fill="#e8af56"/><circle cx="77" cy="64" r="9" fill="#e8af56"/><path stroke="#1f2521" stroke-width="4" d="M38 60h23m-23 7h23"/>',
+  kiste:'<path fill="#8f4720" d="M8 37q0-23 18-23h48q18 0 18 23v41H8Z"/><path stroke="#ffc568" stroke-width="6" d="M21 18v59m58-59v59M10 40h80"/><path fill="#ebb458" d="M42 34h16v20H42z"/>',
+  ramme:'<path fill="#302b24" stroke="#e1a34b" stroke-width="7" d="M14 21h72v55H14z"/><path fill="#f85430" d="M20 70l27-23-4 23z"/>',
+  lampe:'<circle cx="50" cy="20" r="15" fill="none" stroke-width="4"/><path fill="#ffb540" d="M30 30h40v39H30z"/><path fill="#896745" d="M20 31l14-15h32l14 15zM24 67h52l5 12H19z"/><path stroke="#fffbd0" stroke-width="10" d="M50 37v25"/><path d="M30 31l40 38M70 31L30 69"/>',
+  kikkert:'<path stroke-width="5" d="M26 80l25-40 23 40m-23-40v38"/><path fill="#ac7136" d="M8 47l72-33 10 25-74 19z"/><path fill="#e5b35a" d="M30 29L83 6l12 32-55 16z"/><path stroke="#ffedc8" d="M35 32l46-19"/><ellipse cx="87" cy="22" rx="5" ry="17" fill="#163a49" transform="rotate(-20 87 22)"/>'
+};
+function picture(id,stand=true){
+ return `<svg aria-hidden="true" viewBox="0 0 132 122" class="relic">
+  ${stand?'<g stroke="#391f16" stroke-width="3" fill="#784121"><path d="M14 80v38h12V86h80v32h12V80Z"/><path d="M9 79h114v18H9z"/><path fill="#bb7441" d="M9 83l13-23h88l13 23z"/><path stroke="#edb863" d="M11 85h110"/><path stroke="#854924" d="M23 68h82m-86 7h95"/></g>':""}
+  <g stroke="#301e19" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" transform="translate(16 ${stand?0:15})">${art[id]}</g></svg>`;
+}
+function floor(r,f){
+  const pos=objects(r),scene=r.scene;
+  // The upper edge follows the front of the furniture, leaving a continuous aisle.
+  function limit(x,y){
+    x=Math.max(9,Math.min(91,x));
+    const top=Math.max(50,...pos.map(p=>p.y+4-Math.max(0,Math.abs(x-p.x)-8)*3));
+    return {x,y:Math.max(top,Math.min(94,y))};
+  }
+  return {objects:pos,limit};
+}
+function view(p,f,done){
+  const r=rooms[p.id];
+  const props=objects(r).map(({x,y,i,name})=>{
+    const checked=i===r.key?f.switchOn:i===r.goal?done:f.seen.includes(i);
+    const ready=i===r.goal&&f.switchOn&&!done;
+    return `<button type="button" class="prop ${checked?"read":ready?"awake":""}" data-prop="${i}" aria-label="Undersøg ${name.toLowerCase()}" style="left:${x}%;top:${y}%">
+      ${picture(r.props[i])}<span aria-hidden="true">${checked?"✓":ready?"!":"✦"}</span><b>${name}</b></button>`;
+  }).join("");
+  return `<div class="room-top"><button data-go="kort" class="back">← Gå ud</button><div><div class="cap">Fyrøen · ${p.name}</div><h1>${r.title}</h1></div>
+    <div class="counter">${done?"Spor sikret":f.found?"I gang":f.switchOn?"Ny genstand klar":"På opdagelse"}</div></div>
+    <div class="interior"><div class="room-board">
+      <section class="floor room-art ${r.scene>=4?"other-room":""}" aria-label="${r.title}" style="--rx:${r.scene%2?100:0}%;--ry:${r.scene%4>=2?100:0}%">
+      <div class="dust" aria-hidden="true">${Array.from({length:15},(_,i)=>`<i style="left:${7+(i*31)%90}%;top:${14+(i*19)%72}%;animation-delay:-${i*.77}s"></i>`).join("")}</div>
+      ${props}<div id="walker" aria-label="Din figur">${Walking.sprite()}</div><div id="destination" hidden></div>
+      </section>
+      <div class="room-controls"><span id="guide">Tryk for at gå · Vælg en genstand for at undersøge den</span><button hidden id="near" class="primary"></button></div>
+    </div><aside class="inspection" id="inspect" aria-live="polite"></aside></div>
+    <div class="field-guide"><span><strong>På opdagelse</strong> Gå med piletaster eller WASD. Undersøg med E. Du kan også trykke direkte på tingene.</span>
+    <button data-go="bog">Åbn notesbog</button></div>`;
+}
+function inspect(p,f,done,i,wrong,detail=false){
+  const r=rooms[p.id],box=document.querySelector("#inspect");
+  const task=i===r.key&&!f.switchOn&&!f.repaired;
+  const title=i==null?done?"Du fandt sporet":f.switchOn?"Det næste spor":"Se dig omkring":r.names[i];
+  const use=`<button class="primary" data-enter>${done?"Se resultatet":f.found?"Fortsæt opgaven":r.use} →</button>`;
+  let content="";
+  if(i==null)content=`<p>${done?"Du kan undersøge tingene igen eller tage tilbage til øen.":f.switchOn?r.mechanism?.success||r.win:f.repaired?"Beskeden er rettet. Vælg »"+r.names[r.key]+"« igen, og følg vejledningen.":r.intro}</p>`+(done||f.found?use:"");
+  else if(i===r.goal)content=f.switchOn?`<p>${done?"Sporet er i din notesbog.":discovery[p.id]|| (p===Island.finale?"Du kan nu betjene senderen og kalde båden op.":p===Island.lake?"Flasken er inden for rækkevidde.":r.win)}</p>${use}`:`<p>${r.blocked}</p>`;
+  else if(task){
+    const words=r.line.replace(",","").split(" ");
+    content=`<p>${r.find}</p><p class="instruction">Tryk på det ord, der skal stå komma efter.</p>
+    <div class="scrap">${words.map((word,j)=>`<button data-comma="${j}" class="${wrong===j?"try-again":""}">${word}${wrong===j?",":""}</button>`).join("")}</div>
+    <p class="whisper">${wrong==null?"Vi bruger startkomma.":(detail?r.why:wrong===r.after+1&&r.scene!==1&&r.scene!==4?"Kommaet skal stå før »"+words[wrong].toLowerCase()+"«. Tryk på ordet lige foran.":r.hint)+" Prøv igen."}</p>`;
+  }else if(i===r.key&&r.mechanism&&!f.switchOn){
+    content=`<blockquote>${r.line}</blockquote><p class="whisper">${r.why}</p><p>${r.win}</p>
+      <div class="controls-row device ${p.id}">${r.mechanism.choices.map((t,j)=>'<button data-handle="'+j+'"><i aria-hidden="true"></i>'+t+(p.id==="glass"?'<small>'+["Kort","Lang","Mellem"][j]+'</small>':p.id==="mast"&&j===2?'<small>⚡ Lyn</small>':'')+'</button>').join("")}</div><p class="whisper" id="response"></p>`;
+  }else if(i===r.key)content=`<blockquote>${r.line}</blockquote><p class="whisper">${r.why}</p><p>${r.mechanism?.success||r.win}</p>`;
+  else content=`<p>${r.extra}</p>`;
+  box.innerHTML=`<div class="inspect-title">${i==null?"":picture(r.props[i],false)}<div><div class="cap">${task?"Reparér beskeden":i==null?"På stedet":i===r.key?"Besked genskabt":i===r.goal?"Undersøg":"Ekstra ledetråd"}</div><h2>${title}</h2></div></div>${content}
+    <div class="inventory" aria-label="Genstande i rummet">${r.names.map((n,j)=>`<button data-approach="${j}" title="${n}" aria-label="Gå til ${n.toLowerCase()}" class="${i===j?"selected":""}">${picture(r.props[j],false)}<small>${f.seen.includes(j)?n:"?"}</small></button>`).join("")}</div>`;
+  document.querySelectorAll(".prop").forEach(el=>{
+    const j=Number(el.dataset.prop);
+    el.classList.toggle("selected",j===i);
+    if(f.seen.includes(j)&&j!==r.key&&j!==r.goal){el.classList.add("read");el.querySelector("span").textContent="✓";}
+  });
+}
+const api={rooms,objects,view,inspect,floor};
+if(typeof module!=="undefined")module.exports=api;
+root.Rooms=api;
+})(globalThis);
+</script>
+  <script>(function(root){
+"use strict";
+const V=root.Voyage||require("./voyage");
+const durations={port:5,glass:7,mast:8,boat:8,lake:6,cave:10,hide:10,light:12};
+const ids=Object.keys(durations);
+const mainIds=["port","glass","mast","boat","light"];
+const titles={solo:"Eventyr",pair:"Makkermission",race:"Kapløbet"};
+function name(t){
+  return typeof t==="string"?t.trim().replace(/\s+/g," ").replace(/[^\p{L}\d -]/gu,"").slice(0,16).trim():"";
+}
+function settings(d={}){
+  const mode=Object.hasOwn(titles,d.mode)?d.mode:"solo";
+  const pair=mode==="pair"||mode==="race"&&!!d.pair;
+  const names=[name(d.names?.[0])||"Ræv"];
+  if(pair)names.push(name(d.names?.[1])||"Ugle");
+  const timed=mode==="race"?ids.slice():ids.filter(id=>Array.isArray(d.timed)&&d.timed.includes(id));
+  return {mode,pair,names,timed};
+}
+function slot(d){
+  const cfg=settings(d);
+  return "fyroen:v3:"+cfg.mode+":"+cfg.names.map(t=>t.toLocaleLowerCase("da")).join("+");
+}
+function fresh(config,records={}){
+  return {config:settings(config),stages:{},records,turn:0,runBest:false};
+}
+function start(run,id,now){
+  if(!ids.includes(id))return;
+  const st=run.stages[id]??={limit:run.config.timed.includes(id)?durations[id]*60000:0,
+    elapsed:0,since:null,miss:[0,0,0],result:null};
+  if(!st.result&&st.since===null)st.since=now;
+  return st;
+}
+function elapsed(st,now){
+  return st.elapsed+(st.since===null?0:Math.max(0,now-st.since));
+}
+function pause(st,now){
+  if(st){st.elapsed=elapsed(st,now);st.since=null;}
+}
+function remaining(st,now){return Math.max(0,st.limit-elapsed(st,now));}
+function format(ms){
+  const sec=Math.ceil(ms/1000);
+  return Math.floor(sec/60)+":"+String(sec%60).padStart(2,"0");
+}
+function miss(run,id,kind){
+  const st=run.stages[id];
+  if(st&&!st.result&&st.since!==null&&[0,1,2].includes(kind))st.miss[kind]++;
+}
+function points(st,now){
+  const g=Math.max(300,600-st.miss[0]*30);
+  const read=Math.max(0,200-st.miss[1]*40);
+  const puzzle=Math.max(0,100-st.miss[2]*20);
+  const speed=st.limit?Math.floor(100*remaining(st,now)/st.limit):0;
+  return {g,read,puzzle,speed,total:g+read+puzzle+speed};
+}
+function bestKey(id,limit){return id+(limit?":ur":":fri");}
+function record(run,key,total,ms,timed){
+  const old=run.records[key];
+  if(old&&(old.total>total||old.total===total&&(!timed||old.ms<=ms)))return false;
+  run.records[key]={total,ms};return true;
+}
+function total(run,onlyMain=false){
+  return (onlyMain?mainIds:ids).reduce((sum,id)=>sum+(run.stages[id]?.result?.total||0),0);
+}
+function seriesKey(run){
+  return "main:"+mainIds.map(id=>run.stages[id]?.limit?1:0).join("");
+}
+function finish(run,id,now){
+  const st=run.stages[id];
+  if(!st||st.result)return false;
+  pause(st,now);
+  const r=points(st,now);
+  r.best=record(run,bestKey(id,st.limit),r.total,st.elapsed,!!st.limit);
+  st.result=r;
+  run.turn++;
+  if(id==="light"&&mainIds.every(i=>run.stages[i]?.result&&!run.stages[i].result.legacy)){
+    const allTimed=mainIds.every(i=>run.stages[i].limit>0);
+    run.runBest=record(run,seriesKey(run),total(run,true),mainIds.reduce((sum,i)=>sum+run.stages[i].elapsed,0),allTimed);
+  }
+  return true;
+}
+const isDone=(s,p)=>p.id==="light"?s.sent:V.done(s,p)&&V.unlocked(s,p);
+function restore(data,s){
+  const run=fresh(data?.config||{});
+  const valid=x=>Number.isSafeInteger(x)&&x>=0;
+  for(const [k,v] of Object.entries(data?.records||{})){
+    const series=/^main:[01]{5}$/.test(k);
+    if((series||ids.some(i=>k===bestKey(i,0)||k===bestKey(i,1)))&&valid(v?.total)&&v.total<=(series?5000:1000)&&valid(v.ms))run.records[k]={total:v.total,ms:v.ms};
+  }
+  const unsettled=[];
+  for(const p of V.all){
+    const id=p.id,old=data?.stages?.[id],done=isDone(s,p);
+    if(!old&&!done)continue;
+    const st=start(run,id,0);
+    st.since=null;
+    st.elapsed=valid(old?.elapsed)?old.elapsed:0;
+    st.miss=[0,1,2].map(i=>valid(old?.miss?.[i])?old.miss[i]:0);
+    if(done&&old&&!old.result){unsettled.push(id);continue;}
+    if(done){
+      st.result=old?.result&&!old.result.legacy?{...points(st,0),best:!!old.result.best}:{legacy:true,total:0};
+      run.turn++;
+    }
+  }
+  run.runBest=!!data?.runBest&&s.sent;
+  for(const id of unsettled)finish(run,id,0);
+  return run;
+}
+function roles(run){
+  const n=run.config.names;
+  return [n[run.turn%2],n[1-run.turn%2]];
+}
+const api={titles,durations,ids,mainIds,settings,slot,fresh,restore,start,pause,elapsed,remaining,format,miss,points,finish,total,bestKey,seriesKey,roles,isDone};
+if(typeof module!=="undefined")module.exports=api;
+root.Crew=api;
+})(globalThis);
+</script>
+  <script>(function(root){
+"use strict";
+const C=Crew, $=q=>document.querySelector(q);
+const names={port:"Færgelejet",glass:"Drivhuset",mast:"Radiomasten",boat:"Bådhuset",lake:"Skovsøen",cave:"Grotten",hide:"Udkigget",light:"Fyret"};
+const clues={
+  port:"Er »at« i »at trække« starten på en ledsætning? Læs den del op, der siger hvornår.",
+  glass:"Læs vejledningen højt. Lad din makker vise, hvor betingelsen slutter, før du sætter kommaet.",
+  mast:"Find ordet, der indleder en betingelse. Hvilken kontakt opfylder den?",
+  boat:"Læs én helsætning hver. Hvem har lagt hvad i hvilken lomme?",
+  lake:"Hvilken del af beskeden forklarer, hvornår lyset bliver stærkere?",
+  cave:"Hvad ved den, der har skrevet beskeden? Læs hele svaret op for din makker.",
+  hide:"Find det ord, der betyder, at I skal fortsætte frem til et bestemt øjeblik.",
+  light:"Hvad skal være gjort, inden I sender? Hvem skal vente, når båden svarer?"
+};
+const glyph={
+  solo:"M12 3a9 9 0 1 1 0 18 9 9 0 1 1 0-18M16 8l-3 5-5 3 3-5z",
+  pair:"M9 10a3 3 0 1 1 0-6 3 3 0 0 1 0 6M2 20v-2a7 5 0 1 1 14 0v2M16 4q6 3 0 6m2 3q5 1 4 7",
+  race:"M9 2h6M12 2v3M12 6a8 8 0 1 1 0 16 8 8 0 1 1 0-16M12 14l3-4M18 7l2-2",
+  star:"M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"
+};
+const icon=k=>`<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${glyph[k]}"/></svg>`;
+const copy={solo:"Gå på opdagelse i eget tempo.",pair:"To spillere, én computer. Byt roller efter hver bane.",race:"Spil alene eller sammen med faste banetider."};
+function setup(root,previous,read,begin){
+  let base=C.settings(previous),mode=base.mode,team=base.pair;
+  root.innerHTML=`<section class="launch">
+    <div class="poster">
+      <img src="fyroen.png" alt="Fyrøen ved nattetide">
+      <div class="cap">Tekstværkstedet &nbsp; / &nbsp; Kapitel 01</div>
+      <div><h1>Signalet fra <br>Fyrøen</h1>
+      <p>En båd kalder fra tågen. Læs de skjulte beskeder, find fire spor, og få båden sikkert hjem.</p></div>
+    </div>
+    <div class="pick-mode"><h2>Vælg spilform</h2>
+      <div class="modes">${Object.keys(C.titles).map(k=>`<button type="button" data-mode="${k}">${icon(k)}<span>${C.titles[k]}<small>${copy[k]}</small></span><i></i></button>`).join("")}</div>
+      <form id="enrol">
+        <fieldset id="size"><legend>Hvor mange spiller?</legend><button type="button" data-size="1">Én spiller</button><button type="button" data-size="2">Makkerpar</button></fieldset>
+        <div class="players">
+          <label><span id="label-a">Kaldenavn</span><input id="crew-a" maxlength="16" autocomplete="off" placeholder="Ræv" value="${base.names[0]}" required></label>
+          <label id="player-b">Spiller 2<input id="crew-b" maxlength="16" autocomplete="off" placeholder="Ugle" value="${base.names[1]||"Ugle"}"></label>
+        </div>
+        <small>Brug kaldenavne. Gentag navnene i samme rækkefølge og samme spilform for at fortsætte.</small>
+        <p id="team-info"></p>
+        <details id="time-options"><summary id="time-summary"></summary><div id="times"></div>
+        <small>Uret tæller inde på banen. Kort, noter og andre baner har pause. Tiden låses ved første besøg. Ved nul kan du fortsætte uden tidsbonus.</small></details>
+        <p id="enrol-status" role="status"></p>
+        <button id="sail" class="primary wide">Start eventyret</button>
+      </form>
+    </div>
+  </section>`;
+  const form=$("#enrol"),a=$("#crew-a"),b=$("#crew-b");
+  let config;
+  const drafts=new Map(),preferences={};
+  function summary(){
+    const n=config.timed.length;
+    $("#time-summary").textContent=mode==="race"?"Banetider · alle 8 baner":(n===0?"Uden ur · vælg tid pr. bane":n===8?"Med ur · alle 8 baner":"Med ur · "+n+" af 8 baner");
+  }
+  function update(){
+    const duo=mode==="pair"||mode==="race"&&team;
+    for(const btn of root.querySelectorAll("[data-mode]"))btn.setAttribute("aria-pressed",btn.dataset.mode===mode);
+    $("#size").hidden=mode!=="race";
+    for(const btn of root.querySelectorAll("[data-size]"))btn.setAttribute("aria-pressed",Number(btn.dataset.size)===(duo?2:1));
+    $("#player-b").hidden=!duo;
+    $("#label-a").textContent=duo?"Spiller 1":"Kaldenavn";
+    $("#team-info").textContent=duo?"Opdageren styrer figuren. Kodeknækkeren læser ledetråden og retter teksten.":"";
+    const clean=x=>x.value.trim().replace(/ +/g," ");
+    config=C.settings({mode,pair:duo,names:[clean(a),clean(b)]});
+    const invalid=[a,...duo?[b]:[]].some(x=>!clean(x)||clean(x)!==C.settings({names:[clean(x)]}).names[0]);
+    const same=duo&&clean(a).toLowerCase()===clean(b).toLowerCase();
+    const old=read(C.slot(config));
+    const saved=old?.run?C.settings(old.run.config).timed:config.timed;
+    const draft=drafts.get(C.slot(config))??(!old?preferences[mode]:null);
+    config.timed=C.ids.filter(id=>(mode==="race"||old?.run?.stages?.[id]?saved:draft??saved).includes(id));
+    const locked=id=>mode==="race"||!!old?.run?.stages?.[id];
+    $("#times").innerHTML=`${C.ids.map(id=>`<label><input type="checkbox" data-time="${id}" ${locked(id)?"disabled":""} ${config.timed.includes(id)?"checked":""}><span>${names[id]}</span> ${C.durations[id]} min.</label>`).join("")}`;
+    summary();
+    $("#enrol-status").textContent=invalid?"Brug bogstaver, tal, mellemrum og bindestreg.":same?"Vælg to forskellige kaldenavne.":old?"Et gemt spil er klar.":"";
+    $("#sail").disabled=invalid||same;
+    $("#sail").textContent=old?"Fortsæt spillet →":mode==="pair"?"Start makkermission →":mode==="race"?"Start kapløbet →":"Start eventyret →";
+  }
+  root.querySelectorAll("[data-mode]").forEach(btn=>btn.onclick=()=>{mode=btn.dataset.mode;update();});
+  root.querySelectorAll("[data-size]").forEach(btn=>btn.onclick=()=>{team=btn.dataset.size==="2";update();});
+  form.oninput=e=>{
+    if(e.target.dataset.time){
+      config.timed=Array.from(root.querySelectorAll("[data-time]:checked"),el=>el.dataset.time);
+      drafts.set(C.slot(config),config.timed);preferences[mode]=config.timed;summary();
+    }else update();
+  };
+  form.onsubmit=e=>{e.preventDefault();if(!$("#sail").disabled)begin(config);};
+  update();
+}
+function head(run,p,editing){
+  const cfg=run.config,[op,code]=C.roles(run);
+  const st=p&&run.stages[p.id];
+  const badge=cfg.pair?`<button data-crew="roles" class="crew-hands" aria-label="Se roller og makkerspor" title="Se roller og makkerspor">
+    <span class="${!editing?"turn":""}">${op} <small>Opdager</small></span><i>⇄</i>
+    <span class="${editing?"turn":""}">${code} <small>Kodeknækker</small></span>
+    </button>`:`<span class="call-name">${cfg.names[0]}</span>`;
+  return `<button data-crew="start" class="switch-mode" title="Skift spil eller kaldenavn">${icon(cfg.mode)} ${C.titles[cfg.mode]} ▾</button>${badge}
+    ${st&&!st.result&&st.limit?`<span class="countdown" title="Tid tilbage">${icon("race")} <b id="remain" role="timer"></b></span>`:""}
+    <button class="points" data-crew="records" title="Se point og rekorder">${icon("star")} ${C.total(run)} point <small>Rekorder</small></button>`;
+}
+function roleCard(run,p){
+  const [op,code]=C.roles(run);
+  return `<p><b>${op} · Opdager</b><br>Styr figuren, undersøg tingene, og fortæl din makker, hvad du ser.</p>
+    <p><b>${code} · Kodeknækker</b><br>Læs højt, forklar dit valg af tegn, og tag over ved tastaturet, når teksten skal rettes.</p>
+    ${p&&!run.stages[p.id]?.result?`<blockquote>${clues[p.id]}</blockquote>`:""}
+    <p>I bytter roller, hver gang I har løst en bane. Jeres point og rekorder er fælles.</p>`;
+}
+function award(run,id){
+  const st=run.stages[id],r=st.result;
+  if(r.legacy)return '<p class="lesson">Gennemført i den tidligere beta uden point.</p>';
+  const [op,code]=C.roles(run);
+  return `<div class="award"><div><strong>${r.total} / ${st.limit?1000:900} point</strong> ${r.best?"· Ny rekord":""}</div>
+    <small>Grammatik ${r.g} · Læsning ${r.read} · Gåde ${r.puzzle}${st.limit?" · Tid +"+r.speed:""}</small>
+    ${run.config.pair?`<p><b>Roller til næste bane</b><br>${op} er Opdager. ${code} er Kodeknækker.</p>`:""}
+    ${id==="light"?`<p>Hovedmission · ${C.total(run,true)} point${run.runBest?" · Ny rekord":""}</p>`:""}
+    <button class="bare" data-crew="records">Vis rekorder →</button></div>`;
+}
+function records(run){
+  const cfg=run.config;
+  const best=key=>{
+    const v=run.records[key];
+    return v?v.total+" p"+(key.endsWith(":ur")?" · "+C.format(v.ms):""):"—";
+  };
+  const full=C.mainIds.every(id=>run.stages[id]?.result);
+  return `<p>${cfg.names.join(" & ")} · ${C.titles[cfg.mode]} · ${C.total(run)} point i dette spil</p>
+  <div class="scoretable"><table><thead><tr><th>Bane</th><th>Nu</th><th>Uden ur</th><th>Med ur</th></tr></thead><tbody>
+  ${[...C.mainIds,"lake","cave","hide"].map(id=>`<tr><th>${names[id]}</th><td>${run.stages[id]?.result?.total??"—"}</td><td>${best(id+":fri")}</td><td>${best(id+":ur")}</td></tr>`).join("")}</tbody></table></div>
+  <p>Hovedmission · ${C.total(run,true)} point${full?" · Bedst med samme tidsvalg "+best(C.seriesKey(run)):""}. De tre ekstrasteder tæller kun med i spillets samlede point.</p>
+  <details><summary>Sådan får I point</summary><p>Når en bane er løst, får du op til 600 for grammatik, 200 for læsning og 100 for gåden. Hvert forkert tjek reducerer den mulige del med henholdsvis 30, 40 eller 20 point. Korrektur giver mindst 300, når du har rettet færdig. Hints koster intet.</p><p>Med ur får du desuden op til 100 point efter den del af tiden, der er tilbage. Ved samme pointtal tæller den hurtigste tid. Uden ur er maksimum 900. Et genbesøg giver ingen nye point.</p></details>
+  <button data-crew="again">Nyt forsøg · behold rekorder</button>`;
+}
+root.Lobby={setup,head,roleCard,award,records,clues};
+})(globalThis);
+</script>
+  <script>(function(){
+"use strict";
+const {places,finale,notes,lake,people,secrets}=Island, V=Voyage, $=q=>document.querySelector(q);
+const pics={
+  book:"M12 6Q6 2 2 5v15q5-3 10 0 5-3 10 0V5q-5-3-10 1v14",
+  map:"m2 6 7-3 6 3 7-3v15l-7 3-6-3-7 3z M9 3v15M15 6v15",
+  rules:"M9 18h6M10 22h4M9 15c0-3-4-3-4-8a7 7 0 0 1 14 0c0 5-4 5-4 8z",
+  menu:"M3 6h18M3 12h18M3 18h18",
+  ship:"M2 14l10-4 10 4-4 6H6zM5 12V6h14v6M9 6V3h6v3M12 10v7",
+  leaf:"M3 21 16 8M6 17C0 5 14 5 21 2c0 11-2 20-15 15Z",
+  radio:"M9 21l3-12 3 12M6 3Q0 9 6 15M18 3q6 6 0 12M9 6q-3 3 0 6M15 6q3 3 0 6",
+  anchor:"M12 8v13M3 13q0 7 9 8 9-1 9-8M1 15l2-3 3 2M18 14l3-2 2 3M7 10h10M15 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0",
+  lock:"M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 14v3",
+  light:"M7 22l2-12h6l2 12M7 10h10M8 4h8v6H8zM7 4l5-3 5 3M1 5l4 1M23 5l-4 1M1 10l4-2M23 10l-4-2M9 15h6",
+  check:"M4 13l5 5L20 6", back:"M20 12H4m7-7-7 7 7 7", arrow:"M4 12h16m-7-7 7 7-7 7",
+  pen:"M3 21l5-1L21 7l-4-4L4 16zM14 6l4 4",
+  eye:"M1 12q11-16 22 0-11 16-22 0 M15 12a3 3 0 1 0-6 0 3 3 0 1 0 6 0"
+};
+const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+pics[k]+'"/></svg>';
+const esc=t=>String(t).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");
+const btn=(to,title,cl="")=>`<button class="${cl}" data-go="${to}">${title}</button>`;
+const action=(id,title,cl="primary")=>`<button class="${cl}" data-act="${id}">${title}</button>`;
+const choices=(list,key,sel)=>`<div class="choices">${list.map((t,i)=>action(key+i,esc(t),sel===i?"picked":"")).join("")}</div>`;
+const key="tekstvaerkstedet:fyroen-v2", main=$("#game"), modal=$("dialog");
+let leaveMap,lockEntry="",explore=true,examined=null;
+const roomDone=p=>p===finale?s.sent:V.done(s,p);
+function showRoom(p){
+  const f=s.areas[p.id],r=Rooms.rooms[p.id],done=roomDone(p);
+  main.innerHTML=Rooms.view(p,f,done);
+  const inspect=(i,wrong)=>{
+    examined=i;
+    if(i!=null&&!f.seen.includes(i)){f.seen.push(i);save();}
+    Rooms.inspect(p,f,done,i,wrong);refreshHands(p);
+    if(p===finale&&s.calling){
+      const chart=3-r.key-r.goal;
+      if(i===chart){
+        $("#inspect .inventory").insertAdjacentHTML("beforebegin",action("rejoin","Tilbage til Maja "+icon("radio")));
+      }else if(i==null||i===r.goal){
+        $("#inspect p").textContent=knowsReef()?"Maja venter på dit svar. Gå tilbage til senderen.":"Maja ser et hvidt blink. Find søkortet i fyrkammeret, og se efter et kryds.";
+        const use=$("#inspect [data-enter]");
+        if(use)use.textContent="Tilbage til kaldet";
+      }
+    }
+  };
+  inspect(examined);
+  leaveMap=Walking.mount(f,save,i=>{
+    inspect(i);
+    if(innerWidth<760&&$("#inspect").getBoundingClientRect().top>innerHeight-120)
+      $("#inspect").scrollIntoView({block:"start"});
+  },null,Rooms.floor(r,f));
+}
+function visitItem(){
+  const p=here(),f=s.areas[p.id],r=Rooms.rooms[p.id];
+  if(!explore||!f.switchOn||(examined!==r.goal&&!f.found&&!roomDone(p)))return;
+  f.found=true;explore=false;save();draw();main.focus();window.scrollTo(0,0);
+}
+function putComma(i){
+  const p=here(),r=Rooms.rooms[p.id],f=s.areas[p.id];
+  if(!explore||examined!==r.key||f.switchOn||f.repaired)return;
+  if(i!==r.after){
+    mistake(0);Rooms.inspect(p,f,roomDone(p),examined,i,!!f.helped);f.helped=true;refreshHands(p);
+    $('#inspect [data-comma="'+i+'"]').focus({preventScroll:true});return;
+  }
+  f.repaired=true;
+  if(r.mechanism){
+    save();Rooms.inspect(p,f,roomDone(p),examined);refreshHands(p);$("#inspect [data-handle]").focus({preventScroll:true});return;
+  }
+  activateRoom(f);
+}
+function activateRoom(f){
+  f.switchOn=true;save();draw();
+  main.focus({preventScroll:true});
+  if(innerWidth<760) $(".floor").scrollIntoView({block:"start"});
+}
+let s=V.fresh(), view="kort", tool=".", history=[], speak="", detail=false, storage=true;
+function warn(){storage=false;$("#status").textContent="Kun gemt i denne fane";}
+const C=Crew,activeKey="fyroen:v3:active",legacySlot=C.slot({mode:"solo"}),bar=$("#playbar");
+const memory=new Map();
+let slot="",activeId=null,run,paused=false;
+function readRaw(k){
+  if(memory.has(k))return memory.get(k);
+  try{return localStorage.getItem(k);}catch{warn();return null;}
+}
+function readSlot(k){
+  const raw=readRaw(k)??(k===legacySlot?readRaw(key):null);
+  if(!raw)return null;
+  try{const parsed=JSON.parse(raw);return parsed?.areas?parsed:null;}catch{return null;}
+}
+function storeRaw(k,v){
+  memory.set(k,v);
+  if(storage)try{localStorage.setItem(k,v);}catch{warn();}
+}
+function save(){
+  if(!slot||!run)return;
+  // Gem også den aktive tid i kladden. Den løbende starttid bor kun i denne fane.
+  if(activeId) {
+    const st=run.stages[activeId],now=Date.now();
+    st.elapsed=C.elapsed(st,now);st.since=now;
+  }
+  storeRaw(slot,JSON.stringify({...s,run}));
+  if(storage)$("#status").textContent="Gemt på denne enhed";
+}
+function stopTime(){
+  if(activeId&&run)C.pause(run.stages[activeId],Date.now());
+  activeId=null;
+}
+function choose(config){
+  slot=C.slot(config);
+  const old=readSlot(slot);
+  s=V.restore(old);
+  run=old?C.restore(old.run,s):C.fresh(config);
+  run.config=C.settings(config);
+  storeRaw(activeKey,slot);save();go("kort");
+}
+function lobby(){
+  stopTime();save();
+  if(modal.open)modal.close();
+  leaveMap?.();leaveMap=null;
+  view="start";bar.hidden=true;bar.innerHTML="";
+  document.body.classList.add("starting");
+  storeRaw(activeKey,"");
+  Lobby.setup(main,run?.config,readSlot,choose);
+  window.scrollTo(0,0);
+}
+function tickClock(){
+  const target=$("#remain"),st=run?.stages[activeId];
+  if(!target||!st||!st.limit)return;
+  const left=C.remaining(st,Date.now()),msg=left?C.format(left):"0:00 · Fortsæt uden bonus";
+  if(target.textContent!==msg)target.textContent=msg;
+  target.parentElement.classList.toggle("low",left<60000);
+}
+function showBar(p,editing=false){
+  bar.hidden=false;
+  bar.innerHTML=Lobby.head(run,p,editing);
+  tickClock();
+}
+function updateStage(p){
+  const st=p&&run.stages[p.id];
+  const playing=p&&!(p===finale&&(V.count(s)<4||(!explore&&logCount()<3)));
+  if(activeId&&(!playing||activeId!==p.id))stopTime();
+  if(p&&st&&!st.result&&C.isDone(s,p)){
+    C.finish(run,p.id,Date.now());activeId=null;save();
+  }else if(playing&&!st?.result&&!document.hidden){
+    const was=activeId;
+    activeId=p.id;
+    C.start(run,p.id,Date.now());
+    if(was!==activeId)save();
+  }
+  showBar(p,!!(p&&!explore&&!run.stages[p.id]?.result)||view.startsWith("note"));
+}
+function refreshHands(p){
+  if(!run.config.pair)return;
+  const editing=!!$("#inspect [data-comma]");
+  showBar(p,editing);
+  const [op,code]=C.roles(run);
+  const stage=run.stages[p.id];
+  if(!stage||stage.result)return;
+  const who=$("#inspect .cap");
+  if(who)who.textContent=(editing?code:op)+" · "+who.textContent;
+  const cue=document.createElement("details");
+  cue.className="duo-cue";
+  const moving=!!$("#inspect [data-handle]");
+  if(editing)$("#inspect .instruction").textContent=code+", læs beskeden højt for "+op+". Tryk på ordet lige før det manglende komma.";
+  if(moving)$("#inspect .controls-row").insertAdjacentHTML("beforebegin",`<small class="pass">${code}, giv musen til ${op}. Forklar, hvad beskeden betyder.</small>`);
+  cue.innerHTML=`<summary>${editing?"Makkerspor":"Sådan hjælper I hinanden"}</summary><p>${editing?Lobby.clues[p.id]:"Gå på jagt i rummet. Beskriv fundet for "+code+". Giv musen videre, når I skal rette en tekst."}</p>`;
+  $("#inspect .inventory")?.before(cue);
+}
+function mistake(k){C.miss(run,view,k);save();}
+function pausePage(){
+  if(view==="start")return;
+  stopTime();paused=true;save();
+}
+function resumePage(){
+  if(view!=="start"&&paused){paused=false;updateStage(here());}
+}
+window.addEventListener("pagehide",pausePage);
+window.addEventListener("pageshow",resumePage);
+document.addEventListener("visibilitychange",()=>document.hidden?pausePage():resumePage());
+setInterval(tickClock,250);
+const here=()=>V.all.find(p=>p.id===view);
+const report=t=>{$("#feedback").textContent=t;};
+const fb=()=>'<div id="feedback" role="status" aria-live="polite">'+esc(speak)+'</div>';
+const back=()=>btn("kort",icon("back")+" Økort","back");
+const logCount=()=>s.logs.filter(l=>l.saved).length;
+function go(to){
+  document.body.classList.remove("starting");
+  if(activeId&&to!==view){stopTime();save();}
+  const from=view;examined=null;explore=!(to==="light"&&from.startsWith("note")&&s.areas.light.found);
+  const destination=V.all.find(p=>p.id===to);
+  if(destination){
+    if(!V.unlocked(s,destination))return;
+    s.player=Walking.land(destination.x+(destination.x>50?-6:6),destination.y+(destination.y>60?-7:8));
+    save();
+  }
+  if(modal.open)modal.close();view=to;lockEntry="";tool=".";history=[];detail=false;draw();main.focus({preventScroll:true});window.scrollTo(0,0);}
+function draw(msg=""){
+  leaveMap?.();leaveMap=null;
+  speak=msg;
+  const p=here();
+  updateStage(p);
+  $("#home").classList.toggle("active",view==="kort");
+  $("#book").classList.toggle("active",view==="bog"||view.startsWith("note"));
+  if(p&&explore&&(!p.secret||s.areas[p.id].unsealed)&&(p!==finale||V.count(s)===4)){
+    showRoom(p);return;
+  }
+  main.innerHTML=view==="kort"?map():view==="bog"?book():p?locationView(p):note(Number(view.slice(4)));
+  if(view==="kort")leaveMap=Walking.mount(s,save,go,talk);
+}
+function clues(){
+  return places.map(p=>{
+    const f=s.areas[p.id], ok=V.done(s,p);
+    return btn(p.id,icon(ok?"check":p.icon)+`<span>${p.find}<small>${p.name}</small></span><b>${ok?p.answer+(p.id==="mast"?".00":""):f.found?"Fortsæt":"···"}</b>`,ok?"row found":"row");
+  }).join("");
+}
+const routes={
+  port:"Vagten klippede en kode i den sidste billet. Led efter et rum med udsigt til færgen.",
+  glass:"Gartneren kender antennens retning. Han arbejder et sted, hvor det drypper på glas.",
+  boat:"Vagten gemte bådens navn mellem årer og redningsveste. Hvad mon den første linje gemmer?",
+  mast:"Nogen har optaget det sidste kald. Følg det røde lys for enden af den høje antenne."
+};
+function nextTrail(){
+  const last=places.find(p=>p.id===s.lastFind);
+  const target=places.find(p=>p.id===last?.next&&!V.done(s,p))||places.find(p=>!V.done(s,p));
+  return target?routes[target.id]:"Senderen i fyret mangler kun dig. Saml sporene i ét kald.";
+}
+function distress(){
+  const n=V.count(s);
+  if(s.sent)return "Maja er i sikkerhed. Du kan genlæse beskeden i fyret.";
+  if(s.calling)return "Maja styrer mod et hvidt blink. Gå tilbage til fyret, og svar båden.";
+  if(n===4)return logCount()===3?nextTrail():"Du har alle fire spor. Gør dine noter til Liv færdige, før I kalder båden op.";
+  if(!n)return "»Fyrøen … kan I høre os? Vi ser kun ét lys …« En båd er faret vild. Find de fire spor. Begynd ved færgen, eller tal med øboerne.";
+  return nextTrail();
+}
+function map(){
+  const n=V.count(s), open=n===4,idx=nextNote();
+  const message=distress();
+  return `<div class="intro"><div><div class="cap">Fyrøen &nbsp; / &nbsp; Kapitel 01</div><h1>Signalet fra Fyrøen</h1></div>
+  <div class="counter">${[1,2,3,4].map(i=>'<i class="'+(n>=i?'lit':'')+'"></i>').join("")} ${n} af 4 spor</div></div>
+  <div class="world"><section class="atlas ${s.sent?"rescued":""}" aria-label="Kort over Fyrøen">
+    <img src="fyroen.png" alt="Fyrøen set fra luften med stier mellem skoven, havnen og fyret">
+    <div class="beam"></div>
+    ${Walking.cast(s)}
+    ${V.all.filter(p=>V.unlocked(s,p)).map(p=>{
+      const light=p===finale, ok=light?s.sent:V.done(s,p);
+      return `<button class="pin ${p.secret?"hidden-site":""} ${light?"tower":""} ${ok?"won":""} ${light&&!open?"locked":""}" style="--x:${p.x}%;left:var(--x);top:${p.y}%" data-go="${p.id}" aria-label="${p.name}, ${ok?"løst":light&&!open?"låst":"undersøg"}"><span>${icon(ok?"check":light&&open?"light":p.icon)}${p.name}</span></button>`;
+    }).join("")}
+    <div class="north" aria-hidden="true">N<span>✧</span></div>
+    <div class="mapline"><span id="guide">${icon("map")} Tryk på øen for at gå · Tryk på en person for at tale</span><button hidden id="near" class="primary"></button></div>
+  </section>
+  <aside><div class="cap">${icon("radio")} Nødkald</div><h2>${s.sent?"Båden er hjemme":s.calling?"Maja svarer":open?logCount()<3?"Vagtskifte":"Tænd senderen":n?"Et nyt spor":"Find båden"}</h2><p>${message}</p>
+  <div class="list">${clues()}</div>
+  ${idx>=0?noteRequest(idx,true):open?btn("light",s.sent?"Tilbage til fyret":"Gå til fyret "+icon("arrow"),"primary wide"):btn("bog",icon("book")+" Åbn notesbogen "+icon("arrow"),"wide")}
+  ${idx<0&&logCount()<3?'<small class="note-tip">Liv skal bruge 3 noter før kaldet. '+(n?"Gemt · "+logCount()+" af 3":"Den første åbner ved dit første spor.")+'</small>':""}</aside></div>
+  <div class="field-guide"><span><strong>Du er i gult.</strong> Gå med piletaster eller WASD. Brug E tæt på en person eller et sted.</span>${btn("bog",icon("book")+" De to lys · "+(s.mystery?"Løst":secrets.filter(p=>V.evidence(s,p)).length+" af 2 fund"))}</div>`;
+}
+function lockView(p){
+  const code=p.id==="cave";
+  return `<section class="station"><div class="scene" style="--crop:${p.crop}">${explore?back():action("room","← Tilbage til rummet","back")}<h1>${p.name}</h1></div>
+    <div class="paper"><div class="cap">${icon("lock")} De to lys</div>
+    <h2>${code?"En lås i klippevæggen":"Et ur i trælemmen"}</h2>
+    <p>${code?"Ida har ridset tre felter i klippen. Indtast kanalnummeret fra billetten.":"Noa har markeret en urskive på lemmen. Stil uret til bådens næste sendetid."}</p>
+    ${code?'<div class="pad">'+Array.from("1234567890",n=>action("lock"+n,n,"")).join("")+'</div>':'<div class="clock">'+action("lockdown","− 1 time","")+'<strong>'+(lockEntry||"20")+'.00</strong>'+action("lockup","+ 1 time","")+'</div>'}
+    <div class="actions">${code?'<output>'+lockEntry.padEnd(3,"_")+'</output>'+action("lockerase","Slet sidste",""):""}${action("lockopen","Åbn låsen")}${btn("bog","Se mine spor")}</div>${fb()}</div></section>`;
+}
+function locationView(p){
+  const f=s.areas[p.id], isF=p===finale;
+  if(p.secret&&!f.unsealed)return lockView(p);
+
+  if(p===lake)f.found=true;
+  let body;
+  if(isF && V.count(s)<4) body=`<h2>Senderen er låst</h2><p>En seddel hænger på døren. »Find kanal, retning, sendetid og bådens navn. Du bestemmer selv rækkefølgen.«</p>${clues()}`;
+  else if(isF && s.sent) body=end();
+  else if(isF && s.calling) body=mayday();
+  else if(isF && logCount()<3) body=`<div class="cap">Vagtskifte · ${logCount()} af 3 noter</div><h2>Liv tager over i fyret</h2><p>»Mens du gør radioen klar, læser jeg dine noter. Så kan jeg følge med, hvis signalet svigter igen.«</p>${noteRequest(nextNote())}`;
+  else if(isF && !s.tuned) body=panel();
+  else if(p.secret&&V.done(s,p)) body=`<div class="cap">De to lys · Hemmeligt fund</div><h2>${p.item}</h2><blockquote>${esc(V.join(f.a))}</blockquote><p>${p.reveal}</p><p class="lesson">${secrets.every(q=>V.evidence(s,q))?s.mystery?"Mysteriet er løst.":"Begge fund er klar. Tal med Liv på stien vest for fyret.":route(secrets.find(q=>q!==p))}</p>${btn("kort","Tilbage til øen","primary")}`;
+  else if(p===lake && V.done(s,p)) body=`<div class="cap">Flaskepost · Ekstra spor</div><h2>Et farligt lys</h2><blockquote>${esc(V.join(f.a))}</blockquote><p>${lake.reveal}</p>${btn("kort","Tilbage til kortet","primary")}`;
+  else if(!isF && V.done(s,p)) body=reward(p);
+  else if(!isF && f.opened && !f.decoded) body=puzzle(p);
+  else if(isF && f.opened) body=finish();
+  else body=editor(p);
+  const r=Rooms.rooms[p.id];
+  const heading=explore?back():action("room","← Tilbage til rummet","back");
+  const award=!explore&&run.stages[p.id]?.result?Lobby.award(run,p.id):"";
+  return `<div class="station"><div class="scene document-scene"><div class="doc-art room-art ${r.scene>=4?"other-room":""}" style="--rx:${r.scene%2?100:0}%;--ry:${r.scene%4>=2?100:0}%"></div>${heading}<h1>${r.title}</h1></div><section class="paper">${award}${body}</section></div>`;
+}
+function editor(p){
+  const f=s.areas[p.id];
+  const tools=[[".","Punktum"],[",","Komma"],["?","Spørgsmålstegn"],["Aa","Stort eller lille begyndelsesbogstav"],["¶","Nyt afsnit"],["∅","Fjern tegn"]];
+  return `<div class="cap">${p.kind} · Startkomma</div><h2>${f.decoded?"Ret de sidste tegn":p===finale?"Gør beskeden klar til Maja":p.item}</h2>
+  ${run.config.pair?`<p class="pass">${C.roles(run)[0]} læser højt. ${C.roles(run)[1]} retter og forklarer tegnene.</p>`:""}
+  <p>${p.assignment}</p><div class="tools" aria-label="Tegnmenu">${tools.map(([symbol,name])=>`<button title="${name}" aria-label="${name}" aria-pressed="${tool===symbol}" data-tool="${symbol}">${symbol}</button>`).join("")}${action("undo","↶ Fortryd","undo")}</div>
+  <small id="tip">${tip()}</small>
+  <div class="text" aria-label="Rediger teksten">${words(f.a)}</div>
+  <div class="actions">${action("check",p===finale?"Tjek beskeden":f.decoded?"Gem sporet":"Tjek teksten")} ${action("help",icon("rules")+" Hint","")} ${action("clear","Forfra","bare")}</div>${fb()}
+  <details><summary>Sådan retter du</summary>Vælg først et værktøj. Tryk derefter på et ord. Vælg samme tegn igen for at fjerne det. Du kan også bruge piletasterne mellem ordene og skrive punktum, komma, spørgsmålstegn, A eller Enter for afsnit. Brug Delete til at fjerne et tegn.</details>`;
+}
+function tip(){return {"Aa":"Tryk på et ord for at skifte mellem stort og lille begyndelsesbogstav.","¶":"Tryk på det sidste ord i afsnittet for at tilføje eller fjerne et afsnitsskift.","∅":"Tryk på et ord for at fjerne tegnet efter det."}[tool]||"Vælg værktøj, og tryk på et ord. Nu sætter du "+({".":"punktum",",":"komma","?":"spørgsmålstegn"})[tool]+" efter ordet.";}
+function logStarts(){
+  return V.tokens(here().text).map((t,j,a)=>!j||a[j-1].mark==="."?j:-1).filter(j=>j>=0);
+}
+function words(a,read=false){
+  const found=read?logStarts().slice(0,s.areas.boat.entry.length):[];
+  return a.map((t,i)=>`<button data-${read?"letter":"word"}="${i}" ${!read&&i?'tabindex="-1"':""}>${found.includes(i)?"<mark>"+esc(t.word[0])+"</mark>"+esc(t.word.slice(1)):esc(t.word)}<b>${t.mark}</b></button>${t.br?'<div class="break"></div>':" "}`).join("");
+}
+function edit(i,m){
+  const p=here(),f=s.areas[p.id], t=f.a[i];
+  if(m==="¶" && i===f.a.length-1) return report("Et afsnitsskift skal stå mellem to dele af teksten.");
+  if(m==="Aa" && !/^\p{L}/u.test(t.word)) return report("Vælg et ord med bogstaver.");
+  history.push(structuredClone(f.a));
+  if(history.length>80)history.shift();
+  if(m==="Aa") t.word=(t.word[0]===t.word[0].toLowerCase()?t.word[0].toUpperCase():t.word[0].toLowerCase())+t.word.slice(1);
+  else if(m==="¶") t.br=!t.br;
+  else t.mark=t.mark===m||m==="∅"?"":m;
+  refresh(i);
+}
+function refresh(i){
+  save(); detail=false; report(""); $(".text").innerHTML=words(s.areas[view].a);
+  focusWord(i);
+}
+function focusWord(i){
+  const el=$('[data-word="'+i+'"]');
+  if(el){$('[data-word][tabindex="0"],[data-word]:not([tabindex])')?.setAttribute("tabindex","-1");el.tabIndex=0;el.focus({preventScroll:true});}
+}
+function checkText(p,f){
+  const v=V.check(p,f.a);
+  f.tries++;
+  if(v.solved){
+    f.opened=true;f.pending=false;
+    if(f.decoded&&places.includes(p))s.lastFind=p.id;
+    save(); draw(v.yellow?"Godkendt med komma mellem tæt forbundne helsætninger. Et punktum kunne også give en tydelig pause.":p.rule);
+    main.focus();return;
+  }
+  mistake(0);
+  if(p!==finale&&!f.decoded&&v.score>=.5){
+    $("#feedback").textContent="Du kan prøve gåden nu og rette de sidste tegn bagefter. "+V.hint(p,f.a,f.tries>=3);
+    $("#feedback").insertAdjacentHTML("beforeend",action("early","Prøv gåden nu",""));
+    return;
+  }
+  report(V.hint(p,f.a,f.tries>=3));
+}
+function puzzle(p){
+  const f=s.areas[p.id],v=V.check(p,f.a);
+  let control="";
+  if(p===lake||p.secret)control=choices(p.options,"lake",f.entry===""?null:Number(f.entry));
+  if(p.format==="letters") control='<div class="text">'+words(f.a,true)+'</div>';
+  if(p.format==="pad") control='<div class="pad">'+Array.from("1234567890",n=>action("key"+n,n,"")).join("")+'</div>';
+  if(p.format==="clock") control='<div class="clock">'+action("minus","− 1 time","")+'<strong>'+(f.entry||"20")+'.00</strong>'+action("plus","+ 1 time","")+'</div>';
+  if(p.format==="compass") control='<div class="compass">'+["nord","vest","øst","syd"].map(t=>action("dir"+t,t,f.entry===t?"picked":"")).join("")+'</div>';
+  return `<div class="cap">${p.kind}</div><h2>${p.item}</h2>
+  ${p.format!=="letters"?'<blockquote>'+esc(V.join(f.a))+'</blockquote>':""}
+  <p class="lesson ${v.yellow?"yellow":""}">${v.solved?(v.yellow?"Godkendt med komma mellem tæt forbundne helsætninger. Du kan også vælge punktum. ": "")+p.rule:"Der mangler stadig rettelser. Du kan vende tilbage til teksten."}</p>
+  <h3>${p.puzzle}</h3>${control}
+  ${p.format==="letters"&&f.entry===p.answer?'<p class="lesson">Læs de fremhævede bogstaver i rækkefølge. De fire sætningsstarter gemmer et navn.</p>':""}
+  <div class="actions">${["letters","pad"].includes(p.format)?'<output>'+esc(f.entry.padEnd(p.answer.length,"_"))+'</output>'+action("erase","Slet sidste",""):""}
+  ${action("decode","Tjek spor")} ${action("riddlehint","Hint","")} ${action("ret","Til teksten","bare")}</div>${fb()}`;
+}
+function noteRequest(i,compact=false){
+  const invitations=[
+    "»Jeg skal holde øje med havet. Skriv, hvad du fandt, og hvad du undrer dig over.«",
+    "»Vi har flere spor nu. Hvilke to hænger sammen? Skriv din teori, mens du husker detaljerne.«",
+    "»Jeg skal afløse dig ved radioen. Skriv, hvad du ved, og hvad besætningen skal gøre.«"
+  ];
+  const label=["Første fund · 2 sætninger","Din teori · 3–4 sætninger","Rapport · 4–6 sætninger"][i];
+  return `<section class="request ${compact?"compact":""}"><div class="cap">${icon("pen")} Til Liv · Note ${i+1} af 3</div>${compact?"":"<p>"+invitations[i]+"</p>"}${btn("note"+i,label+" "+icon("arrow"),"primary wide")}</section>`;
+}
+function reward(p){
+  const f=s.areas[p.id];
+  const idx=nextNote(), extra=secrets.find(q=>q.needs===p.id);
+  return `<div class="cap">${icon("check")} Spor gemt · ${V.count(s)} af 4</div><h2>${p.find} · ${p.answer}${p.id==="mast"?".00":""}</h2>
+    <p>${p.reveal}</p><blockquote>${esc(V.join(f.a))}</blockquote><p class="lesson">${V.check(p,f.a).yellow?"Komma mellem de to tæt forbundne helsætninger er også godkendt. ":""}${p.rule}</p>
+    ${extra?'<p class="lesson">De to lys · '+route(extra)+'</p>':""}
+    ${idx>=0?noteRequest(idx):""}<p>${nextTrail()}</p>
+    <div class="actions">${btn("kort","Tilbage til øen "+icon("map"),idx>=0?"":"primary")}${V.count(s)===4?btn("light","Til fyret"):""}${V.count(s)===2&&!V.done(s,lake)?btn("lake","Nyt spor ved skovsøen"):""}</div>`;
+}
+function panel(){
+  return `<div class="cap">Fyrvagten · Senderen</div><h2>Genskab kaldet</h2>
+  <p>På pulten ligger seks brikker fra dine fund. To beskriver, hvad der skete tidligere. Vælg de fire, du skal bruge nu, i sætningens rækkefølge. Tryk på en indsat brik for at fjerne den.</p>
+  <div class="slots">${["Kald","på kanal","mod","klokken"].map((t,i)=>{
+    const target=["boat","port","glass","mast"][i];return t+" "+action("out"+target,esc(s.panel[target]||"___"),"slot");}).join(" ")}.</div>
+  <div class="actions">${V.signals.filter(p=>!Object.values(s.panel).includes(p.answer)).map(p=>action("in"+p.id,p.answer,"tile")).join("")}</div>
+  ${action("tune","Tænd senderen")}${fb()}
+  <details><summary>Genlæs dine fund</summary>${places.map(p=>`<h3>${p.name}</h3><blockquote>${esc(V.join(s.areas[p.id].a))}</blockquote>`).join("")}</details>`;
+}
+function finish(){
+  const q=finale;
+  return `<div class="cap">Klar til at sende</div><h2>Hvorfor skal de vente?</h2>
+  <blockquote>${esc(V.join(s.areas.light.a))}</blockquote>${V.done(s,lake)?'<p class="lesson">Flaskeposten · '+lake.reveal+'</p>':""}<p>${q.puzzle}</p>
+  ${V.united(s)?'<p class="lesson">'+q.options[q.correct]+' '+q.why[q.reason]+'</p>':choices(q.options,"phrase",s.phrase)+'<h3>Hvorfor virker din sætning?</h3>'+choices(q.why,"reason",s.reason)+action("combine","Tilføj sætningen")}
+  ${fb()}${V.united(s)?'<details><summary>Liv har alle tre noter</summary>'+noteRows()+'</details>'+(V.ready(s)?action("send","Send kaldet til Maja","primary wide"):"<p>Gem de tre korte noter, før du sender. Du kan bruge dine tidligere noter som hjælp.</p>"):""}`;
+}
+function knowsReef(){
+  const r=Rooms.rooms.light;
+  return s.mystery||V.done(s,lake)||s.areas.light.seen.includes(3-r.goal-r.key);
+}
+function signalWindow(safe=false){
+  return `<div class="night-watch ${safe?"safe":""}" role="img" aria-label="${safe?"Maja venter ved bøjen":"Et hvidt lys blinker ved revet. Maja nærmer sig fra venstre."}">
+    <div class="skyline"></div><div class="shore"></div><div class="shine"></div><span class="reef">Revet</span>
+    <div class="buoy"><i></i><span>Bøjen</span></div>
+    <svg class="cutter" viewBox="0 0 140 74" aria-hidden="true">
+      <path d="M7 51h80l47-10-19 24H23z" fill="#b4492a"/><path d="M4 50h84l46-10M21 63h95" stroke="#f6e8c8" stroke-width="4"/>
+      <path d="M36 49V26h41l9 23Z" fill="#f3d9a8"/><path d="M30 26h51M56 26V6M47 13h20" stroke="#422b20" stroke-width="4"/>
+      <path d="M40 31h12v10H40zm17 0h16l4 10H57z" fill="#ffb434"/><circle cx="56" cy="5" r="4" fill="#fff1a7"/>
+    </svg>
+    <span class="time">${safe?"22.01 · Kontakt":"22.00 · Kanal 314"}</span>
+  </div>`;
+}
+function mayday(){
+  if(!knowsReef()){
+    return `<div class="cap">${icon("radio")} Et sidste svar · 22.00</div>
+      <h2>»Vi ser et blink. Skal vi sejle ind?«</h2>
+      <blockquote>»Det blinker hvidt lige foran os. Er det havnen? Fyrøen, svar!«</blockquote>
+      <p>Du mangler at finde ud af, hvad lyset viser. Liv har sat et kryds på søkortet i fyrkammeret.</p>
+      ${action("room","Find søkortet i rummet")}`;
+  }
+  const place=s.negation;
+  const slot=i=>`<button data-act="neg${i}" class="negative ${place===i?"picked":""}" aria-pressed="${place===i}" aria-label="Sæt ikke efter ${i===0?"Sejl":"Vent"}">${place===i?"ikke":"…"}</button>`;
+  return `<div class="cap">${icon("radio")} Et sidste svar</div>
+    <h2>»Vi ser et blink. Skal vi sejle ind?«</h2>${signalWindow()}
+    <p>${s.mystery?"Liv peger på sit røde mærke. »Havnen lyser rødt. De følger det hvide blink på revet!«":V.done(s,lake)?"Du husker flaskeposten. I tågen ligner lampen på revet et havnelys.":"Det hvide blink er lige ved krydset på søkortet. Maja har kurs mod revet."}</p>
+    <p>Støjen slugte ordet <strong>ikke</strong>. Sæt det ind ét sted i dit svar, så Maja bliver ved bøjen.</p>
+    <div class="last-call">Sejl ${slot(0)} mod blinket. Vent ${slot(1)} ved bøjen.</div>
+    ${place!=null?'<p class="lesson">Du vil sende »'+(place===0?"Sejl ikke mod blinket. Vent ved bøjen.":"Sejl mod blinket. Vent ikke ved bøjen.")+'«</p>':""}
+    ${action("reply","Svar Maja "+icon("radio"))}${fb()}`;
+}
+function end(){
+  return `<div class="cap">${icon("radio")} Svar fra Maja · 22.01</div><h2>Tre blink i tågen</h2>${signalWindow(true)}
+  <blockquote>»Fyrøen, vi hører jer! Vi er ved bøjen. ${V.done(s,lake)?"Vi troede, at lyset på revet var havnen.":"Vi kunne ikke se revet i tågen."} ${s.negation===0?"Vi hørte ordet ‘ikke’ i tide. Tak!":"Godt, I fik os til at vente."}«</blockquote>
+  <p>Da tågen letter, glider Maja ind ved siden af færgen. Ved roret står nattevagten. Det var ham, der gemte bådens navn i logbogen.</p>
+  ${s.mystery?"<p class='lesson'>På søkortet ser du Livs røde mærke. Sømanden genkender sin stemme på båndet. »Det hvide blink var revet. Næste gang holder jeg øje med det faste røde lys.«</p>":""}
+  <details><summary>Næste vagt har fået din rapport</summary><p class="keep">${esc(s.logs[2].text)}</p></details>
+  <details><summary>Læs din udsendelse igen</summary><p class="keep">${esc(V.join(s.areas.light.a))}\n${finale.options[finale.correct]}${s.negation===0?"\nSejl ikke mod blinket. Vent ved bøjen.":""}</p></details>
+  <div class="actions">${btn("kort","Se øen","primary")}${btn("bog","Læs dine noter")}</div>`;
+}
+function nextNote(){return notes.findIndex((n,i)=>n.unlock<=V.count(s)&&!s.logs[i].saved);}
+function noteRows(){
+  return notes.map((n,i)=>`<button class="row" data-go="note${i}" ${V.count(s)<n.unlock?"disabled":""}>${icon(s.logs[i].saved?"check":V.count(s)<n.unlock?"lock":"pen")}<span>${n.title}<small>${i===0?"2":i===1?"3–4":"4–6"} sætninger</small></span><b>${s.logs[i].saved?"Gemt":V.count(s)<n.unlock?"Kræver "+n.unlock+" spor":"Skriv"}</b></button>`).join("");
+}
+function book(){
+  return `<div class="station paper">${back()}<h1>Notesbog</h1><p>Genbesøg et fund, eller skriv dine egne noter undervejs. Du skal bruge dem til vagtskiftet i fyret.</p>
+  <section class="bookgrid"><div><h2>Mine spor</h2>${clues()}${V.count(s)>=2?btn("lake",icon("eye")+" Skovsøen · Ekstra spor","row"):""}</div><div><h2>Din tur</h2>${noteRows()}</div></section>
+  ${journal()}
+  ${V.count(s)===4?btn("light","Til fyret "+icon("arrow"),"primary"):""}</div>`;
+}
+function note(i){
+  const n=notes[i],l=s.logs[i],locked=s.sent||s.calling;
+  return `<div class="station paper">${btn("bog",icon("back")+" Notesbog","back")}<div class="cap">Til Liv · Note ${i+1} af 3</div><h1>${n.title}</h1>
+    ${run.config.pair&&!locked?`<p class="pass">${C.roles(run)[0]} foreslår en formulering. ${C.roles(run)[1]} skriver. Læs noten højt sammen.</p>`:""}
+    <p>${n.prompt}</p>
+    <div class="clue-strip">${places.filter(p=>V.done(s,p)).map(p=>`<span>${p.find} <b>${p.answer}${p.id==="mast"?".00":""}</b></span>`).join("")}</div>
+    <details><summary>Se dine spor og tidligere noter</summary>${V.done(s,lake)?"<p>"+lake.reveal+"</p>":""}${places.filter(p=>V.done(s,p)).map(p=>'<p>'+p.find+" · "+p.answer+" — "+p.reveal+'</p>').join("")}${s.logs.slice(0,i).map(a=>a.saved?'<blockquote>'+esc(a.text)+'</blockquote>':"").join("")}</details>
+    <textarea id="writing" rows="6" aria-label="Min note" maxlength="1600" ${locked?"readonly":""}>${esc(l.text)}</textarea>
+    ${!locked?action("review","Spørg tekstretteren",""):""}${fb()}
+    <div id="confirm">${l.reviewed&&!locked?reviewBody(i):""}</div>
+    <div class="actions">${btn("kort","Økort")}${V.count(s)===4?btn("light","Til fyret"):""}</div></div>`;
+}
+function reviewBody(i){return '<p>'+V.analyze(i,s.logs[i].text).questions.map(esc).join(" ")+'</p>'+action("log","Jeg har læst efter · Gem til Liv");}
+function perform(k){
+  const p=here(),f=s.areas[view],idx=Number(view.slice(4)),l=s.logs[idx];
+  const digit=Number(k.at(-1));
+  if(k==="reset"){modal.close();stopTime();leaveMap?.();leaveMap=null;run=C.fresh(run.config,run.records);s=V.fresh();save();go("kort");return;}
+  if(k==="review"){
+    const analysis=V.analyze(idx,l.text);l.reviewed=analysis.passed;
+    $("#confirm").innerHTML=analysis.passed?reviewBody(idx):"";
+    report(analysis.passed?"":analysis.questions.join(" "));save();return;
+  }
+  if(k==="log"&&l.reviewed){
+    l.saved=true;save();
+    if(s.areas.light.found&&V.count(s)===4)go("light");
+    else go("kort");
+    return;
+  }
+  if(k.startsWith("lock")&&p.secret){
+    if(k==="lockopen"){
+      if(lockEntry!==places.find(t=>t.id===p.needs).answer){if(lockEntry)mistake(2);return report("Låsen sidder stadig fast. Se efter i notesbogen.");}
+      f.unsealed=true;save();draw();main.focus();return;
+    }
+    if(k==="lockup"||k==="lockdown")lockEntry=String((Number(lockEntry||20)+(k==="lockup"?1:23))%24).padStart(2,"0");
+    else if(k==="lockerase")lockEntry=lockEntry.slice(0,-1);
+    else if(lockEntry.length<3)lockEntry+=digit;
+    else return report("Slet det sidste ciffer, eller prøv låsen.");
+    draw();$('[data-act="'+k+'"]').focus({preventScroll:true});return;
+  }
+  if(k==="rejoin"&&p===finale&&s.calling&&knowsReef()){
+    explore=false;draw();main.focus();window.scrollTo(0,0);return;
+  }
+  if(k==="room"){explore=true;examined=null;draw();main.focus();window.scrollTo(0,0);return;}
+  if(k==="check"){checkText(p,f);save();return;}
+  else if(k==="help"){report(V.hint(p,f.a,detail));detail=true;return;}
+  else if(k==="clear"){history.push(f.a);f.a=V.raw(p);refresh(0);return;}
+  else if(k==="undo"){if(history.length){f.a=history.pop();refresh(0);}else report("Der er ingen nye rettelser at fortryde.");return;}
+  else if(k==="early") f.opened=true;
+  else if(k==="ret"){f.opened=false;}
+  else if(k.startsWith("lake"))f.entry=String(digit);
+  else if(k==="erase")f.entry=f.entry.slice(0,-1);
+  else if(k.startsWith("key")){if(f.entry.length<3)f.entry+=digit;else return report("Slet det sidste ciffer, eller tjek koden.");}
+  else if(k.startsWith("dir"))f.entry=k.slice(3);
+  else if(k==="plus"||k==="minus")f.entry=String((Number(f.entry||20)+(k==="plus"?1:23))%24).padStart(2,"0");
+  else if(k==="riddlehint")return report(p.hint);
+  else if(k==="decode"){
+    const correct=f.entry===p.answer;
+    if(!correct){if(f.entry!=="")mistake(2);return report(p.hint);}
+    f.decoded=true;
+    if(places.includes(p)&&V.check(p,f.a).solved)s.lastFind=p.id;
+    if(!V.check(p,f.a).solved){f.pending=true;save();draw("Gåden er løst. "+V.hint(p,f.a,false));main.focus();return;}
+  }else if(k.startsWith("in")){
+    const dest=["boat","port","glass","mast"].find(id=>!s.panel[id]);
+    if(!dest)return report("Alle felter er fyldt. Tryk på den brik i sætningen, du vil skifte.");
+    s.panel[dest]=V.signals.find(t=>t.id===k.slice(2)).answer;
+  }else if(k.startsWith("out"))delete s.panel[k.slice(3)];
+  else if(k==="tune"){
+    if(!V.dialed(s)){
+      if(Object.keys(s.panel).length<4)return report("Udfyld alle fire felter. Begynd med bådens navn.");
+      mistake(2);
+      if(s.panel.glass==="øst")return report("Øst er den vej, gartneren kiggede. Hvilken vej pegede pilen? Tryk på »øst« for at skifte retning.");
+      if(s.panel.mast==="21")return report("Klokken var 21 ved optagelsen. Hvornår lytter de igen? Tryk på »21« for at skifte tidspunkt.");
+      return report("Læs sætningen højt. Hvem kalder du på? Hvilket tal er en kanal, og hvilket er et klokkeslæt?");
+    }
+    s.tuned=true;
+  }else if(k.startsWith("phrase"))s.phrase=digit;
+  else if(k.startsWith("reason"))s.reason=digit;
+  else if(k==="combine"){
+    if(!V.matched(s)&&s.phrase!=null&&s.reason!=null)mistake(0);
+    if(!V.matched(s))return report("Hvilket bindeord indleder en årsag? Vælg også en forklaring, der passer til.");
+    s.confirmed=true;
+  }else if(k==="send"&&V.ready(s)){
+    s.calling=true;s.negation=null;
+  }else if(k.startsWith("neg")&&s.calling&&p===finale){
+    s.negation=digit;
+  }else if(k==="reply"&&p===finale&&s.calling&&knowsReef()&&V.ready(s)){
+    if(s.negation==null)return report("Vælg først, hvor ordet »ikke« skal stå.");
+    if(s.negation!==0)mistake(1);
+    if(s.negation!==0)return report("Læs det højt. Nu beder du Maja sejle mod blinket. Hvilken handling skal »ikke« stoppe?");
+    s.sent=true;s.calling=false;
+  }
+  save();draw();
+  const again=$('[data-act="'+k+'"]');
+  if(again)again.focus({preventScroll:true});else main.focus();
+  if(k==="send"||k==="reply")window.scrollTo(0,0);
+}
+function route(p){
+  const person=people.find(n=>n.place===p.id),place=places.find(t=>t.id===p.needs);
+  if(!s.clues.includes(p.id))return "Tal med "+person.name+" på "+(p.id==="cave"?"veststien":"øststien")+".";
+  if(!V.unlocked(s,p))return person.clue+" Find sporet ved "+place.name+".";
+  return V.evidence(s,p)?p.reveal:s.areas[p.id].unsealed?p.name+" er åbnet.":p.name+" er nu på kortet. "+person.clue;
+}
+function journal(){
+  return `<h2>De to lys · Ekstra mysterium</h2>${secrets.map(p=>'<p>'+route(p)+'</p>'+(V.unlocked(s,p)?btn(p.id,"Besøg "+p.name):"")).join("")}
+  <p>${s.mystery?"Liv har sat et rødt mærke ved havnen på søkortet.":"Tal med Liv på stien ved fyret, når du har begge fund."}</p>`;
+}
+function talk(n,part="start",answer){
+  const p=secrets.find(q=>q.id===n.place);
+  const known=p&&s.clues.includes(p.id);
+  const both=secrets.every(q=>V.evidence(s,q));
+  const reply=(a,label,cls="")=>`<button class="${cls}" data-talk="${n.id}" data-reply="${a}">${label}</button>`;
+  let body="";
+  if(part==="task"&&p&&!known){
+    const words=n.line.split(" ");
+    if(answer===n.after){
+      s.clues.push(p.id);save();draw();
+      words[n.after]+=",";
+      body=`<blockquote>${words.join(" ")}</blockquote><p>${n.why}</p><p class="lesson">${route(p)}</p>`+
+        (V.unlocked(s,p)?btn(p.id,"Gå ind i "+p.name,"primary"):btn(p.needs,"Undersøg "+places.find(t=>t.id===p.needs).name,"primary"));
+    }else{
+      body=`<p>Tryk på det ord, der skal stå komma efter.</p><div class="speech">${words.map((w,i)=>reply("word"+i,w+(answer===i?",":""),answer===i?"picked":"")).join(" ")}</div>
+        <p role="status">${answer===undefined?"Vi bruger startkomma.":answer===n.after+1?"Du har fundet ledsætningens første ord. Kommaet skal stå før det. Tryk på ordet foran.":n.hint}</p>`;
+    }
+  }else if(!p&&both&&part==="listen"){
+    if(answer===1){
+      s.mystery=true;save();draw();
+      body=`<p>»Præcis! Sømanden var på vej mod revet. Nu markerer jeg havnen med rødt på søkortet.«</p><p class="lesson">Mysteriet om de to lys er løst. Dit fund kan nu ses i fyret.</p>`;
+    }else{
+      body=`<blockquote>»Jeg ser et hvidt blink. Vi styrer direkte mod havnen.«</blockquote><p>${answer===undefined?"Hvad har sømanden overset?":"Sammenlign farven på glasset med det lys, der blinker."}</p><div class="choices">${reply("pick0","Han sejler efter det røde lys.")}${reply("pick1","Han forveksler revets blink med havnens lys.")}${reply("pick2","Han har passeret begge lys.")}</div>
+        <details><summary>Se dine fund</summary>${secrets.map(q=>"<p>"+q.reveal+"</p>").join("")}</details>`;
+    }
+  }else{
+    const story=part==="story"?n.story:known?route(p):!p&&s.mystery?"Tak for hjælpen. Det røde mærke på kortet viser nu, hvor havnen ligger.":n.intro;
+    body=`<blockquote>${story}</blockquote><div class="choices">`;
+    if(part!=="story"&&(p||!s.mystery))body+=reply("story",n.ask);
+    if(p) body+=known?btn(V.unlocked(s,p)?p.id:p.needs,V.unlocked(s,p)?"Vis mig "+p.name:"Jeg vil finde sporet"):reply("task","Lad mig sætte kommaet.","primary");
+    else if(both&&!s.mystery)body+=reply("listen","Jeg har begge fund. Lad os lytte.","primary");
+    else if(!s.mystery)body+=`<p>Fund til Liv · ${secrets.filter(q=>V.evidence(s,q)).length} af 2</p>`;
+    body+="</div>";
+  }
+  const title=`<span class="portrait">${Walking.sprite(n)}${n.name} · ${n.job}</span>`;
+  dialog(title,body+reply("bye","Tilbage til øen","bare"));
+  $("#modal button")?.focus({preventScroll:true});modal.scrollTop=0;
+}
+function dialog(title,html){
+  $("#modal").innerHTML='<h2 id="modal-title">'+title+'</h2>'+html;if(!modal.open)modal.showModal();
+}
+$("#logo").innerHTML=icon("light");
+for(const [id,pic] of [["home","map"],["book","book"],["rules","rules"],["menu","menu"]])$("#"+id).insertAdjacentHTML("afterbegin",icon(pic));
+$("#rules").onclick=()=>dialog("Regelblik",`<p><b>Startkomma</b> · I spillet bruger vi startkomma. Se efter, hvor ledsætningen begynder.</p><blockquote>Jeg tror, at vi er på rette spor.</blockquote>
+<p><b>Slutkomma</b> · Slutter en indledende ledsætning, skal der et komma efter den.</p><blockquote>Når tågen letter, kan vi se havnen.</blockquote>
+<p><b>Helsætninger</b> · Har begge dele eget grundled og udsagnsled, så se efter kommaet.</p><blockquote>Båden vipper, og træet knager.</blockquote>
+<p><b>Stort bogstav</b> · Brug det ved sætningsstart, i navne og i stedordet »I«. Brug ¶ til at vise et skift i tekstens fokus.</p>`);
+$("#menu").onclick=()=>dialog("Om spillet",`<button data-crew="start">Skift spilform eller kaldenavn</button><button data-crew="records">Point og rekorder</button><p>Den gule figur er dig. Brug piletasterne eller WASD, og tryk på E ved en person eller et sted. Du kan også trykke direkte på kortet. I rummene kan du vælge tingene og rette en besked for at åbne det næste spor. Tal med Ida og Noa for at opdage to hemmelige steder.</p><p>Følg de fire spor i valgfri rækkefølge. Du kan gå tilbage til kortet midt i en opgave. Skriv dine noter, efterhånden som de åbner.</p><p>Noter gemmes i denne browser. Undlad private oplysninger på en delt computer.</p><hr>${action("ask","Start forfra","")}`);
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button, [data-go]");if(!b)return;
+  if(b.matches("a[data-go]"))e.preventDefault();
+  const d=b.dataset;
+  if(view==="start")return;
+  if(d.crew==="start")return lobby();
+  if(d.crew==="records")return dialog(run.config.pair?"Jeres rekorder":"Mine rekorder",Lobby.records(run));
+  if(d.crew==="roles")return dialog("Sådan spiller I sammen",Lobby.roleCard(run,here()));
+  if(d.crew==="again")d.act="ask";
+  if(d.approach!==undefined){
+    const target=$('[data-prop="'+d.approach+'"]');
+    target.dispatchEvent(new MouseEvent("click",{bubbles:true,detail:1}));return;
+  }
+  if(d.handle!==undefined){
+    const f=s.areas[view],r=Rooms.rooms[view];
+    if(!explore||!f.repaired||examined!==r.key||!r.mechanism)return;
+    if(Number(d.handle)!==r.mechanism.answer){mistake(1);b.classList.add("tried");$("#response").textContent=r.mechanism.hint;return;}
+    activateRoom(f);return;
+  }
+  if(d.comma!==undefined)return putComma(Number(d.comma));
+  if(d.enter!==undefined)return visitItem();
+  if(d.talk){
+    if(d.reply==="bye")return modal.close();
+    const n=people.find(q=>q.id===d.talk);
+    if(d.reply.startsWith("word"))return talk(n,"task",Number(d.reply.slice(4)));
+    if(d.reply.startsWith("pick"))return talk(n,"listen",Number(d.reply.slice(4)));
+    return talk(n,d.reply);
+  }
+  if(d.go)return go(d.go);
+  if(d.act==="ask"){
+    $("#modal").innerHTML='<h2 id="modal-title">Slet dit forløb på øen?</h2><p>Det sletter spor og noter for de valgte kaldenavne i denne spilform. Rekorderne bevares.</p>'+action("reset","Nyt forsøg")+action("cancel","Behold","");return;
+  }
+  if(d.act==="cancel")return modal.close();
+  if(d.act)return perform(d.act);
+  if(d.tool){tool=d.tool;document.querySelectorAll("[data-tool]").forEach(t=>t.setAttribute("aria-pressed",t===b));$("#tip").textContent=tip();return;}
+  if(d.word!==undefined)return edit(Number(d.word),tool);
+  if(d.letter!==undefined){
+    const f=s.areas.boat, i=Number(d.letter), starts=logStarts();
+    if(f.entry.length>=4)return report("Tjek navnet, eller slet et bogstav.");
+    if(i!==starts[f.entry.length])return report("Find det første ord i den næste sætning. Gå tilbage til teksten, hvis du mangler punktummer.");
+    if(f.a[i].word[0]!==f.a[i].word[0].toUpperCase()&&i>0&&f.a[i-1].mark!==".")return report("Bogstavet er gemt i en sætningsstart. Vælg »Til teksten«, og vis, hvor sætningen begynder.");
+    const c=f.a[i].word[0];f.entry+=f.entry?c.toLowerCase():c.toUpperCase();save();draw();$('[data-letter="'+i+'"]').focus({preventScroll:true});
+  }
+});
+main.addEventListener("keydown",e=>{
+  if(e.target.dataset.word===undefined||e.ctrlKey||e.altKey||e.metaKey)return;
+  const k=e.key,i=Number(e.target.dataset.word);
+  if(k==="ArrowRight"||k==="ArrowLeft"){e.preventDefault();focusWord(i+(k==="ArrowRight"?1:-1));return;}
+  const symbol=({a:"Aa",A:"Aa",Enter:"¶",Delete:"∅",Backspace:"∅",".":".",",":",","?":"?"})[k];
+  if(symbol){e.preventDefault();edit(i,symbol);}
+});
+main.addEventListener("input",e=>{
+  if(e.target.id!=="writing")return;
+  const l=s.logs[Number(view.slice(4))];
+  l.text=e.target.value;l.saved=false;l.reviewed=false;$("#confirm").replaceChildren();report("");save();
+});
+const selected=readRaw(activeKey);
+const previous=selected?.startsWith("fyroen:v3:")?readSlot(selected):null;
+if(previous?.run?.config&&C.slot(previous.run.config)===selected)choose(previous.run.config);
+else lobby();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Signalet fra Fyrøen · Tekstværkstedet</title>
+  <link rel="stylesheet" href="island.css">
+  <link rel="preload" href="fyroen.png" as="image">
+</head>
+<body>
+  <header>
+    <a class="brand" href="#kort" data-go="kort"><span id="logo"></span>Tekstværkstedet</a>
+    <nav aria-label="Spilmenu">
+      <button data-go="kort" id="home">Økort</button>
+      <button data-go="bog" id="book">Notesbog</button>
+      <button id="rules">Regelblik</button>
+      <button id="menu" aria-label="Indstillinger"></button>
+    </nav>
+  </header>
+  <div id="playbar" hidden></div>
+  <main id="game" tabindex="-1"></main>
+  <footer><span id="status" role="status">Gemmer på denne enhed</span><span>Dansk · 7.–8. klasse · Startkomma</span></footer>
+  <dialog aria-labelledby="modal-title"><form method="dialog"><button class="close" aria-label="Luk">×</button></form><div id="modal"></div></dialog>
+  <script src="engine.js"></script>
+  <script src="island.js"></script>
+  <script src="voyage.js"></script>
+  <script src="walk.js"></script>
+  <script src="rooms.js"></script>
+  <script src="crew.js"></script>
+  <script src="lobby.js"></script>
+  <script src="play.js"></script>
+</body>
+</html>
