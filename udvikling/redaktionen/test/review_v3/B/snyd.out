@@ -1,0 +1,12 @@
+hold: 4/4
+A teleport: hele hold 0 ved døren efter 510 ms; flyttet 532/575/580/478 px (fart 260 px/s ⇒ normalt 2.0/2.2/2.2/1.8 s)
+B dele løst uden at stå ved sedlen (afstand til seddel > 250 px): 4 af 4
+   lås hold 0 åben: true
+D ny fane ⇒ ekstra spiller på hold 0 (9 spillere)
+   alle rigtige elever ved døren – host vedDoer: {"alle":false,"ved":4,"online":5} (spøgelsesfanen står ikke ved døren ⇒ kodefelt lukket)
+C falsk vært: ny elev kommer med? false · titel: Forbinder … · låst nøgle = falsk? true
+   efter genindlæsning (samme fane): med? false
+   eksisterende elev upåvirket (fase): runde
+E spøgelser sendt: 55 · spillere hos værten: 60 · holdstørrelser: 30/30 · dør hold0: {"alle":false,"ved":4,"online":13}
+   rigtig elev efter spøgelserne kommer med? false
+konsolfejl: []
