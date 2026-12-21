@@ -88,7 +88,8 @@ async function vaert(p) {
   await vent(p, () => !document.getElementById("sLogin").hidden || !document.getElementById("sOpret").hidden);
   if (!(await p.isVisible("#sOpret"))) { await p.fill("#em", "kim@skole.dk"); await p.fill("#pw", "hemmelig"); await p.click("#fLogin button[type=submit]"); }
   await p.waitForSelector("#sOpret:not([hidden])"); await sleep(300); await p.click("#bOpret");
-  await vent(p, () => /^\d{5}$/.test(document.getElementById("kode").textContent)); return p.textContent("#kode");
+  /* opfølgning runde 2 (B7): 5 cifre + 3 tegn ("52709-K3F") */
+  await vent(p, () => /^\d{5}$/.test(document.getElementById("kode").textContent) && /^-[A-Z2-9]{3}$/.test(document.getElementById("kodeFp").textContent)); return (await p.textContent("#kode")) + (await p.textContent("#kodeFp"));
 }
 async function join(p, navn, kode) { await p.fill("#jk", kode); await p.fill("#jn", navn); await p.click("#fJoin button[type=submit]"); }
 module.exports = {chromium, server, Net, sleep, side, vent, vaert, join, HOLDNAVNE};

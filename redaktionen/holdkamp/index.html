@@ -105,7 +105,7 @@ details summary{cursor:pointer;font-weight:800}
     <div class="card">
       <h2>Vær med</h2>
       <form id="fJoin" style="display:grid;gap:10px">
-        <label>Kampkode (fra tavlen) <input id="jk" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="12345" required></label>
+        <label>Kampkode (fra tavlen) <input id="jk" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" placeholder="12345-ABC" required></label>
         <label id="jnL">Dit kaldenavn <input id="jn" autocomplete="off" maxlength="16" placeholder="Fx Lynræv" required></label>
         <p class="sub" id="jnLogget" hidden></p>
         <button class="main" type="submit">Gå ind i kampen</button>
@@ -1096,16 +1096,17 @@ async function fpAf(k) {
   const b = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(n)));
   const f = Array.from(b.slice(0, 6), x => x.toString(16).padStart(2, "0")).join(""); FPC.set(n, f); return f;
 }
-/* uden fp (koden tastet ind): lås først værten, når 2 gyldigt signerede tilstande fra samme nøgle er set – og ingen anden nøgle */
-async function sigOK(p) {
-  try { const v = await crypto.subtle.importKey("jwk", {kty: p.k.s.kty, crv: p.k.s.crv, x: p.k.s.x, y: p.k.s.y}, {name: "ECDSA", namedCurve: "P-256"}, false, ["verify"]);
-    return await crypto.subtle.verify({name: "ECDSA", hash: "SHA-256"}, v, Uint8Array.from(atob(p.s), c => c.charCodeAt(0)), new TextEncoder().encode(p.d)); } catch (e) { return false; }
-}
-const D = {ch: null, pc: null, ind: null, kode: "", id: "", navn: "", fp: "", set: new Map(), flereVaerter: false, seq: 0, aid: 0, sk: null, st: null, stV: 0, P: null, pV: 0, kamp: "", modtaget: 0, endAt: 0,
+/* opfølgning runde 2 (B7): taster eleven koden, skal de 3 tegn efter stregen på tavlen med ("52709-K3F") – det er et kort
+   fingeraftryk af værtens nøgle. Værtens nøgle låses ALDRIG uden fingeraftryk (fuldt fra QR-linket eller de 3 tegn).
+   Samme kortFp() står i holdkamp_vaert.html. */
+const FP_ABC = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+const kortFp = fp => { const n = parseInt(String(fp || "").slice(0, 4), 16); return fp && n >= 0 ? FP_ABC[n >> 11 & 31] + FP_ABC[n >> 6 & 31] + FP_ABC[n >> 1 & 31] : ""; };
+const fpPasser = fp => !!fp && !!D.fp && (D.fp.length === 3 ? kortFp(fp) === D.fp : fp === D.fp);
+const D = {ch: null, pc: null, ind: null, kode: "", id: "", navn: "", fp: "", forkerte: 0, flereVaerter: false, seq: 0, aid: 0, sk: null, st: null, stV: 0, P: null, pV: 0, kamp: "", modtaget: 0, endAt: 0,
   sendKaede: Promise.resolve(), helloT: null, hejStartet: false, gem: null, offline: false, kø: [], aktiv: null};
 async function deltag(kode, navn, fp) {
   if (!sb || !window.Sikker) { $("jerr").textContent = "Ingen forbindelse til serveren. Tjek nettet, og genindlæs siden."; return; }
-  D.kode = kode; D.navn = navn; D.st = null; D.stV = 0; D.P = null; D.pV = 0; D.hejStartet = false; D.fp = fp || ""; D.set = new Map(); D.flereVaerter = false;
+  D.kode = kode; D.navn = navn; D.st = null; D.stV = 0; D.P = null; D.pV = 0; D.hejStartet = false; D.fp = fp || ""; D.forkerte = 0; D.flereVaerter = false;
   næstePing = Date.now() + 10000 + Math.random() * 3000;   /* første ping først efter 10 sek. – hej'et tæller som livstegn */
   const k = "rvhold-id-" + kode;
   let gemt = null; try { gemt = JSON.parse(sessionStorage.getItem(k) || "null"); } catch (e) {}
@@ -1113,7 +1114,7 @@ async function deltag(kode, navn, fp) {
   D.seq = gemt ? num(gemt.seq) : 0; D.aid = gemt ? num(gemt.aid) : 0; D.ps = gemt ? num(gemt.ps) : 0;
   D.sk = await Sikker.deltager(gemt && gemt.dk);
   /* en gemt værtsnøgle bruges kun, hvis den passer til fingeraftrykket (ellers kunne en falsk vært have sneget sig ind) */
-  if (gemt && gemt.vk && (!D.fp || await fpAf(gemt.vk) === D.fp)) await D.sk.laasVaert(gemt.vk);
+  if (gemt && gemt.vk && fpPasser(await fpAf(gemt.vk))) await D.sk.laasVaert(gemt.vk);
   D.gem = () => { try { sessionStorage.setItem(k, JSON.stringify({id: D.id, seq: D.seq, aid: D.aid, ps: D.ps, dk: D.sk.jwk, vk: D.sk.vaertNoegle()})); } catch (e) {} };
   D.gem();
   try { sessionStorage.setItem("rvhold-deltag", JSON.stringify({kode, navn, fp: D.fp})); } catch (e) {}
@@ -1184,12 +1185,11 @@ try { worker = new Worker(URL.createObjectURL(new Blob(["setInterval(() => postM
 async function vaertOK(raa) {
   if (!raa || raa.t !== "sig" || !raa.k || !raa.k.s || !raa.k.h) return false;
   const fp = await fpAf(raa.k).catch(() => "");
-  if (D.fp) return fp === D.fp;
-  if (D.sk.vaertNoegle()) return true;          /* allerede låst – Sikker afviser selv andre nøgler */
-  if (!(await sigOK(raa))) return false;
-  D.set.set(fp, (D.set.get(fp) || 0) + 1);
-  if (D.set.size > 1) { if (!D.flereVaerter) { D.flereVaerter = true; $("ventTitel").textContent = "Tjek koden"; $("ventInfo").innerHTML = "<p>Der er noget galt med kampen " + esc(D.kode) + ". Spørg din lærer, eller scan QR-koden på tavlen.</p>"; } return false; }
-  return D.set.get(fp) >= 2;
+  if (fpPasser(fp)) return true;
+  /* en anden nøgle: tastefejl i de 3 tegn – eller en falsk vært. Vis det, men bliv ved med at lytte efter den rigtige */
+  if (++D.forkerte >= 3 && !D.flereVaerter && !D.stV) { D.flereVaerter = true; $("ventTitel").textContent = "Tjek koden";
+    $("ventInfo").innerHTML = "<p>Kampen " + esc(D.kode) + (D.fp.length === 3 ? "-" + esc(D.fp) : "") + " er ikke fundet endnu. Passer de 3 tegn efter stregen på tavlen? Ellers spørg din lærer, eller scan QR-koden.</p>"; }
+  return false;
 }
 function modtagState(raa) {
   if (!D.sk || D.offline) return;
@@ -1638,15 +1638,17 @@ function tegnTavle(st, h) {
 /* ---------- forside ---------- */
 $("fJoin").onsubmit = e => {
   e.preventDefault();
-  const kode = $("jk").value.replace(/\D/g, ""), navn = LOGIN ? LOGIN.alias : $("jn").value.replace(/\s+/g, " ").trim();
-  if (kode.length !== 5) { $("jerr").textContent = "Kampkoden har 5 cifre – se tavlen."; return; }
+  const raa = $("jk").value.toUpperCase().replace(/[^0-9A-Z]/g, ""), kode = raa.slice(0, 5), kort = raa.slice(5), navn = LOGIN ? LOGIN.alias : $("jn").value.replace(/\s+/g, " ").trim();
+  if (!/^\d{5}$/.test(kode)) { $("jerr").textContent = "Kampkoden har 5 cifre og 3 tegn – se tavlen (fx 12345-K3F)."; return; }
+  /* fingeraftrykket fra QR-koden gælder kun den kode, der stod i linket; ellers skal de 3 tegn fra tavlen med */
+  const lk = (new URLSearchParams(location.search).get("kode") || "").replace(/\D/g, ""), fl = lk === kode ? fpFraLink() : "";
+  const fp = fl && (!kort || kort === kortFp(fl)) ? fl : kort;
+  if (!fl && !(kort.length === 3 && [...kort].every(c => FP_ABC.includes(c)))) { $("jerr").textContent = "Skriv også de 3 tegn efter stregen på tavlen (fx 12345-K3F) – eller scan QR-koden."; return; }
   if (!navn) { $("jerr").textContent = "Skriv dit kaldenavn."; return; }
-  /* fingeraftrykket fra QR-koden gælder kun den kode, der stod i linket */
-  const lk = (new URLSearchParams(location.search).get("kode") || "").replace(/\D/g, "");
-  $("jerr").textContent = ""; deltag(kode, navn.slice(0, 16), lk === kode ? fpFraLink() : "");
+  $("jerr").textContent = ""; deltag(kode, navn.slice(0, 16), fp);
 };
 (() => {
-  const k = new URLSearchParams(location.search).get("kode"); if (k) $("jk").value = k.replace(/\D/g, "").slice(0, 5);
+  const k = new URLSearchParams(location.search).get("kode"); if (k) $("jk").value = k.replace(/\D/g, "").slice(0, 5) + (fpFraLink() ? "-" + kortFp(fpFraLink()) : "");
   visLogin(); hentHighscore("hsStart");
   let g = null; try { g = JSON.parse(sessionStorage.getItem("rvhold-deltag") || "null"); } catch (e) {}
   if (g && g.kode && g.navn) deltag(String(g.kode), String(g.navn), String(g.fp || fpFraLink()));   /* genindlæst: deltag igen med samme id */

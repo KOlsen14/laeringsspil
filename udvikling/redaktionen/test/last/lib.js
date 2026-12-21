@@ -17,8 +17,9 @@ async function laererLogin(host) {
   await host.selectOption("#cls", "c8a");
   await host.click("#bOpret");
   await host.waitForSelector("#sKamp:not([hidden])");
-  await vent(host, () => /^\d{5}$/.test(document.getElementById("kode").textContent), null, 5000, "kode");
-  return host.textContent("#kode");
+  /* opfølgning runde 2 (B7): koden på tavlen er 5 cifre + 3 tegn ("52709-K3F"); eleverne taster det hele */
+  await vent(host, () => /^\d{5}$/.test(document.getElementById("kode").textContent) && /^-[A-Z2-9]{3}$/.test(document.getElementById("kodeFp").textContent), null, 5000, "kode");
+  return (await host.textContent("#kode")) + (await host.textContent("#kodeFp"));
 }
 async function elevJoin(p, navn, kode) {
   await p.fill("#jk", kode);

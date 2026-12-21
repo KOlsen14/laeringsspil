@@ -15,3 +15,11 @@ Klientens gamle tie-break "flest mønter" er erstattet af samme regel.
 ## Test (del 1+2)
 test_flet_sql.js (lokal PG): 426 ok – 412 stillinger SQL = mock, scenarier r2a (v3/v2), b5 (v3/v2), køb, tip brugt, niveau ned (v3/v2), flere point vinder, loft (3. gemning afvist, række 34170 tegn). Klientens nyVinder = mockens på 396 par (kører også uden Postgres).
 test_motor 10211 ok · test_saetning BESTÅET · blind_c 0 falske · test_v2 206 ok.
+
+## 3. B7 falsk vært for elever, der taster koden (VIGTIG) – rettet
+- Tavlen viser koden som "52709-K3F": de 3 tegn er et kort fingeraftryk af værtens nøgle (`kortFp`, 15 bit, alfabet uden I/O/0/1; ens i vært og elev).
+- Elevsiden låser ALDRIG værtens nøgle uden fingeraftryk: fuldt fra QR-linket (#fp=) eller de 3 tegn. "2 signerede tilstande"-reglen er fjernet. En gemt værtsnøgle genbruges kun, hvis den passer.
+- Kun 5 cifre → "Skriv også de 3 tegn efter stregen …". Forkerte tegn → nøglen låses ikke; efter 3 forkerte tilstande står der "Tjek koden", men siden lytter videre. Små bogstaver og streg/mellemrum accepteres. QR-linket udfylder feltet med "52709-K3F".
+- b7.js (nu rettet til at teste repoet; rb.js/lib.js taster hele koden): 0 af 3 fanget – alle 3 kommer ind hos den rigtige vært, mens angriberen sender hvert 300 ms. b7_kuncifre.js (kun 5 cifre): 0 af 3 låst, alle får beskeden.
+- test_holdkamp: 143 ✓ (4 nye tjek: tavlens 3 tegn, taste med 3 tegn, kun cifre, forkerte tegn).
+- Kendt grænse: 3 tegn = 15 bit. En angriber, der ser tavlen, kan i princippet generere nøgler, til de 3 tegn passer (~30.000 forsøg i snit). Kræver kode, der kører i minutter; QR-linket (48 bit) er stadig det sikre.

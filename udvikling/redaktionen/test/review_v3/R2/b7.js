@@ -1,4 +1,4 @@
-const {chromium, server, Net, sleep, side, vent, vaert, join} = require("/tmp/rev2/udvikling/redaktionen/test/last/revB/rb.js");
+const {chromium, server, Net, sleep, side, vent, vaert, join} = require(require("path").join(__dirname, "../../last/revB/rb.js"))   /* opfølgning: tester repoet (rb.js taster nu hele koden "52709-K3F") */;
 const ANGREB = `<!doctype html><meta charset=utf-8><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="/jeopardy/sikker.js"></script><script>
 const sb = supabase.createClient("x","y",{auth:{persistSession:false}});
 /* falsk vært: egen nøgle, sender signeret "st" på den offentlige kanal */

@@ -106,11 +106,14 @@ const vent = (p, fn, arg, ms) => p.waitForFunction(fn, arg, {timeout: ms || 1500
     await vent(v, () => /^\d{5}$/.test(document.getElementById("kode").textContent));
     const KODE = await v.$eval("#kode", e => e.textContent);
     ok(/^\d{5}$/.test(KODE), "kampkode med 5 cifre: " + KODE);
+    /* opfølgning runde 2 (B7): eleverne kommer ind via QR-linket (#fp=); de 3 tegn efter koden testes nedenfor */
+    await vent(v, () => /#fp=[0-9a-f]{12}$/.test(__hk.elevLink()));
+    const ELEV = BASE + "index.html?test=1&kode=" + KODE + "#fp=" + (await v.evaluate(() => __hk.elevLink())).split("#fp=")[1];
 
     // ---------- elever ----------
     const navne = ["Lynræv", "Stormugle", "Gnistlos", "Frostsæl", "Tordenørn", "Sneravn", "Isbjørn", "Ildflue"];
     const S = [];
-    for (let i = 0; i < 7; i++) S.push(await side(ctx, BASE + "index.html?test=1&kode=" + KODE, navne[i]));
+    for (let i = 0; i < 7; i++) S.push(await side(ctx, ELEV, navne[i]));
     // elev 1 logger ind i Tekstværkstedet (valgfrit) → svarene logges med record_answer
     await S[0].click("#loginBox summary"); await S[0].fill("#lc", "482913"); await S[0].fill("#la", "Lynræv"); await S[0].fill("#lp", "1234"); await S[0].click("#fLogin button");
     await S[0].waitForSelector("#loggetInd:not([hidden])");
@@ -127,7 +130,7 @@ const vent = (p, fn, arg, ms) => p.waitForFunction(fn, arg, {timeout: ms || 1500
     ok(str === "3,4", "7 elever → 2 hold (4+3): " + str);
     ok(await v.evaluate(() => [1, 5, 6, 7, 8, 9, 10, 11, 13, 30].map(n => { const k = __hk.antalHold(n), b = Math.floor(n / k), e = Math.ceil(n / k); return n <= 5 ? k === 1 : b >= 3 && e <= 5; }).every(Boolean)), "holdstørrelser 3–5 for 6–30 elever");
     // sen elev placeres automatisk på det mindste hold
-    S.push(await side(ctx, BASE + "index.html?test=1&kode=" + KODE, navne[7]));
+    S.push(await side(ctx, ELEV, navne[7]));
     await S[7].fill("#jn", navne[7]); await S[7].click("#fJoin button");
     await vent(v, () => Object.keys(__hk.H.sp).length === 8);
     ok(await v.evaluate(() => __hk.H.hold.every(h => h.med.length === 4)), "sen elev kommer automatisk på det mindste hold (4+4)");
@@ -149,7 +152,7 @@ const vent = (p, fn, arg, ms) => p.waitForFunction(fn, arg, {timeout: ms || 1500
     await v.click(`.chip[data-p="${IDS[7]}"]`); await v.click(`.chip[data-p="${IDS[7]}"] [data-omdoeb]`);
     await vent(S[7], () => __hk.P && __hk.P.navn === "Ugle");
     ok(await v.evaluate(pid => __hk.H.sp[pid].navn === "Ugle", IDS[7]), "læreren kan omdøbe en elev (kaldenavnet på projektoren)");
-    const ekstra = await side(ctx, BASE + "index.html?test=1&kode=" + KODE, "ekstra");
+    const ekstra = await side(ctx, ELEV, "ekstra");
     await ekstra.fill("#jn", "Trold"); await ekstra.click("#fJoin button");
     await vent(v, () => Object.keys(__hk.H.sp).length === 9);
     const eid = await ekstra.evaluate(() => __hk.D.id);
@@ -529,7 +532,19 @@ const vent = (p, fn, arg, ms) => p.waitForFunction(fn, arg, {timeout: ms || 1500
       ok(await god.evaluate(f => __hk.fp === f, fp), "elev med det rigtige fingeraftryk kommer med");
       await sleep(5000);
       ok(await ond.evaluate(() => !__hk.D.sk.vaertNoegle() && !__hk.erMed()), "elev med forkert fingeraftryk låser ikke værtens nøgle (en falsk vært kan ikke overtage)");
-      await god.close(); await ond.close(); }
+      await god.close(); await ond.close();
+      /* opfølgning runde 2: koden tastet ind kræver de 3 tegn fra tavlen ("52709-K3F"); uden dem låses værtens nøgle aldrig */
+      const kort = await v.$eval("#kodeFp", e => e.textContent);
+      ok(/^-[A-Z2-9]{3}$/.test(kort) && kort === "-" + await v.evaluate(f => { const A = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", n = parseInt(f.slice(0, 4), 16); return A[n >> 11 & 31] + A[n >> 6 & 31] + A[n >> 1 & 31]; }, fp), "tavlen viser koden med 3 tegn fra fingeraftrykket: " + kode + kort);
+      const [tast, kun, forkert] = [await side(ctx, BASE + "index.html?test=1", "tast"), await side(ctx, BASE + "index.html?test=1", "kun-cifre"), await side(ctx, BASE + "index.html?test=1", "forkert-fp")];
+      const andet = kort.slice(1, 3) + (kort[3] === "A" ? "B" : "A");
+      for (const [p, k, n] of [[tast, kode + kort.toLowerCase(), "Tast1"], [kun, kode, "Tast2"], [forkert, kode + "-" + andet, "Tast3"]]) { await p.fill("#jk", k); await p.fill("#jn", n); await p.click("#fJoin button"); }
+      await vent(tast, () => __hk.erMed(), null, 20000);
+      ok(true, "elev, der taster koden med de 3 tegn (også med små bogstaver), kommer med");
+      ok(await kun.evaluate(() => !__hk.D.sk && /3 tegn/.test(document.getElementById("jerr").textContent)), "kun 5 cifre: eleven bliver bedt om de 3 tegn og forbinder ikke");
+      await sleep(6000);
+      ok(await forkert.evaluate(() => !__hk.D.sk.vaertNoegle() && !__hk.erMed()), "forkerte 3 tegn: værtens nøgle låses ikke");
+      for (const p of [tast, kun, forkert]) await p.close(); }
     ok(await v.evaluate(() => window.__mock.sigErr.length === 0) && await S[0].evaluate(() => window.__mock.sigErr.length === 0), "ingen ukendte RPC-parametre");
   } catch (e) { ok(false, "testen stoppede: " + (e && e.stack || e).toString().split("\n").slice(0, 3).join(" | ")); }
   ok(errors.length === 0, "ingen konsolfejl" + (errors.length ? ": " + errors.slice(0, 5).join(" || ") : ""));

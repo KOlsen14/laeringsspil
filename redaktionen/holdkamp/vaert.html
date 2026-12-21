@@ -27,7 +27,8 @@ input,select{font:600 18px Nunito,sans-serif;padding:10px 12px;border:3px solid 
 .err{color:var(--bad);font-weight:800;min-height:1.3em;margin:6px 0 0}
 .hl{background:linear-gradient(transparent 55%,#ffd84d 55%);padding:0 6px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
-.kode{font:900 clamp(60px,9vw,120px)/1 Nunito,sans-serif;letter-spacing:10px;background:#ffd84d;color:#1d2b53;border:4px solid #1d2b53;border-radius:20px;padding:6px 24px;display:inline-block;box-shadow:6px 6px 0 #1d2b53}
+.kode .fp{font-size:.72em;letter-spacing:6px;color:#c0392b}
+.kode{font:900 clamp(56px,8vw,112px)/1 Nunito,sans-serif;letter-spacing:10px;background:#ffd84d;color:#1d2b53;border:4px solid #1d2b53;border-radius:20px;padding:6px 24px;display:inline-block;box-shadow:6px 6px 0 #1d2b53}
 #qr{background:#fff;padding:8px;border-radius:12px;border:3px solid #1d2b53;width:150px;height:150px;line-height:0}
 #qr svg{width:100%;height:100%}
 .grid2{display:grid;grid-template-columns:2fr 1fr;gap:16px}
@@ -118,7 +119,7 @@ input,select{font:600 18px Nunito,sans-serif;padding:10px 12px;border:3px solid 
       <div class="row sp">
         <div>
           <p style="margin:0 0 6px;font-weight:800">Gå ind på <b id="url"></b> og skriv koden:</p>
-          <span class="kode" id="kode"></span>
+          <span class="kode"><span id="kode"></span><span id="kodeFp" class="fp"></span></span>
         </div>
         <div id="qr"></div>
         <div style="text-align:right">
@@ -2242,7 +2243,7 @@ function tegn() {
   const f = H.fase;
   if (f === "slut") { vis("sSlut"); tegnSlut(); $("klar").hidden = true; return; }
   vis("sKamp");
-  $("kode").textContent = H.kode;
+  $("kode").textContent = H.kode; $("kodeFp").textContent = H.fp ? "-" + kortFp(H.fp) : "";
   $("url").textContent = location.href.replace(/vaert\.html.*$/, "").replace(/^https?:\/\//, "").replace(/\/$/, "");
   $("lobbyTop").hidden = f !== "lobby";
   $("spilTop").hidden = f !== "runde";
@@ -2305,7 +2306,11 @@ async function fpAf(k) {
   const b = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode([k.sq.x, k.sq.y, k.dq.x, k.dq.y].join("."))));
   return Array.from(b.slice(0, 6), x => x.toString(16).padStart(2, "0")).join("");
 }
-async function saetFp() { const h = H; const fp = await fpAf(h && h.krypto); if (H === h) { H.fp = fp; if (H.fase === "lobby") tegnQR(); } }
+/* opfølgning runde 2 (B7): fingeraftrykket vises også som 3 tegn efter koden ("52709-K3F"); elever, der taster koden, skal skrive dem med.
+   Samme kortFp() står i holdkamp_elev.html. Alfabetet har ikke I, O, 0 og 1 (forveksles). */
+const FP_ABC = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+const kortFp = fp => { const n = parseInt(String(fp || "").slice(0, 4), 16); return fp && n >= 0 ? FP_ABC[n >> 11 & 31] + FP_ABC[n >> 6 & 31] + FP_ABC[n >> 1 & 31] : ""; };
+async function saetFp() { const h = H; const fp = await fpAf(h && h.krypto); if (H === h) { H.fp = fp; $("kodeFp").textContent = fp ? "-" + kortFp(fp) : ""; if (H.fase === "lobby") tegnQR(); } }
 const elevLink = () => location.href.replace(/vaert\.html.*$/, "") + "?kode=" + H.kode + (H.fp ? "#fp=" + H.fp : "");
 function tegnQR() {
   const q = $("qr"); if (q.dataset.k === H.kode + (H.fp || "")) return;
