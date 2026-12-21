@@ -1157,7 +1157,7 @@ function kladde(alle) {
 /* med = værten har svaret privat (hurtigst) eller står på listen i hovedkanalen */
 /* v3.1 (B10): midt i en runde/tavle er man først med, når det private svar er kommet (ellers bliver eleven ved med at sige hej) */
 const erMed = () => (!!D.P && !D.P.fjernet) || (!!D.st && !["runde", "tavle"].includes(D.st.fase) && (D.st.hold.some(h => h.med.some(x => x.id === D.id)) || D.st.vent.some(x => x.id === D.id)));
-let næstePing = 0;
+let næstePing = 0, venterSiden = 0, venterPing = 0;
 function puls() {
   const t = Date.now();
   if (D.aktiv && D.P && D.P.aid >= D.aktiv.aid) { D.aktiv = null; pump(); }
@@ -1169,6 +1169,9 @@ function puls() {
     if (kl) p.kl = kl;
     if (kl || !(D.st.fase === "runde" && t - sidstPos < 8000)) send(p);
   }
+  /* v3.1: runden er startet, men den nye private tilstand er ikke kommet (tabt besked) – bed om den efter 6 sek. (højst hvert 5. sek.) */
+  if (D.st && D.st.fase === "runde" && D.P && !D.P.fjernet && !rundeAktiv()) { if (!venterSiden) venterSiden = t; else if (t - venterSiden > 6000 && t - venterPing > 5000) { venterPing = t; send({t: "ping", pv: D.pV}); } }
+  else venterSiden = 0;
   /* har værten været tavs længe (fx efter genforbindelse), så sig hej igen */
   if (D.ch && D.hejStartet && D.modtaget && t - D.modtaget > 15000) { D.modtaget = t - Math.random() * 3000; send({t: "hello", navn: D.navn}); }
   $("forb").hidden = !(D.kode && D.modtaget && t - D.modtaget > 15000);

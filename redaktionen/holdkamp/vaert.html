@@ -1725,7 +1725,7 @@ function modtag(p) {
   }
   sp.seq = p.seq;
   const varOff = !sp.on; sp.on = true; sp.sidst = now();
-  if (varOff) { tegn(); udsend(); }
+  if (varOff) { const hv = holdAf(sp.id); if (hv) forældreløse(hv); tegn(); udsend(); }   /* tilbage: overtag dele, der stod uden ejer */
   if (p.t === "hello" || p.t === "ping") {
     if (p.kl && typeof p.kl === "object") gemKladde(sp, p.kl);
     const ps = PS.get(id), siden = ps ? now() - ps.sidst : 1e9;
@@ -1758,7 +1758,7 @@ function modtagPos(sp, p) {
   const ps = num(p.ps); if (ps <= (sp.ps || 0)) return;
   sp.ps = ps;
   const varOff = !sp.on; sp.on = true; sp.sidst = now();
-  if (varOff) { tegn(); udsend(); }
+  if (varOff) { const hv = holdAf(sp.id); if (hv) forældreløse(hv); tegn(); udsend(); }   /* tilbage: overtag dele, der stod uden ejer */
   if (H.fase !== "runde" || !sp.g || !holdAf(sp.id)) return;
   /* v3.1 (B19): en position fra før den seneste placering (forrige runde / rettelse) overskriver ikke startpladsen */
   if (p.n != null && num(p.n) !== sp.gn) return;
