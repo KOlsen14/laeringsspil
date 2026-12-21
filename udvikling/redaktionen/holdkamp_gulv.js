@@ -12,7 +12,9 @@ const R_SEDDEL = 75, R_KISTE = 75, R_DOER = 140, R_SMEDJE = 150;
 /* trafik (Supabase tæller 1 pr. afsendelse + 1 pr. modtager): */
 const POS_MIN_MS = 250;         /* højst 4 positioner/sek. pr. elev – og kun når retning/mål ændres (+ hvert 2. sek. under gang) */
 const POS_BUDGET = 6;           /* positioner/sek. i alt for hele klassen (= 12 beskeder/sek.); værten hæver intervallet, når mange går */
-const VAERT_BUDGET = 16;        /* beskeder/sek. til værtens samlede tilstand (1 + antal modtagere pr. udsendelse) */
+const VAERT_BUDGET = 10;        /* beskeder/sek. til værtens samlede tilstand (1 + antal modtagere pr. udsendelse); v3.1: 16 → 10 – eleverne regner figurerne videre og glider blødt */
+const VAERT_SPAND = 30;         /* v3.1: værtens egne afsendelser (privat + tilstand) i alt højst ca. 30 beskeder/sek. (token-bucket) */
+const STI_MAKS = 6;             /* v3.1: et klik sender hele stien (højst 6 knæk) i én besked */
 const TRAF_LOFT = 46;           /* værten udsætter sin samlede tilstand, hvis den sidste sekund allerede har talt så mange beskeder */
 const BW = 200, BH = 150;
 const FARVER = ["#e4572e", "#2e86de", "#16a34a", "#9333ea", "#f59e0b", "#0d9488", "#db2777", "#475569", "#65a30d", "#c2410c", "#0284c7", "#be123c"];
@@ -84,7 +86,9 @@ function start(L, t, j) {
 function skridt(L, e, dt) {
   let dx = e.vx || 0, dy = e.vy || 0, maks = Infinity;
   if (e.tx != null) {
-    const ax = e.tx - e.x, ay = e.ty - e.y, d = Math.hypot(ax, ay);
+    let ax = e.tx - e.x, ay = e.ty - e.y, d = Math.hypot(ax, ay);
+    /* v3.1: målet er nået – gå videre til næste knæk på stien (stien sendes samlet i én besked) */
+    while (d < 3 && e.sti && e.sti.length) { const w = e.sti.shift(); e.tx = w.x; e.ty = w.y; ax = e.tx - e.x; ay = e.ty - e.y; d = Math.hypot(ax, ay); }
     if (d < 3) { e.tx = e.ty = null; return false; }
     dx = ax / d; dy = ay / d; maks = d;
   }
@@ -106,7 +110,7 @@ function skridt(L, e, dt) {
     }
     if (ok) flyttet = true; else break;
   }
-  if (!flyttet && e.tx != null) e.tx = e.ty = null;   /* kørt fast i et møbel: stop */
+  if (!flyttet && e.tx != null) { e.tx = e.ty = null; if (e.sti) e.sti.length = 0; }   /* kørt fast i et møbel: stop */
   return flyttet;
 }
 /* klik/tryk: korteste vej uden om møblerne (A* på et gitter à 20, derefter rettet ud), så figuren går med få knæk.
@@ -161,12 +165,17 @@ function naer(L, x, y, t, smedjeAktiv) {
 }
 const vedDoer = (L, t, x, y) => !!L.baser[t] && Math.hypot(x - L.baser[t].dx, y - L.baser[t].dy) < R_DOER;
 const vedSmedje = (x, y) => Math.hypot(x - SMEDJE_POS.x, y - SMEDJE_POS.y) < R_SMEDJE;
-/* pakning til netværket: [x, y, vx·100, vy·100, tx, ty] som heltal (tx = -1: intet mål) */
-const pak = e => [Math.round(e.x), Math.round(e.y), Math.round((e.vx || 0) * 100), Math.round((e.vy || 0) * 100), e.tx == null ? -1 : Math.round(e.tx), e.tx == null ? -1 : Math.round(e.ty)];
-function udpak(a) { if (!Array.isArray(a) || a.length < 6) return null; const n = a.map(Number); if (n.some(v => !Number.isFinite(v))) return null; return {x: n[0], y: n[1], vx: n[2] / 100, vy: n[3] / 100, tx: n[4] < 0 ? null : n[4], ty: n[4] < 0 ? null : n[5]}; }
+/* pakning til netværket: [x, y, vx·100, vy·100, tx, ty, (resten af stien: x1, y1, x2, y2 …)] som heltal (tx = -1: intet mål) */
+const pak = e => { const a = [Math.round(e.x), Math.round(e.y), Math.round((e.vx || 0) * 100), Math.round((e.vy || 0) * 100), e.tx == null ? -1 : Math.round(e.tx), e.tx == null ? -1 : Math.round(e.ty)];
+  if (e.tx != null && e.sti) e.sti.slice(0, STI_MAKS - 1).forEach(w => a.push(Math.round(w.x), Math.round(w.y))); return a; };
+function udpak(a) {
+  if (!Array.isArray(a) || a.length < 6 || a.length > 6 + 2 * STI_MAKS || a.length % 2) return null; const n = a.map(Number); if (n.some(v => !Number.isFinite(v))) return null;
+  const o = {x: n[0], y: n[1], vx: n[2] / 100, vy: n[3] / 100, tx: n[4] < 0 ? null : n[4], ty: n[4] < 0 ? null : n[5], sti: []};
+  if (o.tx != null) for (let i = 6; i < n.length; i += 2) o.sti.push({x: Math.max(0, Math.min(W, n[i])), y: Math.max(0, Math.min(H, n[i + 1]))});
+  return o; }
 /* værens trafikstyring: interval mellem positioner pr. elev (ms) ud fra hvor mange der går, og mellem samlede tilstande */
 const posInterval = gaaere => Math.min(5000, Math.max(POS_MIN_MS, Math.round(gaaere * 1000 / POS_BUDGET)));
-const vaertInterval = modtagere => Math.min(2000, Math.max(250, Math.round((1 + modtagere) * 1000 / VAERT_BUDGET)));
+const vaertInterval = modtagere => Math.min(4000, Math.max(250, Math.round((1 + modtagere) * 1000 / VAERT_BUDGET)));
 
 /* ---------------- tegning ---------------- */
 function rr(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
@@ -230,15 +239,23 @@ function tegn(c, L, o) {
     c.fillStyle = INK; c.font = "900 15px Nunito, sans-serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(loest ? "✓" : String(k + 1), 0, 5);
     c.restore();
   }));
-  /* figurer */
-  (o.spillere || []).slice().sort((a, b) => a.y - b.y).forEach(p => {
+  /* figurer – v3.1: navneskilte, der ville dække hinanden (fx ved døren), stables opad */
+  const ns = o.navneStr || 14, skilte = [];
+  const skiltY = p => { c.font = "800 " + ns + "px Nunito, system-ui, sans-serif"; const w = c.measureText((p.navn || "") + (p.on === false ? " 💤" : "")).width + ns * .8, h = ns * 1.35;
+    let y = p.y - PR - 14; for (let f = 0; f < 8; f++) { const k = skilte.find(s => Math.abs(s.x - p.x) < (s.w + w) / 2 && Math.abs(s.y - y) < (s.h + h) / 2); if (!k) break; y = k.y - (k.h + h) / 2 - 2; }
+    skilte.push({x: p.x, y, w, h}); return y; };
+  const fig = (o.spillere || []).slice().sort((a, b) => a.y - b.y), ly = new Map();
+  fig.slice().sort((a, b) => (b.mig ? 1 : 0) - (a.mig ? 1 : 0) || b.y - a.y).forEach(p => ly.set(p, skiltY(p)));
+  fig.forEach(p => {
     c.globalAlpha = p.on === false ? .4 : 1;
     c.fillStyle = "rgba(0,0,0,.18)"; c.beginPath(); c.ellipse(p.x, p.y + PR - 2, PR * .9, PR * .35, 0, 0, 7); c.fill();
     if (p.mig) { c.lineWidth = 5; c.strokeStyle = "#ffd84d"; c.beginPath(); c.arc(p.x, p.y, PR + 6, 0, 7); c.stroke(); }
     c.fillStyle = p.farve || "#888"; c.beginPath(); c.arc(p.x, p.y, PR, 0, 7); c.fill(); c.lineWidth = 3; c.strokeStyle = INK; c.stroke();
     c.fillStyle = "#fff"; c.beginPath(); c.arc(p.x - 5, p.y - 3, 4, 0, 7); c.arc(p.x + 5, p.y - 3, 4, 0, 7); c.fill();
     c.fillStyle = INK; c.beginPath(); c.arc(p.x - 5 + (p.ret || 0) * 1.5, p.y - 3, 2, 0, 7); c.arc(p.x + 5 + (p.ret || 0) * 1.5, p.y - 3, 2, 0, 7); c.fill();
-    etiket(c, (p.navn || "") + (p.on === false ? " 💤" : ""), p.x, p.y - PR - 14, o.navneStr || 14, p.mig ? "#ffd84d" : "rgba(255,255,255,.92)");
+    const y = ly.get(p);
+    if (y < p.y - PR - 20) { c.strokeStyle = "rgba(29,43,83,.45)"; c.lineWidth = 1.5; c.beginPath(); c.moveTo(p.x, p.y - PR); c.lineTo(p.x, y + ns * .6); c.stroke(); }
+    etiket(c, (p.navn || "") + (p.on === false ? " 💤" : ""), p.x, y, ns, p.mig ? "#ffd84d" : "rgba(255,255,255,.92)");
     c.globalAlpha = 1;
   });
   /* pile: mål uden for skærmen vises som pil i kanten, mål på skærmen som en hoppende markør */
@@ -293,7 +310,7 @@ function farv(tekst, S) {
 }
 const SMEDJE_PT = 10;   /* holdets point = 10 × sætningsretterens konstruktionspoint (1/2/3/5/8) for holdets bedste sætning */
 
-const API = {W, H, PR, FART, R_SEDDEL, R_KISTE, R_DOER, R_SMEDJE, POS_MIN_MS, POS_BUDGET, VAERT_BUDGET, TRAF_LOFT, FARVER, lag, kollider, start, skridt, naer, vedDoer, vedSmedje,
+const API = {W, H, PR, FART, R_SEDDEL, R_KISTE, R_DOER, R_SMEDJE, POS_MIN_MS, POS_BUDGET, VAERT_BUDGET, VAERT_SPAND, STI_MAKS, TRAF_LOFT, FARVER, lag, kollider, start, skridt, naer, vedDoer, vedSmedje,
   sti, pak, udpak, posInterval, vaertInterval, tegn, SMEDJE, ordBrugt, farv, SMEDJE_PT};
 if (typeof module !== "undefined" && module.exports) module.exports = API; else root.GULV = API;
 })(typeof window !== "undefined" ? window : this);

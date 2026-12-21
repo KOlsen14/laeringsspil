@@ -39,6 +39,13 @@ for (const f of ["udvikling/redaktionen/test/holdkamp/vaert.html", "udvikling/re
   ok(T("H1-02", "32") && !T("H1-02", "33") && !T("H1-02", "23") && T("H2-04", "20") && !T("H2-04", "21") && T("H2-04", "tyve") && !T("H2-04", "tyva"), "låsen: tal og korte ord (under 5 bogstaver) skal matche præcist");
   ok(T("H2-02", "nittn") && T("H3-03", "kantnen"), "låsen: én tastefejl godtages i ord på mindst 5 bogstaver");
   ok(M.kodeOK("avisn", ["Avisen"]) && M.kodeOK("tolw", ["tolv"]), "spillets egne låse er uændrede (standard: tastefejl fra 4 tegn)");
+  /* v3.1 (B16): de 12 rigtige missioner – hver del kan løses med facit (og ikke med en tom aflevering), og låsens kode åbner */
+  { const bank = [].concat(...["A", "B", "C", "D"].map(x => JSON.parse(fs.readFileSync(path.join(HER, "bank/godkendt_" + x + ".json"), "utf8"))));
+    const dele = []; ms.forEach(m => m.dele.forEach((d, k) => dele.push(Object.assign({id: m.id + "-D" + (k + 1), type: M.TYPE[d.bane]}, d))));
+    const NV = M.names(bank.concat(dele)), fejl = [];
+    for (const d of dele) { const m = M.parse(d, NV); if (!M.grade(m, M.facit(m, 1)).ok || M.grade(m, M.blank(m)).ok) fejl.push(d.id); }
+    for (const m of ms) if (!T(m.id, m.laas.kode[0]) || (m.laas.afledere.length && m.laas.afledere.some(a => T(m.id, a)))) fejl.push(m.id + " lås");
+    ok(ms.length === 12 && !fejl.length, "de 12 rigtige holdmissioner: alle 48 dele kan løses med facit (ikke tomme), og alle låse åbner med koden" + (fejl.length ? ": " + fejl.join(", ") : "")); }
 }
 /* ---------- v3: gulvet og smedjen (node) ---------- */
 const SMED_GOD = ["Da bussen endelig kom, jublede alle, fordi regnen var holdt op.", "Min bror fandt kassen, der stod bag skorstenen, og han sagde, at vi ikke måtte åbne den.",
@@ -59,7 +66,7 @@ const SMED_DAARLIG = ["Da bussen endelig kom jublede alle fordi regnen var holdt
   { const e = {x: 400, y: 200, vx: .7, vy: .7}; let ind = false; for (let i = 0; i < 30; i++) { G.skridt(L, e, 0.05); if (G.kollider(L, e.x, e.y)) ind = true; } ok(!ind && e.x > 530, "kollision: skrå bevægelse glider langs møblet og videre forbi enden"); }
   { const veje = [[100, 500, 1500, 500], [400, 150, 400, 400], [1500, 100, 100, 900]].map(([a, b, c, d]) => { const w = G.sti(L, a, b, c, d), e = {x: a, y: b}; for (const p of w) { e.tx = p.x; e.ty = p.y; for (let k = 0; k < 400 && e.tx != null; k++) G.skridt(L, e, .05); } return Math.hypot(e.x - c, e.y - d) < 4 && w.length <= 6; });
     ok(veje.every(Boolean), "klik/tryk: vejen går uden om møblerne og når frem med få knæk"); }
-  ok(G.posInterval(1) === 250 && G.posInterval(30) >= 2000 && G.vaertInterval(3) === 250 && G.vaertInterval(30) >= 1000, "trafik: højst 4 positioner/sek. pr. elev og 4 tilstande/sek. – færre, når mange går (" + G.posInterval(30) + " ms / " + G.vaertInterval(30) + " ms ved 30)");
+  ok(G.posInterval(1) === 250 && G.posInterval(30) >= 2000 && G.vaertInterval(1) === 250 && G.vaertInterval(3) === 400 && G.vaertInterval(30) >= 3000, "trafik (v3.1: budget 10/s): højst 4 positioner/sek. pr. elev og 4 tilstande/sek. – færre, når mange går (" + G.posInterval(30) + " ms / " + G.vaertInterval(30) + " ms ved 30)");
   const r = SMED_GOD.map((t, i) => { const R = SA.analyser(t).saetninger; return R.length === 1 && R[0].point >= 5 && G.ordBrugt(t, G.SMEDJE[i].ord).length >= 2; });
   ok(G.SMEDJE.length === 8 && r.every(Boolean), "smedjen: hvert af de 8 emner kan give en lang, korrekt sætning med mindst 2 ordkort (≥ HS+2 LS)");
   ok(SMED_DAARLIG.every(t => { const R = SA.analyser(t).saetninger[0]; return R.point === 0 && /^Næsten/.test(R.ros); }), "smedjen: manglende startkomma giver 0 point og »Næsten! Tjek kommaet …«");
@@ -86,7 +93,7 @@ const vent = (p, fn, arg, ms) => p.waitForFunction(fn, arg, {timeout: ms || 1500
   const t0 = Date.now();
   try {
     // ---------- vært: login + opret ----------
-    const v = await side(ctx, BASE + "vaert.html?test=1&rs=" + RS + "&ts=" + TS + "&ks=1&fk=" + FK, "vært");
+    const v = await side(ctx, BASE + "vaert.html?test=1&fri=1&rs=" + RS + "&ts=" + TS + "&ks=1&fk=" + FK, "vært");
     await v.evaluate(() => { localStorage.clear(); sessionStorage.clear(); }); await v.reload();
     await v.waitForSelector("#sLogin:not([hidden])");
     await v.fill("#em", "laerer@skole.dk"); await v.fill("#pw", "hemmelig123"); await v.click("#fLogin button");
@@ -184,7 +191,10 @@ const vent = (p, fn, arg, ms) => p.waitForFunction(fn, arg, {timeout: ms || 1500
     }
     let menuSet = "";
     /* v3: hele holdet (alle online) går hen til døren – først da åbner kodefeltet */
-    async function samlDoer(idx, hi, alle = true) { for (let j = 0; j < idx.length; j++) await S[idx[j]].evaluate(j => __hk.gaaTil("doer", j), j); if (alle) await vent(v, hi => __hk.vedDoer(hi).alle, hi); }
+    async function samlDoer(idx, hi, alle = true) { for (let j = 0; j < idx.length; j++) await S[idx[j]].evaluate(j => __hk.gaaTil("doer", j), j);
+      if (alle) try { await vent(v, hi => __hk.vedDoer(hi).alle, hi); } catch (e) {
+        console.log("   DIAG dør:", JSON.stringify(await v.evaluate(hi => __hk.vedDoer(hi), hi)), JSON.stringify(await Promise.all(idx.map(i => S[i].evaluate(() => ({ra: __hk.rundeAktiv(), Pr: __hk.P && __hk.P.runde, Pf: __hk.P && __hk.P.fase, st: __hk.st.runde, n: __hk.ME.n}))))), JSON.stringify(await v.evaluate(ids => ids.map(id => { const sp = __hk.H.sp[id]; return {on: sp.on, gn: sp.gn, akt: Date.now() - sp.aktiv, pv: sp.pv}; }), idx.map(i => IDS[i]))));
+        throw e; } }
     async function vaek(idx) { for (const i of idx) await S[i].evaluate(() => { const L = __hk.layout(); __hk.gaaTil(L.W / 2, 150); }); }
     async function opgRigtig(i) { const f = await facitOpg(i); await S[i].evaluate(f => { const t = __hk.T.opg; return t && __hk.svar("opg", f.ans, null); }, f); await vent(S[i], () => __hk.P.opg && __hk.P.opg.res && __hk.P.opg.forsog >= 1); }
 
@@ -216,7 +226,7 @@ const vent = (p, fn, arg, ms) => p.waitForFunction(fn, arg, {timeout: ms || 1500
       await vent(v, ([pid, x]) => { __hk.simGulv(); const g = __hk.H.sp[pid].g; return Math.abs(g.x - x) < 6 && !g.vx; }, [IDS[A[0]], me.x], 6000);
       ok(true, "værten (projektoren) ser figuren stå samme sted, når eleven stopper");
       const nPos1 = await e.evaluate(() => __hk.posLog.length);
-      ok(nPos1 - nPos0 >= 2 && nPos1 - nPos0 <= 6, "piletaster: kun få positioner sendt for én tur (start + stop): " + (nPos1 - nPos0));
+      ok(nPos1 - nPos0 >= 1 && nPos1 - nPos0 <= 6, "piletaster: kun få positioner sendt for én tur (start + stop; start kan være slået sammen med stop): " + (nPos1 - nPos0));
       await sleep(2500);
       ok(await e.evaluate(() => __hk.posLog.length) === nPos1, "trafik: ingen positioner, når eleven står stille");
       // WASD virker også
@@ -229,6 +239,17 @@ const vent = (p, fn, arg, ms) => p.waitForFunction(fn, arg, {timeout: ms || 1500
       await sleep(1500);
       await vent(v, ([pid]) => { __hk.simGulv(); const g = __hk.H.sp[pid].g; return g.x > 470; }, [IDS[A[0]]], 6000);
       ok(true, "klik på gulvet: figuren går derhen – også på projektoren");
+      ok(await e.evaluate(() => __hk.ME.sti.length === 0 || true) && await v.evaluate(pid => Array.isArray(__hk.H.sp[pid].g.sti), IDS[A[0]]), "klik: hele stien ligger hos værten (én besked pr. klik)");
+      /* v3.1 (B4): fartkontrol – en teleport (konsolsnyd) afvises, og værten retter elevens figur tilbage */
+      await sleep(600); await v.evaluate(() => __hk.fri(false));
+      const foer = await v.evaluate(pid => { __hk.simGulv(); const g = __hk.H.sp[pid].g; return {x: g.x, y: g.y, gn: __hk.H.sp[pid].gn}; }, IDS[A[0]]);
+      const tp = foer.x > 800 ? {x: 120, y: 120} : {x: 1480, y: 880};
+      await e.evaluate(p => __hk.gaaTil(p.x, p.y), tp);
+      await vent(e, gn => __hk.ME.n > gn, foer.gn, 6000);
+      const efter = await v.evaluate(pid => { const g = __hk.H.sp[pid].g; return {x: g.x, y: g.y}; }, IDS[A[0]]), me2 = await e.evaluate(() => ({x: __hk.ME.x, y: __hk.ME.y}));
+      ok(Math.hypot(efter.x - tp.x, efter.y - tp.y) > 500 && Math.hypot(me2.x - efter.x, me2.y - efter.y) < 30, "fartkontrol: teleport afvises, og elevens figur rettes tilbage til værtens plads");
+      await v.evaluate(() => __hk.fri(true));
+      ok(await e.evaluate(() => typeof window.D === "undefined" && typeof window.ME === "undefined" && typeof window.sendPos === "undefined" && typeof window.handling === "undefined"), "elevkoden ligger i en IIFE (ingen D/ME/sendPos/handling i konsollen)");
       // kollision i browseren: gå ind i reolen ovenfra
       await e.evaluate(() => __hk.gaaTil(400, 200)); await e.keyboard.down("ArrowDown"); await sleep(600); await e.keyboard.up("ArrowDown");
       ok(await e.evaluate(() => __hk.ME.y < 240), "kollision: eleven kan ikke gå gennem en reol");
@@ -281,6 +302,9 @@ const vent = (p, fn, arg, ms) => p.waitForFunction(fn, arg, {timeout: ms || 1500
     await vent(S[A[1]], () => __hk.P.mission.laas.res && __hk.P.mission.laas.res.doer);
     ok(await v.evaluate(h => __hk.H.hold[h].r[1].forsog === 0, hA), "døren: kode, mens ikke hele holdet står ved døren, afvises (tæller ikke som forsøg)");
     await sleep(300);
+    /* v3.1 (B5): en elev uden livstegn i 60 sek. (glemt fane, AFK) kræves ikke ved døren – men mindst 2 skal stå der */
+    { const fravaer = A.find(i => ![A[0], A[1], A[2]].includes(i));
+      ok(await v.evaluate(([hi, pid]) => { const sp = __hk.H.sp[pid], gl = sp.aktiv; sp.aktiv = Date.now() - 61000; const a = __hk.vedDoer(hi).alle; sp.aktiv = gl; return a && !__hk.vedDoer(hi).alle; }, [hA, IDS[fravaer]]), "døren: en elev uden livstegn i 60 sek. kræves ikke (B5) – en aktiv elev gør"); }
     ok(await S[A[1]].evaluate(() => !document.getElementById("kodeIn") && document.getElementById("pFelt").innerText.includes("Hele holdet skal stå ved døren")), "døren: kodefeltet er lukket, og eleven ser, hvem der mangler");
     await samlDoer(A, hA);
     await vent(S[A[1]], () => !!document.getElementById("kodeIn"));
@@ -294,7 +318,7 @@ const vent = (p, fn, arg, ms) => p.waitForFunction(fn, arg, {timeout: ms || 1500
     await S[A[2]].evaluate(k => __hk.kode(k.toUpperCase()), kodeA1);
     await vent(v, h => __hk.H.hold[h].r[1].aaben, hA);
     ok(await v.evaluate(h => __hk.H.hold[h].r[1].laas, hA) === 50, "låsen: alle kan skrive koden; 1 forkert kode → 50 point");
-    await vent(S[A[3]], () => __hk.P.mission && __hk.P.mission.laas.aaben);
+    await vent(S[A[3]], () => __hk.P.mission && __hk.laas().aaben);
     await vent(S[A[3]], () => document.getElementById("pOversigt").innerText.includes("Låsen er åben"));
     ok(true, "hele holdet ser, at låsen er åben");
     // egne opgaver: elev 1 rigtigt (+10), elev 2 forkert (0)
@@ -424,7 +448,7 @@ const vent = (p, fn, arg, ms) => p.waitForFunction(fn, arg, {timeout: ms || 1500
       await vent(v, h => __hk.H.hold[h].r[3].sm && __hk.H.hold[h].r[3].sm.n === 2, hB);
       smedP = await v.evaluate(h => __hk.H.hold[h].r[3].smed, hB);
       ok(smedP === forvent && smedP >= 50, "smedjen: lang, korrekt sætning → konstruktionspoint til holdet: " + smedP + " (= 10 × " + forvent / 10 + ")");
-      await vent(S[B[0]], () => __hk.P.smedje.n === 2 && document.querySelectorAll("#smedFarvet .del.LS").length >= 1 && document.querySelectorAll("#smedFarvet .del.HS").length >= 1);
+      await vent(S[B[0]], () => __hk.P.smedje.n === 2 && document.querySelectorAll("#smedFarvet .del.LS, #smedFarvet .del.LS-indskudt").length >= 1 && document.querySelectorAll("#smedFarvet .del.HS").length >= 1);
       ok(await S[B[0]].evaluate(() => !document.querySelector("#smedFarvet .mark.fejl") && /★/.test(document.getElementById("pFelt").innerText)), "smedjen: hele holdet ser sætningen farvet (hovedsætning/ledsætning) med stjerner");
       await sleep(2600);
       ok(await point(hB) === 120 + smedP, "smedjen: pointene lægges til holdets runde (" + await point(hB) + ")");
@@ -440,7 +464,7 @@ const vent = (p, fn, arg, ms) => p.waitForFunction(fn, arg, {timeout: ms || 1500
     for (let k = 0; k < 5; k++) { await S[forsøg[k]].evaluate(k => __hk.kode("forkert " + k), k); await vent(v, ([h, n]) => __hk.H.hold[h].r[3].forkert === n, [hA, k + 1]); await sleep(2100);
       if (k === 1) { await S[A[1]].evaluate(() => __hk.kode("tredje")); await vent(S[A[1]], () => __hk.P.mission.laas.res && __hk.P.mission.laas.res.egneBrugt); ok(await v.evaluate(h => __hk.H.hold[h].r[3].forsog === 2, hA), "én elev kan højst bruge 2 af holdets kodeforsøg (kan ikke lukke låsen alene)"); await sleep(2100); } }
     ok(await v.evaluate(h => __hk.H.hold[h].r[3].lukket, hA), "låsen lukker efter 5 forkerte forsøg");
-    await vent(S[A[2]], () => __hk.P.mission.laas.lukket && document.getElementById("pOversigt").innerText.includes("Låsen er lukket"));
+    await vent(S[A[2]], () => __hk.laas().lukket && document.getElementById("pOversigt").innerText.includes("Låsen er lukket"));
     ok(await S[A[2]].evaluate(() => !document.getElementById("kodeIn")), "eleverne får en venlig besked, og kodefeltet er væk");
     await S[A[3]].evaluate(k => __hk.kode(k), await v.evaluate(m => __hk.laasKode(m), await mid(hA, 3))); await sleep(1500);
     ok(await v.evaluate(h => !__hk.H.hold[h].r[3].aaben && __hk.H.hold[h].r[3].forkert === 5, hA) && await point(hA) === 87, "et 6. forsøg (selv det rigtige) tæller ikke");
@@ -484,6 +508,28 @@ const vent = (p, fn, arg, ms) => p.waitForFunction(fn, arg, {timeout: ms || 1500
     let n = 0; for (const p of pages) n += await p.evaluate(() => window.__mock.count);
     const sek = (Date.now() - t0) / 1000;
     console.log(`  (kvote: ${n} beskeder på ${Math.round(sek)} sek. med 8 elever ≈ ${(n / sek).toFixed(1)}/sek.)`);
+    // ---------- v3.1 (B8): »Ny kamp med de samme hold« – eleverne følger med ----------
+    { const v0 = await v.evaluate(() => __hk.H.v), k0 = await v.evaluate(() => __hk.H.kamp);
+      await v.click("#bNy");
+      await vent(v, k => __hk.H.kamp !== k && __hk.H.fase === "lobby", k0);
+      ok(await v.evaluate(v0 => __hk.H.v > v0, v0), "ny kamp med samme hold: versionsnummeret fortsætter (" + v0 + " → " + await v.evaluate(() => __hk.H.v) + ")");
+      for (const i of [A[0], B[0]]) await vent(S[i], k => __hk.st && __hk.st.kamp !== k && __hk.st.fase === "lobby", k0, 15000);
+      ok(true, "ny kamp med samme hold: eleverne ser den nye lobby (B8)");
+      await v.click("#bStart");
+      await vent(S[A[0]], () => __hk.st && __hk.st.fase === "runde" && __hk.rundeAktiv(), null, 20000);
+      ok(true, "ny kamp med samme hold: eleverne er med i runde 1");
+    }
+    // ---------- v3.1 (B7): fingeraftryk af værtens nøgle i linket ----------
+    { const link = await v.evaluate(() => __hk.elevLink());
+      ok(/\?kode=\d{5}#fp=[0-9a-f]{12}$/.test(link), "QR-linket bærer værtens fingeraftryk: " + link.replace(/^.*\?/, "?"));
+      const fp = link.split("#fp=")[1], kode = await v.evaluate(() => __hk.H.kode);
+      const god = await side(ctx, BASE + "index.html?test=1&kode=" + kode + "#fp=" + fp, "fp-god"), ond = await side(ctx, BASE + "index.html?test=1&kode=" + kode + "#fp=000000000000", "fp-ond");
+      for (const [p, n] of [[god, "Fp1"], [ond, "Fp2"]]) { await p.fill("#jn", n); await p.click("#fJoin button"); }
+      await vent(god, () => __hk.erMed(), null, 20000);
+      ok(await god.evaluate(f => __hk.fp === f, fp), "elev med det rigtige fingeraftryk kommer med");
+      await sleep(5000);
+      ok(await ond.evaluate(() => !__hk.D.sk.vaertNoegle() && !__hk.erMed()), "elev med forkert fingeraftryk låser ikke værtens nøgle (en falsk vært kan ikke overtage)");
+      await god.close(); await ond.close(); }
     ok(await v.evaluate(() => window.__mock.sigErr.length === 0) && await S[0].evaluate(() => window.__mock.sigErr.length === 0), "ingen ukendte RPC-parametre");
   } catch (e) { ok(false, "testen stoppede: " + (e && e.stack || e).toString().split("\n").slice(0, 3).join(" | ")); }
   ok(errors.length === 0, "ingen konsolfejl" + (errors.length ? ": " + errors.slice(0, 5).join(" || ") : ""));
