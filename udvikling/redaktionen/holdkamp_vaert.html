@@ -68,7 +68,8 @@ input,select{font:600 18px Nunito,sans-serif;padding:10px 12px;border:3px solid 
 .spilgrid.gulv .hold{min-height:0;padding:8px 10px;box-shadow:3px 3px 0 var(--edge)}
 .spilgrid.gulv .hold h3{font-size:22px}
 #gulvBox{background:#2b3550;border:3px solid var(--edge);border-radius:16px;box-shadow:5px 5px 0 var(--edge);overflow:hidden;position:relative}
-#gulv{display:block;width:100%;aspect-ratio:16/10;touch-action:none}
+#spilTop .row.sp>div:first-child{flex:1 1 280px;min-width:0}
+#gulv{display:block;width:100%;aspect-ratio:16/10;touch-action:none;margin:0 auto}
 .hold .farve{display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid var(--edge);margin-right:6px;vertical-align:-1px}
 #smedjeFeed{display:grid;gap:6px;margin-top:10px}
 #smedjeFeed .s{background:var(--paper);border:2px solid var(--edge);border-radius:10px;padding:6px 10px;font-weight:800;font-size:16px}
@@ -845,10 +846,14 @@ function tegnSmedjeFeed() {
     l.map(o => '<div class="s">' + esc(o.h.navn) + ": " + esc(o.x.sm.log[0] ? o.x.sm.log[0].struktur.replace(/-sideordnet/g, "").replace(/LS-indskudt/g, "indskud") : "") + " · bedste " + "★".repeat(num(o.x.sm.b) >= 8 ? 5 : num(o.x.sm.b) >= 5 ? 4 : num(o.x.sm.b)) + " (+" + num(o.x.smed) + ")</div>").join("");
 }
 /* gulvet på projektoren: hele kortet, tegnet hver frame (positionerne regnes videre lokalt) */
+let gulvMaalT = 0;
 function tegnGulv() {
   requestAnimationFrame(tegnGulv);
   if (!H || H.fase !== "runde") return;
   const cv = $("gulv"); if (!cv || cv.offsetParent === null) return;
+  /* opfølgning runde 2: hele gulvet skal kunne ses på projektoren (fx 1280×800) – højden ≤ skærmen minus det, der står over */
+  if (now() - gulvMaalT > 500) { gulvMaalT = now(); const box = cv.parentNode, top = box.getBoundingClientRect().top + scrollY, maks = Math.max(200, innerHeight - top - 14), w = Math.min(box.parentNode.clientWidth - 6, Math.floor(maks * 1.6));
+    if (cv.style.width !== w + "px") { cv.style.width = w + "px"; box.style.maxWidth = (w + 6) + "px"; } }
   const dpr = window.devicePixelRatio || 1, bw = Math.round(cv.clientWidth * dpr), bh = Math.round(cv.clientHeight * dpr);
   if (!bw || !bh) return;
   if (cv.width !== bw || cv.height !== bh) { cv.width = bw; cv.height = bh; }
