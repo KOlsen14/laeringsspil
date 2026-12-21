@@ -36,3 +36,7 @@ TEST-krog `__hk.RETLOG` logger afviste positioner.
 ## 5. Værtssiden i 1280×800 (MINDRE) – rettet
 `tegnGulv`: hver ½ s måles gulvets top; lærredets bredde = min(kolonnens bredde, (skærmhøjde − top − 14) × 1,6), og den mørke ramme følger med. Topbjælkens titel må krympe, så knapperne ikke brydes ned på en ny linje.
 R2/lay_opf.js (1280×800): gulvet 261–788 px (før: siden 909 px, bunden af gulvet skjult). Siden er stadig 861 px høj pga. smedje-feed/venteboks *under* gulvet – selve gulvet er helt synligt. Skærmbilleder: /tmp/byg4/hk_vaert_runde.png, hk_vaert_lobby.png (ikke committet).
+
+## Slutkørsel (efter alle 5 dele, bygget med build.py, build.py --test, build_holdkamp.py)
+test_motor 10211 ok · test_saetning BESTÅET (43/45) · blind_c 0 falske · test_v2 206 ok · test_holdkamp 143 ✓ 0 fejl · test_flet_sql 426 ok (lokal PG 16) · b7.js 0/3 fanget.
+Ikke testet: SQL mod den rigtige Supabase (bevidst ikke anvendt) · live v2-klienten mod den nye SQL (kun simuleret som stillinger uden akt) · ægte projektor/andre opløsninger end 1280×800 · trafik-/lasttest (mylast) efter ændringerne · 3-tegns-koden mod en angriber, der genererer nøgler.
