@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Tekstværkstedet – et kontekstbaseret grammatikmysterium til 7.–8. klasse.">
+  <title>Tekstværkstedet · Klassisk udgave</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#quest-main">Spring til opgaven</a>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">T</span>
+      <div>
+        <p class="eyebrow">Tekstværkstedet · beta</p>
+        <h1>Signalet fra Fyrøen</h1>
+      </div>
+    </div>
+    <div class="top-actions">
+      <a href="index.html" style="color:var(--mint)">Til økortet</a>
+      <span id="save-status" class="save-status" role="status">Gemmer lokalt</span>
+      <button id="rules-button" class="button ghost" type="button">Regelblik</button>
+      <button id="reset-button" class="button danger-ghost" type="button">Nulstil</button>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <aside class="mission-panel" aria-label="Mission og fremskridt">
+      <section class="mission-intro">
+        <p class="eyebrow">Din mission</p>
+        <h2>Få tre tekster sikkert gennem systemet</h2>
+        <p>Ret tegn og struktur. Læs sporene. Find ud af, hvem der sender fra fyret.</p>
+      </section>
+
+      <nav aria-label="Quests">
+        <ol id="quest-nav" class="quest-nav"></ol>
+      </nav>
+
+      <section class="clue-board" aria-labelledby="clue-heading">
+        <div class="section-heading compact">
+          <p class="eyebrow">Sporkort</p>
+          <h2 id="clue-heading">Signalets tre dele</h2>
+        </div>
+        <dl id="clue-slots" class="clue-slots"></dl>
+      </section>
+    </aside>
+
+    <main id="quest-main" tabindex="-1">
+      <div id="app-message" class="app-message" aria-live="polite"></div>
+      <article id="quest-view" class="quest-view"></article>
+    </main>
+  </div>
+
+  <dialog id="onboarding-dialog" class="dialog onboarding-dialog">
+    <form method="dialog">
+      <p class="eyebrow">Før du går i gang</p>
+      <h2>Her arbejder vi med startkomma</h2>
+      <p>I dette spil sætter du komma <strong>før ledsætninger</strong> og efter en indledende ledsætning.</p>
+      <div class="rule-example" aria-label="Eksempel på startkomma">
+        <span>Jeg blev stående</span><strong>, da lyset blinkede.</strong>
+      </div>
+      <p class="small-note">Dansk kan også skrives uden startkomma. I betaen øver vi konsekvent én valgt kommastil: startkomma.</p>
+      <button id="start-button" class="button primary wide" value="start">Start missionen</button>
+    </form>
+  </dialog>
+
+  <dialog id="rules-dialog" class="dialog">
+    <form method="dialog">
+      <div class="dialog-head">
+        <div>
+          <p class="eyebrow">Regelblik</p>
+          <h2>Fire greb, du skal bruge</h2>
+        </div>
+        <button class="icon-button" value="close" aria-label="Luk regelblik">×</button>
+      </div>
+      <ol class="rule-list">
+        <li><strong>Punktum:</strong> Afslut en hel tanke, og begynd den næste med stort.</li>
+        <li><strong>Startkomma:</strong> Sæt komma før en ledsætning: <em>Jeg ved, at signalet er ægte.</em></li>
+        <li><strong>Helsætninger:</strong> Sæt komma mellem helsætninger: <em>Lyset blinkede, og radioen tændte.</em></li>
+        <li><strong>Afsnit:</strong> Begynd et nyt afsnit, når tekstens fokus eller funktion skifter.</li>
+      </ol>
+      <p class="small-note">Afsnit er et meningsvalg. Spillet accepterer flere fagligt begrundede placeringer.</p>
+    </form>
+  </dialog>
+
+  <dialog id="reset-dialog" class="dialog confirm-dialog">
+    <form method="dialog">
+      <p class="eyebrow">Nulstil betaen</p>
+      <h2>Vil du slette dit lokale spilforløb?</h2>
+      <p>Kun Tekstværkstedets gemte fremskridt i denne browser slettes.</p>
+      <div class="dialog-actions">
+        <button class="button ghost" value="cancel">Behold forløbet</button>
+        <button id="confirm-reset" class="button danger" value="reset">Slet og begynd forfra</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="content.js"></script>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
