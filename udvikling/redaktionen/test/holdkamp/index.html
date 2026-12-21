@@ -430,7 +430,7 @@ const ci = alt => alt.split("|").map(w => "[" + w[0].toUpperCase() + w[0] + "]" 
 const REGLER_FOR = {R9: ["R2", "R3"], R10: ["R1", "R5"]};
 /* Punktum der IKKE afslutter en sætning: ordenstal/datoer (2. plads), forkortelser (kr., kl., Kbh.) og forbogstaver (H. C.) */
 const FORK = /(^|[^\p{L}])(kl|fx|bl\.a|osv|ca|nr|evt|mht|dvs|f\.eks|pga|o\.l|tlf|s|kr|min|sek|t|km|m|kg|g|l|stk|kbh|d|jf|etc|mv|inkl|ekskl|vha|ift|bl|sml|ml|cm|mm|ang|vedr|mvh|hhv|resp|bd|nb|ps|jan|feb|mar|apr|jun|jul|aug|sep|sept|okt|nov|dec|man|tir|ons|tor|fre|lør|søn)\.$/iu;
-function ikkeSlut(before) { return /\d\.$/.test(before) || FORK.test(before) || /(^|\s)\p{Lu}\.$/u.test(before); }
+function ikkeSlut(before) { return /\d\.$/.test(before) || FORK.test(before) || /(^|[\s.])\p{Lu}\.$/u.test(before); }   /* forbogstav: H.C., A.P. */
 /* Antal sætninger (slut-tegn efterfulgt af mellemrum/slut), uden ordenstal og forkortelser */
 function saetninger(t) { t = String(t || ""); let n = 0; for (const m of t.matchAll(/[.?!]["»”]?(?=\s|$)/g)) { if (m[0][0] === "." && ikkeSlut(t.slice(0, m.index + 1)) && /\s+\p{Ll}/u.test(t.slice(m.index + 1, m.index + 4))) continue; n++; } return n; }
 function tekstretter(tekst, bane, navne) {
@@ -516,7 +516,8 @@ function tekstretter(tekst, bane, navne) {
     const Q = "[\"»”]";
     for (m of t.matchAll(re("\\.(" + Q + ")\\s+(" + ANF + ")\\b", "i"))) add(m.index, m.index + 1, "Kommer '" + m[2] + "' efter replikken? Hvilket tegn står så inde i anførselstegnet?");
     for (m of t.matchAll(re("(\\p{L})(" + Q + ")\\s+(" + ANF + ")\\b", "i"))) add(m.index + 1, m.index + 2, "Mangler der et tegn inde i anførselstegnet?");
-    for (m of t.matchAll(re("(" + Q + "),\\s+(" + ANF + ")\\b", "i"))) add(m.index + 1, m.index + 2, "Står kommaet det rigtige sted – inden for eller uden for anførselstegnet?");
+    /* komma uden for anførselstegnet ("…", sagde hun) er også tilladt (DSN "De små tegn", VIDEN §4) – derfor kun et neutralt spørgsmål */
+    for (m of t.matchAll(re("(" + Q + "),\\s+(" + ANF + ")\\b", "i"))) add(m.index + 1, m.index + 2, "Kommaet må gerne stå uden for anførselstegnet. I spillets tekster står det inden for – vil du flytte det?");
     for (m of t.matchAll(re("[?!,](" + Q + ")\\s+(" + ANF.replace(/(^|\|)(\w)/g, (a, p, c) => p + c.toUpperCase()) + ")\\b"))) { const s = m.index + m[0].length - m[2].length; add(s, s + m[2].length, "Skal den anførende sætning efter replikken begynde med stort eller lille?"); }
     for (m of t.matchAll(re("\\b(" + ANF + ")\\s+(" + Q + ")", "i"))) add(m.index, m.index + m[1].length, "Står den anførende sætning før replikken? Hvilket tegn passer så foran anførselstegnet?");
     for (m of t.matchAll(re(":\\s*" + Q + "(\\p{Ll})"))) add(m.index + m[0].length - 1, m.index + m[0].length, "Hvordan begynder replikken – med stort eller lille?");
