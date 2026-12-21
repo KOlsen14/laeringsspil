@@ -18,9 +18,9 @@
    },
    {
     "bane": "R2",
-    "tekst": "Rasmus var den sidste i omklædningsrummet, men han siger(,) at han gik klokken fem.",
+    "tekst": "Rasmus var den sidste i omklædningsrummet, men han siger, at han gik klokken fem.",
     "ledetraad": "MÅLMANDENS",
-    "forklaring": "To helsætninger er bundet sammen med men. Så skal der komma foran bindeordet.",
+    "forklaring": "To helsætninger er bundet sammen med men. Så skal der komma foran bindeordet. Sæt også komma foran at (startkomma).",
     "delregel": "hovedsætning-men"
    },
    {
@@ -116,7 +116,7 @@
    },
    {
     "bane": "R7",
-    "tekst": "Beskeden kom søndag klokken ni. Der stod(,) at gruppen åbner i påskeferien. Emil og Nora er allerede med.",
+    "tekst": "Beskeden kom søndag klokken ni. Der stod, at gruppen åbner i påskeferien. Emil og Nora er allerede med.",
     "ledetraad": "GIRAFFER",
     "forklaring": "Navne og første ord i en sætning får stort. Ugedage og ferier skrives med lille.",
     "delregel": "navn+ugedag+højtid"
@@ -179,9 +179,9 @@
    },
    {
     "bane": "R2",
-    "tekst": "Mikkel grinede(,) da far spurgte efter nøglen. Han pegede på teltet, men han ville ikke sige mere.",
+    "tekst": "Mikkel grinede, da far spurgte efter nøglen. Han pegede på teltet, men han ville ikke sige mere.",
     "ledetraad": "GUMMISTØVLE",
-    "forklaring": "Men binder to helsætninger. Komma foran da er valgfrit.",
+    "forklaring": "Men binder to helsætninger. Sæt også komma foran da (startkomma).",
     "delregel": "hovedsætning-men"
    }
   ],
@@ -221,9 +221,9 @@
    },
    {
     "bane": "R4",
-    "tekst": "Politiet mener(,) at tyven kom fra stranden. Da et vidne kom forbi, løb en person mod parkeringspladsen.",
+    "tekst": "Politiet mener, at tyven kom fra stranden. Da et vidne kom forbi, løb en person mod parkeringspladsen.",
     "ledetraad": "HUND",
-    "forklaring": "Vælg dit startkomma-system. Kommaet efter ledsætningen med da skal sættes uanset system.",
+    "forklaring": "Sæt komma foran at (startkomma). Kommaet efter ledsætningen med da skal også sættes.",
     "delregel": "startkomma-at+slutkomma"
    },
    {
@@ -263,9 +263,9 @@
    },
    {
     "bane": "R4",
-    "tekst": "Min bror siger(,) at det bare er en gammel lampe(,) der tænder af sig selv. Hvis han har ret, hvorfor blinker den så?",
+    "tekst": "Min bror siger, at det bare er en gammel lampe, der tænder af sig selv. Hvis han har ret, hvorfor blinker den så?",
     "ledetraad": "SPEJL",
-    "forklaring": "Vælg dit startkomma-system og hold det. Efter ledsætningen med hvis skal der komma.",
+    "forklaring": "Sæt komma foran at og der (startkomma). Efter ledsætningen med hvis skal der komma.",
     "delregel": "startkomma-at-der+slutkomma"
    },
    {
@@ -319,9 +319,9 @@
    },
    {
     "bane": "R3",
-    "tekst": "Når I står ved vandet, skal I gå mod venstre. Det sted(,) hvor mågerne sidder, er tæt på.",
+    "tekst": "Når I står ved vandet, skal I gå mod venstre. Det sted, hvor mågerne sidder, er tæt på.",
     "ledetraad": "NEDERSTE",
-    "forklaring": "Sæt komma efter en ledsætning, når helsætningen fortsætter. Komma foran hvor er valgfrit.",
+    "forklaring": "Sæt komma efter en ledsætning, når helsætningen fortsætter. Den indskudte ledsætning med hvor får komma på begge sider.",
     "delregel": "slutkomma-når-hvor"
    },
    {
@@ -355,9 +355,9 @@
   "dele": [
    {
     "bane": "R4",
-    "tekst": "Træneren siger(,) at kampen bliver hård. Fordi Fjordby har vundet alle sine kampe, skal vi forsvare godt.",
+    "tekst": "Træneren siger, at kampen bliver hård. Fordi Fjordby har vundet alle sine kampe, skal vi forsvare godt.",
     "ledetraad": "TRE",
-    "forklaring": "Vælg dit startkomma-system. Efter ledsætningen med fordi skal der komma.",
+    "forklaring": "Sæt komma foran at (startkomma). Efter ledsætningen med fordi skal der komma.",
     "delregel": "startkomma-at+slutkomma"
    },
    {
@@ -369,16 +369,16 @@
    },
    {
     "bane": "R3",
-    "tekst": "Når I kommer til hallen, skal I gå ind ad bagdøren. Fjordby må ikke se(,) hvor mange vi er.",
+    "tekst": "Når I kommer til hallen, skal I gå ind ad bagdøren. Fjordby må ikke se, hvor mange vi er.",
     "ledetraad": "SYV",
-    "forklaring": "Komma efter ledsætningen med når. Komma foran hvor er valgfrit.",
+    "forklaring": "Komma efter ledsætningen med når. Sæt også komma foran hvor (startkomma).",
     "delregel": "slutkomma-når"
    },
    {
     "bane": "R4",
-    "tekst": "Alle(,) der glemmer deres trøje, må låne en af de gamle. Husk også en drikkedunk.",
+    "tekst": "Alle, der glemmer deres trøje, må låne en af de gamle. Husk også en drikkedunk.",
     "ledetraad": "SEKS",
-    "forklaring": "Vælg dit startkomma-system. Når ledsætningen slutter, skal der komma.",
+    "forklaring": "Den indskudte ledsætning med der får komma på begge sider: foran (startkomma) og efter.",
     "delregel": "startkomma-der+slutkomma"
    }
   ],
@@ -427,9 +427,9 @@
    },
    {
     "bane": "R5",
-    "tekst": "Vagten, en ældre mand med dyb stemme, sagde(,) at hytten havde en gammel lås. Den kunne kun åbnes med et løsen.",
+    "tekst": "Vagten, en ældre mand med dyb stemme, sagde, at hytten havde en gammel lås. Den kunne kun åbnes med et løsen.",
     "ledetraad": "PANDEKAGER",
-    "forklaring": "Den forklarende tilføjelse står midt i sætningen og skal have komma på begge sider.",
+    "forklaring": "Den forklarende tilføjelse står midt i sætningen og skal have komma på begge sider. Sæt også komma foran at (startkomma).",
     "delregel": "apposition"
    }
   ],
@@ -456,23 +456,23 @@
   "dele": [
    {
     "bane": "R4",
-    "tekst": "Billederne er taget(,) mens vi har frikvarter. Den(,) der står bag, må have udsigt til hele skolegården.",
+    "tekst": "Billederne er taget, mens vi har frikvarter. Den, der står bag, må have udsigt til hele skolegården.",
     "ledetraad": "OVER",
-    "forklaring": "Vælg dit startkomma-system. Når ledsætningen midt i sætningen slutter, skal der komma.",
+    "forklaring": "Sæt komma foran mens og der (startkomma). Når ledsætningen midt i sætningen slutter, skal der komma.",
     "delregel": "startkomma-mens-der+slutkomma"
    },
    {
     "bane": "R8",
-    "tekst": "Profilen fik mere end hundrede nye følgere i går. Mange syntes(,) at billederne var sjove. ¶ Dagen efter klagede Malthe til sin lærer. Han var med på et billede(,) hvor han faldt i en vandpyt.",
+    "tekst": "Profilen fik mere end hundrede nye følgere i går. Mange syntes, at billederne var sjove. ¶ Dagen efter klagede Malthe til sin lærer. Han var med på et billede, hvor han faldt i en vandpyt.",
     "ledetraad": "FRISØRENS",
     "forklaring": "Nyt afsnit, når tiden skifter.",
     "delregel": "afsnit-tid"
    },
    {
     "bane": "R3",
-    "tekst": "Om profilen bryder reglerne, ved vi ikke. Men Malthe har spurgt skolens leder(,) hvad vi kan gøre.",
+    "tekst": "Om profilen bryder reglerne, ved vi ikke. Men Malthe har spurgt skolens leder, hvad vi kan gøre.",
     "ledetraad": "GRØNNE",
-    "forklaring": "Ledsætningen med om står først, så der skal komma. Komma foran hvad er valgfrit.",
+    "forklaring": "Ledsætningen med om står først, så der skal komma. Sæt også komma foran hvad (startkomma).",
     "delregel": "slutkomma-om"
    },
    {
@@ -513,9 +513,9 @@
    },
    {
     "bane": "R3",
-    "tekst": "Den elev(,) der sidst havde kassen, siger(,) at hun lagde den på hylden. Da hun kom tilbage efter frokost, var den væk.",
+    "tekst": "Den elev, der sidst havde kassen, siger, at hun lagde den på hylden. Da hun kom tilbage efter frokost, var den væk.",
     "ledetraad": "TROMMER",
-    "forklaring": "Når en ledsætning slutter, og helsætningen fortsætter, skal der komma. Komma foran der og at er valgfrit.",
+    "forklaring": "Når en ledsætning slutter, og helsætningen fortsætter, skal der komma. Sæt også komma foran der og at (startkomma).",
     "delregel": "slutkomma-indskudt"
    },
    {
@@ -564,9 +564,9 @@
    },
    {
     "bane": "R4",
-    "tekst": "Fuglekenderen Bent Lund vil ikke afsløre(,) hvor uglen bor. Når ungerne kan flyve, fortæller han mere.",
+    "tekst": "Fuglekenderen Bent Lund vil ikke afsløre, hvor uglen bor. Når ungerne kan flyve, fortæller han mere.",
     "ledetraad": "RØDE",
-    "forklaring": "Vælg dit startkomma-system. Efter ledsætningen med når skal der komma.",
+    "forklaring": "Sæt komma foran hvor (startkomma). Efter ledsætningen med når skal der komma.",
     "delregel": "startkomma-hvor+slutkomma"
    },
    {

@@ -11,7 +11,7 @@ Normen er Dansk Sprognævns Retskrivningsordbogen (RO, 5. udg. 2024) og "Komma �
 
 ## 2. Sætningsgrænser (R1)
 - En helsætning slutter med punktum, spørgsmålstegn eller udråbstegn. Næste ord får stort begyndelsesbogstav.
-- Komma mellem to helsætninger uden bindeord (*Vi kom for sent, bussen var kørt*) er ikke entydigt forkert efter dansk norm (DSN's basisregler omtaler det ikke; semikolon er valgfrit, når sætningerne hører tæt sammen). Derfor tilbyder R1 IKKE komma: opgaven er at dele teksten i sætninger. Tekstretteren må kun spørge ("Kunne der stå punktum her?"), ikke dømme.
+- Komma mellem to helsætninger uden bindeord (*Vi kom for sent, bussen var kørt*) er ikke entydigt forkert efter dansk norm (DSN's basisregler omtaler det ikke; semikolon er valgfrit, når sætningerne hører tæt sammen). Spillet (v3): den fælles tegnmenu (intet · komma · punktum · ?) tilbyder komma overalt. Komma, hvor facit er punktum mellem to helsætninger uden bindeord, godkendes, men markeres GULT ("Her kan du sætte punktum eller bruge et bindeord – det gør sætningen tydeligere.") og giver ingen bonus. Foran og/men/eller/for/så er komma helt rigtigt, og punktum foran disse bindeord (hvor facit er komma) godkendes også. Tekstretteren må kun spørge ("Kunne der stå punktum her?"), ikke dømme.
 - Spørgsmålstegn efter direkte spørgsmål: *Kommer du i morgen?* Ikke efter indirekte spørgsmål: *Hun spurgte, om jeg kom i morgen.*
 - Udråbstegn efter udråb, ønske eller befaling, når der er eftertryk: *Stop!* I bankens tekster bruges udråbstegn kun, hvor det er tydeligt.
 - Spillet: eleven sætter tegnet; stort bogstav kommer automatisk efter punktum/?/!.
@@ -24,12 +24,15 @@ Normen er Dansk Sprognævns Retskrivningsordbogen (RO, 5. udg. 2024) og "Komma �
 - Der sættes komma efter en ledsætning, når helsætningen fortsætter: *Da vi kom hjem, var der mørkt.* *Hvis det regner, bliver vi inde.*
 - Ledsætninger indledes typisk af *at, om, når, da, hvis, fordi, selvom, mens, før, efter at, som, der, hvor, hvad, hvem, hvorfor*.
 - Ledsætning først i perioden → komma efter den (det er det sikre, obligatoriske komma).
-### 3.3 Foran ledsætning (startkomma, R4) – valgfrit
-- Det er valgfrit at sætte startkomma: *Jeg tror(,) at hun kommer.* Man skal bruge samme princip i hele teksten (DSN basisregler). Sprognævnets anbefaling af at undlade startkomma bortfaldt med RO 5. udg. (nov. 2024).
-- Spillet: begge systemer godkendes, men eleven skal være konsekvent i hele uddraget. Blandes systemerne, er svaret forkert ("Vælg ét system og hold det").
-- Undtagelse: Uddybende (parentetiske) ledsætninger efter navne og andre entydige ord har komma på BEGGE sider, og kommaet foran er obligatorisk: *Pedellen Viggo, som har passet hallen i tyve år, kom for sent.* (DSN, Komma – basisreglerne 2025). `(,)` bruges kun foran nødvendige (afgrænsende) ledsætninger.
-- I indskudte nødvendige ledsætninger (*Bilen(,) som stod der, var rød*) er kommaet foran valgfrit og kommaet efter obligatorisk. De må bruges på R3/R4 niveau 3, markeret præcis sådan.
-- UNDGÅ i hele banken: sætningsknuder (*Det er den bog(,) jeg tror(,) han læste*) og ledsætninger uden indleder, hvor eleven ikke kan se grænsen.
+### 3.3 Foran ledsætning (startkomma, R4) – kræves i spillet
+- DSN: Det er valgfrit at sætte startkomma: *Jeg tror(,) at hun kommer.* Man skal bruge samme princip i hele teksten (DSN, Komma – basisreglerne, sept. 2025; sikkerhed: høj). Sprognævnets anbefaling af at undlade startkomma bortfaldt med RO 5. udg. (nov. 2024).
+- **Spillets norm: startkomma kræves (Kims beslutning 19.12.2026).** DSN tillader begge systemer; hvorfor-kortet siger det til eleverne, så de ved, at det er spillets/klassens valg. Alle tidligere `(,)` i banken er nu almindelige, påkrævede kommaer, og `(,)` må ikke længere bruges (valider.py afviser det). R4 = "Startkomma – sæt det hver gang": hver R4-tekst har mindst ét komma foran en ledsætningsindleder.
+- Forklaringer skriver fx "Sæt også komma foran at (startkomma)." – ikke "valgfrit", "vælg system" eller "vær konsekvent". Forklaringerne skal selv følge normen (*Find, hvor …*, *Tjek, om …*).
+- Med startkomma gælder også: komma foran ledsætning efter forholdsord (*Jeg har ingen anelse om, hvad der skete*; *finde ud af, hvem …*), foran sammensatte indledere (*…, uden at jeg …*; *…, så længe det blæser*) og foran sammenligningsledsætning med *end* (*tættere på dig, end du tror*). Alle korrekte; *end*/*uden at* bruges kun, hvor forklaringen nævner dem.
+- Uddybende (parentetiske) ledsætninger efter navne og andre entydige ord har komma på BEGGE sider: *Pedellen Viggo, som har passet hallen i tyve år, kom for sent.* (DSN, Komma – basisreglerne 2025).
+- Indskudte nødvendige ledsætninger får nu også komma på begge sider: *Bilen, som stod der, var rød.* (startkomma foran, obligatorisk komma efter).
+- Ledsætning først i perioden har intet komma foran (der er intet at sætte det efter): *Hvem der vinder, ved vi først på fredag.*
+- UNDGÅ i hele banken: sætningsknuder (*Det er den bog, jeg tror, han læste*) og ledsætninger uden indleder, hvor eleven ikke kan se grænsen.
 ### 3.4 Opremsning (R5) – obligatorisk
 - Komma mellem led i opremsning, hvor der kunne have stået *og/eller*: *Vi skal bruge mel, sukker, æg og smør.* Intet komma foran det sidste *og*.
 ### 3.5 Særlige led (R5) – obligatorisk
@@ -65,6 +68,6 @@ Normen er Dansk Sprognævns Retskrivningsordbogen (RO, 5. udg. 2024) og "Komma �
 ## 9. Krav til alle tekster i banken
 - Originale, skrevet til banken. Ingen citater fra bøger, sange eller prøver.
 - Ingen virkelige privatpersoner. Kendte steder/byer må gerne bruges.
-- Kun ÉN rigtig løsning (startkomma: begge systemer, men konsekvent).
+- Kun ÉN rigtig løsning (startkomma kræves, jf. 3.3).
 - Ingen andre fejl i teksten (stavning, bøjning).
 - Forklaringer ≤ 25 ord, uden "altid/aldrig" medmindre reglen er absolut i DSN.

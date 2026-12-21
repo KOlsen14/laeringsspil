@@ -1,0 +1,56 @@
+{
+ "elever": 30,
+ "gang": "storm",
+ "join": {
+  "sek": 8.301,
+  "beskeder": 194,
+  "spids1s": 58
+ },
+ "lobbyRo": 18.2,
+ "start": {
+  "spids1s": 55,
+  "beskeder": 237
+ },
+ "runde": {
+  "gennemsnit": 31,
+  "spids1s": 79
+ },
+ "posMs": 5000,
+ "spidsIndhold": {
+  "ind": 44,
+  "ind_antal": 22,
+  "hoved": 31,
+  "hoved_antal": 1,
+  "privat": 4,
+  "privat_antal": 2
+ },
+ "svartid": {
+  "n": 198,
+  "median": 202,
+  "p95": 292,
+  "max": 329
+ },
+ "botSideForsinkelse": {
+  "p50": 0,
+  "p99": 4,
+  "max": 16
+ },
+ "vaertForsinkelse": {
+  "p50": 0,
+  "p99": 9,
+  "max": 16
+ },
+ "frakoblet": 0,
+ "hold": "4/4/4/4/4/4/3/3",
+ "fordeling": {
+  "ind (elev→vært, inkl. positioner)": 17.1,
+  "privat (vært→elev)": 4.8,
+  "hovedkanal (vært→alle)": 9.1
+ },
+ "rundeslut": {
+  "spids1s": 55,
+  "beskeder": 103
+ },
+ "aegteSerTavle": true,
+ "errs": []
+}

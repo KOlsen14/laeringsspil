@@ -1,0 +1,143 @@
+Byg
+OK → udvikling/redaktionen/test/holdkamp/ (vaert.html + index.html) [TEST]
+   bank: 210 opgaver fra godkendt_A.json, godkendt_B.json, godkendt_C.json, godkendt_D.json · {'R1': 30, 'R2': 30, 'R3': 30, 'R4': 30, 'R5': 30, 'R7': 30, 'R8': 30}
+   elimineringslåse (afledere): ingen
+   missioner: 6 fra test/eksempel_holdmissioner.json · niveau 1: 2, niveau 2: 2, niveau 3: 2
+OK → redaktionen/holdkamp/ (vaert.html + index.html)
+   bank: 210 opgaver fra godkendt_A.json, godkendt_B.json, godkendt_C.json, godkendt_D.json · {'R1': 30, 'R2': 30, 'R3': 30, 'R4': 30, 'R5': 30, 'R7': 30, 'R8': 30}
+   elimineringslåse (afledere): H2-01: Asta, Bo, Dina, Elias; H3-03: biblioteket, musiklokalet, sløjdlokalet, gymnastiksalen
+   missioner: 12 fra bank/holdmissioner.json · niveau 1: 4, niveau 2: 4, niveau 3: 4
+Skrev ../../redaktionen/v2/index.html: 300 opgaver fra godkendt_A.json, godkendt_B.json, godkendt_C.json, godkendt_D.json; historie: ja (historie.json); verden: bank/verden.json
+Pr. bane: {'R1': 30, 'R2': 30, 'R3': 30, 'R4': 30, 'R5': 30, 'R6': 30, 'R7': 30, 'R8': 30, 'R9': 30, 'R10': 30}
+  ✓ chkjs udvikling/redaktionen/test/holdkamp/vaert.html
+  ✓ chkjs udvikling/redaktionen/test/holdkamp/index.html
+  ✓ chkjs redaktionen/holdkamp/vaert.html
+  ✓ chkjs redaktionen/holdkamp/index.html
+  ✓ chkjs index.html
+  ✓ live-versionen har ingen testkrog
+  ✓ holdteksterne står ikke læsbart i siderne
+  ✓ elevsiden indeholder ingen bank eller missioner (værten sender kun teksten uden tegn)
+  ✓ forsiden linker til holdkamp/ og holdkamp/vaert.html
+  ✓ Tekstværkstedets spil gemmer elevens token under rv-token (og sletter det ved log ud)
+  ✓ elimineringslåse: afledere læses fra låsens tekst (H2-01, H3-03)
+  ✓ elimineringslås: det rigtige svar godkendes (også med én tastefejl og i en kort sætning)
+  ✓ elimineringslås: aflederer eller flere muligheder afvises
+  ✓ låsen: tal og korte ord (under 5 bogstaver) skal matche præcist
+  ✓ låsen: én tastefejl godtages i ord på mindst 5 bogstaver
+  ✓ spillets egne låse er uændrede (standard: tastefejl fra 4 tegn)
+  ✓ gulvet: samme hold-antal + seed giver præcis samme kort (værten sender kun k og seed)
+  ✓ gulvet: 4 sedler pr. hold og 8 tekstkister, ingen inde i møbler (1–12 hold)
+  ✓ gulvet: startpladserne er frie og ikke ved døren (holdet skal gå hjem for at samles)
+  ✓ kollision: møbler og væg er faste, gulvet er frit
+  ✓ kollision: figuren stopper ved reolen (y = 234.7)
+  ✓ kollision: skrå bevægelse glider langs møblet og videre forbi enden
+  ✓ klik/tryk: vejen går uden om møblerne og når frem med få knæk
+  ✓ trafik: højst 4 positioner/sek. pr. elev og 4 tilstande/sek. – færre, når mange går (5000 ms / 1938 ms ved 30)
+  ✓ smedjen: hvert af de 8 emner kan give en lang, korrekt sætning med mindst 2 ordkort (≥ HS+2 LS)
+  ✓ smedjen: manglende startkomma giver 0 point og »Næsten! Tjek kommaet …«
+  ✓ lærerskærmen viser highscoren (tom)
+  ✓ klassetrin følger klassen (7.B → 7)
+  ✓ kampkode med 5 cifre: 76266
+  ✓ elev-login gemmer token i localStorage (rv-token, udløber)
+  ✓ 7 elever er med i lobbyen
+  ✓ alle elever ser »Du er med«
+  ✓ 7 elever → 2 hold (4+3): 3,4
+  ✓ holdstørrelser 3–5 for 6–30 elever
+  ✓ sen elev kommer automatisk på det mindste hold (4+4)
+  ✓ træk-og-slip flytter en elev til et andet hold
+  ✓ klik-og-flyt flytter eleven tilbage
+  ✓ eleven ser sit nye hold
+  ✓ holdene har forudbestemte navne
+  ✓ læreren kan omdøbe en elev (kaldenavnet på projektoren)
+  ✓ læreren kan fjerne en elev (✕); eleven får besked, og holdene er uændrede
+  ✓ runde 1 er i gang hos alle 8 elever
+  ✓ gulvet: eleven tegner præcis samme kort som projektoren
+  ✓ gulvet: projektoren og eleven viser canvas-gulvet (920 / 680 px)
+  ✓ alle 8 elever står som figurer på gulvet
+  ✓ eleven får alle figurers positioner i den samlede tilstand (8)
+  ✓ piletaster: figuren går (x 300 → 508)
+  ✓ værten (projektoren) ser figuren stå samme sted, når eleven stopper
+  ✓ piletaster: kun få positioner sendt for én tur (start + stop): 2
+  ✓ trafik: ingen positioner, når eleven står stille
+  ✓ WASD: S går nedad
+  ✓ klik på gulvet: figuren får et mål
+  ✓ klik på gulvet: figuren går derhen – også på projektoren
+  ✓ kollision: eleven kan ikke gå gennem en reol
+  ✓ hver elev på et hold à 4 har præcis én del
+  ✓ elevens tilstand indeholder ikke facit
+  ✓ holdtekst: intet systemvalg (startkomma kræves)
+  ✓ elev 1 løser sin del med klik i mellemrummene og menuen
+  ✓ fælles tegnmenu i holdteksten: intet · komma · punktum · ? (intet,komma,punktum,?)
+  ✓ værten: komma i stedet for punktum = rigtigt med gul markering
+  ✓ værten: punktum foran 'men' godkendt; startkomma kræves; intet systemvalg sendes til eleven
+  ✓ elevsiden: gul markering + besked (1)
+  ✓ ledetråden vises kun på den elevs skærm, der løste delen (BÆNK, BAG, GAMLE, DEN)
+  ✓ hold B ser ingen ledetråde
+  ✓ en anden elev ved sedlen kan ikke åbne den (»Kun … kan åbne den«)
+  ✓ elevens tilstand indeholder kun egne sedler
+  ✓ døren: kode, mens ikke hele holdet står ved døren, afvises (tæller ikke som forsøg)
+  ✓ døren: kodefeltet er lukket, og eleven ser, hvem der mangler
+  ✓ døren: kodefeltet åbner, når hele holdet står ved døren
+  ✓ låsen: alle kan skrive koden; 1 forkert kode → 50 point
+  ✓ hele holdet ser, at låsen er åben
+  ✓ ved en tekstkiste åbner elevens egen opgave
+  ✓ egen opgave rigtigt i første forsøg = 10 point (niveau 1)
+  ✓ egen opgave forkert = 0 point
+  ✓ rettet i 2. forsøg: rigtigt, men 0 point
+  ✓ »Næste opgave« giver en ny opgave
+  ✓ låsen: kode før 3 af 4 dele er løst afvises (tæller ikke som forsøg)
+  ✓ kodefeltet er lukket, indtil holdet har løst 3 dele (også når hele holdet står ved døren)
+  ✓ doven elev: tom aflevering giver 0 point – rettet bagefter giver ledetråd, men ingen point
+  ✓ hold A runde 1: 4 dele × 20 + lås 50 + egen 10 = 140 (fik 140)
+  ✓ hold B runde 1 (doven): kun 10 point for én rigtig egen opgave (fik 10)
+  ✓ elevernes skærm viser holdets point
+  ✓ ingen individuel rangliste
+  ✓ resultattavlen: holdet på 1. plads er markeret hos eleven
+  ✓ lærerskærmen viser resultattavlen
+  ✓ kun den loggede elev logger svar med record_answer (første forsøg på del + egen opgave): 2
+  ✓ runde 2 starter automatisk efter resultattavlen (fælles ur)
+  ✓ elevens ikke-afleverede tegn (kladde) når frem til værten med pingen
+  ✓ en elev uden ping markeres som frakoblet
+  ✓ lærerskærmen viser eleven som frakoblet
+  ✓ en makker på holdet overtager den frakoblede elevs del
+  ✓ makkeren har nu to dele på sin skærm
+  ✓ delen går videre med det, eleven nåede (kladden er sat ind hos makkeren)
+  ✓ genindlæst elev får samme id
+  ✓ ingen dublet efter gen-deltagelse (8 elever)
+  ✓ den genindlæste elev har stadig sin del
+  ✓ runde 2: A = 4 dele + lås 60 = 140, B = 3 dele + lås 60 + egen 15 (niveau 2) = 135 (fik 140/135)
+  ✓ dele fordeles kun på elever, der er online ved rundestart (holdet tæller som 3)
+  ✓ »Forlad kampen« fjerner eleven fra holdet, og en makker overtager delen
+  ✓ runde 3: A = 3 dele + egen 20 omregnet fra 3 til 4 personer (27) = 87; B = 3 dele + lås = 120 (fik 87/120)
+  ✓ ved smedjen: holdets emne og 6 ordkort (Et mærkeligt fund på loftet)
+  ✓ smedjen: én elev alene kan ikke smede (mindst 2 fra holdet skal stå der)
+  ✓ smedjen: sætning uden startkomma giver 0 point
+  ✓ smedjen: retteren markerer det manglende komma med rødt og skriver »Næsten! Tjek kommaet …«
+  ✓ smedjen: lang, korrekt sætning → konstruktionspoint til holdet: 80 (= 10 × 8)
+  ✓ smedjen: hele holdet ser sætningen farvet (hovedsætning/ledsætning) med stjerner
+  ✓ smedjen: pointene lægges til holdets runde (200)
+  ✓ smedjen: det andet hold ser ikke hold B's sætning
+  ✓ projektoren viser smedjens resultat (struktur + stjerner, ikke elevens tekst)
+  ✓ én elev kan højst bruge 2 af holdets kodeforsøg (kan ikke lukke låsen alene)
+  ✓ låsen lukker efter 5 forkerte forsøg
+  ✓ eleverne får en venlig besked, og kodefeltet er væk
+  ✓ et 6. forsøg (selv det rigtige) tæller ikke
+  ✓ runde 3 slutter, når det fælles ur løber ud
+  ✓ highscore gemt via rv_gem_highscore: Kommaklanen 367, Bindeordsbanden 345
+  ✓ highscore: låse og klassetrin gemmes
+  ✓ rv_gem_highscore kaldes med præcis p_kamp, p_klassetrin, p_hold[{navn, point, laase}]
+  ✓ lærerskærmen viser highscoren efter kampen
+  ✓ eleverne ser slutstillingen og highscoren
+  ✓ highscoren på forsiden viser holdnavne, klassetrin, point og dato – ingen elev- eller klassenavne
+  ✓ tiebreak: lige point → flest låse → hurtigst åbnet lås
+  ✓ egne opgaver omregnes til 4 personer (hold med 3 eller 5)
+  ✓ token fra Tekstværkstedet (localStorage rv-token) bruges – eleven logger kun ind én gang
+  ✓ udløbet token ignoreres og slettes
+  ✓ trafik: højst 4 positioner pr. sek. pr. elev (målt: højst 3 i ét sek., 8 i alt)
+  ✓ trafik: værten udsender den samlede tilstand højst 4 gange pr. sek. (målt: 3)
+  (kvote: 1565 beskeder på 234 sek. med 8 elever ≈ 6.7/sek.)
+  ✓ ingen ukendte RPC-parametre
+  ✓ ingen konsolfejl
+
+128 ✓, 0 FEJL
+EXIT 0

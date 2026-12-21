@@ -5,8 +5,8 @@
   "niveau": 1,
   "type": "klik",
   "verden": "Avisen",
-  "tekst": "Skolens kantine åbner igen på mandag, og køkkenchefen siger(,) at der kommer nye retter på menuen. Eleverne håber(,) at pizzaen bliver hængende.",
-  "forklaring": "Komma foran og med en ny sætning er påkrævet. Foran at er kommaet valgfrit, men vælg samme system begge steder.",
+  "tekst": "Skolens kantine åbner igen på mandag, og køkkenchefen siger, at der kommer nye retter på menuen. Eleverne håber, at pizzaen bliver hængende.",
+  "forklaring": "Komma foran og med en ny sætning er påkrævet. Sæt også komma foran at begge steder (startkomma).",
   "delregel": "og+startkomma-at"
  },
  {
@@ -15,8 +15,8 @@
   "niveau": 1,
   "type": "klik",
   "verden": "Avisen",
-  "tekst": "Byens bibliotek holder lukket i dag(,) fordi taget er utæt. Når håndværkerne er færdige, åbner det igen.",
-  "forklaring": "Står ledsætningen først, skal der komma efter den. Foran fordi er kommaet valgfrit.",
+  "tekst": "Byens bibliotek holder lukket i dag, fordi taget er utæt. Når håndværkerne er færdige, åbner det igen.",
+  "forklaring": "Står ledsætningen først, skal der komma efter den. Står den sidst, sætter du komma foran fordi (startkomma).",
   "delregel": "slutkomma+startkomma"
  },
  {
@@ -25,8 +25,8 @@
   "niveau": 1,
   "type": "klik",
   "verden": "Avisen",
-  "tekst": "Vi søger et avisbud(,) som kan cykle tidligt om morgenen. Hvis du er interesseret, skal du ringe til redaktionen.",
-  "forklaring": "Komma efter en ledsætning, der står først, er påkrævet. Komma foran som er valgfrit.",
+  "tekst": "Vi søger et avisbud, som kan cykle tidligt om morgenen. Hvis du er interesseret, skal du ringe til redaktionen.",
+  "forklaring": "Komma efter en ledsætning, der står først, er påkrævet. Sæt også komma foran som (startkomma).",
   "delregel": "slutkomma+startkomma"
  },
  {
@@ -35,8 +35,8 @@
   "niveau": 1,
   "type": "klik",
   "verden": "Avisen",
-  "tekst": "Meteorologerne siger(,) at det bliver koldt i weekenden. Når du går ud, skal du tage en hue på. Det kan også blive glat på vejene.",
-  "forklaring": "Ledsætningen først i en sætning skal have komma efter sig. Komma foran at er valgfrit.",
+  "tekst": "Meteorologerne siger, at det bliver koldt i weekenden. Når du går ud, skal du tage en hue på. Det kan også blive glat på vejene.",
+  "forklaring": "Ledsætningen først i en sætning skal have komma efter sig. Sæt også komma foran at (startkomma).",
   "delregel": "slutkomma+startkomma"
  },
  {
@@ -45,8 +45,8 @@
   "niveau": 1,
   "type": "klik",
   "verden": "Avisen",
-  "tekst": "Jeg synes(,) at byen mangler en skaterpark. Når skolen slutter, er der ikke noget at lave for os unge.",
-  "forklaring": "Komma efter ledsætningen, der står først, er påkrævet. Komma foran at er valgfrit.",
+  "tekst": "Jeg synes, at byen mangler en skaterpark. Når skolen slutter, er der ikke noget at lave for os unge.",
+  "forklaring": "Komma efter ledsætningen, der står først, er påkrævet. Sæt også komma foran at (startkomma).",
   "delregel": "slutkomma+startkomma"
  },
  {
@@ -55,8 +55,8 @@
   "niveau": 1,
   "type": "klik",
   "verden": "Avisen",
-  "tekst": "En kat sad fast i et træ midt i byen i går. Da en dreng ringede efter hjælp, kom brandmændene. De hentede katten ned(,) mens folk klappede.",
-  "forklaring": "Står ledsætningen først, skal der komma efter den. Komma foran mens er valgfrit.",
+  "tekst": "En kat sad fast i et træ midt i byen i går. Da en dreng ringede efter hjælp, kom brandmændene. De hentede katten ned, mens folk klappede.",
+  "forklaring": "Står ledsætningen først, skal der komma efter den. Sæt også komma foran mens (startkomma).",
   "delregel": "slutkomma+startkomma"
  },
  {
@@ -65,8 +65,8 @@
   "niveau": 1,
   "type": "klik",
   "verden": "Avisen",
-  "tekst": "Selvom to spillere var syge, vandt byens håndboldhold kampen i går. Træneren fortæller(,) at holdet kæmpede til sidste sekund.",
-  "forklaring": "Ledsætningen med selvom står først og skal have komma efter sig. Foran at er kommaet valgfrit.",
+  "tekst": "Selvom to spillere var syge, vandt byens håndboldhold kampen i går. Træneren fortæller, at holdet kæmpede til sidste sekund.",
+  "forklaring": "Ledsætningen med selvom står først og skal have komma efter sig. Sæt også komma foran at (startkomma).",
   "delregel": "slutkomma+startkomma"
  },
  {
@@ -75,8 +75,8 @@
   "niveau": 1,
   "type": "klik",
   "verden": "Avisen",
-  "tekst": "I går skrev vi(,) at koncerten starter klokken syv. Det er desværre forkert, for koncerten starter først klokken otte.",
-  "forklaring": "Komma foran for med en ny hel sætning er påkrævet. Komma foran at er valgfrit.",
+  "tekst": "I går skrev vi, at koncerten starter klokken syv. Det er desværre forkert, for koncerten starter først klokken otte.",
+  "forklaring": "Komma foran for med en ny hel sætning er påkrævet. Sæt også komma foran at (startkomma).",
   "delregel": "for+startkomma-at"
  },
  {
@@ -85,8 +85,8 @@
   "niveau": 1,
   "type": "klik",
   "verden": "Avisen",
-  "tekst": "Vi har mødt en pige(,) der træner parkour hver dag. Hun fortæller(,) hvordan hun lærte at lande sikkert. Da hun prøvede første gang, slog hun knæet.",
-  "forklaring": "Ledsætningen først i sidste sætning skal have komma efter. Komma foran der og hvordan er valgfrit, men konsekvent.",
+  "tekst": "Vi har mødt en pige, der træner parkour hver dag. Hun fortæller, hvordan hun lærte at lande sikkert. Da hun prøvede første gang, slog hun knæet.",
+  "forklaring": "Ledsætningen først i sidste sætning skal have komma efter. Sæt også komma foran der og hvordan (startkomma).",
   "delregel": "slutkomma+startkomma"
  },
  {
@@ -95,8 +95,8 @@
   "niveau": 1,
   "type": "klik",
   "verden": "Avisen",
-  "tekst": "Busserne kører en omvej i denne uge(,) fordi vejen bliver gravet op. Før du tager hjemmefra, skal du tjekke køreplanen.",
-  "forklaring": "Komma efter en ledsætning, der står først, er påkrævet. Komma foran fordi er valgfrit.",
+  "tekst": "Busserne kører en omvej i denne uge, fordi vejen bliver gravet op. Før du tager hjemmefra, skal du tjekke køreplanen.",
+  "forklaring": "Komma efter en ledsætning, der står først, er påkrævet. Sæt også komma foran fordi (startkomma).",
   "delregel": "slutkomma+startkomma"
  },
  {
@@ -105,8 +105,8 @@
   "niveau": 2,
   "type": "klik",
   "verden": "Avisen",
-  "tekst": "Redaktøren spurgte(,) om nogen havde set fotografen. Han var gået ud tidligt, og han ville tage billeder af solopgangen. Nu ventede alle på de billeder(,) som skulle på forsiden.",
-  "forklaring": "Komma foran og med en ny hel sætning er påkrævet. Komma foran om og som er valgfrit, men konsekvent.",
+  "tekst": "Redaktøren spurgte, om nogen havde set fotografen. Han var gået ud tidligt, og han ville tage billeder af solopgangen. Nu ventede alle på de billeder, som skulle på forsiden.",
+  "forklaring": "Komma foran og med en ny hel sætning er påkrævet. Sæt også komma foran om og som (startkomma).",
   "delregel": "og+startkomma"
  },
  {
@@ -115,8 +115,8 @@
   "niveau": 2,
   "type": "klik",
   "verden": "Avisen",
-  "tekst": "Politiet oplyser(,) at en flok køer er sluppet ud på landevejen. Indtil landmanden har samlet dyrene, skal bilisterne køre langsomt. Ingen ved endnu(,) hvordan køerne slap ud.",
-  "forklaring": "Ledsætningen først i en sætning skal have komma efter. Komma foran de andre ledsætninger er valgfrit, men konsekvent.",
+  "tekst": "Politiet oplyser, at en flok køer er sluppet ud på landevejen. Indtil landmanden har samlet dyrene, skal bilisterne køre langsomt. Ingen ved endnu, hvordan køerne slap ud.",
+  "forklaring": "Ledsætningen først i en sætning skal have komma efter. Sæt også komma foran de andre ledsætninger (startkomma).",
   "delregel": "slutkomma+startkomma"
  },
  {
@@ -125,8 +125,8 @@
   "niveau": 2,
   "type": "klik",
   "verden": "Avisen",
-  "tekst": "Vi mener(,) at alle elever skal have en gratis frugt hver dag. Når maven knurrer, er det svært at koncentrere sig. Politikerne bør lytte til de unge(,) som har skrevet til os.",
-  "forklaring": "Komma efter ledsætningen, der står først, er påkrævet. Foran at og som er kommaet valgfrit, men konsekvent.",
+  "tekst": "Vi mener, at alle elever skal have en gratis frugt hver dag. Når maven knurrer, er det svært at koncentrere sig. Politikerne bør lytte til de unge, som har skrevet til os.",
+  "forklaring": "Komma efter ledsætningen, der står først, er påkrævet. Sæt også komma foran at og som (startkomma).",
   "delregel": "slutkomma+startkomma"
  },
  {
@@ -135,8 +135,8 @@
   "niveau": 2,
   "type": "klik",
   "verden": "Avisen",
-  "tekst": "Filmen er en gyserkomedie(,) som får hele salen til at grine. Man burde være bange, men man glemmer det hurtigt. Jeg anbefaler den til alle(,) der kan lide popcorn og skrig.",
-  "forklaring": "Komma foran men med en ny hel sætning er påkrævet. Komma foran som og der er valgfrit, men konsekvent.",
+  "tekst": "Filmen er en gyserkomedie, som får hele salen til at grine. Man burde være bange, men man glemmer det hurtigt. Jeg anbefaler den til alle, der kan lide popcorn og skrig.",
+  "forklaring": "Komma foran men med en ny hel sætning er påkrævet. Sæt også komma foran som og der (startkomma).",
   "delregel": "men+startkomma"
  },
  {
@@ -145,8 +145,8 @@
   "niveau": 2,
   "type": "klik",
   "verden": "Avisen",
-  "tekst": "Avisen holder en fotokonkurrence(,) hvor temaet er efterår. Hvis dit billede bliver valgt, vinder du et kamera. Husk at skrive(,) hvor billedet er taget.",
-  "forklaring": "Ledsætningen med hvis står først og skal have komma efter. Husk at skrive er ingen ledsætning. Startkomma er valgfrit.",
+  "tekst": "Avisen holder en fotokonkurrence, hvor temaet er efterår. Hvis dit billede bliver valgt, vinder du et kamera. Husk at skrive, hvor billedet er taget.",
+  "forklaring": "Ledsætningen med hvis står først og skal have komma efter. Husk at skrive er ingen ledsætning. Sæt startkomma foran hvor.",
   "delregel": "slutkomma+startkomma"
  },
  {
@@ -155,8 +155,8 @@
   "niveau": 2,
   "type": "klik",
   "verden": "Avisen",
-  "tekst": "Byrådet har besluttet(,) at den gamle svømmehal skal rives ned. Mange borgere er skuffede, for de har lært at svømme der. En ny hal står klar(,) når der er gået tre år.",
-  "forklaring": "Komma foran for med en ny hel sætning er påkrævet. Komma foran at og når er valgfrit, men konsekvent.",
+  "tekst": "Byrådet har besluttet, at den gamle svømmehal skal rives ned. Mange borgere er skuffede, for de har lært at svømme der. En ny hal står klar, når der er gået tre år.",
+  "forklaring": "Komma foran for med en ny hel sætning er påkrævet. Sæt også komma foran at og når (startkomma).",
   "delregel": "for+startkomma"
  },
  {
@@ -165,8 +165,8 @@
   "niveau": 2,
   "type": "klik",
   "verden": "Avisen",
-  "tekst": "Har du set en lille hvid hund(,) der hedder Snebold? Mens ejeren hentede posten i går aftes, løb den væk. Ring til avisen(,) hvis du ved(,) hvor den er.",
-  "forklaring": "Ledsætningen først i en sætning skal have komma efter. Startkomma er valgfrit, men brug samme system i hele efterlysningen.",
+  "tekst": "Har du set en lille hvid hund, der hedder Snebold? Mens ejeren hentede posten i går aftes, løb den væk. Ring til avisen, hvis du ved, hvor den er.",
+  "forklaring": "Ledsætningen først i en sætning skal have komma efter. Sæt også komma foran der, hvis og hvor (startkomma).",
   "delregel": "slutkomma+startkomma"
  },
  {
@@ -175,8 +175,8 @@
   "niveau": 2,
   "type": "klik",
   "verden": "Avisen",
-  "tekst": "Vores reporter undersøgte(,) hvor mange elever der cykler i skole. Næsten halvdelen gør det, og de fleste siger(,) at de bliver mere vågne af turen.",
-  "forklaring": "Komma foran og med en ny hel sætning er påkrævet. Der inde i ledsætningen får intet komma. Startkomma er valgfrit.",
+  "tekst": "Vores reporter undersøgte, hvor mange elever der cykler i skole. Næsten halvdelen gør det, og de fleste siger, at de bliver mere vågne af turen.",
+  "forklaring": "Komma foran og med en ny hel sætning er påkrævet. Der inde i ledsætningen får intet komma. Sæt startkomma foran hvor og at.",
   "delregel": "og+startkomma"
  },
  {
@@ -185,8 +185,8 @@
   "niveau": 2,
   "type": "klik",
   "verden": "Avisen",
-  "tekst": "Da en kvinde gravede i sin have, fandt hun en gammel mønt. Museet fortæller(,) at mønten er over fem hundrede år gammel. Nu skal eksperterne finde ud af(,) hvem der har tabt den.",
-  "forklaring": "Ledsætningen med da står først og skal have komma efter. Komma foran at og hvem er valgfrit, men konsekvent.",
+  "tekst": "Da en kvinde gravede i sin have, fandt hun en gammel mønt. Museet fortæller, at mønten er over fem hundrede år gammel. Nu skal eksperterne finde ud af, hvem der har tabt den.",
+  "forklaring": "Ledsætningen med da står først og skal have komma efter. Sæt også komma foran at og hvem (startkomma).",
   "delregel": "slutkomma+startkomma"
  },
  {
@@ -195,8 +195,8 @@
   "niveau": 2,
   "type": "klik",
   "verden": "Avisen",
-  "tekst": "Stormen væltede flere træer(,) mens de fleste sov. Indtil vejene er ryddet, beder kommunen borgerne om at blive hjemme. Skolerne holder lukket(,) så længe det blæser.",
-  "forklaring": "Ledsætningen først i en sætning skal have komma efter. Komma foran mens og så længe er valgfrit, men konsekvent.",
+  "tekst": "Stormen væltede flere træer, mens de fleste sov. Indtil vejene er ryddet, beder kommunen borgerne om at blive hjemme. Skolerne holder lukket, så længe det blæser.",
+  "forklaring": "Ledsætningen først i en sætning skal have komma efter. Sæt også komma foran mens og så længe (startkomma).",
   "delregel": "slutkomma+startkomma"
  },
  {
@@ -205,8 +205,8 @@
   "niveau": 3,
   "type": "klik",
   "verden": "Avisen",
-  "tekst": "Drengen(,) som fandt pungen, afleverede den på politistationen. Han fik en dusør(,) som han brugte på en ny fodbold.",
-  "forklaring": "Indskudt ledsætning: komma foran er valgfrit, men komma efter er påkrævet. Hold samme system.",
+  "tekst": "Drengen, som fandt pungen, afleverede den på politistationen. Han fik en dusør, som han brugte på en ny fodbold.",
+  "forklaring": "Indskudt ledsætning får komma på begge sider: foran (startkomma) og efter. Sæt også komma foran den sidste som.",
   "delregel": "indskudt-ledsætning"
  },
  {
@@ -215,8 +215,8 @@
   "niveau": 3,
   "type": "klik",
   "verden": "Avisen",
-  "tekst": "Når avisen går i trykken, må ingen røre maskinerne. Trykkeren siger(,) at det er farligt. Man skal gå på kursus i et helt år for at få lov at styre dem.",
-  "forklaring": "Ledsætning først kræver komma efter. Foran at-sætningen er kommaet valgfrit. For at styre er ingen ledsætning.",
+  "tekst": "Når avisen går i trykken, må ingen røre maskinerne. Trykkeren siger, at det er farligt. Man skal gå på kursus i et helt år for at få lov at styre dem.",
+  "forklaring": "Ledsætning først kræver komma efter. Sæt også komma foran at-sætningen (startkomma). For at styre er ingen ledsætning.",
   "delregel": "slutkomma+startkomma"
  },
  {
@@ -225,8 +225,8 @@
   "niveau": 3,
   "type": "klik",
   "verden": "Avisen",
-  "tekst": "Byens nye cykelsti, der åbnede i går, er allerede populær. Borgmesteren klippede snoren over, og bagefter fik alle kage. Han lovede(,) at der kommer flere stier.",
-  "forklaring": "Der-sætningen uddyber cykelstien og får komma på begge sider. Foran og med ny sætning skal der komma. Foran at er kommaet valgfrit.",
+  "tekst": "Byens nye cykelsti, der åbnede i går, er allerede populær. Borgmesteren klippede snoren over, og bagefter fik alle kage. Han lovede, at der kommer flere stier.",
+  "forklaring": "Der-sætningen uddyber cykelstien og får komma på begge sider. Foran og med ny sætning skal der komma. Sæt også komma foran at.",
   "delregel": "indskudt-ledsætning"
  },
  {
@@ -235,8 +235,8 @@
   "niveau": 3,
   "type": "klik",
   "verden": "Avisen",
-  "tekst": "Hvis du vil skrive til avisen, skal du gøre det inden fredag. Vi læser alle breve, men vi kan ikke bringe dem alle. Skriv kort(,) hvis du vil være sikker på at komme med.",
-  "forklaring": "Ledsætningen først skal have komma efter. Foran men med en ny sætning skal der også komma. Kun ét komma er valgfrit.",
+  "tekst": "Hvis du vil skrive til avisen, skal du gøre det inden fredag. Vi læser alle breve, men vi kan ikke bringe dem alle. Skriv kort, hvis du vil være sikker på at komme med.",
+  "forklaring": "Ledsætningen først skal have komma efter. Foran men med en ny sætning skal der også komma. Sæt startkomma foran hvis.",
   "delregel": "slutkomma+startkomma"
  },
  {
@@ -245,8 +245,8 @@
   "niveau": 3,
   "type": "klik",
   "verden": "Avisen",
-  "tekst": "Hvorfor er avisen så tynd om mandagen? Mange læsere spørger(,) om vi har glemt nyhederne. Når vi får det spørgsmål, svarer vi(,) at der sker meget lidt(,) mens alle holder weekend.",
-  "forklaring": "\"Om vi har glemt nyhederne\" er et indirekte spørgsmål uden spørgsmålstegn. Ledsætningen står først og skal have komma efter. Startkomma er valgfrit, men konsekvent.",
+  "tekst": "Hvorfor er avisen så tynd om mandagen? Mange læsere spørger, om vi har glemt nyhederne. Når vi får det spørgsmål, svarer vi, at der sker meget lidt, mens alle holder weekend.",
+  "forklaring": "\"Om vi har glemt nyhederne\" er et indirekte spørgsmål uden spørgsmålstegn. Ledsætningen med når skal have komma efter. Sæt startkomma foran om, at og mens.",
   "delregel": "spørgsmål-indirekte"
  },
  {
@@ -255,8 +255,8 @@
   "niveau": 3,
   "type": "klik",
   "verden": "Avisen",
-  "tekst": "Pigen(,) der vandt skolernes skakturnering, er kun tolv år. Hun spiller lige så hurtigt som sin træner. Næste år vil hun prøve(,) om hun kan vinde i Norge.",
-  "forklaring": "Som sin træner er ikke en ledsætning og får intet komma. Indskuddet skal lukkes med komma. Startkommaer er valgfrie.",
+  "tekst": "Pigen, der vandt skolernes skakturnering, er kun tolv år. Hun spiller lige så hurtigt som sin træner. Næste år vil hun prøve, om hun kan vinde i Norge.",
+  "forklaring": "Som sin træner er ikke en ledsætning og får intet komma. Indskuddet får komma på begge sider. Sæt startkomma foran om.",
   "delregel": "indskudt-ledsætning"
  },
  {
@@ -265,8 +265,8 @@
   "niveau": 3,
   "type": "klik",
   "verden": "Avisen",
-  "tekst": "Fordi det har regnet hele ugen, er fodboldbanen lukket. Alle kampe(,) som skulle have været spillet i dag, er flyttet til næste lørdag.",
-  "forklaring": "Komma efter en ledsætning er påkrævet, når sætningen fortsætter. Komma foran indskuddet er valgfrit.",
+  "tekst": "Fordi det har regnet hele ugen, er fodboldbanen lukket. Alle kampe, som skulle have været spillet i dag, er flyttet til næste lørdag.",
+  "forklaring": "Komma efter en ledsætning er påkrævet, når sætningen fortsætter. Indskuddet med som får komma på begge sider (startkomma foran).",
   "delregel": "slutkomma+startkomma"
  },
  {
@@ -275,8 +275,8 @@
   "niveau": 3,
   "type": "klik",
   "verden": "Avisen",
-  "tekst": "Avisen har fået en ny tegner(,) som laver striber om en sur måge. Mågen, der hedder Gert, stjæler pommes frites fra turister. Mange læsere skriver(,) at de griner hver morgen.",
-  "forklaring": "Der-sætningen uddyber mågen og får komma på begge sider. Foran som og at er kommaet valgfrit, men konsekvent.",
+  "tekst": "Avisen har fået en ny tegner, som laver striber om en sur måge. Mågen, der hedder Gert, stjæler pommes frites fra turister. Mange læsere skriver, at de griner hver morgen.",
+  "forklaring": "Der-sætningen uddyber mågen og får komma på begge sider. Sæt også komma foran som og at (startkomma).",
   "delregel": "indskudt-ledsætning"
  },
  {
@@ -285,8 +285,8 @@
   "niveau": 3,
   "type": "klik",
   "verden": "Avisen",
-  "tekst": "Efter at skolen fik nye computere, er der kommet ro i timerne. Lærerne siger(,) at eleverne arbejder bedre. Eleverne mener derimod(,) at det skyldes de nye stole, som er meget blødere.",
-  "forklaring": "Efter at-ledsætningen først skal der komma. Som-sætningen uddyber stolene og skal have komma. Foran at er kommaet valgfrit.",
+  "tekst": "Efter at skolen fik nye computere, er der kommet ro i timerne. Lærerne siger, at eleverne arbejder bedre. Eleverne mener derimod, at det skyldes de nye stole, som er meget blødere.",
+  "forklaring": "Efter at-ledsætningen først skal der komma. Som-sætningen uddyber stolene og skal have komma. Sæt også komma foran at (startkomma).",
   "delregel": "slutkomma+startkomma"
  },
  {
@@ -295,8 +295,8 @@
   "niveau": 3,
   "type": "klik",
   "verden": "Avisen",
-  "tekst": "Da journalisten ringede på, åbnede en gammel mand døren. Han fortalte(,) at han havde boet i huset hele sit liv. Huset, som er over hundrede år gammelt, skal nu sælges.",
-  "forklaring": "Ledsætningen først kræver komma efter. Som-sætningen uddyber huset og får komma på begge sider. Foran at er kommaet valgfrit.",
+  "tekst": "Da journalisten ringede på, åbnede en gammel mand døren. Han fortalte, at han havde boet i huset hele sit liv. Huset, som er over hundrede år gammelt, skal nu sælges.",
+  "forklaring": "Ledsætningen først kræver komma efter. Som-sætningen uddyber huset og får komma på begge sider. Sæt også komma foran at (startkomma).",
   "delregel": "indskudt-ledsætning"
  },
  {
@@ -465,8 +465,8 @@
   "niveau": 2,
   "type": "klik",
   "verden": "Gyserforlaget",
-  "tekst": "Selma, kan du høre det? Det kradser i væggene, i loftet og under gulvet. Jeg tror ikke(,) at det er mus.",
-  "forklaring": "Tiltale og opremsning kræver komma. Komma foran at-sætningen er valgfrit.",
+  "tekst": "Selma, kan du høre det? Det kradser i væggene, i loftet og under gulvet. Jeg tror ikke, at det er mus.",
+  "forklaring": "Tiltale og opremsning kræver komma. Sæt også komma foran at-sætningen (startkomma).",
   "delregel": "tiltale+opremsning"
  },
  {
@@ -505,8 +505,8 @@
   "niveau": 3,
   "type": "klik",
   "verden": "Gyserforlaget",
-  "tekst": "Du skal, Oliver, holde dig langt væk fra mosen. Der bor lygtemænd, sumpvætter og en gammel heks(,) som spiser frøer.",
-  "forklaring": "Tiltale midt i sætningen får komma på begge sider. Komma foran som er valgfrit.",
+  "tekst": "Du skal, Oliver, holde dig langt væk fra mosen. Der bor lygtemænd, sumpvætter og en gammel heks, som spiser frøer.",
+  "forklaring": "Tiltale midt i sætningen får komma på begge sider. Sæt også komma foran som (startkomma).",
   "delregel": "tiltale-midt"
  },
  {
@@ -515,8 +515,8 @@
   "niveau": 3,
   "type": "klik",
   "verden": "Gyserforlaget",
-  "tekst": "Vi mødte forfatteren, en lille dame med kæmpestore briller. Hun skriver om spøgelser, mumier og zombier(,) der går i skole.",
-  "forklaring": "En tilføjelse sidst i sætningen får kun komma foran. Komma foran der er valgfrit.",
+  "tekst": "Vi mødte forfatteren, en lille dame med kæmpestore briller. Hun skriver om spøgelser, mumier og zombier, der går i skole.",
+  "forklaring": "En tilføjelse sidst i sætningen får kun komma foran. Sæt også komma foran der (startkomma).",
   "delregel": "apposition-slut"
  },
  {
@@ -525,8 +525,8 @@
   "niveau": 3,
   "type": "klik",
   "verden": "Gyserforlaget",
-  "tekst": "Jo, jeg så den også. Den havde lange arme, gule øjne og ingen mund. Ved du(,) hvad den var, Ella?",
-  "forklaring": "Tiltale sidst i et spørgsmål skilles med komma. Svarord og opremsning kræver også komma.",
+  "tekst": "Jo, jeg så den også. Den havde lange arme, gule øjne og ingen mund. Ved du, hvad den var, Ella?",
+  "forklaring": "Tiltale sidst i et spørgsmål skilles med komma. Svarord og opremsning kræver også komma. Sæt startkomma foran hvad.",
   "delregel": "tiltale+svarord"
  },
  {
@@ -545,8 +545,8 @@
   "niveau": 3,
   "type": "klik",
   "verden": "Gyserforlaget",
-  "tekst": "Bogens skurk, den blege doktor Krage, samler på nøgler, tænder og gamle ure. Ingen ved(,) hvorfor han gør det.",
-  "forklaring": "Tilføjelsen om skurken skal have komma på begge sider. Komma foran hvorfor er valgfrit.",
+  "tekst": "Bogens skurk, den blege doktor Krage, samler på nøgler, tænder og gamle ure. Ingen ved, hvorfor han gør det.",
+  "forklaring": "Tilføjelsen om skurken skal have komma på begge sider. Sæt også komma foran hvorfor (startkomma).",
   "delregel": "apposition+opremsning"
  },
  {
@@ -555,8 +555,8 @@
   "niveau": 3,
   "type": "klik",
   "verden": "Gyserforlaget",
-  "tekst": "Læg dig ned, lillebror, og sluk lyset. Historien handler om en pige, en hund og et spejl(,) der lyver.",
-  "forklaring": "Tiltalen står midt i sætningen og får komma på begge sider. Komma foran der er valgfrit.",
+  "tekst": "Læg dig ned, lillebror, og sluk lyset. Historien handler om en pige, en hund og et spejl, der lyver.",
+  "forklaring": "Tiltalen står midt i sætningen og får komma på begge sider. Sæt også komma foran der (startkomma).",
   "delregel": "tiltale-midt"
  },
  {
@@ -565,8 +565,8 @@
   "niveau": 3,
   "type": "klik",
   "verden": "Gyserforlaget",
-  "tekst": "Mormor fandt en kasse på loftet. Indeni lå et brev, en flettet hårlok og et fotografi af en pige(,) som lignede mig. Øh, det var lidt for uhyggeligt.",
-  "forklaring": "Opremsning og udråbsord kræver komma. Komma foran som er valgfrit.",
+  "tekst": "Mormor fandt en kasse på loftet. Indeni lå et brev, en flettet hårlok og et fotografi af en pige, som lignede mig. Øh, det var lidt for uhyggeligt.",
+  "forklaring": "Opremsning og udråbsord kræver komma. Sæt også komma foran som (startkomma).",
   "delregel": "udråbsord+opremsning"
  },
  {
@@ -575,8 +575,8 @@
   "niveau": 3,
   "type": "klik",
   "verden": "Gyserforlaget",
-  "tekst": "Vores nye nabo, en tavs mand med en rusten skovl, graver i haven hver nat. I går fandt han en ring, en tand og noget(,) der lignede en knogle.",
-  "forklaring": "Tilføjelsen om naboen står midt i sætningen og får komma på begge sider. Komma foran der er valgfrit.",
+  "tekst": "Vores nye nabo, en tavs mand med en rusten skovl, graver i haven hver nat. I går fandt han en ring, en tand og noget, der lignede en knogle.",
+  "forklaring": "Tilføjelsen om naboen står midt i sætningen og får komma på begge sider. Sæt også komma foran der (startkomma).",
   "delregel": "apposition+opremsning"
  },
  {
@@ -635,7 +635,7 @@
   "niveau": 1,
   "type": "stort",
   "verden": "Feedet",
-  "tekst": "Har du set den nye serie på Netflix? Emma siger(,) at den er vildt god.",
+  "tekst": "Har du set den nye serie på Netflix? Emma siger, at den er vildt god.",
   "forklaring": "Navne på firmaer og personer skrives med stort. Første ord efter et spørgsmålstegn også.",
   "delregel": "navn-firma"
  },
@@ -695,7 +695,7 @@
   "niveau": 1,
   "type": "stort",
   "verden": "Feedet",
-  "tekst": "Bussen er forsinket igen. Sig til Jonas(,) at jeg kommer lidt senere. Han venter ved Bilka.",
+  "tekst": "Bussen er forsinket igen. Sig til Jonas, at jeg kommer lidt senere. Han venter ved Bilka.",
   "forklaring": "Personnavne og butiksnavne får stort. Ordet jeg skrives med lille.",
   "delregel": "navn-firma"
  },
@@ -775,7 +775,7 @@
   "niveau": 2,
   "type": "stort",
   "verden": "Feedet",
-  "tekst": "Min kusine Alberte bor i Sverige. Hun har en hest(,) der hedder Storm. Til sommer skal jeg besøge hende i Malmø.",
+  "tekst": "Min kusine Alberte bor i Sverige. Hun har en hest, der hedder Storm. Til sommer skal jeg besøge hende i Malmø.",
   "forklaring": "Personer, dyr, lande og byer får stort. Ordet jeg skrives med lille.",
   "delregel": "navn-dyr"
  },
@@ -785,7 +785,7 @@
   "niveau": 2,
   "type": "stort",
   "verden": "Feedet",
-  "tekst": "Skoleskak i Middelfart i dag. Jeg spillede mod en dreng fra Tyskland og vandt! Træneren Bo siger(,) at jeg er klar til finalen.",
+  "tekst": "Skoleskak i Middelfart i dag. Jeg spillede mod en dreng fra Tyskland og vandt! Træneren Bo siger, at jeg er klar til finalen.",
   "forklaring": "By, land og person får stort. Første ord efter udråbstegn også.",
   "delregel": "navn-land"
  },
@@ -815,7 +815,7 @@
   "niveau": 3,
   "type": "stort",
   "verden": "Feedet",
-  "tekst": "Vores engelsklærer, Karen, har lavet en quiz om London. Den skal afleveres senest fredag. Jeg tror(,) at jeg kan svare på det hele.",
+  "tekst": "Vores engelsklærer, Karen, har lavet en quiz om London. Den skal afleveres senest fredag. Jeg tror, at jeg kan svare på det hele.",
   "forklaring": "Fag og ugedage skrives med lille. Personer og byer får stort.",
   "delregel": "lille-fag"
  },
@@ -835,7 +835,7 @@
   "niveau": 3,
   "type": "stort",
   "verden": "Feedet",
-  "tekst": "Har du set statsministerens tale? Min lærer siger(,) at vi skal diskutere den i samfundsfag på tirsdag. Jeg forstod ikke halvdelen.",
+  "tekst": "Har du set statsministerens tale? Min lærer siger, at vi skal diskutere den i samfundsfag på tirsdag. Jeg forstod ikke halvdelen.",
   "forklaring": "Titler, fag og ugedage skrives med lille. Kun første ord i hver sætning får stort her.",
   "delregel": "lille-titel"
  },
@@ -845,7 +845,7 @@
   "niveau": 3,
   "type": "stort",
   "verden": "Feedet",
-  "tekst": "Vi fik besøg af borgmester Hansen i dag. Han spurgte(,) om vi kunne lide de nye skolecykler. Ingen turde sige nej.",
+  "tekst": "Vi fik besøg af borgmester Hansen i dag. Han spurgte, om vi kunne lide de nye skolecykler. Ingen turde sige nej.",
   "forklaring": "En titel foran et navn skrives med lille. Selve navnet får stort.",
   "delregel": "lille-titel"
  },
@@ -885,7 +885,7 @@
   "niveau": 3,
   "type": "stort",
   "verden": "Feedet",
-  "tekst": "Jeg fejrer nytårsaften hos Victor i Silkeborg. Hans storebror har købt fyrværkeri fra Polen. Mor siger(,) at jeg skal være hjemme klokken et.",
+  "tekst": "Jeg fejrer nytårsaften hos Victor i Silkeborg. Hans storebror har købt fyrværkeri fra Polen. Mor siger, at jeg skal være hjemme klokken et.",
   "forklaring": "Højtider skrives med lille. Navne, byer og lande får stort, og det gør første ord i en sætning også.",
   "delregel": "lille-højtid"
  },
@@ -895,7 +895,7 @@
   "niveau": 3,
   "type": "stort",
   "verden": "Feedet",
-  "tekst": "Er der nogen(,) der vil bytte fodboldkort? Jeg mangler en dansker fra landsholdet og to spaniere. Skriv til mig inden søndag.",
+  "tekst": "Er der nogen, der vil bytte fodboldkort? Jeg mangler en dansker fra landsholdet og to spaniere. Skriv til mig inden søndag.",
   "forklaring": "Nationaliteter som dansker og spanier skrives med lille. Første ord i sætningen får stort.",
   "delregel": "lille-nationalitet"
  }

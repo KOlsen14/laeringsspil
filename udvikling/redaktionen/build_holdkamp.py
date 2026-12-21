@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Bygger Tekstværkstedets Holdkamp: holdkamp_vaert.html + holdkamp_elev.html (skabeloner) + motor.js + sikker.js + data
+"""Bygger Tekstværkstedets Holdkamp: holdkamp_vaert.html + holdkamp_elev.html (skabeloner) + motor.js + sikker.js
++ holdkamp_gulv.js (v3: fælles gulv, begge sider) + saetning.js (v3: Sætningssmedjen, kun værten – den bedømmer) + data
 → ../../redaktionen/holdkamp/vaert.html (lærerskærm) og ../../redaktionen/holdkamp/index.html (elev).
 
 Brug:  python3 build_holdkamp.py           (live-filerne i redaktionen/holdkamp/)
@@ -108,9 +109,14 @@ def kod(obj):
     return base64.b64encode(bytes(b ^ NOEGLE[i % len(NOEGLE)] for i, b in enumerate(raw))).decode("ascii")
 
 
-def indsaet(skabelon, motor, sikker, data, test):
+def indsaet(skabelon, motor, sikker, data, test, gulv, saetning=None):
     s = open(os.path.join(HER, skabelon), encoding="utf-8").read()
-    assert s.count("/*MOTOR*/") == 1 and s.count("/*SIKKER*/") == 1, skabelon
+    assert s.count("/*MOTOR*/") == 1 and s.count("/*SIKKER*/") == 1 and s.count("/*GULV*/") == 1, skabelon
+    assert s.count("/*SAETNING*/") == (1 if saetning is not None else 0), skabelon
+    # gulv og saetning sættes ind FØR motor/sikker, så deres kildetekst ikke selv bliver søgt igennem for pladsholdere
+    s = s.replace("/*GULV*/", gulv)
+    if saetning is not None:
+        s = s.replace("/*SAETNING*/", saetning)
     s = s.replace("/*MOTOR*/", motor).replace("/*SIKKER*/", sikker)
     if data is not None:
         assert s.count('"__DATA__"') == 1
@@ -159,12 +165,17 @@ def main():
             afl[m["id"]] = m["laas"]["afledere"]
     motor = open(os.path.join(HER, "motor.js"), encoding="utf-8").read()
     sikker = open(os.path.join(ROD, "jeopardy", "sikker.js"), encoding="utf-8").read()
-    if "</script" in motor or "</script" in sikker:
-        sys.exit("motor.js/sikker.js må ikke indeholde </script")
+    gulv = open(os.path.join(HER, "holdkamp_gulv.js"), encoding="utf-8").read()
+    saetning = open(os.path.join(HER, "saetning.js"), encoding="utf-8").read()   # Sætningsretteren – kun dens offentlige API (analyser) bruges
+    for navn, kilde in (("motor.js", motor), ("sikker.js", sikker), ("holdkamp_gulv.js", gulv), ("saetning.js", saetning)):
+        if "</script" in kilde.lower():
+            sys.exit(navn + " må ikke indeholde </script")
+        if any(p in kilde for p in ("/*MOTOR*/", "/*SIKKER*/", "/*GULV*/", "/*SAETNING*/", '"__DATA__"', "/*TEST*/")):
+            sys.exit(navn + " indeholder en af byggets pladsholdere")
     data = kod({"bank": bank, "missioner": ms})
     os.makedirs(out, exist_ok=True)
-    v = indsaet("holdkamp_vaert.html", motor, sikker, data, a.test)
-    e = indsaet("holdkamp_elev.html", motor, sikker, None, a.test)
+    v = indsaet("holdkamp_vaert.html", motor, sikker, data, a.test, gulv, saetning)
+    e = indsaet("holdkamp_elev.html", motor, sikker, None, a.test, gulv)
     # ingen missionstekster, koder eller banktekster må stå læsbart i siderne (data er kodet i værtssiden)
     proever = [d["tekst"][:30] for m in ms for d in m["dele"]] + [k for m in ms for k in m["laas"]["kode"] if len(k) >= 6] + [o["tekst"][:30] for o in bank[:50]]
     for f in proever:

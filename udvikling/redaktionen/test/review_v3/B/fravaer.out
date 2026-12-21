@@ -1,0 +1,16 @@
+1 rundestart, elevtekster set de første 4 s: ikke-på-hold
+hold: 4/3
+2 frakoblet registreret efter 6.4 s (fk=10 i test; live 25 s)
+   dele med aktiv ejer efter overtagelse: 2,1,1,2
+   to tilbage ved døren: {"alle":true,"ved":2,"online":2}
+   lås åben med 2 af 3: true
+3 genindlæsning: tilbage i spillet efter 10.7 s · samme id: true · dele 0,3 → 0,3 · x 621 → 820
+4 sen ankomst: hold Spørgsmålsjægerne · egen opgave: true · dele: 0 · gulvposition: true
+   dør hold med sen elev: [{"alle":false,"ved":0,"online":4},{"alle":false,"ved":2,"online":3}]
+5 efter rundeskift: elever med hængende 'wait'/aktiv: [[false,0,"work"],[false,0,"work"],[false,0,"work"],[false,0,"work"],[false,0,"work"],[false,0,"work"],[false,0,"work"]]
+   frakoblet elev stadig på holdet: true · får dele i runde 2: false
+6 smedje (skabelon, 1. forsøg): {"smed":80,"n":1} ord: teltet mens hvis stormen lommelygten der
+7 highscore efter kamp 1: 47858-mxxb5sgp:Spørgsmålsjægerne:140 | 47858-mxxb5sgp:Afsnitsagenterne:80
+   'Ny kamp med samme hold' → fase lobby · elever: 8 · elevside fase: slut
+   highscore efter kamp 2 (afsluttet straks): 5sgp:Spørgsmålsjægerne:140 | 5sgp:Afsnitsagenterne:80 | 8auq:Afsnitsagenterne:0 | 8auq:Spørgsmålsjægerne:0
+konsolfejl: []

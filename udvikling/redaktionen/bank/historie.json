@@ -118,8 +118,8 @@
      "id": "S2-1",
      "bane": "R3",
      "type": "klik",
-     "tekst": "Da jeg gik min runde ved midnat, var alt stille i trykkeriet. Klokken fire hørte jeg en dør(,) der gik op. Hvis nogen var brudt ind, ville alarmen have hylet. Men alarmen var tændt og sagde ikke en lyd.",
-     "forklaring": "Nattevagtens rapport har to perioder, der begynder med en ledsætning. Sæt komma efter ledsætningen.",
+     "tekst": "Da jeg gik min runde ved midnat, var alt stille i trykkeriet. Klokken fire hørte jeg en dør, der gik op. Hvis nogen var brudt ind, ville alarmen have hylet. Men alarmen var tændt og sagde ikke en lyd.",
+     "forklaring": "Nattevagtens rapport har to perioder, der begynder med en ledsætning. Sæt komma efter ledsætningen. Sæt også komma foran der (startkomma).",
      "delregel": "slutkomma-da-hvis",
      "spoergsmaal": {
       "type": "mellem",
@@ -158,8 +158,8 @@
      "id": "S2-3",
      "bane": "R4",
      "type": "klik",
-     "tekst": "Ida fortalte(,) at avisen fyrede sin korrekturlæser sidste forår. Nu retter et program alle tekster(,) før de bliver trykt. Det finder stavefejl, men det forstår ikke(,) hvor kommaerne skal stå.",
-     "forklaring": "Komma foran men med en ny hel sætning er påkrævet. Komma foran at, før og hvor er valgfrit, men konsekvent.",
+     "tekst": "Ida fortalte, at avisen fyrede sin korrekturlæser sidste forår. Nu retter et program alle tekster, før de bliver trykt. Det finder stavefejl, men det forstår ikke, hvor kommaerne skal stå.",
+     "forklaring": "Komma foran men med en ny hel sætning er påkrævet. Sæt også komma foran at, før og hvor (startkomma).",
      "delregel": "men+startkomma",
      "spoergsmaal": {
       "type": "mellem",
@@ -178,8 +178,8 @@
      "id": "S2-4",
      "bane": "R4",
      "type": "klik",
-     "tekst": "Redaktøren kiggede på listen over nøgler og sukkede. Da den gamle korrekturlæser stoppede, afleverede hun aldrig sin nøgle til trykkeriet. Hun sagde bare(,) at tegnene nok ville savne hende.",
-     "forklaring": "Ledsætningen med da står først og skal have komma efter. Komma foran at er valgfrit.",
+     "tekst": "Redaktøren kiggede på listen over nøgler og sukkede. Da den gamle korrekturlæser stoppede, afleverede hun aldrig sin nøgle til trykkeriet. Hun sagde bare, at tegnene nok ville savne hende.",
+     "forklaring": "Ledsætningen med da står først og skal have komma efter. Sæt også komma foran at (startkomma).",
      "delregel": "slutkomma+startkomma",
      "spoergsmaal": {
       "type": "fortolk",
@@ -359,7 +359,7 @@
      "id": "S4-2",
      "bane": "R7",
      "type": "stort",
-     "tekst": "Youtuberen Malte Storm har fået tusind nye følgere på en uge. Han sender live fra studiet ved havnen hver fredag klokken tolv. Hans søster Liv siger(,) at han aldrig står op før klokken elleve.",
+     "tekst": "Youtuberen Malte Storm har fået tusind nye følgere på en uge. Han sender live fra studiet ved havnen hver fredag klokken tolv. Hans søster Liv siger, at han aldrig står op før klokken elleve.",
      "forklaring": "Personers fornavn og efternavn får stort. Ugedage skrives med lille.",
      "delregel": "navn-person+ugedag",
      "spoergsmaal": {
@@ -379,7 +379,7 @@
      "id": "S4-3",
      "bane": "R8",
      "type": "afsnit",
-     "tekst": "I går var jeg hos min mormor. Hun stod tidligt op som altid og drak kaffe i køkkenet. ¶ Om eftermiddagen bagte vi boller. På posen til mine boller havde hun tegnet en lille ugle med rød kuglepen. ¶ Om aftenen spurgte jeg(,) om hun kendte Natugle. Hun smilede bare og sagde(,) at ugler ser alt.",
+     "tekst": "I går var jeg hos min mormor. Hun stod tidligt op som altid og drak kaffe i køkkenet. ¶ Om eftermiddagen bagte vi boller. På posen til mine boller havde hun tegnet en lille ugle med rød kuglepen. ¶ Om aftenen spurgte jeg, om hun kendte Natugle. Hun smilede bare og sagde, at ugler ser alt.",
      "forklaring": "Astas blog bevæger sig gennem tre tidspunkter på dagen. Hvert tidspunkt får sit eget afsnit.",
      "delregel": "afsnit-tid",
      "spoergsmaal": {
@@ -399,7 +399,7 @@
      "id": "S4-4",
      "bane": "R8",
      "type": "afsnit",
-     "tekst": "I en hel uge har I læst opslag uden tegn. Mange af jer har misforstået hinanden og er blevet sure. ¶ På fredag kommer jeg forbi studiet(,) mens Malte sender live. Når den røde lampe lyser, træder jeg frem i lyset. Så får I hele historien. (¶) Hilsen Natugle.",
+     "tekst": "I en hel uge har I læst opslag uden tegn. Mange af jer har misforstået hinanden og er blevet sure. ¶ På fredag kommer jeg forbi studiet, mens Malte sender live. Når den røde lampe lyser, træder jeg frem i lyset. Så får I hele historien. (¶) Hilsen Natugle.",
      "forklaring": "Opslaget skifter fra det, der er sket, til det, der skal ske. Skiftet i tid giver nyt afsnit. Hilsenen må gerne stå for sig.",
      "delregel": "afsnit-tid",
      "spoergsmaal": {
@@ -463,7 +463,7 @@
       "svar": [
        "Hun ville true avisen til at give hende jobbet igen.",
        "Hun ville vise byen, at tegnene betyder noget.",
-       "Hun syntes, det var sjovt at gøre folk sure."
+       "Hun syntes, at det var sjovt at gøre folk sure."
       ],
       "facit": "Hun ville vise byen, at tegnene betyder noget.",
       "hint": "Læs, hvad hun skriver lige før de to korte sætninger.",

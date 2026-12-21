@@ -37,7 +37,9 @@ for (const o of bank) {
   ok(M.grade(m, f1, 1).ok, o.id + ": facit (med startkomma) giver ikke rigtigt");
   ok(M.grade(m, f0, 0).ok, o.id + ": facit (uden startkomma) giver ikke rigtigt");
   ok(M.grade(m, f1, 1).unlocked && M.grade(m, f0, 0).unlocked, o.id + ": facit låser ikke Aflever op");
-  if (o.bane === "R4") { ok(!M.grade(m, f1).unlocked, o.id + ": R4 er låst, før systemet er valgt"); ok(!M.grade(m, f1, 0).ok || !m.gaps.some(g => g.opt), o.id + ": R4 med komma, når 'uden' er valgt, er rigtigt"); }
+  /* v3: intet systemvalg – facit låser op uden valg, og ingen bankopgave har valgfrie komma (startkomma kræves) */
+  ok(M.grade(m, f1).ok && M.grade(m, f1).unlocked && !m.strict, o.id + ": facit er rigtigt og låser op uden systemvalg");
+  if (m.type === "klik") ok(!m.gaps.some(g => g.opt), o.id + ": (,) skal være påkrævet komma (startkomma kræves)");
   /* facit vist = original tekst (R1/R2–R5/R7) */
   if (m.type !== "afsnit") {
     const shownF = m.words.map((w, i) => M.shown(m, f1, i) + (m.type === "klik" ? f1[i] : "")).join(" ");
@@ -45,20 +47,61 @@ for (const o of bank) {
   }
   /* fjern ét påkrævet tegn → forkert */
   if (m.type === "klik") m.gaps.forEach((g, i) => { if (g.click && !g.opt && g.req) { const a = f1.slice(); a[i] = ""; ok(!M.grade(m, a, 1).ok, o.id + ": uden tegn nr. " + i + " er stadig rigtigt"); } });
-  if (o.bane === "R4") m.gaps.forEach((g, i) => { if (g.opt) { const a = f1.slice(); a[i] = ""; ok(!M.grade(m, a, 1).ok, o.id + ": R4 'med' uden startkomma nr. " + i + " er rigtigt"); } });
+  /* startkomma (det, der i banken stod som (,)) kan ikke undværes – i alle baner */
+  if (m.type === "klik") { const toks0 = String(o.tekst).trim().split(/\s+/); toks0.forEach((t, i) => { if (/\(,\)$/.test(t) && m.gaps[i] && m.gaps[i].click) { const a = f1.slice(); a[i] = ""; const r = M.grade(m, a); ok(!r.ok && r.res[i] === "mangler", o.id + ": uden startkomma nr. " + i + " er stadig rigtigt"); } }); }
   if (m.type === "stort") m.words.forEach((w, i) => { if (w.req) { const a = f1.slice(); a[i] = false; ok(!M.grade(m, a).ok, o.id + ": uden stort i ord " + i); } });
   if (m.type === "afsnit") m.gaps.forEach((g, i) => { if (g.req) { const a = f1.slice(); a[i] = false; ok(!M.grade(m, a).ok, o.id + ": uden ¶ " + i); } });
   /* klik: alle påkrævede gaps kan klikkes */
   if (m.type === "klik") m.gaps.forEach((g, i) => { if (g.req) ok(g.click, o.id + ": påkrævet tegn i mellemrum, der ikke kan klikkes (" + i + ")"); });
-  /* blandet startkomma = forkert */
-  if (m.type === "klik") { const op = m.gaps.map((g, i) => g.opt ? i : -1).filter(i => i >= 0); if (op.length >= 2) { const a = f1.slice(); a[op[0]] = ""; const r = M.grade(m, a); if (o.bane === "R4") ok(!r.ok && r.res.includes("system"), o.id + ": blandet startkomma er ikke forkert i R4"); else ok(r.ok, o.id + ": blandet valgfrit komma straffes uden for R4"); } }
-  /* tom besvarelse er låst – også i R4 med 'uden startkomma' valgt */
+  /* fælles menu: punktum foran og/men/eller/for/så (hvor facit er komma) er rigtigt; ? og punktum andre steder er forkert */
+  if (m.type === "klik" && o.bane !== "R1") m.gaps.forEach((g, i) => { if (!g.click) return;
+    const a = f1.slice(); a[i] = "?"; ok(!M.grade(m, a).ok, o.id + ": ? i mellemrum " + i + " er rigtigt");
+    const p = f1.slice(); p[i] = "."; const r = M.grade(m, p).ok; ok(r === (g.req === "," && (g.alt || []).includes(".")), o.id + ": punktum i mellemrum " + i + (r ? " godkendt uden bindeord" : " afvist foran bindeord"));
+    if (r) ok(/^\p{Lu}/u.test(M.shown(m, p, i + 1)), o.id + ": stort bogstav efter elevens punktum"); });
+  /* tom besvarelse er låst */
   ok(!M.grade(m, M.blank(m), 0).unlocked && !M.grade(m, M.blank(m), 1).unlocked, o.id + ": tom besvarelse er ikke låst");
 }
 console.log("Bank:", bank.length, "opgaver", JSON.stringify(n));
+/* v3: motoren virker med både gamle banker med (,) og nye med , – rå X_bank.json (kan stadig have (,)) */
+{ let nRaa = 0;
+  for (const f of fs.readdirSync(BANK).filter(f => /^[A-Z]_bank\.json$/.test(f))) for (const o of JSON.parse(fs.readFileSync(path.join(BANK, f), "utf8"))) {
+    if (!o.tekst || !/\(,\)/.test(o.tekst)) continue; const m = M.parse(o, nm); if (m.type !== "klik") continue;
+    const f1 = M.facit(m), ny = M.parse(Object.assign({}, o, {tekst: o.tekst.replace(/\(,\)/g, ",")}), nm);
+    ok(M.grade(m, f1).ok && JSON.stringify(f1) === JSON.stringify(M.facit(ny)), o.id + " (rå): (,) og , giver samme facit");
+    String(o.tekst).trim().split(/\s+/).forEach((t, i) => { if (/\(,\)$/.test(t) && m.gaps[i] && m.gaps[i].click) { const a = f1.slice(); a[i] = ""; ok(M.grade(m, a).res[i] === "mangler", o.id + " (rå): startkomma nr. " + i + " kan undværes"); nRaa++; } }); }
+  console.log("Rå banker: " + nRaa + " startkomma (,) tjekket som påkrævet"); }
 
 /* splejs-forklaring i R1 */
-{ const m = M.parse({bane: "R1", type: "klik", tekst: "Vi kom for sent. Bussen var kørt."}, nm); const a = M.facit(m); a[3] = ","; const r = M.grade(m, a); ok(r.res[3] === "splejs", "komma i stedet for punktum → splejs"); ok(M.shown(m, a, 4) === "bussen", "R1: lille bogstav uden punktum"); ok(M.shown(m, M.facit(m), 4) === "Bussen", "R1: stort efter punktum"); }
+/* v3 §1: komma, hvor facit er punktum mellem to helsætninger uden bindeord → godkendt, men gult */
+{ const m = M.parse({bane: "R1", type: "klik", tekst: "Vi kom for sent. Bussen var kørt."}, nm); const a = M.facit(m); a[3] = ","; const r = M.grade(m, a);
+  ok(r.res[3] === "gul" && r.ok && r.gul.length === 1 && r.gul[0] === 3 && r.wrong === 0, "R1: komma i stedet for punktum (ingen bindeord) → godkendt, gul");
+  ok(M.HVORFOR.gul === "Her kan du sætte punktum eller bruge et bindeord – det gør sætningen tydeligere.", "gul besked");
+  ok(M.shown(m, a, 4) === "bussen", "R1: lille bogstav efter komma"); ok(M.shown(m, M.facit(m), 4) === "Bussen", "R1: stort efter punktum");
+  const z = M.facit(m); z[6] = ","; ok(!M.grade(m, z).ok && M.grade(m, z).res[6] === "splejs", "R1: komma til sidst i teksten er forkert");
+  ok(M.grade(m, M.facit(m)).gul.length === 0, "R1: facit giver ingen gul"); }
+{ const m = M.parse({bane: "R1", type: "klik", tekst: "Hvor er bolden? Den lå her før."}, nm); const a = M.facit(m); a[2] = ","; ok(!M.grade(m, a).ok, "R1: komma hvor facit er ? = forkert"); }
+{ const m = M.parse({bane: "R1", type: "klik", tekst: "Det regnede. Men vi gik en tur."}, nm); const a = M.facit(m); a[1] = ","; const r = M.grade(m, a); ok(r.ok && r.res[1] === "ok" && !r.gul.length, "R1: komma foran bindeord (facit punktum) = rigtigt, ikke gult"); }
+{ const m = M.parse({bane: "R1", type: "klik", tekst: "Hun sagde: \"Vi går nu.\" Så gik hun."}, nm); ok(m.gaps.every(g => !(g.gul || []).length || g.req === "."), "R1: gul kun ved punktum"); }
+/* fælles menu: alle klik-baner har intet · komma · punktum · ? */
+for (const b of ["R1", "R2", "R3", "R4", "R5", "R9", "R10"]) ok(JSON.stringify(M.menuFor(b).map(x => x[0])) === JSON.stringify(["", ",", ".", "?"]) && M.menuFor(b).map(x => x[1]).join(",") === "intet,komma,punktum,?", "fælles menu i " + b);
+/* R2: punktum foran og/men (facit komma) = rigtigt; punktum uden bindeord = forkert; ? = forkert */
+{ const m = M.parse({bane: "R2", type: "klik", tekst: "Det regnede, men vi gik en tur. Vi var våde, vi frøs."}, nm); const f = M.facit(m);
+  const a = f.slice(); a[1] = "."; ok(M.grade(m, a).ok && M.shown(m, a, 2) === "Men", "R2: punktum foran 'men' godkendes, og 'Men' får stort");
+  const b2 = f.slice(); b2[9] = "."; ok(!M.grade(m, b2).ok && M.grade(m, b2).res[9] === "forkert", "R2: punktum uden bindeord (facit komma) = forkert");
+  const c = f.slice(); c[1] = "?"; ok(!M.grade(m, c).ok, "R2: ? foran 'men' = forkert");
+  const d = f.slice(); d[3] = "."; ok(!M.grade(m, d).ok && M.grade(m, d).res[3] === "ekstra", "R2: punktum, hvor der intet skal stå = forkert"); }
+/* startkomma kræves: (,) og , virker ens */
+{ for (const t of ["Mor sagde(,) at den var træt.", "Mor sagde, at den var træt."]) for (const b of ["R2", "R3", "R4"]) {
+    const m = M.parse({bane: b, type: "klik", tekst: t}, nm); const f = M.facit(m);
+    ok(f[1] === "," && !m.gaps[1].opt && m.needed === 1, b + " '" + t + "': startkomma er påkrævet");
+    ok(M.grade(m, f).ok && !M.grade(m, f.map(() => "")).ok && M.grade(m, f.map(() => ""), 0).res[1] === "mangler", b + ": uden startkomma = mangler (også med gammelt sys=0)");
+    ok(M.facit(m, 0)[1] === "," && M.facit(m, 1)[1] === ",", b + ": facit har startkomma uanset sys"); }
+  ok(M.plain({tekst: "Mor sagde(,) at den var træt."}) === "Mor sagde, at den var træt." && M.plain({tekst: "Mor sagde(,) at den var træt."}, 0) === "Mor sagde, at den var træt.", "plain: startkomma altid med"); }
+/* R4: intet systemvalg – grade kræver intet valg og har ingen system-koder */
+{ const m = M.parse({bane: "R4", type: "klik", tekst: "Jeg tror(,) at hun kommer. Han spurgte, om vi var klar."}, nm); const f = M.facit(m);
+  ok(!m.strict && M.grade(m, f).unlocked && M.grade(m, f).ok && M.grade(m, f).chosen, "R4: ingen systemvalg – facit afleveres og er rigtigt");
+  const a = f.slice(); a[1] = ""; const r = M.grade(m, a); ok(!r.ok && r.res[1] === "mangler" && !r.res.some(x => /^sys|system/.test(x || "")), "R4: blandet = startkomma mangler (ingen system-kode)");
+  ok(!("system" in M.HVORFOR) && !("sys-mangler" in M.HVORFOR) && !("sys-ekstra" in M.HVORFOR), "HVORFOR har ingen system-tekster"); }
 
 /* trykfejl-jagt: fejlen laves ved at fjerne et tegn/stort bogstav – aldrig komma mellem helsætninger */
 for (const b of ["R1", "R2", "R3", "R4", "R5", "R6", "R7", "R8", "R9", "R10"]) for (let seed = 1; seed <= 40; seed++) {
@@ -67,8 +110,8 @@ for (const b of ["R1", "R2", "R3", "R4", "R5", "R6", "R7", "R8", "R9", "R10"]) f
   if (t && t.bane === "R1") ok(!t.svar.some(x => x.includes(",")), "trykfejl R1 indeholder komma: " + t.facit);
 }
 ok(!nm.has("I"), "'I' er ikke et navn (R1 afslører ikke sætningsstart)");
-/* R3: blandet valgfrit komma er ikke forkert */
-{ const m = M.parse({bane: "R3", type: "klik", tekst: "Hunden(,) der fandt bolden, løb hjem. Mor sagde(,) at den var træt."}, nm); const a = M.facit(m, 1); a[m.gaps.findIndex(g => g.opt)] = ""; ok(M.grade(m, a).ok, "R3 straffer ikke blandet startkomma"); }
+/* R3: startkomma kræves også uden for R4 (v3) */
+{ const m = M.parse({bane: "R3", type: "klik", tekst: "Hunden(,) der fandt bolden, løb hjem. Mor sagde(,) at den var træt."}, nm); const a = M.facit(m, 1); a[0] = ""; ok(!M.grade(m, a).ok && M.grade(m, a).res[0] === "mangler", "R3: manglende startkomma er forkert"); }
 
 /* ---------- tekstretteren: rigtige sætninger skal være umarkerede, forkerte skal markeres ---------- */
 const T = [
@@ -96,7 +139,7 @@ const T = [
   ["R3", "Da var det for sent at nå bussen.", false],
   ["R3", "Vi bliver inde, hvis det regner.", false],
   ["R4", "Hun siger, at det regner. Han tror, at det klarer op.", false],
-  ["R4", "Hun siger at det regner. Han tror at det klarer op.", false],
+  ["R4", "Hun siger at det regner. Han tror at det klarer op.", true],     // v3: startkomma kræves
   ["R4", "Hun siger, at det regner. Han tror at det klarer op.", true],
   ["R5", "Nej, det gør jeg ikke.", false],
   ["R5", "Nej det gør jeg ikke.", true],
@@ -140,7 +183,7 @@ T.push(
   ["R1+R2", "Vi var trætte, men vi gik videre.", false], ["R5+R6", "Han råbte: »Kom nu!«", false],
   ["R7+R8", "Vi tog til Tyskland i påsken.\n\nDer mødte vi Lukas fra Berlin.", false], ["R3", "Når det regner, bliver vi inde og spiller kort.", false],
   ["R1+R2", "Mor og far var med, og de klappede hele kampen.", false], ["R1", "Jeg glemte min taske, så jeg måtte cykle hjem igen.", false],
-  ["R3+R4", "Da vi kom hjem, sagde mor at maden var klar. Hun spurgte om vi var sultne.", false], ["R1+R2", "Han sagde at du og jeg skal spille sammen.", false],
+  ["R3+R4", "Da vi kom hjem, sagde mor at maden var klar. Hun spurgte om vi var sultne.", true], ["R1+R2", "Han sagde at du og jeg skal spille sammen.", false],
   ["R1+R2", "12 drenge mødte op til træning.", false],
   ["R1", "Billetten koster 50 kr. og den kan købes i hallen.", false], ["R1", "Vi løb i 20 min. og gik så hjem.", false], ["R1", "Vi kører til Kbh. og ser byen.", false],
   ["R1", "Vi mødes kl. otte og spiser sammen.", false], ["R6", "Hun sagde: \"Vi ses i morgen.\"", false], ["R6", "»Kom nu!« råbte træneren.", false],
@@ -214,7 +257,12 @@ ok(M.saetninger("Vi kom på en 2. plads i turneringen. Kampen er lørdag den 3. 
   { const o = M.rundeOpgave(syn, 0, []), w = o.tekst.split(" ");
     const optAt = w.map((t, i) => /\(\.\)$/.test(t) ? t.replace("(.)", "") : null).filter(Boolean);
     ok(JSON.stringify(optAt) === JSON.stringify(["Søby", "træt", "regnede", "hjem", "hurtigt"]), "regel 1 mild: valgfrit punktum ved alle komma foran bindeord (fik " + JSON.stringify(optAt) + ")");
-    ok(!o.tekst.includes(","), "regel 1: R1-runden viser ingen komma");
+    ok(!o.tekst.replace(/\(,\)/g, "").includes(","), "regel 1: R1-runden viser ingen komma");
+    { const m0 = M.parse(o, NM); ok(!vis(m0, M.blank(m0)).includes(",") && !vis(m0, M.blank(m0)).includes("("), "regel 1: R1-runden viser hverken komma eller markør");
+      /* komma i R1-runden: rigtigt ved (.)-steder (det endelige tegn), neutralt ved andre komma-steder, gult ved punktum uden bindeord */
+      const f0 = M.facit(m0, 0), kk = f0.slice(); m0.gaps.forEach((g, i) => { if (g.opt || (g.alt || []).includes(",")) kk[i] = ","; });
+      const rk = M.grade(m0, kk); ok(rk.ok && !rk.gul.length, "regel 1: komma ved alle bindeord- og komma-steder i R1-runden = rigtigt");
+      const hj = w.findIndex(t => t.startsWith("Da")); ok(hj < 0 || m0.gaps.some(g => !g.req && (g.alt || []).includes(",")), "regel 1: kommaet efter ledsætningen er neutralt i R1-runden"); }
     const m = M.parse(o, NM), f = M.facit(m, 0), opt = m.gaps.map((g, i) => g.opt ? i : -1).filter(i => i >= 0);
     const a = f.slice(); opt.forEach(i => a[i] = "."); ok(M.grade(m, a, null).ok && M.grade(m, f, null).ok, "regel 1 mild: punktum overalt og intet overalt er begge rigtige");
     const k = w.findIndex(t => t.startsWith("træt")), j = o.idx[k];
@@ -269,8 +317,10 @@ ok(M.saetninger("Vi kom på en 2. plads i turneringen. Kampen er lørdag den 3. 
         ok(har >= krav[kq], K.id + " runde " + (r + 1) + ": tegnene fra runde " + (q + 1) + " (" + st.runder[q] + ") står stadig (" + har + "/" + krav[kq] + ")"); } });
   }
   { const K2 = KV.find(K => K.id === "K2"), o = M.rundeOpgave(K2, 0, []), m = M.parse(o, NM);
-    ok(K2.stortekst.runder.length === 1 && o.regler.join("+") === "R3+R4" && m.strict && o.bane === "R3", "K2: én samlet runde R3+R4 med systemvalg, logges som R3");
-    ok(!M.grade(m, M.facit(m, 1), null).unlocked && M.grade(m, M.facit(m, 1), 1).ok && M.grade(m, M.facit(m, 0), 0).ok, "K2: Aflever kræver systemvalg; begge systemer godkendes"); }
+    ok(K2.stortekst.runder.length === 1 && o.regler.join("+") === "R3+R4" && !m.strict && o.bane === "R3", "K2: én samlet runde R3+R4 uden systemvalg, logges som R3");
+    const f = M.facit(m); ok(M.grade(m, f).unlocked && M.grade(m, f).ok, "K2: facit med startkomma afleveres og er rigtigt");
+    const st0 = String(K2.stortekst.tekst).split(/\s+/).filter(t => t !== "¶" && t !== "(¶)"), sk = st0.findIndex(t => /\(,\)$/.test(t) || /^(sagde|siger|tror|troede|ved|vidste|spurgte|håber|mente),$/.test(t));
+    if (sk >= 0) { const a = f.slice(); a[sk] = ""; ok(!M.grade(m, a).ok, "K2: uden startkomma er forkert"); } }
   /* hul 10: Din tur skal handle om rammens emne */
   { const K1 = KV[0].dintur.ramme; ok(!M.omEmnet("Min hund hedder Fido, og den er meget sød. Jeg kan godt lide pizza med ost.", K1) && M.omEmnet("Træningen er flyttet til mandag, og holdet mødes klokken fem.", K1), "Din tur: tekst om noget andet afvises, tekst om emnet godkendes");
     ok(KV.every(K => M.noegleord(K.dintur.ramme).length >= 3), "Din tur: hver ramme har mindst 3 nøgleord"); }

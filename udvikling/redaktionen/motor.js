@@ -4,13 +4,12 @@
 (function (root) {
 "use strict";
 const TYPE = {R1: "klik", R2: "klik", R3: "klik", R4: "klik", R5: "klik", R6: "vaelg", R7: "stort", R8: "afsnit", R9: "vaelg", R10: "vaelg"};
-/* Valg i den lille menu pr. bane (værdi, etiket) */
-const MENU = {
-  /* intet "!" i R1: ingen opgave kræver det, og "!" efter en bydeform må ikke dømmes forkert (REVIEW_V2 hul 1) */
-  R1: [["", "intet"], [".", "punktum"], ["?", "?"]],
-  R2: [["", "intet"], [",", "komma"]]
-};
-const menuFor = b => MENU[b] || MENU.R2;
+/* v3 §1: ÉN fælles tegnmenu i alle klik-opgaver (alle baner, store tekster og holdtekster): intet · komma · punktum · ?
+   Intet "!": ingen opgave kræver det, og "!" efter en bydeform må ikke dømmes forkert (REVIEW_V2 hul 1).
+   Stort bogstav efter punktum/? sætter spillet selv (shown). */
+const MENU_ALLE = [["", "intet"], [",", "komma"], [".", "punktum"], ["?", "?"]];
+const MENU = {R1: MENU_ALLE, R2: MENU_ALLE};
+const menuFor = () => MENU_ALLE;
 const END = /[.?!]$/;
 const isUp = c => !!c && c !== c.toLowerCase() && c === c.toUpperCase();
 const upFirst = w => { const i = w.search(/\p{L}/u); return i < 0 ? w : w.slice(0, i) + w[i].toUpperCase() + w.slice(i + 1); };
@@ -76,36 +75,45 @@ function parse(o, nm) {
     const needed = words.filter(w => w.req).length;
     return {type, bane, id: o.id, words, needed};
   }
-  /* klik: R1 fjerner . ? ! efter ord; R2–R5 fjerner alle komma og (,) */
+  /* klik: R1 fjerner . ? ! efter ord; R2–R5 fjerner alle komma. Startkomma kræves (v3): "(,)" = påkrævet komma.
+     Pr. mellemrum: req = facit, opt = intet er også rigtigt, alt = andre tegn, der også er rigtige,
+     gul = godkendt, men markeret gult (komma, hvor facit er punktum mellem to helsætninger uden bindeord). */
   const words = [], gaps = [];
   let prevEnd = true;
+  const naeste = i => toks[i + 1] || "";
   toks.forEach((t, i) => {
-    let w = t, req = "", opt = false;
-    if (bane === "R1") { if (/\(\.\)$/.test(w)) { w = w.slice(0, -3); req = "."; opt = true; } else { const m = w.match(/^(.*?)([.?!])$/); if (m) { w = m[1]; req = m[2]; } } }
-    else if (/\(,\)$/.test(w)) { w = w.slice(0, -3); req = ","; opt = true; }
-    else if (/,$/.test(w)) { w = w.slice(0, -1); req = ","; }
+    let w = t, req = "", opt = false, alt = [], gul = [];
+    if (bane === "R1") {
+      /* (.) = komma foran og/men/eller/for/så i en stor tekst med en senere komma-runde: intet, punktum og komma er rigtige */
+      if (/\(\.\)$/.test(w)) { w = w.slice(0, -3); req = "."; opt = true; alt = [","]; }
+      /* (,) i en R1-runde = et komma, som en senere komma-runde bedømmer: intet og komma er neutrale */
+      else if (/\(,\)$/.test(w)) { w = w.slice(0, -3); alt = [","]; }
+      else { const m = w.match(/^(.*?)([.?!])$/); if (m) { w = m[1]; req = m[2]; } }
+      if (req === "." && !opt && i < toks.length - 1 && !PH.test(naeste(i)) && !/^["»«“”]/.test(naeste(i))) (BINDE.test(ren(naeste(i))) ? alt : gul).push(",");
+    }
+    else if (/\(,\)$/.test(w)) { w = w.slice(0, -3); req = ","; }
+    else if (/,$/.test(w)) { w = w.slice(0, -1); req = ","; if (BINDE.test(ren(naeste(i)))) alt = ["."]; }   /* punktum foran og/men/eller/for/så godkendes (regel 1) */
     const low = bane === "R1" && i > 0 && prevEnd && !(nm && nm.has(core(w)));
     words.push({base: low ? lowFirst(w) : w, lowered: low});
     const fixedEnd = /[.?!:;]$/.test(w);
-    gaps.push({req, opt, click: bane === "R1" ? true : (i < toks.length - 1 && !fixedEnd && !PH.test(w))});
+    /* R1: et komma, der står fast i teksten, er ikke et mellemrum (ellers "sent,.") */
+    gaps.push({req, opt, alt, gul, click: bane === "R1" ? !/,$/.test(w) : (i < toks.length - 1 && !fixedEnd && !PH.test(w))});
     prevEnd = bane === "R1" ? !!req && !opt : END.test(w);
   });
   const needed = gaps.filter(g => g.click && !g.opt && g.req).length;
-  /* streng systemvalg (startkomma), når runden/opgaven omfatter R4 */
-  const strict = bane === "R4" || (o.regler || []).includes("R4");
-  return {type, bane, id: o.id, words, gaps, needed, strict};
+  return {type, bane, id: o.id, words, gaps, needed};
 }
 const blank = m => m.type === "klik" ? m.gaps.map(() => "") : m.type === "vaelg" ? null : m.words.map(() => false);
 
-/* Det eleven ser: ord-tekst ud fra elevens valg (R1: stort bogstav efter . ? ! automatisk) */
+/* Det eleven ser: ord-tekst ud fra elevens valg (alle klik-baner: stort bogstav efter . ? automatisk) */
 function shown(m, ans, i) {
   const w = m.words[i];
-  if (m.type === "klik") { const prev = i > 0 ? ans[i - 1] : ""; return m.bane === "R1" && i > 0 && /[.?!]/.test(prev) ? upFirst(w.base) : w.base; }
+  if (m.type === "klik") { const prev = i > 0 ? ans[i - 1] : ""; return i > 0 && /[.?!]/.test(prev || "") ? upFirst(w.base) : w.base; }
   if (m.type === "stort") return ans[i] ? upFirst(w.t) : w.t;
   return w.t;
 }
 
-/* Facit – system 1 = med startkomma, 0 = uden */
+/* Facit. sys bruges kun ved (.)-mellemrum i R1 (0 = intet, ellers punktum); startkomma er altid med (v3) */
 function facit(m, sys) {
   if (m.type === "klik") return m.gaps.map(g => g.opt ? (sys === 0 ? "" : g.req) : g.req);
   if (m.type === "stort") return m.words.map(w => w.req);
@@ -113,73 +121,64 @@ function facit(m, sys) {
   return null;
 }
 
-/* Bedømmelse. Giver pr. mellemrum/ord: null (neutral), "ok" eller en fejlkode. */
-/* grade(model, svar, sys): sys = 1 (med startkomma) / 0 (uden) / null.
-   R4: eleven vælger system først; uden valg er Aflever låst. Valgfrie (,) bedømmes mod det valgte system.
-   Andre baner: et valgfrit (,) er rigtigt både med og uden (R3 straffer ikke blandet). */
-function grade(m, ans, sys) {
+/* Bedømmelse. Giver pr. mellemrum/ord: null (neutral), "ok", "gul" (godkendt, gul markering) eller en fejlkode.
+   grade(model, svar): startkomma kræves altid (v3 – intet systemvalg). Tredje parameter (sys) ignoreres (bagudkompatibel).
+   "gul" tæller som rigtigt (ok), men giver ingen bonus for det sted. */
+function grade(m, ans) {
   const res = [];
-  const strict = !!m.strict || m.bane === "R4";
   let placed = 0;
   if (m.type === "klik") {
-    const opts = [];
     m.gaps.forEach((g, i) => {
       const a = ans[i] || "";
       if (g.click && a) placed++;
       if (!g.click) { res.push(null); return; }
-      if (g.opt) { opts.push(i); res.push(null); return; }
       if (a === g.req) res.push(g.req ? "ok" : null);
+      else if (!a && g.opt) res.push(null);
+      else if ((g.alt || []).includes(a)) res.push(g.req ? "ok" : null);
+      else if ((g.gul || []).includes(a)) res.push("gul");
       else if (!g.req) res.push("ekstra");
       else if (!a) res.push("mangler");
       else if (a === "," && /[.?!]/.test(g.req)) res.push("splejs");
       else res.push("forkert");
     });
-    const on = opts.filter(i => ans[i] && ans[i] === m.gaps[i].req), off = opts.filter(i => !ans[i]), bad = opts.filter(i => ans[i] && ans[i] !== m.gaps[i].req);
-    bad.forEach(i => res[i] = "forkert");
-    if (strict && (sys === 1 || sys === 0)) { on.forEach(i => res[i] = sys ? "ok" : "sys-ekstra"); off.forEach(i => res[i] = sys ? "sys-mangler" : null); }
-    else if (strict && on.length && off.length) { (on.length <= off.length ? on : off).forEach(i => res[i] = "system"); (on.length <= off.length ? off : on).forEach(i => res[i] = res[i] || null); }
-    else on.forEach(i => res[i] = "ok");
   } else if (m.type === "stort") {
     m.words.forEach((w, i) => { const a = !!ans[i]; if (a) placed++; res.push(a === w.req ? (w.req ? "ok" : null) : w.req ? "stort-mangler" : "stort-ekstra"); });
   } else if (m.type === "afsnit") {
     m.gaps.forEach((g, i) => { const a = !!ans[i]; if (a) placed++; if (!g.click || g.opt) { res.push(a && g.opt ? "ok" : null); return; } res.push(a === g.req ? (g.req ? "ok" : null) : g.req ? "afsnit-mangler" : "afsnit-ekstra"); });
   }
-  const wrong = res.filter(r => r && r !== "ok").length;
-  const nOpt = m.type === "klik" ? m.gaps.filter(g => g.click && g.opt).length : 0;
-  const need = m.type === "afsnit" ? 1 : Math.max(m.needed ? 1 : 0, Math.ceil(0.6 * (m.needed + (strict && sys === 1 ? nOpt : 0))));
-  const chosen = !strict || sys === 1 || sys === 0;
-  return {ok: wrong === 0, res, wrong, placed, need, chosen, unlocked: chosen && placed >= need};
+  const wrong = res.filter(r => r && r !== "ok" && r !== "gul").length;
+  const gul = res.map((r, i) => r === "gul" ? i : -1).filter(i => i >= 0);
+  const need = m.type === "afsnit" ? 1 : Math.max(m.needed ? 1 : 0, Math.ceil(0.6 * m.needed));
+  return {ok: wrong === 0, res, wrong, placed, need, gul, chosen: true, unlocked: placed >= need};
 }
 const HVORFOR = {
   mangler: "Her mangler et tegn.",
   ekstra: "Her skal der ikke stå noget.",
   forkert: "Her skal der stå et andet tegn.",
   splejs: "Her slutter en sætning. Prøv et andet tegn.",
-  system: "Vælg ét system og hold det: startkomma alle steder eller ingen steder.",
-  "sys-mangler": "Du har valgt startkomma. Mangler der et her?",
-  "sys-ekstra": "Du har valgt uden startkomma. Hører dette komma til systemet?",
+  gul: "Her kan du sætte punktum eller bruge et bindeord – det gør sætningen tydeligere.",
   "stort-mangler": "Skal dette ord have stort begyndelsesbogstav?",
   "stort-ekstra": "Dette ord skal skrives med lille.",
   "afsnit-mangler": "Her skifter teksten – tid, sted, person eller emne.",
   "afsnit-ekstra": "Her hænger teksten sammen – intet nyt afsnit."
 };
 /* Hjælp fra butikken: ét sted, hvor der SKAL stå noget, som eleven ikke har sat (siger ikke hvilket tegn) */
-function tip(m, ans, rnd, sys) {
-  const r = grade(m, ans, sys), c = [];
-  r.res.forEach((x, i) => { if (x === "mangler" || x === "sys-mangler" || x === "stort-mangler" || x === "afsnit-mangler") c.push(i); });
+function tip(m, ans, rnd) {
+  const r = grade(m, ans), c = [];
+  r.res.forEach((x, i) => { if (x === "mangler" || x === "stort-mangler" || x === "afsnit-mangler") c.push(i); });
   if (!c.length) return -1;
   return c[Math.floor((rnd || Math.random)() * c.length)];
 }
-/* Facit som ren tekst (til trykfejl-jagt). sys 0 = uden valgfrie komma */
-function plain(o, sys) {
-  return String(o.tekst).replace(/\s*\(¶\)\s*|\s*¶\s*/g, " ").replace(/\(,\)/g, sys ? "," : "").replace(/\s+/g, " ").trim();
+/* Facit som ren tekst (til trykfejl-jagt og spor). Startkomma er altid med (v3); sys ignoreres */
+function plain(o) {
+  return String(o.tekst).replace(/\s*\(¶\)\s*|\s*¶\s*/g, " ").replace(/\(,\)/g, ",").replace(/\s+/g, " ").trim();
 }
 
 /* ---------- Stor tekst: korrekturrunder ----------
    Kategorier: E = . ? ! (R1), C = komma (R2–R5), K = store bogstaver (R7), P = afsnit (R8).
    Runde r: tidligere runders tegn står rettet, senere runders fjernes, den aktuelle er opgaven.
    R1 før en komma-runde: hvert komma foran og/men/eller/for/så bliver "(.)" =
-   både intet og punktum er rigtigt. valg = indeks (i hele teksten) hvor eleven valgte punktum:
+   intet, punktum og komma er rigtige; alle andre kommaer bliver "(,)" = intet og komma er neutrale (bedømmes i komma-runden). valg = indeks (i hele teksten) hvor eleven valgte punktum:
    dér står punktum + stort bogstav i de næste runder, og kommaet udgår af komma-runden. */
 const KAT = {R1: "E", R2: "C", R3: "C", R4: "C", R5: "C", R7: "K", R8: "P"};
 const BINDE = /^(og|men|eller|for|så)$/i;
@@ -203,7 +202,8 @@ function rundeTekst(st, r, valg) {
     if (vs.has(i)) t = t.replace(/(\(,\)|,)$/, "") + ".";   /* elevens punktum står rettet; kommaet udgår af komma-runden */
     else if (later.has("C") && kat !== "C") {
       const optP = cur === "R1" && kommaFoerBindeord(full, i);
-      t = t.replace(/(\(,\)|,)$/, "") + (optP ? "(.)" : "");
+      const k = /(\(,\)|,)$/.test(t);
+      t = t.replace(/(\(,\)|,)$/, "") + (optP ? "(.)" : k && cur === "R1" ? "(,)" : "");
     } else if (kat !== "C") t = t.replace(/\(,\)$/, ",");
     if (efterValg) t = upFirst(t);
     toks.push(t); idx.push(i);
@@ -229,7 +229,7 @@ function trykfejl(bank, bane, rnd) {
   const pool = bank.filter(o => o.bane === src && o.tekst);
   const sents = [];
   for (const o of pool) {
-    const t = plain(o, 0), ss = t.match(/[^.?!]+[.?!]/g) || [];
+    const t = plain(o), ss = t.match(/[^.?!]+[.?!]/g) || [];
     ss.forEach((s, k) => { s = s.trim(); const n = s.split(" ").length; if (n >= 3 && n <= 11) sents.push({s, o, next: (ss[k + 1] || "").trim()}); });
   }
   const shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -263,7 +263,7 @@ const ci = alt => alt.split("|").map(w => "[" + w[0].toUpperCase() + w[0] + "]" 
 const REGLER_FOR = {R9: ["R2", "R3"], R10: ["R1", "R5"]};
 /* Punktum der IKKE afslutter en sætning: ordenstal/datoer (2. plads), forkortelser (kr., kl., Kbh.) og forbogstaver (H. C.) */
 const FORK = /(^|[^\p{L}])(kl|fx|bl\.a|osv|ca|nr|evt|mht|dvs|f\.eks|pga|o\.l|tlf|s|kr|min|sek|t|km|m|kg|g|l|stk|kbh|d|jf|etc|mv|inkl|ekskl|vha|ift|bl|sml|ml|cm|mm|ang|vedr|mvh|hhv|resp|bd|nb|ps|jan|feb|mar|apr|jun|jul|aug|sep|sept|okt|nov|dec|man|tir|ons|tor|fre|lør|søn)\.$/iu;
-function ikkeSlut(before) { return /\d\.$/.test(before) || FORK.test(before) || /(^|\s)\p{Lu}\.$/u.test(before); }
+function ikkeSlut(before) { return /\d\.$/.test(before) || FORK.test(before) || /(^|[\s.])\p{Lu}\.$/u.test(before); }   /* forbogstav: H.C., A.P. */
 /* Antal sætninger (slut-tegn efterfulgt af mellemrum/slut), uden ordenstal og forkortelser */
 function saetninger(t) { t = String(t || ""); let n = 0; for (const m of t.matchAll(/[.?!]["»”]?(?=\s|$)/g)) { if (m[0][0] === "." && ikkeSlut(t.slice(0, m.index + 1)) && /\s+\p{Ll}/u.test(t.slice(m.index + 1, m.index + 4))) continue; n++; } return n; }
 function tekstretter(tekst, bane, navne) {
@@ -328,14 +328,13 @@ function tekstretter(tekst, bane, navne) {
       add(st, st + m2[1].length, "Begynder sætningen med en ledsætning? Hvor slutter den – og hvilket tegn passer der?");
     }
   }
-  /* R4: startkomma – samme system i hele teksten (kun efter sige/tro-verber) */
+  /* R4: startkomma kræves i spillet (v3) – spørger ved at/om + grundled efter sige/tro-verber uden komma */
   if (set.has("R4")) {
     /* kun at/om + grundled (ledsætning) – ikke navneform ("håber at vinde") */
     const G = "(?:jeg|du|han|hun|vi|I|de|den|det|der|man|min|mit|mine|hans|hendes|deres|vores|din|dit|\\p{Lu}\\p{L}*)(?![\\p{L}])";
-    const withC = [...t.matchAll(re("(?<![\\p{L}])(" + SIGE + "),\\s+(at|om)\\s+" + G))], without = [...t.matchAll(re("(?<![\\p{L}])(" + SIGE + ")\\s+(at|om)\\s+" + G))];
-    if (withC.length && without.length) {
-      const few = withC.length <= without.length ? withC : without;
-      for (const x of few) add(x.index, x.index + x[0].length, "Bruger du startkomma det ene sted og ikke det andet? Vælg ét system.");
+    for (const x of t.matchAll(re("(?<![\\p{L}])(" + SIGE + ")\\s+(at|om)\\s+" + G))) {
+      const s = x.index + x[0].length - x[0].slice(x[1].length).trimStart().length;
+      add(s, s + x[2].length, "Vi bruger altid startkomma i spillet. Mangler der et komma foran '" + x[2] + "'?");
     }
   }
   /* R5: svarord der står for sig selv (Ja, nej, jo) */
@@ -350,7 +349,8 @@ function tekstretter(tekst, bane, navne) {
     const Q = "[\"»”]";
     for (m of t.matchAll(re("\\.(" + Q + ")\\s+(" + ANF + ")\\b", "i"))) add(m.index, m.index + 1, "Kommer '" + m[2] + "' efter replikken? Hvilket tegn står så inde i anførselstegnet?");
     for (m of t.matchAll(re("(\\p{L})(" + Q + ")\\s+(" + ANF + ")\\b", "i"))) add(m.index + 1, m.index + 2, "Mangler der et tegn inde i anførselstegnet?");
-    for (m of t.matchAll(re("(" + Q + "),\\s+(" + ANF + ")\\b", "i"))) add(m.index + 1, m.index + 2, "Står kommaet det rigtige sted – inden for eller uden for anførselstegnet?");
+    /* komma uden for anførselstegnet ("…", sagde hun) er også tilladt (DSN "De små tegn", VIDEN §4) – derfor kun et neutralt spørgsmål */
+    for (m of t.matchAll(re("(" + Q + "),\\s+(" + ANF + ")\\b", "i"))) add(m.index + 1, m.index + 2, "Kommaet må gerne stå uden for anførselstegnet. I spillets tekster står det inden for – vil du flytte det?");
     for (m of t.matchAll(re("[?!,](" + Q + ")\\s+(" + ANF.replace(/(^|\|)(\w)/g, (a, p, c) => p + c.toUpperCase()) + ")\\b"))) { const s = m.index + m[0].length - m[2].length; add(s, s + m[2].length, "Skal den anførende sætning efter replikken begynde med stort eller lille?"); }
     for (m of t.matchAll(re("\\b(" + ANF + ")\\s+(" + Q + ")", "i"))) add(m.index, m.index + m[1].length, "Står den anførende sætning før replikken? Hvilket tegn passer så foran anførselstegnet?");
     for (m of t.matchAll(re(":\\s*" + Q + "(\\p{Ll})"))) add(m.index + m[0].length - 1, m.index + m[0].length, "Hvordan begynder replikken – med stort eller lille?");
@@ -434,6 +434,6 @@ function kopi(tekst, kilder) {
   return mine.filter(x => src.has(x)).length / mine.length;
 }
 
-const API = {noegleord, omEmnet, navnesaet, rundeOpgave, rundeTekst, rundeValg, kommaFoerBindeord, KAT, PH, volapyk, kodeOK, kopi, saetninger, TYPE, MENU, menuFor, names, parse, blank, shown, facit, grade, HVORFOR, tip, plain, trykfejl, tekstretter, upFirst, lowFirst};
+const API = {MENU_ALLE, noegleord, omEmnet, navnesaet, rundeOpgave, rundeTekst, rundeValg, kommaFoerBindeord, KAT, PH, volapyk, kodeOK, kopi, saetninger, TYPE, MENU, menuFor, names, parse, blank, shown, facit, grade, HVORFOR, tip, plain, trykfejl, tekstretter, upFirst, lowFirst};
 if (typeof module !== "undefined" && module.exports) module.exports = API; else root.MOTOR = API;
 })(typeof window !== "undefined" ? window : this);

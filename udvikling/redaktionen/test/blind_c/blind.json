@@ -1,0 +1,291 @@
+{
+"korrekte": [
+"Vi mødes den 3. maj ved hallen.",
+"Holdet sluttede på en 4. plads, men alle var glade.",
+"Hun bor på Vestergade nr. 12 i Kolding.",
+"Vi skal bl.a. have kage, når vi kommer hjem.",
+"Toget kører kl. 7.30 fra Vejle, så vi skal tidligt op.",
+"Billetten koster ca. 80 kr., hvis man køber den i døren.",
+"\"Jeg kommer nu,\" sagde Emma.",
+"\"Hvor er du?\" råbte far fra køkkenet.",
+"Mor sagde: \"Husk at tage en jakke med.\"",
+"Min moster, der bor i Aarhus, kommer på besøg i weekenden.",
+"Drengen, som vandt løbet, fik en pokal.",
+"Den film, vi så i går, var alt for lang.",
+"Jeg ved ikke, om hun kommer i morgen.",
+"Hvis det regner i morgen, bliver kampen aflyst.",
+"Når vi har spist, går vi en tur ved stranden.",
+"Selvom jeg var træt, gik jeg til træning.",
+"Vi blev hjemme, fordi det stormede.",
+"Læreren sagde, at vi skulle aflevere opgaven på fredag.",
+"Jeg spiller fodbold, og min søster går til håndbold.",
+"Vi ville tage til Odense, men toget var aflyst.",
+"Skal vi spise pizza, eller vil du hellere have burger?",
+"Hun var syg, så hun blev hjemme fra skole.",
+"Jeg tog jakken på og gik ud i regnen.",
+"Vi købte æbler, pærer og bananer i Netto.",
+"Det var den bedste dag, jeg nogensinde har haft.",
+"Min bror, som er 16 år, har lige fået knallert, og han kører i skole hver dag.",
+"Da vi kom til Esbjerg, regnede det, men vi gik alligevel ned til havnen.",
+"Jeg tror, at det bliver sjovt, når hele klassen tager til Legoland.",
+"Bogen handler om en pige, der flytter til Grønland, fordi hendes mor får nyt job.",
+"Alle, der vil med på turen, skal skrive sig på listen.",
+"Det er svært at vide, hvem der har ret.",
+"Han løb hurtigere, end jeg havde troet.",
+"Vi arbejder som frivillige i klubben om lørdagen.",
+"Hun er lige så høj som sin far.",
+"Efter skole spiller vi computer hos Mads.",
+"Den 24. december spiser vi and hos mormor i Fredericia.",
+"Kan du hjælpe mig med lektierne i aften?",
+"Ja, jeg kommer gerne til din fest.",
+"Sara, kan du lukke vinduet?",
+"Mens far lavede mad, dækkede jeg bord, og min lillebror så tv."
+],
+"fejl": [
+[
+"Jeg tror at hun kommer i morgen.",
+[
+"k@at"
+]
+],
+[
+"Hvis vinden lægger sig sejler vi ud.",
+[
+"k@sejler"
+]
+],
+[
+"Vi blev hjemme fordi det stormede.",
+[
+"k@fordi"
+]
+],
+[
+"Når vi har spist går vi en tur.",
+[
+"k@går"
+]
+],
+[
+"Drengen som vandt løbet fik en pokal.",
+[
+"k@som",
+"k@fik"
+]
+],
+[
+"Jeg spiller fodbold og min søster går til håndbold.",
+[
+"k@og"
+]
+],
+[
+"Vi ville tage til Odense men toget var aflyst.",
+[
+"k@men"
+]
+],
+[
+"Hun var syg så hun blev hjemme.",
+[
+"k@så"
+]
+],
+[
+"Jeg ved ikke om hun kommer.",
+[
+"k@om"
+]
+],
+[
+"Selvom jeg var træt gik jeg til træning.",
+[
+"k@gik"
+]
+],
+[
+"Min moster der bor i Aarhus kommer på besøg.",
+[
+"k@der",
+"k@kommer"
+]
+],
+[
+"Læreren sagde at vi skulle aflevere på fredag.",
+[
+"k@at"
+]
+],
+[
+"Det er svært at vide hvem der har ret.",
+[
+"k@hvem"
+]
+],
+[
+"Vi købte æbler pærer og bananer.",
+[
+"k@pærer"
+]
+],
+[
+"Vi købte æbler, pærer, og bananer.",
+[
+"o@og"
+]
+],
+[
+"Jeg tog jakken på, og gik ud i regnen.",
+[
+"o@og"
+]
+],
+[
+"Jeg kan godt lide, at spille fodbold.",
+[
+"o@at"
+]
+],
+[
+"Han gik hjem, for at spise.",
+[
+"o@for"
+]
+],
+[
+"Efter skole, spiller vi computer.",
+[
+"o@spiller"
+]
+],
+[
+"Hun er lige så høj, som sin far.",
+[
+"o@som"
+]
+],
+[
+"jeg glæder mig til ferien.",
+[
+"stort"
+]
+],
+[
+"Vi skal til Aarhus i morgen",
+[
+"slut"
+]
+],
+[
+"Kommer du til festen på lørdag.",
+[
+"spm"
+]
+],
+[
+"Hvor bor du henne.",
+[
+"spm"
+]
+],
+[
+"Filmen var slut, vi gik hjem.",
+[
+"gul"
+]
+],
+[
+"Jeg var træt, jeg gik i seng.",
+[
+"gul"
+]
+],
+[
+"Da vi kom hjem var der ingen.",
+[
+"k@var"
+]
+],
+[
+"Bogen som jeg læste var spændende.",
+[
+"k@som",
+"k@var"
+]
+],
+[
+"Jeg synes at matematik er svært men jeg øver mig.",
+[
+"k@at",
+"k@men"
+]
+],
+[
+"Fordi bussen var forsinket kom vi for sent til skole.",
+[
+"k@kom"
+]
+],
+[
+"Mens far lavede mad dækkede jeg bord.",
+[
+"k@dækkede"
+]
+],
+[
+"Jeg håber at du får en god dag.",
+[
+"k@at"
+]
+],
+[
+"Hun spurgte om jeg ville med i biografen.",
+[
+"k@om"
+]
+],
+[
+"Vi tager til stranden hvis det bliver solskin.",
+[
+"k@hvis"
+]
+],
+[
+"Alle der vil med skal skrive sig på listen.",
+[
+"k@der",
+"k@skal"
+]
+],
+[
+"Han løb hurtigere end jeg havde troet.",
+[
+"k@end"
+]
+],
+[
+"Sara kan du lukke vinduet?",
+[
+"k@kan"
+]
+],
+[
+"Ja jeg kommer gerne.",
+[
+"k@jeg"
+]
+],
+[
+"Vi skal, have pizza i aften.",
+[
+"o@have"
+]
+],
+[
+"Det var den bedste dag jeg har haft.",
+[
+"k@jeg"
+]
+]
+]
+}

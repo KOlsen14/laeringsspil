@@ -59,12 +59,12 @@ textarea{min-height:160px;line-height:1.6;resize:vertical}
 .gap:not(.c){border-color:transparent}
 /* touch: trykfladen er mindst 24 px (WCAG 2.5.8), men fylder visuelt som et smalt mellemrum (negativ margen) */
 @media (pointer:coarse){.gap{min-width:24px;min-height:24px;margin:0 -7px;position:relative;z-index:1;background:radial-gradient(circle at 50% 88%,color-mix(in srgb,var(--muted) 55%,transparent) 1.5px,transparent 2px)}.gap.c:hover,.gap.c:focus-visible,.gap.c.st-tip{min-width:24px}.gap{min-width:24px}.gap.set,.gap.st-ok,.gap.st-bad{margin:0 1px}}
-.sysbox{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 10px}
-.sysbox button[aria-pressed=true]{background:#ffd84d;color:#1d2b53}
 .menu.sheet{position:fixed;left:0;right:0;bottom:0;max-width:none;border-radius:16px 16px 0 0;justify-content:center;padding:10px 10px calc(10px + env(safe-area-inset-bottom))}
 .menu.sheet button{min-width:64px;min-height:48px}
 .st-ok{background:var(--okbg)!important;border-color:var(--ok)!important;border-style:solid!important;color:var(--ok)!important}
-.gap.st-ok,.gap.st-bad{min-width:18px}
+.gap.st-ok,.gap.st-bad,.gap.st-gul{min-width:18px}
+.st-gul{background:var(--hint)!important;border-color:#c99a06!important;border-style:solid!important;color:var(--ink)!important}
+.fb .gulnote{margin:6px 0 0;padding:6px 8px;border-radius:8px;background:var(--hint);border:2px solid #c99a06}
 .st-bad{background:var(--badbg)!important;border-color:var(--bad)!important;border-style:solid!important;animation:wob .4s}
 .st-tip{box-shadow:0 0 0 4px #ffd84d}
 .gap .gh{opacity:.5}
@@ -135,6 +135,19 @@ body.lag{overflow:hidden}
 .clue b{white-space:nowrap}
 .kvh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px;border-bottom:2px solid var(--soft);padding-bottom:4px}
 .kvh h3{margin:0}
+/* v3 §4: quest-ur og Sætningssmeden */
+.jagthud{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:6;background:#1d2b53;color:#fff;border:3px solid #ffd84d;border-radius:999px;padding:4px 14px;font-weight:900;font-size:18px;pointer-events:none}
+.smkrav{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 8px}
+.del{border-radius:6px;padding:1px 3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.smkrav .del,.smleg .del{display:inline-block;padding:2px 10px;border:2px solid var(--edge);font-weight:800;font-size:15px}
+.del.HS{background:light-dark(#d6ecff,#1c3552)}.del.HS-sideordnet{background:light-dark(#d4f5ee,#17403a)}
+.del.LS{background:light-dark(#ffe2c2,#4a3016)}.del.LS-indskudt{background:light-dark(#ecdcff,#33244d)}
+.plus{color:var(--muted)}
+.smtxt{font-size:21px;line-height:2}
+.mark.fejl{color:#fff;background:var(--bad);border-radius:4px;padding:0 3px}
+.mark.spm{background:#ffd84d;color:#1d2b53;border-radius:4px;padding:0 3px}
+.smres li.fejl{color:var(--bad);font-weight:700}.smres li.spm{list-style:"❓ "}
+#smText{min-height:90px}
 @media (max-width:600px){#cv{height:56vh;min-height:300px}.cvbtn{gap:4px}.cvbtn button,.cvbtn .kvpill{min-height:40px;padding:4px 8px;font-size:14px}.gaade{padding:8px 10px}.whud .pill{font-size:14px}.layer{padding:8px 8px 40px}.lbox{padding:10px}h2{font-size:28px}}
 </style>
 </head>
@@ -171,6 +184,7 @@ body.lag{overflow:hidden}
       <canvas id="cv" tabindex="0" aria-label="Byen Havnstrup set oppefra. Gå med piletasterne eller WASD, eller klik på et sted for at gå derhen. Undersøg med E, Enter eller mellemrum." aria-describedby="gaade"></canvas>
       <div class="cvbtn"><span class="kvpill" id="kvNavn">Havnstrup</span><button id="bNote" title="Notesbog (N)">📓 Notesbog</button><button id="bMini" title="Kort over byen (M)" aria-pressed="false">🗺️ Kort</button><button id="bHelp" title="Sådan spiller du">❔</button></div>
       <div class="prompt" id="prompt" hidden><button id="bAct"></button></div>
+      <div class="jagthud" id="jagtHud" hidden role="timer"></div>
     </div>
     <div class="gaade" id="gaade" role="status"><span class="ic" id="gIc">🕵️</span><div><small id="gTit">Gåden</small><p id="gTxt"></p></div></div>
     <p class="styr" id="styr">Gå: piletaster eller WASD – eller klik/tryk der, hvor du vil hen. Undersøg: E, Enter eller mellemrum. 📓 N · 🗺️ M</p>
@@ -179,7 +193,7 @@ body.lag{overflow:hidden}
 
   <section id="sShop" hidden>
     <div class="row sp"><h2>Butikken</h2><button id="shBack">← Tilbage til byen</button></div>
-    <div class="card"><div class="row"><span id="shAv"></span><p class="sub">Køb med mønter. Mønter får du for rigtige tekster (niveau 1/2/3 = 5/8/10), spor, den store tekst, låse, øvehjørnet og Din tur.</p></div></div>
+    <div class="card"><div class="row"><span id="shAv"></span><p class="sub">Køb med mønter. Mønter får du for rigtige tekster (niveau 1/2/3 = 5/8/10), spor, den store tekst, låse, øvehjørnet, Din tur, quests (★) og Sætningssmeden (⚒).</p></div></div>
     <div id="shop"></div>
   </section>
 </div>
@@ -209,6 +223,19 @@ body.lag{overflow:hidden}
     <div id="wOut"></div>
   </div>
 </section>
+<section id="sSmed" class="layer" hidden>
+  <div class="card">
+    <span class="kunde" id="smKunde">⚒️ Sætningssmeden</span>
+    <h3>Smed en sætning</h3>
+    <div class="smkrav" id="smKrav"></div>
+    <p id="smTask" style="font-weight:700"></p>
+    <p class="sub" id="smTip"></p>
+    <label style="margin-top:8px">Din sætning<textarea id="smText" spellcheck="false" maxlength="400"></textarea></label>
+    <p class="err" id="smErr"></p>
+    <div class="row"><button class="main" id="smCheck">Smed sætningen ⚒️</button><button id="smBack">← Byen</button></div>
+    <div id="smOut"></div>
+  </div>
+</section>
 <div id="ov" hidden><div class="card" id="md"></div></div>
 <div class="flash" id="flash" style="opacity:0"></div>
 
@@ -220,7 +247,11 @@ body.lag{overflow:hidden}
 /*VERDEN*/
 </script>
 <script>
-{
+/*SAETNING*/
+</script>
+<script>
+/* IIFE (REVIEW_V3 A2): intet af spillets funktioner eller tilstand ligger på window, så de ikke kan kaldes fra konsollen */
+(function () {
 "use strict";
 /* ---------- data (indsat af build.py, kodet så facit ikke står i kildeteksten) ---------- */
 const RAW = "__DATA__";
@@ -235,6 +266,8 @@ const BANK = D.bank || [], H = D.historie && D.historie.kapitler && D.historie.k
 const KV = (D.verden && D.verden.kvarterer) || [];
 const TEST = /*TEST*/ /[?&]test=1/.test(location.search) || /*/TEST*/ false;
 /* Din tur er altid til for eleverne. URL-parameteren dintur (fra/kort) virker KUN i testversionen */
+/* Sætningssmeden er et trin i missionen (efter den store tekst). URL-parameteren smed=fra virker KUN i testversionen */
+const SMED_TIL = /*TEST*/ !(TEST && /[?&]smed=fra/.test(location.search)) && /*/TEST*/ true;
 const DINTUR = /*TEST*/ (TEST && (location.search.match(/[?&]dintur=(fra|kort)/) || [])[1]) || /*/TEST*/ "til";
 
 /* ---------- kvarterer, regler, hvorfor-kort ---------- */
@@ -247,16 +280,16 @@ const VERDENER = [
 ];
 const BANER = [
   {b: "R1", navn: "Sætningsgrænser", v: 0}, {b: "R2", navn: "Komma mellem helsætninger", v: 0},
-  {b: "R3", navn: "Komma efter ledsætning", v: 1}, {b: "R4", navn: "Startkomma", v: 1},
+  {b: "R3", navn: "Komma efter ledsætning", v: 1}, {b: "R4", navn: "Startkomma – sæt det hver gang", v: 1},
   {b: "R5", navn: "Opremsning og særlige led", v: 2}, {b: "R6", navn: "Replikker", v: 2},
   {b: "R7", navn: "Store bogstaver", v: 3}, {b: "R8", navn: "Afsnit", v: 3},
   {b: "R9", navn: "Sætningsværkstedet", v: 4}, {b: "R10", navn: "Tegn og betydning", v: 4}
 ];
 const HVORFOR = {
-  R1: ["En sætning er en hel tanke. Den slutter med punktum, spørgsmålstegn eller udråbstegn.", "Næste sætning begynder med stort – det sætter spillet selv, når du har sat tegnet.", "Vi kom for sent. Bussen var kørt."],
+  R1: ["En sætning er en hel tanke. Den slutter med punktum, spørgsmålstegn eller udråbstegn.", "Næste sætning begynder med stort – det sætter spillet selv. Komma mellem to hele sætninger uden bindeord bliver gult: godkendt, men punktum eller et bindeord er tydeligere.", "Vi kom for sent. Bussen var kørt. · Vi kom for sent, for bussen var kørt."],
   R2: ["Når og, men, eller, for eller så binder to hele sætninger sammen, sætter du komma foran bindeordet.", "En hel sætning har sit eget grundled og udsagnsled. Kommer der ikke et nyt grundled, er der intet komma.", "Det regnede, men vi gik en tur. · Hun købte en is og spiste den."],
   R3: ["En ledsætning kan ikke stå alene. Den begynder tit med da, når, hvis, fordi, selvom eller mens.", "Står ledsætningen først, sætter du komma, hvor den slutter.", "Hvis det regner, bliver vi inde."],
-  R4: ["Komma foran en ledsætning hedder startkomma. Det er valgfrit.", "Men du skal vælge ét system og holde det i hele teksten: komma alle steder eller ingen steder.", "Jeg tror, at hun kommer. · Jeg tror at hun kommer."],
+  R4: ["Komma foran en ledsætning hedder startkomma. Sæt det hver gang – foran at, om, som, der, når, hvis, fordi …", "Vi bruger altid startkomma i spillet (det er korrekt efter Sprognævnet – uden startkomma er også tilladt i dansk, men ikke her).", "Jeg tror, at hun kommer. · Hun spurgte, om vi var klar."],
   R5: ["Sæt komma mellem led i en opremsning – men ikke foran det sidste og.", "Komma om tiltale (Kom her, Sara) og efter ja og nej, når de står for sig selv.", "Vi skal bruge mel, sukker, æg og smør. · Nej, det gør jeg ikke."],
   R6: ["Replikker står i anførselstegn. Står den anførende sætning før, sætter du kolon, og replikken begynder med stort.", "Står den efter, bliver punktum til komma inde i anførselstegnet. Spørgsmålstegn og udråbstegn bliver.", "Hun sagde: \"Jeg kommer nu.\" · \"Jeg kommer nu,\" sagde hun."],
   R7: ["Stort bogstav: første ord i en sætning og navne på personer, byer, lande, gader og firmaer.", "Lille bogstav: ugedage, måneder, højtider, sprog og nationaliteter.", "På mandag kører Sara til Vejle for at holde jul."],
@@ -271,52 +304,69 @@ const TING_IC = {opslagstavle: "📌", seddel: "📄", "bænk": "🪑", skilt: "
 
 /* ---------- lagring (kun i browseren; alt i try/catch) ---------- */
 let LS = "rv-gaest", SV;
-const freshBy = () => ({pos: null, k: {}});
-const fresh = () => ({coins: 0, stars: {}, lvl: {}, hist: {}, seen: [], tips: 0, kl: 8, sound: true, look: {cap: "blaa", glas: "ingen", kop: "hvid"}, owned: ["blaa", "ingen", "hvid"], story: {intro: false, kap: {}, spor: {}, laas: {}, slut: false}, by: freshBy()});
+const freshBy = () => ({pos: null, k: {}, q: {}, lille: {}});
+const fresh = () => ({coins: 0, stars: {}, lvl: {}, hist: {}, seen: [], tips: 0, kl: 8, sound: true, look: {cap: "blaa", glas: "ingen", kop: "hvid"}, owned: ["blaa", "ingen", "hvid"], maerker: {}, akt: 0, story: {intro: false, kap: {}, spor: {}, laas: {}, slut: false}, by: freshBy()});
 function loadSV() { let s = null; try { s = JSON.parse(localStorage.getItem(LS) || "null"); } catch (e) { s = null; } SV = Object.assign(fresh(), s || {}); SV.story = Object.assign(fresh().story, SV.story || {}); SV.by = Object.assign(freshBy(), SV.by || {}); }
 function saveLocal() { try { localStorage.setItem(LS, JSON.stringify(SV)); } catch (e) {} }
-function save() { saveLocal(); if (typeof S !== "undefined" && S.token) pushSoon(); OBJ = null; }
+/* akt: gemningstæller – ved lige point vinder den stilling, der er gemt flest gange (se flet og sql/v3_flet_fremskridt.sql) */
+function save() { SV.akt = (+SV.akt || 0) + 1; saveLocal(); if (typeof S !== "undefined" && S.token) pushSoon(); OBJ = null; }
 /* ---------- fremskridt på serveren (kun loggede ind; gæster bruger localStorage) ---------- */
-const PROG_KEYS = ["coins", "stars", "lvl", "hist", "tips", "kl", "sound", "look", "owned", "story", "by"];
+const PROG_KEYS = ["coins", "stars", "lvl", "hist", "tips", "kl", "sound", "look", "owned", "maerker", "story", "by", "akt"];
 function progOf(o) { const p = {}; PROG_KEYS.forEach(k => { if (o[k] != null) p[k] = o[k]; }); return p; }
 /* hvor langt er eleven nået: låse vægter mest, så fundne steder og runder */
-const point = o => { const b = (o && o.by && o.by.k) || {}; let n = Object.values((o && o.story && o.story.laas) || {}).filter(Boolean).length * 100; for (const k of Object.values(b)) n += Object.keys(k.fundet || {}).length * 3 + (k.st || 0) * 2 + (k.dt ? 2 : 0) + (k.ank ? 1 : 0); return n; };
+const point = o => { const b = (o && o.by && o.by.k) || {}; let n = Object.values((o && o.story && o.story.laas) || {}).filter(Boolean).length * 100; for (const k of Object.values(b)) n += Object.keys(k.fundet || {}).length * 3 + (k.st || 0) * 2 + (k.dt ? 2 : 0) + (k.sm ? 2 : 0) + (k.ank ? 1 : 0); return n; };
+/* lige point: akt, derefter et mål, der ikke falder ved normalt spil (stjerner + ejede ting + baner med niveau + mærker).
+   Samme regel som serveren (rv_ny_vinder) og mocken: den nye vinder kun, hvis den ikke er bagud. */
+const fremMaal = o => Object.values((o && o.stars) || {}).reduce((s, v) => s + (typeof v === "number" ? v : 0), 0) + ((o && Array.isArray(o.owned)) ? o.owned.length : 0) + Object.keys((o && o.lvl) || {}).length + Object.keys((o && o.maerker) || {}).length;
+const aktOf = o => (o && typeof o.akt === "number") ? o.akt : 0;
+const nyVinder = (g, n) => point(n) !== point(g) ? point(n) > point(g) : aktOf(n) !== aktOf(g) ? aktOf(n) > aktOf(g) : fremMaal(n) >= fremMaal(g);
 function fletK(a, b) {
   a = a || {}; b = b || {};
   const vg = (a.st || 0) >= (b.st || 0) ? a : b;
   const f = {}; for (const k of new Set(Object.keys(a.forkert || {}).concat(Object.keys(b.forkert || {})))) f[k] = Math.max(+(a.forkert || {})[k] || 0, +(b.forkert || {})[k] || 0);
-  return {ank: !!(a.ank || b.ank), fundet: Object.assign({}, a.fundet, b.fundet), forkert: f, set: Object.assign({}, a.set, b.set), st: Math.max(a.st || 0, b.st || 0), valg: vg.valg || [], stDone: !!(a.stDone || b.stDone), dt: !!(a.dt || b.dt)};
+  return {ank: !!(a.ank || b.ank), fundet: Object.assign({}, a.fundet, b.fundet), forkert: f, set: Object.assign({}, a.set, b.set), st: Math.max(a.st || 0, b.st || 0), valg: vg.valg || [], stDone: !!(a.stDone || b.stDone), dt: !!(a.dt || b.dt),
+    sm: !!(a.sm || b.sm), smSprang: !!(a.sm && b.sm ? a.smSprang && b.smSprang : (a.sm ? a.smSprang : b.smSprang)), smN: Math.max(a.smN || 0, b.smN || 0), smBest: Math.max(a.smBest || 0, b.smBest || 0), smT: [...new Set((a.smT || []).concat(b.smT || []))].slice(-10)};
 }
-/* flet lokalt og server: fundne steder, runder og låse lægges sammen; resten fra den, der er nået længst (lige: flest mønter) */
+/* flet lokalt (den nye) og server (den gemte): fundne steder, runder og låse lægges sammen; resten fra den, der er nået længst (lige: se nyVinder) */
 function flet(lok, srv) {
   if (!srv || typeof srv !== "object" || !Object.keys(srv).length) return lok;
   const a = Object.assign(fresh(), lok), b = Object.assign(fresh(), srv);
-  const win = point(b) > point(a) || (point(b) === point(a) && (b.coins || 0) > (a.coins || 0)) ? b : a;
+  const win = nyVinder(srv, lok) ? a : b;
   const out = Object.assign(fresh(), win, {seen: a.seen || []});
   out.stars = {}; for (const k of new Set(Object.keys(a.stars || {}).concat(Object.keys(b.stars || {})))) out.stars[k] = Math.max(+(a.stars || {})[k] || 0, +(b.stars || {})[k] || 0);
   const sa = Object.assign(fresh().story, a.story || {}), sbb = Object.assign(fresh().story, b.story || {});
   out.story = {intro: !!(sa.intro || sbb.intro), slut: !!(sa.slut || sbb.slut), kap: Object.assign({}, sa.kap, sbb.kap), spor: Object.assign({}, sa.spor, sbb.spor), laas: Object.assign({}, sa.laas, sbb.laas)};
   const ba = Object.assign(freshBy(), a.by || {}), bb = Object.assign(freshBy(), b.by || {});
-  out.by = {pos: (win === b ? bb.pos : ba.pos) || ba.pos || bb.pos, k: {}};
+  out.by = {pos: (win === b ? bb.pos : ba.pos) || ba.pos || bb.pos, k: {}, q: {}, lille: Object.assign({}, ba.lille, bb.lille), mini: (win === b ? bb : ba).mini};
   for (const id of new Set(Object.keys(ba.k).concat(Object.keys(bb.k)))) out.by.k[id] = fletK(ba.k[id], bb.k[id]);
+  /* quests: den, der er nået længst (done > klar > aktiv > tilbud) */
+  const QR = {tilbud: 0, aktiv: 1, klar: 2, done: 3};
+  for (const id of new Set(Object.keys(ba.q || {}).concat(Object.keys(bb.q || {})))) { const x = (ba.q || {})[id] || {}, y = (bb.q || {})[id] || {}; out.by.q[id] = (QR[x.s] || 0) >= (QR[y.s] || 0) ? x : y; }
+  out.maerker = Object.assign({}, a.maerker, b.maerker);
   out.owned = [...new Set((a.owned || []).concat(b.owned || []))];
+  out.akt = Math.max(aktOf(a), aktOf(b));
   return out;
 }
 let pushT = 0;
 function pushSoon() { clearTimeout(pushT); pushT = setTimeout(pushNow, 700); }
 function pushNow() {
   clearTimeout(pushT); pushT = 0;
-  if (!S.token || !sb) return;
+  /* A1: aldrig gemme, før serverens fremskridt er hentet – ellers kan en tom stilling overskrive det */
+  if (!S.token || !sb || S.noPush) return;
   const p = progOf(SV); if (JSON.stringify(p).length > 19000) delete p.hist;
   sb.rpc("rv_gem_fremskridt", {p_token: S.token, p_fremskridt: p}).then(r => { if (r.error) flash("Dit fremskridt blev ikke gemt på serveren – prøv igen senere"); }).catch(() => {});
 }
+
+/* A9: gem, når fanen lukkes eller skjules (ellers når de sidste ≤ 0,7 s ikke serveren) */
+addEventListener("pagehide", () => { if (S.token && SV) { saveLocal(); pushNow(); } });
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden" && pushT && S.token) pushNow(); });
 
 /* ---------- hjælpere ---------- */
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
 const rnd = n => Math.floor(Math.random() * n);
 const shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const SECTIONS = ["sLogin", "sWorld", "sShop"], LAYERS = ["sPlay", "sWrite"];
+const SECTIONS = ["sLogin", "sWorld", "sShop"], LAYERS = ["sPlay", "sWrite", "sSmed"];
 function show(id) {
   if (LAYERS.includes(id)) { LAYERS.forEach(s => $(s).hidden = s !== id); document.body.classList.add("lag"); $(id).scrollTop = 0; return; }
   LAYERS.forEach(s => $(s).hidden = true); document.body.classList.remove("lag");
@@ -380,7 +430,30 @@ $("bSound").onclick = () => { SV.sound = !SV.sound; save(); hud(); };
 /* Tekstværkstedets eget Supabase-projekt – ikke Stavejagtens database */
 const SB_URL = "https://psrhvryccxezmukmoawk.supabase.co", SB_KEY = "sb_publishable_GOW9k3lqGGJWg9gghCJP-g_qmkE1zVO";
 let sb = null; try { sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, {auth: {persistSession: false}}) : null; } catch (e) { sb = null; }
-const S = {token: null, alias: null, srvLvl: {}};
+const S = {token: null, alias: null, srvLvl: {}, noPush: false, hentT: 0, gen: 0};
+/* hent fremskridt: prøv op til 3 gange. Svar: {ok:true, data} eller {ok:false, udloebet} */
+async function hentFremskridt(token, forsoeg) {
+  let sidst = null;
+  for (let i = 0; i < (forsoeg || 3); i++) {
+    if (i) await new Promise(r => setTimeout(r, 700 * i));
+    try { const f = await sb.rpc("rv_hent_fremskridt", {p_token: token}); if (!f.error) return {ok: true, data: f.data}; sidst = f.error; } catch (e) { sidst = e; }
+    if (/udløbet|log ind igen/i.test(String((sidst && sidst.message) || ""))) return {ok: false, udloebet: true};
+  }
+  return {ok: false};
+}
+/* hentning fejlede ved login: spil videre lokalt UDEN at gemme på serveren, og prøv igen i baggrunden */
+function hentIBaggrunden(gen) {
+  clearTimeout(S.hentT);
+  S.hentT = setTimeout(async () => {
+    if (gen !== S.gen || !S.token || !S.noPush) return;
+    const h = await hentFremskridt(S.token, 1);
+    if (gen !== S.gen || !S.token) return;
+    if (!h.ok) { if (!h.udloebet) hentIBaggrunden(gen); return; }
+    if (h.data) SV = flet(SV, h.data);
+    S.noPush = false; save(); hud(); updateGaade(); OBJ = null; pushNow();
+    flash("✓ Dit fremskridt er hentet – nu gemmes det igen");
+  }, 15000);
+}
 function startAs(key, kl, srv) {
   LS = key; loadSV(); if (srv) SV = flet(SV, srv); if (kl) SV.kl = kl; save(); hud();
   placeSpiller();
@@ -388,8 +461,8 @@ function startAs(key, kl, srv) {
   enterWorld();
   if (!kst(0).ank) ankomst(0);
 }
-$("g7").onclick = () => { S.token = null; S.alias = null; startAs("rv-gaest-7", 7); };
-$("g8").onclick = () => { S.token = null; S.alias = null; startAs("rv-gaest-8", 8); };
+$("g7").onclick = () => { S.gen++; S.noPush = false; S.token = null; S.alias = null; startAs("rv-gaest-7", 7); };
+$("g8").onclick = () => { S.gen++; S.noPush = false; S.token = null; S.alias = null; startAs("rv-gaest-8", 8); };
 $("fLogin").onsubmit = async e => {
   e.preventDefault();
   if (!sb) { $("le").textContent = "Ingen forbindelse til serveren. Spil som gæst."; return; }
@@ -400,10 +473,15 @@ $("fLogin").onsubmit = async e => {
   /* Holdkampen (holdkamp/index.html) læser samme nøgle, så eleven kun logger ind én gang. Udløber efter 90 min (ca. en lektion), så næste elev på en fælles computer ikke arver login. */
   try { localStorage.setItem("rv-token", JSON.stringify({token: d.token, alias: d.alias, klassetrin: d.klassetrin, udloeber: Date.now() + 90 * 60e3})); } catch (err) {}
   $("le").textContent = "Henter dit fremskridt …";
-  let srv = null; try { const f = await sb.rpc("rv_hent_fremskridt", {p_token: d.token}); if (!f.error) srv = f.data; else flash("Kunne ikke hente dit fremskridt – du spiller videre fra denne computer"); } catch (err) { srv = null; }
-  $("le").textContent = ""; startAs("rv-" + d.alias, [7, 8, 9].includes(d.klassetrin) ? Math.min(8, d.klassetrin) : 8, srv);
+  const gen = ++S.gen, h = await hentFremskridt(d.token, 3);
+  if (gen !== S.gen) return;
+  if (!h.ok && h.udloebet) { S.token = null; $("le").textContent = "Dit login er udløbet. Log ind igen."; return; }
+  S.noPush = !h.ok; $("le").textContent = "";
+  const kl = [7, 8, 9].includes(d.klassetrin) ? Math.min(8, d.klassetrin) : 8;
+  if (h.ok) return startAs("rv-" + d.alias, kl, h.data);
+  modal('<span class="kunde">⚠️ Forbindelsen drillede</span><h3>Dit fremskridt kunne ikke hentes</h3><p>Du kan spille videre, men intet bliver gemt på serveren, før dit fremskridt er hentet. Spillet prøver igen af sig selv.</p><p class="sub">Bliver det ved: log ud og ind igen, eller sig det til din lærer.</p>' + btnRow('<button class="main" data-ok>Spil videre</button>'), () => { if (gen !== S.gen) return; startAs("rv-" + d.alias, kl, null); hentIBaggrunden(gen); });
 };
-$("bOut").onclick = () => { if (SV) { SV.by.pos = {x: G.p.x, y: G.p.y}; saveLocal(); } if (pushT || S.token) pushNow(); S.token = null; S.alias = null; try { localStorage.removeItem("rv-token"); sessionStorage.removeItem("rv-token"); } catch (e) {} G.on = false; show("sLogin"); };
+$("bOut").onclick = () => { S.gen++; clearTimeout(S.hentT); G.jagt = null; jagtHud(); if (SV) { SV.by.pos = {x: G.p.x, y: G.p.y}; saveLocal(); } if (pushT || S.token) pushNow(); S.token = null; S.alias = null; S.noPush = false; try { localStorage.removeItem("rv-token"); sessionStorage.removeItem("rv-token"); } catch (e) {} G.on = false; show("sLogin"); };
 
 /* ---------- niveau ---------- */
 const startLvl = b => SV.kl >= 8 && ["R1", "R2", "R3"].includes(b) ? 2 : 1;
@@ -436,7 +514,8 @@ const WD = V.lav();
 const PLAC = KV.map((k, vi) => V.placer(WD, k, vi));
 const SPOR = {}; if (H) H.kapitler.forEach(k => (k.spor || []).forEach(s => SPOR[s.id] = s));
 const kap = vi => H ? H.kapitler.find(k => k.verden === (KV[vi] || VERDENER[vi]).navn) || H.kapitler[vi] : null;
-function kst(vi) { const id = KV[vi] ? KV[vi].id : "K" + (vi + 1); SV.by.k[id] = Object.assign({ank: false, fundet: {}, forkert: {}, set: {}, st: 0, valg: [], stDone: false, dt: false}, SV.by.k[id] || {}); return SV.by.k[id]; }
+/* samme objekt hver gang (standardværdier fyldes på stedet), så en ændring via en gammel reference ikke går tabt */
+function kst(vi) { const id = KV[vi] ? KV[vi].id : "K" + (vi + 1), k = SV.by.k[id] || (SV.by.k[id] = {}); const D0 = {ank: false, fundet: {}, forkert: {}, set: {}, st: 0, valg: [], stDone: false, dt: false, sm: false}; for (const x in D0) if (k[x] === undefined) k[x] = D0[x]; return k; }
 const synlig = vi => vi === 0 || !!SV.story.laas[vi - 1];
 const aabent = () => [0, 1, 2, 3, 4].map(i => !!SV.story.laas[i]);
 /* kæden af steder: ankomst.naeste → sted.naeste … → "ST" */
@@ -455,6 +534,8 @@ function maal(vi) {
   const ch = kaede(vi), i = ch.findIndex(s => !k.fundet[s.id]);
   if (i >= 0) return {type: "sted", sted: ch[i], i};
   if (!k.stDone) return {type: "st", i: ch.length};
+  /* v3 §4: Sætningssmeden – én sætning med kvarterets konstruktion (startkomma), før Din tur. Allerede åbnede låse genåbnes ikke */
+  if (!k.sm && !SV.story.laas[vi] && SMED_TIL) return {type: "smed"};
   if (!k.dt && DINTUR !== "fra") return {type: "dintur"};
   if (!SV.story.laas[vi]) return {type: "laas"};
   return null;
@@ -465,6 +546,7 @@ function gaade(vi) {
   const m = maal(vi), K = KV[vi]; if (!m) return null;
   if (m.type === "npc") return {txt: "Tal med " + K.ankomst.npc + " – personen med ! over hovedet.", ic: "❗"};
   if (m.type === "sted" || m.type === "st") { const ch = kaede(vi), p = m.i === 0 ? K.ankomst : ch[m.i - 1]; return {txt: p.gaade, hint: p.hint, ic: "🕵️", maal: m}; }
+  if (m.type === "smed") return {txt: "Find Sætningssmeden (⚒) i kvarteret, og smed én sætning: " + krav(vi).navn + ".", ic: "⚒️"};
   if (m.type === "dintur") return {txt: K.dintur.npc + " har en opgave til dig. Find personen med !", ic: "✍️"};
   return {txt: "Du har alle ledetråde. Gå til " + laasSted(vi).toLowerCase() + " (!), og åbn låsen med en kode.", ic: "🔐"};
 }
@@ -487,6 +569,7 @@ function objs() {
     const P0 = slot("P"); if (P0) out.push({type: "oeve", vi, x: P0.x, y: P0.y, ting: "oeve", label: "Øvehjørnet", marker: null});
     if (vi < 4) { const f = WD.porte[vi].felter.find(([x, y]) => WD.dist[y * V.W + x] === vi); out.push({type: "laas", vi, x: f[0], y: f[1], ting: "port", label: laasSted(vi), marker: m && m.type === "laas" ? "!" : null}); }
     else { const L0 = slot("L"); if (L0) out.push({type: "laas", vi, x: L0.x, y: L0.y, ting: "mikrofon", label: laasSted(vi), marker: m && m.type === "laas" ? "!" : SV.story.laas[vi] ? "✓" : null}); }
+    if (on) out.push(...questObjs(vi)); else out.push(...questObjs(vi).filter(o => o.type === "smed"));
     if (!on) out.forEach(o => { if (o.vi === vi) o.skjult = true; });
   });
   return (OBJ = out);
@@ -539,7 +622,9 @@ cv.addEventListener("pointerdown", e => {
   const r = cv.getBoundingClientRect(), ex = e.clientX - r.left, ey = e.clientY - r.top;
   if (G.mini && MINI && ex >= MINI.ox - 4 && ey <= MINI.oy + V.H * MINI.s + 4) return;
   const c = cam(), wx = (ex - G.w / 2) / G.T + c.x, wy = (ey - G.h / 2) / G.T + c.y;
-  gaaTil(Math.floor(wx), Math.floor(wy));
+  /* en person, der går rundt: gå hen til personen (den venter på dig) – men en ting på det klikkede felt går forud */
+  const tx = Math.floor(wx), ty = Math.floor(wy), pe = !objs().some(o => o.x === tx && o.y === ty && !o.skjult) && BEB.find(p => synlig(p.vi) && Math.hypot(p.m.x - wx, p.m.y - wy) < .75);
+  if (pe) gaaTilPerson(pe); else gaaTil(tx, ty);
   e.preventDefault(); focusWorld();
 });
 /* klik/tryk: gå til et felt – eller hen til en ting og undersøg den */
@@ -553,10 +638,19 @@ function gaaTil(tx, ty) {
   G.path = p; G.goal = o || null; G.keys = {};
   if (!p.length && o) interact(o);
 }
+const oid = o => o.sted ? o.sted.id : o.type + ":" + o.vi + (o.ch ? ":" + o.ch : "") + (o.q ? ":" + o.q.id + ":" + o.k : "");
 const dist = (o, p) => Math.hypot(o.x + .5 - p.x, o.y + .5 - p.y);
+function gaaTilPerson(pe) {
+  const ab = aabent(), fra = [Math.floor(G.p.x), Math.floor(G.p.y)], p = V.sti(WD, ab, fra, [Math.floor(pe.m.x), Math.floor(pe.m.y)]);
+  if (!p) { flash("Der kan du ikke komme hen endnu"); return; }
+  G.path = p; G.goal = pe; G.keys = {};
+  if (!p.length) { G.goal = null; interact(pe); }
+}
 function loop(ts) {
   G.raf = requestAnimationFrame(loop);
   const dt = Math.min(.05, (ts - (G.last || ts)) / 1000); G.last = ts;
+  /* A6: jagtens ur løber også, mens en modal, notesbogen, en opgave eller butikken er åben (afgørelsen kommer i jagtStep, når byen er aktiv igen) */
+  if (G.on && G.jagt && !G.jagt.slut && !active()) { G.jagt.tid = Math.max(0, G.jagt.tid - dt); jagtHud(); }
   if (!G.on || $("sWorld").hidden) return;
   G.t += dt;
   if (active()) step(dt);
@@ -576,22 +670,31 @@ function step(dt) {
   }
   /* nærmeste ting */
   let best = null, bd = 1.4;
-  for (const o of objs()) { if (o.skjult) continue; const d = dist(o, G.p); if (d < bd) { bd = d; best = o; } }
+  for (const o of objs()) { if (o.skjult || o.type === "jagtting") continue; const d = dist(o, G.p); if (d < bd) { bd = d; best = o; } }
+  /* personer, der går rundt, kun hvis der ikke står en ting tæt ved (tingene går forud) */
+  if (!best) { let pd = 1.3; for (const pe of BEB) { if (!synlig(pe.vi)) continue; const d = dist(pe, G.p); if (d < pd) { pd = d; best = pe; } } }
   if (best !== G.naer) {
     G.naer = best;
     $("prompt").hidden = !best;
-    if (best) { $("bAct").textContent = (best.type === "npc" || best.type === "dintur" ? "💬 Tal med " : best.type === "oeve" ? "✎ Gå ind i " : best.type === "laas" ? "🔐 " : "🔎 Undersøg: ") + best.label + " (E)"; $("sr").textContent = "Du står ved " + best.label + ". Tryk E for at undersøge."; }
+    if (best) { $("bAct").textContent = (best.type === "npc" || best.type === "dintur" || best.type === "beboer" ? "💬 Tal med " : best.type === "smed" ? "⚒️ " : best.type === "oeve" ? "✎ Gå ind i " : best.type === "laas" ? "🔐 " : "🔎 Undersøg: ") + best.label + " (E)"; $("sr").textContent = "Du står ved " + best.label + ". Tryk E for at undersøge."; }
   }
+  beboereStep(dt); jagtStep(dt);
   /* nyt kvarter */
   const kv = V.kvarterVed(WD, G.p.x, G.p.y);
   if (kv !== G.kv && kv >= 0) { G.kv = kv; updateGaade(); if (KV[kv] && synlig(kv)) { flash((VERDENER[kv] || {}).ic + " " + KV[kv].navn); if (!kst(kv).ank) $("sr").textContent = "Nyt kvarter: " + KV[kv].navn + ". Tal med " + KV[kv].ankomst.npc + "."; } }
   if (G.moved > 2) { G.moved = 0; SV.by.pos = {x: +G.p.x.toFixed(2), y: +G.p.y.toFixed(2)}; saveLocal(); }
 }
 $("bAct").onclick = () => { if (G.naer) interact(G.naer); };
+/* A7: prompt-knappens felt i canvas-px, så verden.js kan løfte navneskilte, der ellers ligger skjult bag den */
+function promptBoks() {
+  const pr = $("prompt"); if (pr.hidden) return null;
+  const a = pr.getBoundingClientRect(), c = cv.getBoundingClientRect(), k = G.w / (c.width || G.w);
+  return a.width ? {x: (a.left - c.left) * k, y: (a.top - c.top) * k, w: a.width * k, h: a.height * k} : null;
+}
 function draw() {
   const c = cam(), look = SV.look, capC = (LOOK.cap.items.find(x => x[0] === look.cap) || LOOK.cap.items[0])[3];
-  const ob = objs(), syn = [0, 1, 2, 3, 4].map(synlig);
-  V.tegn(cx, WD, {cam: c, T: G.T, w: G.w, h: G.h, t: G.t, aabent: aabent(), synlig: syn, objs: ob.filter(o => !o.skjult), spiller: {x: G.p.x, y: G.p.y, gaar: G.p.gaar, kasket: capC, glas: look.glas, jakke: "#d9a066"}, maal: G.path.length ? {x: G.path[G.path.length - 1][0], y: G.path[G.path.length - 1][1]} : null, naer: G.naer});
+  const ob = objs().concat(BEB.filter(p => synlig(p.vi))), syn = [0, 1, 2, 3, 4].map(synlig);
+  V.tegn(cx, WD, {cam: c, T: G.T, w: G.w, h: G.h, t: G.t, aabent: aabent(), synlig: syn, objs: ob.filter(o => !o.skjult), spiller: {x: G.p.x, y: G.p.y, gaar: G.p.gaar, kasket: capC, glas: look.glas, jakke: "#d9a066"}, maal: G.path.length ? {x: G.path[G.path.length - 1][0], y: G.path[G.path.length - 1][1]} : null, naer: G.naer, prompt: promptBoks()});
   if (G.mini) { const mw = Math.min(G.w * .42, 252), s = mw / V.W; MINI = V.minikort(cx, WD, {x: G.w - mw - 12, y: 12 + (G.w < 600 ? 50 : 0), w: mw, h: V.H * s}, {synlig: syn, aabent: aabent(), objs: ob.filter(o => !o.skjult), spiller: G.p}); }
 }
 function updateGaade() {
@@ -615,6 +718,11 @@ function interact(o) {
   const vi = o.vi, k = kst(vi), K = KV[vi], m = maal(vi);
   if (o.type === "npc") return ankomst(vi);
   if (o.type === "oeve") return oevehjoerne(vi);
+  /* v3 §4: personer, quests og smedjen kræver ikke, at missionen er nået hertil */
+  if (o.type === "beboer") return beboerTal(o);
+  if (o.type === "qting") return questTing(o);
+  if (o.type === "jagtting") return;
+  if (o.type === "smed") return smedAaben(vi);
   if (!k.ank) return modal('<span class="kunde">' + esc((VERDENER[vi] || {}).ic) + " " + esc(o.label) + "</span><p>Tal først med <b>" + esc(K.ankomst.npc) + "</b> (!). Personen ved, hvor du skal begynde.</p>" + btnRow('<button class="main" data-ok>OK</button>'));
   if (o.type === "sted") {
     if (k.fundet[o.sted.id]) return modal('<span class="kunde">' + esc(TING_IC[o.ting] || "🔎") + " " + esc(o.label) + '</span><p>Her har du allerede været.</p><div class="note"><b>Ledetråd:</b> ' + esc(o.sted.ledetraad) + "</div>" + btnRow('<button class="main" data-ok>OK</button>'));
@@ -630,12 +738,12 @@ function interact(o) {
   }
   if (o.type === "dintur") {
     if (m && m.type === "dintur") return dinTur(vi);
-    return modal('<span class="kunde">💬 ' + esc(o.label) + "</span><p>" + (k.dt ? "Tak for din tekst! Nu mangler du kun låsen." : "Hej! Kom tilbage, når du har rettet " + esc((K.stortekst.sted || "den store tekst").toLowerCase()) + ". Så har jeg en skriveopgave til dig.") + "</p>" + btnRow('<button class="main" data-ok>OK</button>'));
+    return modal('<span class="kunde">💬 ' + esc(o.label) + "</span><p>" + (k.dt ? "Tak for din tekst! Nu mangler du kun låsen." : k.stDone && !k.sm && SMED_TIL ? "Hej! Besøg først Sætningssmeden (⚒) i kvarteret – så har jeg en skriveopgave til dig." : "Hej! Kom tilbage, når du har rettet " + esc((K.stortekst.sted || "den store tekst").toLowerCase()) + ". Så har jeg en skriveopgave til dig.") + "</p>" + btnRow('<button class="main" data-ok>OK</button>'));
   }
   if (o.type === "laas") {
     if (SV.story.laas[vi]) return modal('<span class="kunde">🔓 ' + esc(o.label) + "</span><p>Låsen er åben. Koden var <b>" + esc(laasFor(vi).facit) + "</b>.</p>" + btnRow('<button class="main" data-ok>OK</button>'));
     if (m && m.type === "laas") return lockQuiz(vi, () => afterLock(vi));
-    const mangler = !k.stDone ? "Find alle ledetrådene, og ret " + (K.stortekst.sted || "den store tekst").toLowerCase() + " først." : "Tal først med " + K.dintur.npc + " (!).";
+    const mangler = !k.stDone ? "Find alle ledetrådene, og ret " + (K.stortekst.sted || "den store tekst").toLowerCase() + " først." : !k.sm && SMED_TIL ? "Besøg først Sætningssmeden (⚒)." : "Tal først med " + K.dintur.npc + " (!).";
     return modal('<span class="kunde">🔒 ' + esc(o.label) + "</span><p>Låsen kræver en kode, og den kan du først finde, når kvarterets sag er løst. " + esc(mangler) + "</p>" + btnRow('<button class="main" data-ok>OK</button>'));
   }
 }
@@ -698,14 +806,16 @@ function oevehjoerne(vi) {
     openTask({o, niveau: o.niveau});
   });
 }
+let TF = null;
 function trykfejl(vi) {
   const b = KV[vi].baner[rnd(KV[vi].baner.length)], t = M.trykfejl(BANK, b);
   if (!t) return oevehjoerne(vi);
+  TF = t;
   modal('<span class="kunde">🔍 Trykfejl-jagt</span><h2>Find trykfejlen</h2><p>Én af sætningerne har en fejl i tegnene. Hvilken?</p><div class="cards" id="tf">' + t.svar.map((x, i) => '<button class="choice" data-i="' + i + '">' + esc(x) + "</button>").join("") + '</div><p id="tfOut"></p>');
   let tries = 0;
   $("tf").querySelectorAll("button").forEach(x => x.onclick = () => {
     const ok = t.svar[+x.dataset.i] === t.facit; tries++;
-    if (ok) { x.classList.add("rt"); SND.ok(); const c = tries === 1 ? 8 : 3; addCoins(c); $("tfOut").innerHTML = "<b>Fundet! +" + c + " mønter</b>" + btnRow('<button id="tfBy">Tilbage til byen</button><button class="main" id="tfGo">Øv mere</button>'); $("tf").querySelectorAll("button").forEach(y => y.disabled = true); $("tfGo").onclick = () => oevehjoerne(vi); $("tfBy").onclick = closeModal; }
+    if (ok) { x.classList.add("rt"); SND.ok(); const c = tries === 1 ? 8 : tries === 2 ? 3 : 0; if (c) addCoins(c); $("tfOut").innerHTML = (c ? "<b>Fundet! +" + c + " mønter</b>" : "<b>Fundet!</b> <span class=\"sub\">Ingen mønter efter mere end to forsøg – læs sætningerne, før du klikker.</span>") + btnRow('<button id="tfBy">Tilbage til byen</button><button class="main" id="tfGo">Øv mere</button>'); $("tf").querySelectorAll("button").forEach(y => y.disabled = true); $("tfGo").onclick = () => oevehjoerne(vi); $("tfBy").onclick = closeModal; }
     else { x.classList.add("wr"); x.disabled = true; SND.hm(); $("tfOut").textContent = "Den sætning er faktisk rigtig. Prøv en af de andre."; }
   });
 }
@@ -760,22 +870,25 @@ function hudPlay() {
 let T = null;
 function play(s) {
   const o = s.o, m = M.parse(o, NAMES);
-  T = {s, o, m, ans: M.blank(m), phase: "work", tries: {}, t0: Date.now(), tip: -1, locked: null, vTries: 0, sys: null, rv: {}, rvList: (s.rv || []).filter(x => String(o.tekst).includes("{" + x.id + "}"))};
+  T = {s, o, m, ans: M.blank(m), phase: "work", tries: {}, t0: Date.now(), tip: -1, locked: null, vTries: 0, rv: {}, rvList: (s.rv || []).filter(x => String(o.tekst).includes("{" + x.id + "}"))};
   const b = o.bane;
   /* instruktionen er én kort linje – detaljer (rundens forklaring, regel 1) står under "❓ Reglen" */
-  const instr = o.type === "vaelg" ? o.opgave : o.type === "stort" ? "Klik på de ord, der skal have stort." : o.type === "afsnit" ? "Klik mellem sætningerne, hvor et nyt afsnit begynder." : b === "R1" ? "Klik i mellemrummene, og sæt punktum eller ?" : m.strict ? "Vælg system, og sæt komma." : "Klik i mellemrummene, og sæt komma.";
+  const instr = o.type === "vaelg" ? o.opgave : o.type === "stort" ? "Klik på de ord, der skal have stort." : o.type === "afsnit" ? "Klik mellem sætningerne, hvor et nyt afsnit begynder." : "Klik i mellemrummene, og vælg intet, komma, punktum eller ?";
   $("task").textContent = s.isSpor ? "🔎 Spor: " + instr + " Der kommer et spørgsmål bagefter." : s.st ? R.runde.regler.map(baneNavn).join(" + ") + ": " + instr + (T.rvList.length ? " Vælg også replikkerne 💬." : "") : instr;
   $("fb").innerHTML = "";
   if (o.type === "vaelg") return playVaelg();
   render();
   /* fokus på teksten med det samme (tastatur): første mellemrum/ord/valg (REVIEW_V2 hul 15) */
-  const f = $("area").querySelector(".sysbox button, .gap.c, .wb, button.rv"); if (f) try { f.focus({preventScroll: true}); } catch (e) {}
+  const f = $("area").querySelector(".gap.c, .wb, button.rv"); if (f) try { f.focus({preventScroll: true}); } catch (e) {}
 }
 /* Feedback, der ikke kan klikkes igennem (REVIEW_V2 hul 3): i ret til-fasen markeres KUN tegn, eleven selv har sat
    forkert/i overskud. Manglende tegn meldes som et antal pr. linje. Grønt vises først, når teksten er rettet. */
-const SAT_FORKERT = new Set(["ekstra", "forkert", "splejs", "sys-ekstra", "stort-ekstra", "afsnit-ekstra", "system"]);
-const MANGLER = new Set(["mangler", "sys-mangler", "stort-mangler", "afsnit-mangler"]);
-function stOf(i) { if (T.phase === "work" || !T.gr) return null; if (T.phase === "done") return T.gr.res[i] === "ok" ? "ok" : null; return T.marks && T.marks.has(i) ? T.gr.res[i] : null; }
+const SAT_FORKERT = new Set(["ekstra", "forkert", "splejs", "stort-ekstra", "afsnit-ekstra"]);
+const MANGLER = new Set(["mangler", "stort-mangler", "afsnit-mangler"]);
+/* "gul" (v3): komma, hvor et punktum eller et bindeord var tydeligere – godkendt, men markeret gult */
+function stOf(i) { if (T.phase === "work" || !T.gr) return null; const r = T.gr.res[i]; if (r === "gul" && T.ans[i] === ",") return "gul"; if (T.phase === "done") return r === "ok" ? "ok" : null; return T.marks && T.marks.has(i) ? r : null; }
+const stCls = st => st === "ok" ? " st-ok" : st === "gul" ? " st-gul" : st ? " st-bad" : "";
+const gulNote = g => g && g.gul && g.gul.length ? '<p class="gulnote">🟨 ' + esc(M.HVORFOR.gul) + "</p>" : "";
 function render() {
   const m = T.m, a = T.ans, fbMode = T.phase !== "work";
   let h = "";
@@ -787,7 +900,7 @@ function render() {
       const g = m.gaps[i];
       if (g.click) {
         const st = stOf(i), editable = T.phase !== "done";
-        const cls = "gap" + (editable ? " c" : "") + (a[i] ? " set" : "") + (st === "ok" ? " st-ok" : st ? " st-bad" : "") + (T.tip === i ? " st-tip" : "") + (a[i] && /[.?!]/.test(a[i]) ? "" : " p");
+        const cls = "gap" + (editable ? " c" : "") + (a[i] ? " set" : "") + stCls(st) + (T.tip === i ? " st-tip" : "") + (a[i] && /[.?!]/.test(a[i]) ? "" : " p");
         h += '<button class="' + cls + '" data-g="' + i + '" aria-label="Mellemrum ' + (i + 1) + '"' + (editable ? "" : " tabindex=\"-1\"") + ">" + esc(a[i] || "") + "</button>";
       }
       h += "</span> ";
@@ -807,9 +920,7 @@ function render() {
       } else h += " ";
     });
   }
-  const sysBox = m.type === "klik" && m.strict ? '<div class="sysbox"><b>Dit system:</b><button data-sys="1" aria-pressed="' + (T.sys === 1) + '"' + (fbMode ? " disabled" : "") + '>Med startkomma</button><button data-sys="0" aria-pressed="' + (T.sys === 0) + '"' + (fbMode ? " disabled" : "") + ">Uden startkomma</button></div>" : "";
-  $("area").innerHTML = sysBox + '<div class="txt" id="txt">' + h + "</div>";
-  $("area").querySelectorAll(".sysbox button").forEach(b => b.onclick = () => { if (T.phase !== "work") return; T.sys = +b.dataset.sys; SND.klik(); render(); });
+  $("area").innerHTML = '<div class="txt" id="txt">' + h + "</div>";
   $("area").querySelectorAll(".gap.c").forEach(b => b.onclick = ev => { ev.stopPropagation(); clickGap(+b.dataset.g, b); });
   $("area").querySelectorAll(".wb").forEach(b => { const f = () => clickWord(+b.dataset.w); b.onclick = f; b.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); f(); } }; });
   $("area").querySelectorAll("button[data-rv]").forEach(b => b.onclick = ev => { ev.stopPropagation(); replikValg(b.dataset.rv); });
@@ -865,7 +976,7 @@ document.addEventListener("click", e => { if (!e.target.closest("#menu")) closeM
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeMenu(); });
 $("sPlay").addEventListener("scroll", closeMenu);
 function controls() {
-  const g = M.grade(T.m, T.ans, T.sys);
+  const g = M.grade(T.m, T.ans);
   const rvMangler = T.rvList.filter(x => !T.rv[x.id]).length;
   let h = "";
   if (T.phase === "work") {
@@ -874,7 +985,7 @@ function controls() {
     h = '<div class="meter" title="Arbejd dig igennem teksten"><i style="width:' + pct + '%"></i></div>' +
       (SV.tips > 0 ? '<button id="bTip" title="Brug én hjælp">💡 ' + SV.tips + "</button>" : "") +
       '<button class="main" id="bAfl" ' + (unlocked ? "" : "disabled") + ">Aflever</button>" +
-      (unlocked ? "" : '<span class="sub" id="lockTxt">' + (!g.chosen ? "Vælg først dit system: med eller uden startkomma." : !g.unlocked ? (T.m.type === "afsnit" ? "Sæt mindst ét afsnit for at aflevere." : "Sæt mindst " + g.need + (T.m.type === "stort" ? " store bogstaver" : " tegn") + " for at aflevere.") : "Vælg først " + rvMangler + (rvMangler === 1 ? " replik" : " replikker") + " (💬).") + "</span>");
+      (unlocked ? "" : '<span class="sub" id="lockTxt">' + (!g.unlocked ? (T.m.type === "afsnit" ? "Sæt mindst ét afsnit for at aflevere." : "Sæt mindst " + g.need + (T.m.type === "stort" ? " store bogstaver" : " tegn") + " for at aflevere.") : "Vælg først " + rvMangler + (rvMangler === 1 ? " replik" : " replikker") + " (💬).") + "</span>");
   } else if (T.phase === "fix") {
     h = '<button class="main" id="bFix">Tjek igen</button>';
   } else {
@@ -884,12 +995,12 @@ function controls() {
   if ($("bAfl")) $("bAfl").onclick = submit;
   if ($("bFix")) $("bFix").onclick = recheck;
   if ($("bNext")) $("bNext").onclick = afterText;
-  if ($("bTip")) $("bTip").onclick = () => { const k = M.tip(T.m, T.ans, null, T.sys); if (k < 0) { flash("Du har sat noget alle de steder, hvor der skal stå noget"); return; } SV.tips--; save(); T.tip = k; render(); flash("💡 Her skal der stå noget"); };
+  if ($("bTip")) $("bTip").onclick = () => { const k = M.tip(T.m, T.ans, null); if (k < 0) { flash("Du har sat noget alle de steder, hvor der skal stå noget"); return; } SV.tips--; save(); T.tip = k; render(); flash("💡 Her skal der stå noget"); };
 }
 function vurder(g) {
   const sat = i => T.m.type === "klik" ? !!T.ans[i] : !!T.ans[i];
   const placed = g.res.map((r, i) => i).filter(i => sat(i)).length;
-  const bad = g.res.map((r, i) => SAT_FORKERT.has(r) && (sat(i) || r === "system") ? i : -1).filter(i => i >= 0);
+  const bad = g.res.map((r, i) => SAT_FORKERT.has(r) && sat(i) ? i : -1).filter(i => i >= 0);
   const miss = g.res.map((r, i) => MANGLER.has(r) ? i : -1).filter(i => i >= 0);
   /* står over halvdelen af elevens tegn forkert, markeres intet – så gæt overalt afslører ikke facit */
   T.blind = bad.length * 2 > Math.max(1, placed);
@@ -897,12 +1008,12 @@ function vurder(g) {
   T.miss = miss;
 }
 function submit() {
-  const g = M.grade(T.m, T.ans, T.sys); if (!g.unlocked || T.rvList.some(x => !T.rv[x.id])) return;
+  const g = M.grade(T.m, T.ans); if (!g.unlocked || T.rvList.some(x => !T.rv[x.id])) return;
   closeMenu(); T.tip = -1;
   const secs = (Date.now() - T.t0) / 1000;
   T.first = g.ok; T.gr = g;
   firstResult(g.ok, secs);
-  if (g.ok) { T.phase = "done"; render(); $("fb").innerHTML = '<div class="fb good pop"><b>' + praise() + "</b> " + coinTxt() + "</div>"; return; }
+  if (g.ok) { T.phase = "done"; render(); $("fb").innerHTML = '<div class="fb good pop"><b>' + praise() + "</b> " + coinTxt() + gulNote(g) + "</div>"; return; }
   T.phase = "fix"; vurder(g);
   T.marks.forEach(i => T.tries[i] = 1);
   render(); fbFix(g);
@@ -926,11 +1037,11 @@ function fbFix(g) {
     (T.blind ? "Mange af dine tegn står forkert. Læs teksten højt for dig selv, og ret, hvor du hører en pause – så markerer vi de forkerte." :
       (n ? n + (n === 1 ? " af dine tegn står" : " af dine tegn står") + " forkert – de er markeret med rødt. " : "")) +
     (mt && !T.blind ? " " + esc(mt) : "") +
-    (kinds.length && !T.blind ? "<ol>" + kinds.map(k => "<li>" + esc(M.HVORFOR[k]) + "</li>").join("") + "</ol>" : "") + '<p class="sub" style="margin-top:6px">Brug ❓ Reglen, hvis du er i tvivl.</p></div>';
+    (kinds.length && !T.blind ? "<ol>" + kinds.map(k => "<li>" + esc(M.HVORFOR[k]) + "</li>").join("") + "</ol>" : "") + gulNote(g) + '<p class="sub" style="margin-top:6px">Brug ❓ Reglen, hvis du er i tvivl.</p></div>';
 }
 function recheck() {
-  const g = M.grade(T.m, T.ans, T.sys); closeMenu();
-  if (g.ok) { T.phase = "done"; T.gr = g; render(); SND.ok(); $("fb").innerHTML = '<div class="fb good pop"><b>Rettet! Teksten går i tryk.</b> <span class="sub">Point tæller kun første forsøg – men nu sidder reglen bedre.</span></div>'; return; }
+  const g = M.grade(T.m, T.ans); closeMenu();
+  if (g.ok) { T.phase = "done"; T.gr = g; render(); SND.ok(); $("fb").innerHTML = '<div class="fb good pop"><b>Rettet! Teksten går i tryk.</b> <span class="sub">Point tæller kun første forsøg – men nu sidder reglen bedre.</span>' + gulNote(g) + "</div>"; return; }
   T.gr = g; vurder(g);
   T.marks.forEach(i => T.tries[i] = (T.tries[i] || 0) + 1);
   SND.hm(); render(); fbFix(g);
@@ -1035,20 +1146,23 @@ function finale() {
 /* ---------- notesbog: gåde, hint, ledetråde ---------- */
 function notesbog() {
   if (!active() && $("ov").hidden === false) return;
-  let h = "";
+  const mk = Object.values(SV.maerker || {});
+  let h = '<div class="kvh"><h3>🏅 Mærker</h3><span class="pill">' + mk.length + "</span></div>" + (mk.length ? '<p>' + mk.map(m => '<span class="pill" style="margin:3px">' + esc(m.ic) + " " + esc(m.navn) + ' <span class="sub">· ' + esc(m.kv) + "</span></span>").join(" ") + "</p>" : '<p class="sub">Klar quests (★) og smed lange sætninger (⚒) for at få mærker.</p>');
   KV.forEach((K, vi) => {
     if (!synlig(vi)) return;
     const k = kst(vi), g = gaade(vi), ch = kaede(vi), n = ch.filter(s => k.fundet[s.id]).length;
+    const ql = (LIV[vi] || {quests: []}).quests.map(q => { const s = qst(q.id).s; return esc(q.ic) + " " + esc(q.titel) + ": " + (s === "done" ? "✓" : s === "aktiv" ? (q.type === "sedler" ? Object.keys(qst(q.id).hentet).length + "/3" : "i gang") : s === "klar" ? "gå tilbage til " + esc(q.giver.navn) : "★ tal med " + esc(q.giver.navn)); });
     h += '<div class="kvh"><h3>' + esc((VERDENER[vi] || {}).ic) + " " + esc(K.navn) + '</h3><span class="pill">' + (SV.story.laas[vi] ? "🔓 løst" : n + " / " + ch.length + " ledetråde") + "</span></div>";
     if (g && !SV.story.laas[vi]) { const f = g.maal && g.maal.type === "sted" ? k.forkert[g.maal.sted.id] || 0 : 0; h += '<div class="note" style="border-color:#9b5de5"><b>' + (g.maal ? "Gåden" : "Næste skridt") + ":</b> " + esc(g.txt) + (f >= 2 && g.hint ? '<br><b>💡 Hint:</b> ' + esc(g.hint) : "") + "</div>"; }
     h += ch.filter(s => k.fundet[s.id]).map(s => '<div class="note"><b>' + esc(s.navn) + ":</b> " + esc(s.ledetraad) + (s.opgave && s.opgave.kilde === "spor" && SV.story.spor[s.opgave.id] ? '<br><span class="sub">🔎 ' + esc(SV.story.spor[s.opgave.id].svar) + "</span>" : "") + "</div>").join("");
     if (k.stDone) h += '<div class="note"><b>📜 ' + esc(K.stortekst.titel) + ":</b> " + esc(K.stortekst.afsloerer) + "</div>";
     if (SV.story.laas[vi]) h += '<p class="sub">🔓 Koden var <b>' + esc(laasFor(vi).facit) + "</b></p>";
+    h += '<p class="sub" style="margin:4px 0">★ Quests – ' + ql.join(" · ") + " · ⚒ Smeden: " + (k.sm ? (k.smSprang ? "sprunget over" : "✓ (" + (k.smBest || 0) + "★)") : "ikke besøgt") + "</p>";
   });
   modal('<span class="kunde">📓 Detektivens notesbog</span>' + (h || '<p class="sub">Tom endnu.</p>') + btnRow('<button class="main" data-ok>Luk</button>'));
 }
 $("bNote").onclick = notesbog;
-$("bHelp").onclick = () => modal('<span class="kunde">❔ Sådan spiller du</span><h3>Detektiv i Havnstrup</h3><ul><li><b>Gå:</b> piletaster eller WASD – eller klik/tryk der, hvor du vil hen.</li><li><b>Undersøg:</b> gå hen til en ting med <b>?</b> eller en person med <b>!</b>, og tryk E, Enter, mellemrum eller den gule knap.</li><li><b>Gåden</b> under kortet fortæller, hvor du skal hen. Kun ét sted passer. Går du forkert to gange, får notesbogen et hint.</li><li><b>Ret teksten</b> på stedet → du får en ledetråd og en ny gåde.</li><li>Til sidst: <b>den store tekst</b>, <b>Din tur</b> og <b>låsen</b>, som åbner porten til næste kvarter.</li><li><b>Øvehjørnet</b> (ØV) giver ekstra opgaver og mønter.</li></ul>' + btnRow('<button class="main" data-ok>OK</button>'));
+$("bHelp").onclick = () => modal('<span class="kunde">❔ Sådan spiller du</span><h3>Detektiv i Havnstrup</h3><ul><li><b>Gå:</b> piletaster eller WASD – eller klik/tryk der, hvor du vil hen.</li><li><b>Undersøg:</b> gå hen til en ting med <b>?</b> eller en person med <b>!</b>, og tryk E, Enter, mellemrum eller den gule knap.</li><li><b>Gåden</b> under kortet fortæller, hvor du skal hen. Kun ét sted passer. Går du forkert to gange, får notesbogen et hint.</li><li><b>Ret teksten</b> på stedet → du får en ledetråd og en ny gåde.</li><li>Til sidst: <b>den store tekst</b>, <b>Din tur</b> og <b>låsen</b>, som åbner porten til næste kvarter.</li><li><b>Sætningssmeden</b> (⚒) i hvert kvarter: smed én sætning med den konstruktion, smeden beder om. Husk startkomma. Længere korrekte sætninger giver ekstra mønter og et mærke.</li><li><b>Personer</b> går rundt i byen og siger noget, når du kommer tæt på. ★ = en quest (frivillig, mønter + mærke) · ✎ = en lille opgave.</li><li><b>Øvehjørnet</b> (ØV) giver ekstra opgaver og mønter.</li></ul>' + btnRow('<button class="main" data-ok>OK</button>'));
 
 /* ---------- Din tur med tekstretter ---------- */
 let WT = null;
@@ -1116,6 +1230,320 @@ function saveWrite() {
   const t = WT.then; WT = null; t();
 }
 
+/* ======================================================================
+   v3 §4: LIV I BYEN – personer, der går rundt; små quests (Blooket-stil); Sætningssmeden
+   Ingen af delene spærrer hovedmissionen: personer og quest-ting er ikke med i kollisionen,
+   og quests har deres egen tilstand (SV.by.q). Kun Sætningssmeden er et trin i missionen (efter den store tekst).
+   ====================================================================== */
+/* rolle: "q0"/"q1" = giver kvarterets quest nr. 0/1 · "opgave" = har en lille opgave fra banken · "" = kun replikker */
+const LIV = [
+  {beboere: [
+    {navn: "Målmand Malik", farve: "#2f6fd0", hat: "#ffd84d", rolle: "q0", replikker: ["Et punktum er som en fløjte. Så stopper spillet.", "Har du set de sedler? Der er ikke et eneste punktum!", "Jeg redder bolde. Du redder sætninger."]},
+    {navn: "Kioskdamen Ruth", farve: "#e2504c", hat: "#ffffff", rolle: "q1", replikker: ["Pølser, sodavand og is! Men hvor er mit skilt?", "Mine kunder kan ikke læse tilbuddene uden tegn.", "Har du set et gult skilt flyve forbi?"]},
+    {navn: "Holdkaptajn Selma", farve: "#3a8f4f", hat: "#1d2b53", rolle: "opgave", replikker: ["Jeg sætter altid komma foran men. Altid!", "Vi vinder, når vi spiller sammen.", "Har du et øjeblik? Min besked til holdet driller."]},
+    {navn: "Lille Oscar", farve: "#ff8a2a", hat: null, rolle: "", replikker: ["Se mig drible!", "Mor siger, at Skyggen kun kommer om natten.", "Jeg kan stave til fodbold. F-O-D-B-O-L-D!"]}
+  ], quests: [
+    {type: "sedler", titel: "Sedler uden stop", ic: "📄", tekst: "Nogen har hængt sedler op over hele klubben – uden punktummer. Find de tre sedler (★), og ret dem.", tak: "Tak! Nu kan holdet læse beskederne igen.", maerke: "Fløjtemærket"},
+    {type: "skilt", titel: "Kioskens skilt", ic: "🪧", tekst: "Vinden tog mit tilbudsskilt. Find det (★) et sted i klubben, ret teksten, og kom tilbage til mig.", tak: "Mit skilt! Nu kan kunderne læse tilbuddene. Her er en pølse – og nogle mønter.", maerke: "Kioskhjælper"}
+  ]},
+  {beboere: [
+    {navn: "Avisbuddet Bilal", farve: "#ff8a2a", hat: "#2c4a78", rolle: "q0", replikker: ["Hurtigt, hurtigt! Avisen skal ud.", "Når ingen åbner, lægger jeg avisen på trappen.", "Jeg cykler tyve kilometer hver morgen."]},
+    {navn: "Journalist Yasmin", farve: "#7fa7d9", hat: "#5b3a2e", rolle: "q1", replikker: ["Jeg spurgte, om nogen havde set Skyggen. Ingen svarede.", "En god journalist sætter komma foran at.", "Har du et tip til mig?"]},
+    {navn: "Fotograf Karl", farve: "#3a3f4b", hat: "#c9634a", rolle: "opgave", replikker: ["Smil! … Nej, vent, du blinkede.", "Jeg tror, at jeg har fotograferet Skyggen. Eller en kat.", "Kan du tjekke min billedtekst?"]},
+    {navn: "Avisdrengen Theo", farve: "#e8dcc0", hat: "#3a5a8c", rolle: "", replikker: ["Ekstra, ekstra! Avis uden komma!", "Læs alt om det, mens det er varmt!", "Hvis du køber en avis, får du et smil gratis."]}
+  ], quests: [
+    {type: "jagt", titel: "Morgenavisen", ic: "📰", ting: "avis", tekst: "Aviserne er blæst ud over hele kvarteret! Saml de fire aviser, før trykkeriet lukker. Du har 75 sekunder – derefter skal forsiden rettes.", tak: "Alle aviser kom ud til tiden. Godt løbet!", maerke: "Lynbud"},
+    {type: "sedler", titel: "Notesblokken", ic: "🗒️", tekst: "Mine noter er revet ud af blokken. Find de tre sider (★), og ret dem, så jeg kan skrive min artikel.", tak: "Nu giver mine noter mening igen. Artiklen er reddet!", maerke: "Kildejæger"}
+  ]},
+  {beboere: [
+    {navn: "Forfatter Agnes", farve: "#5b3480", hat: "#1d1527", rolle: "q0", replikker: ["Det var en mørk og stormfuld nat …", "Mine replikker skal have anførselstegn. Ellers taler ingen.", "Har du set titlen på min nye bog?"]},
+    {navn: "Graveren Gustav", farve: "#4a3b5e", hat: "#8a8597", rolle: "q1", replikker: ["Shh … gravene sover.", "Når lysene går ud, bliver her uhyggeligt.", "Hørte du også fodtrin i kælderen?"]},
+    {navn: "Korrekturlæser Pia", farve: "#9b5de5", hat: "#ffd84d", rolle: "opgave", replikker: ["Mel, sukker, æg og smør. Intet komma foran og!", "Nej, det tror jeg ikke.", "Vil du hjælpe mig med en side?"]},
+    {navn: "Turisten Hugo", farve: "#19c2a0", hat: "#ff5fa2", rolle: "", replikker: ["Er det her, gyserforlaget ligger?", "Jeg er bange for mørke. Og for semikolon.", "Hvor er den nærmeste is?"]}
+  ], quests: [
+    {type: "skilt", titel: "Bogens titel", ic: "📕", tekst: "Skiltet med titlen på min nye gyser er forsvundet. Find skiltet (★), ret det, og kom tilbage til mig.", tak: "Nu kan alle læse titlen. Den bliver en bestseller!", maerke: "Forlagets ven"},
+    {type: "jagt", titel: "Lys i mørket", ic: "🕯️", ting: "lys", tekst: "Lysene er gået ud på kirkegården! Tænd de fire lys, før natten falder på. Du har 75 sekunder – bagefter venter en kort tekst.", tak: "Lysene brænder igen. Nu tør jeg godt gå hjem.", maerke: "Lysbærer"}
+  ]},
+  {beboere: [
+    {navn: "Influencer Zara", farve: "#ff5fa2", hat: "#ffffff", rolle: "q0", replikker: ["Husk at like! Og at bruge store bogstaver.", "København skrives med stort. Mandag med lille.", "Mit opslag fik tolv hjerter. Eller var det syv?"]},
+    {navn: "Skater Emil", farve: "#7b5cff", hat: "#19c2a0", rolle: "q1", replikker: ["Kickflip! … næsten.", "Nyt trick, nyt afsnit.", "Hashtags flyver rundt i hele kvarteret."]},
+    {navn: "Barista Sofus", farve: "#c98f55", hat: "#1e1f2b", rolle: "opgave", replikker: ["En kaffe med ekstra skum?", "Jeg skriver navne på kopperne. Med stort.", "Vil du tjekke mit opslag på tavlen?"]},
+    {navn: "Bloggeren Nora", farve: "#5fd3ff", hat: "#ff5fa2", rolle: "", replikker: ["Nyt afsnit! Så kan folk læse med.", "Jeg blogger om hunde, sko og sne.", "Har du set uglen i feedet?"]}
+  ], quests: [
+    {type: "sedler", titel: "Kommentarfeltet", ic: "💬", tekst: "Tre opslag i feedet er fulde af fejl. Find dem (★) rundt i kvarteret, og ret dem, før de går viralt.", tak: "Feedet er pænt igen. Du får et stort hjerte fra mig!", maerke: "Feedfikser"},
+    {type: "jagt", titel: "Hashtag-jagten", ic: "#️⃣", ting: "hashtag", tekst: "Fire hashtags er sluppet løs i kvarteret. Fang dem alle på 75 sekunder – derefter skal et opslag rettes.", tak: "Alle hashtags er fanget. Det trick var vildt!", maerke: "Hashtag-fanger"}
+  ]},
+  {beboere: [
+    {navn: "Lydmand Rasmus", farve: "#3a3d4d", hat: "#ffd84d", rolle: "q0", replikker: ["Test, test … kan du høre mig?", "Når den røde lampe lyser, er vi live.", "Hvem har flyttet mit skilt?"]},
+    {navn: "Vært Maja", farve: "#e23b3b", hat: "#1b1c27", rolle: "q1", replikker: ["Velkommen til aftenens udsendelse!", "Jeg mangler tre sider af mit manus.", "En pause i teksten er et komma i munden."]},
+    {navn: "Producer Leo", farve: "#5fb8ff", hat: "#1e1f2b", rolle: "opgave", replikker: ["Tre minutter til vi går live!", "Kan du læse korrektur på mit kort?", "Kaffe, kabler og kommaer."]},
+    {navn: "Kameramand Juan", farve: "#ffd84d", hat: "#3a3d4d", rolle: "", replikker: ["Rolig nu, kameraet kører.", "Jeg filmer, mens du retter.", "Er det Skyggen, der står dér? Nej, det er en lampe."]}
+  ], quests: [
+    {type: "skilt", titel: "ON AIR-skiltet", ic: "🔴", tekst: "Skiltet over studiedøren står forkert. Find det (★), ret det, og kom tilbage, før vi går i luften.", tak: "Perfekt! Nu ved alle, hvornår de skal være stille.", maerke: "Studiehjælper"},
+    {type: "sedler", titel: "Manuskriptet", ic: "📜", tekst: "Tre sider af aftenens manuskript er blevet væk. Find dem (★), og ret tegnene.", tak: "Mit manus er helt igen. Showet kan begynde!", maerke: "Manusredder"}
+  ]}
+];
+/* Sætningssmeden: konstruktionskravet stiger fra kvarter til kvarter (DESIGN_V3 §4). niveau = saetning.js' niveau for kravet. */
+const tael = (s, typer) => s.dele.filter(d => typer.includes(d.type)).length;
+const harHS = s => s.dele.some(d => d.type === "HS");
+const SMED = [
+  {navn: "hovedsætning + ledsætning", kort: ["HS", "LS"], niveau: 2, minOrd: 7, bane: "R4", ok: s => harHS(s) && tael(s, ["LS", "LS-indskudt"]) >= 1,
+    eks: "Vi blev på banen, fordi kampen ikke var slut.", tip: "Byg videre på en hovedsætning med fx fordi, når, at eller selvom – og sæt startkomma foran."},
+  {navn: "ledsætning først + hovedsætning", kort: ["LS", "HS"], niveau: 2, minOrd: 7, bane: "R3", ok: s => s.dele.length > 1 && s.dele[0].type === "LS" && harHS(s),
+    eks: "Da avisen kom, læste hele byen forsiden.", tip: "Begynd med fx da, når, hvis eller selvom. Sæt komma, hvor ledsætningen slutter."},
+  {navn: "hovedsætning med en indskudt ledsætning", kort: ["HS", "LS-indskudt", "HS"], niveau: 3, minOrd: 8, bane: "R4", ok: s => harHS(s) && tael(s, ["LS-indskudt"]) >= 1,
+    eks: "Huset, som ligger ved skoven, er fyldt med gamle bøger.", tip: "Skyd en ledsætning med som eller der ind lige efter grundleddet – med komma på begge sider."},
+  {navn: "hovedsætning + to ledsætninger", kort: ["HS", "LS", "LS"], niveau: 4, minOrd: 9, bane: "R4", ok: s => harHS(s) && tael(s, ["LS", "LS-indskudt"]) >= 2,
+    eks: "Noor skrev, at hun ville komme, hvis bussen var til tiden.", tip: "Sæt to ledsætninger på din hovedsætning – fx med at og hvis. Startkomma foran dem begge."},
+  {navn: "hovedsætning + indskudt ledsætning + ledsætning", kort: ["HS", "LS-indskudt", "HS", "LS"], niveau: 4, minOrd: 10, bane: "R4", ok: s => harHS(s) && tael(s, ["LS-indskudt"]) >= 1 && tael(s, ["LS"]) >= 1,
+    eks: "Værten, der sad ved mikrofonen, sagde, at udsendelsen var slut.", tip: "Skyd en ledsætning ind efter grundleddet, og slut med en ledsætning bagefter (fx med at eller fordi)."}
+];
+const DEL_NAVN = {"HS": "hovedsætning", "HS-sideordnet": "hovedsætning (bundet på)", "LS": "ledsætning", "LS-indskudt": "indskudt ledsætning"};
+const QBELOEN = {sedler: 15, skilt: 12, jagt: 15}, QANTAL = {sedler: 3, skilt: 1, jagt: 4}, JAGT_TID = 75, LILLE_PAUSE = 180e3, NAER = 2.3;
+const SA = window.SAETNING || null;
+
+/* faste pladser (deterministiske): smedjen og quest-tingene pr. kvarter. Ingen står ved siden af et sted, og alle kan nås. */
+/* A7: smedjen må ikke stå lige over låsen/porten – så dækker prompt-knappen ("⚒️ Sætningssmeden (E)") låsens skilt (K5: "Den røde lampe") */
+const laasFelter = vi => vi < 4 ? (WD.porte[vi] ? WD.porte[vi].felter : []) : WD.slots.filter(s => s.vi === vi && s.ch === "L").map(s => [s.x, s.y]);
+const underPrompt = (f, vi) => laasFelter(vi).some(([x, y]) => Math.abs(x - f[0]) <= 3 && y - f[1] >= 2 && y - f[1] <= 8);
+const SMEDPOS = KV.map((_, vi) => { const c = V.vaelgFelter(WD, vi, 12, 101 + vi, [], 3, false); return c.find(f => !underPrompt(f, vi)) || c[0] || null; });
+const QPOS = {};
+KV.forEach((K, vi) => { const L = LIV[vi]; if (!L) return; const brugt = SMEDPOS[vi] ? [SMEDPOS[vi]] : [];
+  L.quests.forEach((q, n) => { q.id = K.id + "-Q" + (n + 1); q.vi = vi; q.n = n; q.giver = L.beboere.find(b => b.rolle === "q" + n); const f = V.vaelgFelter(WD, vi, QANTAL[q.type], 201 + vi * 10 + n, brugt, 4, true); brugt.push(...f); QPOS[q.id] = f; }); });
+/* personerne: hver med sin rute i sit kvarter */
+const BEB = [];
+LIV.forEach((L, vi) => { if (!KV[vi]) return; L.beboere.forEach((b, j) => {
+  const r = V.rute(WD, vi, 11 + j * 7 + vi * 3, 3, SMEDPOS[vi] ? [SMEDPOS[vi]] : []); if (!r.celler.length) return;
+  const i0 = (j * 5) % r.celler.length, c0 = r.celler[i0];
+  const pe = {type: "beboer", id: KV[vi].id + "-B" + j, vi, j, b, label: b.navn, ting: "person", farve: b.farve, hat: b.hat, m: {rute: r, i: (i0 + 1) % r.celler.length, x: c0[0] + .5, y: c0[1] + .5, pause: j * .7}, x: c0[0], y: c0[1], ri: 0, next: 0, boble: null, bobleTil: 0, marker: null};
+  BEB.push(pe); }); });
+/* samme objekt hver gang (ikke en kopi), så en senere ændring ikke går tabt */
+function qst(id) { SV.by.q = SV.by.q || {}; const q = SV.by.q[id] || (SV.by.q[id] = {}); if (!q.s) q.s = "tilbud"; if (!q.hentet) q.hentet = {}; return q; }
+const questFor = pe => pe.b.rolle && pe.b.rolle[0] === "q" ? LIV[pe.vi].quests[+pe.b.rolle[1]] : null;
+const lilleKlar = pe => Date.now() - ((SV.by.lille || {})[pe.id] || 0) > LILLE_PAUSE;
+function beboerMarker(pe) {
+  const q = questFor(pe);
+  if (q) { const s = qst(q.id).s; return s === "tilbud" || s === "klar" ? "★" : null; }
+  if (pe.b.rolle === "opgave") return lilleKlar(pe) ? "✎" : null;
+  return null;
+}
+const MFARVE = {"★": "#c9b6ff", "✎": "#9ff0c0", "⚒": "#ffb46b"};
+/* opdatér personerne: gå ruten, stop og sig noget, når spilleren kommer tæt på */
+function beboereStep(dt) {
+  for (const pe of BEB) {
+    if (!synlig(pe.vi)) continue;
+    const d = Math.hypot(pe.m.x - G.p.x, pe.m.y - G.p.y), naer = d < NAER;
+    pe.m.staa = naer || G.goal === pe || !!G.frys;
+    V.gaaRute(pe.m, dt, 1.6); pe.gaar = pe.m.gaar; pe.x = pe.m.x - .5; pe.y = pe.m.y - .5;
+    pe.marker = beboerMarker(pe); pe.mfarve = MFARVE[pe.marker];
+    if (pe.boble && G.t > pe.bobleTil) pe.boble = null;
+    if (naer && !pe.boble && G.t >= pe.next) siger(pe);
+  }
+}
+function siger(pe, txt) {
+  const R0 = pe.b.replikker; pe.boble = txt || R0[pe.ri++ % R0.length]; pe.bobleTil = G.t + 4; pe.next = G.t + 11;
+  $("sr").textContent = pe.b.navn + ": " + pe.boble;
+}
+
+/* ---------- quest-ting i byen (bruges af objs()) ---------- */
+function questObjs(vi) {
+  const out = [], L = LIV[vi]; if (!L) return out;
+  L.quests.forEach(q => {
+    const s = qst(q.id), P = QPOS[q.id] || [];
+    if (q.type === "sedler" && s.s === "aktiv") P.forEach((f, k) => { if (!s.hentet[k]) out.push({type: "qting", vi, q, k, x: f[0], y: f[1], ting: "seddel", label: q.titel + " · seddel", marker: "★", mfarve: MFARVE["★"]}); });
+    if (q.type === "skilt" && s.s === "aktiv" && P[0]) out.push({type: "qting", vi, q, k: 0, x: P[0][0], y: P[0][1], ting: "skilt", label: q.titel, marker: "★", mfarve: MFARVE["★"]});
+    if (q.type === "jagt" && G.jagt && G.jagt.q === q && !G.jagt.slut) P.forEach((f, k) => { if (!G.jagt.taget[k]) out.push({type: "jagtting", vi, q, k, x: f[0], y: f[1], ting: q.ting, nr: [7, 9, 10, 4][k], label: q.titel}); });
+  });
+  const sp = SMEDPOS[vi]; if (sp && SMED[vi]) { const k = kst(vi), m = maal(vi); out.push({type: "smed", vi, x: sp[0], y: sp[1], ting: "smed", label: "Sætningssmeden", skilt: true, marker: m && m.type === "smed" ? "!" : !k.sm ? "⚒" : null, mfarve: m && m.type === "smed" ? null : MFARVE["⚒"]}); }
+  return out;
+}
+
+/* ---------- at tale med en person ---------- */
+function beboerTal(pe) {
+  const q = questFor(pe), vi = pe.vi;
+  if (q) {
+    const s = qst(q.id);
+    /* A5: under jagten står questen stadig som "tilbud" – tjek jagten først, ellers nulstiller "Start questen" uret */
+    if (q.type === "jagt" && G.jagt && G.jagt.q === q && !G.jagt.slut) return flash("Skynd dig – " + Math.ceil(G.jagt.tid) + " sekunder tilbage!");
+    if (s.s === "tilbud") return questKort(q, pe);
+    if (s.s === "klar") return questFaerdig(q);
+    if (s.s === "aktiv") { const n = Object.keys(s.hentet).length; return modal('<span class="kunde">' + esc(q.ic) + " " + esc(q.titel) + "</span><p><b>" + esc(pe.b.navn) + ":</b> " + (q.type === "sedler" ? "Du har rettet " + n + " af 3 sedler. Find resten (★)!" : "Har du fundet skiltet? Det står et sted i kvarteret (★).") + "</p>" + btnRow('<button class="main" data-ok>OK</button>')); }
+    return siger(pe, q.tak);
+  }
+  if (pe.b.rolle === "opgave" && lilleKlar(pe)) return lilleOpgave(pe);
+  siger(pe);
+}
+function lilleOpgave(pe) {
+  const K = KV[pe.vi], b = K.baner[rnd(K.baner.length)];
+  modal('<span class="kunde">✎ ' + esc(pe.b.navn) + "</span><p><b>" + esc(pe.b.navn) + ":</b> " + esc(pe.b.replikker[pe.b.replikker.length - 1]) + ' Det er en lille tekst – den giver mønter.</p><p class="sub">' + esc(baneNavn(b)) + " · niveau " + lvl(b) + "</p>" + btnRow('<button id="stNo">Ikke nu</button><button class="main" data-ok>Hjælp ' + esc(pe.b.navn.split(" ").pop()) + "</button>"), () => {
+    const o = pickTask(b, lvl(b));
+    R = {b, v: pe.vi, titel: pe.b.navn, kunde: "✎ " + pe.b.navn, job: {kind: "lille", done: () => { SV.by.lille = SV.by.lille || {}; SV.by.lille[pe.id] = Date.now(); save(); siger(pe, "Tusind tak! Det var en stor hjælp."); }}};
+    openTask({o, niveau: o.niveau});
+  });
+  $("stNo").onclick = closeModal;
+}
+/* Blooket-stil: et kort med ikon, én forklaring og belønningen */
+function questKort(q, pe) {
+  modal('<span class="kunde">★ Quest · ' + esc(KV[q.vi].navn) + '</span><div style="font-size:52px;line-height:1;text-align:center">' + esc(q.ic) + '</div><h2 style="text-align:center">' + esc(q.titel) + "</h2><p><b>" + esc(pe.b.navn) + ":</b> " + esc(q.tekst) + '</p><p class="note">Belønning: <b>🪙 ' + QBELOEN[q.type] + "</b> og mærket <b>🏅 " + esc(q.maerke) + "</b> i notesbogen. Questen er frivillig – din mission venter, når du er klar.</p>" + btnRow('<button id="stNo">Senere</button><button class="main" data-ok>Start questen</button>'), () => questStart(q));
+  $("stNo").onclick = closeModal;
+}
+function questStart(q) {
+  const s = qst(q.id);
+  if (q.type === "jagt") { G.jagt = {q, tid: JAGT_TID, taget: {}, slut: false}; OBJ = null; jagtHud(); flash("⏱ " + JAGT_TID + " sekunder – find " + QANTAL.jagt + " ting!"); return; }
+  s.s = "aktiv"; s.hentet = {}; save(); OBJ = null;
+  flash(q.type === "sedler" ? "★ Tre sedler er dukket op i kvarteret" : "★ Find skiltet i kvarteret");
+}
+function questTing(o) {
+  const q = o.q, s = qst(q.id), K = KV[q.vi];
+  if (s.s !== "aktiv") return;
+  const b = q.type === "skilt" ? K.baner[K.baner.length - 1] : K.baner[o.k % K.baner.length];
+  modal('<span class="kunde">' + esc(q.ic) + " " + esc(q.titel) + "</span><p>" + (q.type === "skilt" ? "Her er skiltet! Teksten er fuld af fejl." : "En seddel med fejl. Ret den – så tæller den.") + '</p><p class="sub">' + esc(baneNavn(b)) + "</p>" + btnRow('<button id="stNo">Senere</button><button class="main" data-ok>Ret teksten</button>'), () => {
+    const op = pickTask(b, lvl(b));
+    R = {b, v: q.vi, titel: q.titel, kunde: q.ic + " " + q.titel, job: {kind: "quest", done: () => {
+      if (q.type === "skilt") { s.s = "klar"; save(); OBJ = null; flash("★ Gå tilbage til " + q.giver.navn + " med skiltet"); return; }
+      s.hentet[o.k] = true; save(); OBJ = null;
+      const n = Object.keys(s.hentet).length;
+      if (n >= QANTAL.sedler) questFaerdig(q); else flash("📄 " + n + " af 3 sedler rettet");
+    }}};
+    openTask({o: op, niveau: op.niveau});
+  });
+  $("stNo").onclick = closeModal;
+}
+function questFaerdig(q) {
+  const s = qst(q.id); if (s.s === "done") return;
+  s.s = "done"; SV.maerker = SV.maerker || {}; SV.maerker[q.id] = {ic: q.ic, navn: q.maerke, kv: KV[q.vi].navn};
+  save(); OBJ = null; addCoins(QBELOEN[q.type]); SND.star();
+  const pe = BEB.find(p => p.vi === q.vi && questFor(p) === q); if (pe) siger(pe, q.tak);
+  modal('<span class="kunde">★ Quest klaret</span><div style="font-size:52px;line-height:1;text-align:center">🏅</div><h2 style="text-align:center">' + esc(q.maerke) + "</h2><p><b>" + esc(q.giver.navn) + ":</b> " + esc(q.tak) + '</p><p class="note">🪙 +' + QBELOEN[q.type] + " mønter · mærket står nu i din notesbog 📓</p>" + btnRow('<button class="main" data-ok>Videre</button>'));
+}
+/* jagt med nedtælling: gå hen over tingene for at samle dem; derefter én tekst */
+function jagtStep(dt) {
+  const J = G.jagt; if (!J || J.slut) return;
+  J.tid -= dt;
+  for (const o of objs()) { if (o.type !== "jagtting" || J.taget[o.k]) continue; if (dist(o, G.p) < .8) { J.taget[o.k] = true; OBJ = null; SND.coin(); flash(J.q.ic + " " + Object.keys(J.taget).length + " af " + QANTAL.jagt); } }
+  if (Object.keys(J.taget).length >= QANTAL.jagt) { J.slut = true; OBJ = null; jagtHud(); return jagtFinale(J); }
+  if (J.tid <= 0) { G.jagt = null; OBJ = null; jagtHud(); SND.hm(); modal('<span class="kunde">⏱ ' + esc(J.q.titel) + "</span><h3>Tiden løb ud</h3><p>Du nåede " + Object.keys(J.taget).length + " af " + QANTAL.jagt + ". Tal med " + esc(J.q.giver.navn) + " (★) for at prøve igen.</p>" + btnRow('<button class="main" data-ok>OK</button>')); return; }
+  jagtHud();
+}
+function jagtFinale(J) {
+  const q = J.q, K = KV[q.vi], b = K.baner[0];
+  modal('<span class="kunde">' + esc(q.ic) + " " + esc(q.titel) + "</span><h3>Alle fundet – med " + Math.ceil(J.tid) + " sekunder tilbage!</h3><p>Sidste skridt: ret en kort tekst.</p>" + btnRow('<button class="main" data-ok>Ret teksten</button>'), () => {
+    const op = pickTask(b, lvl(b));
+    R = {b, v: q.vi, titel: q.titel, kunde: q.ic + " " + q.titel, job: {kind: "quest", done: () => { G.jagt = null; jagtHud(); questFaerdig(q); }}};
+    openTask({o: op, niveau: op.niveau});
+  });
+}
+function jagtHud() { const J = G.jagt, el = $("jagtHud"); if (!J || J.slut) { el.hidden = true; return; } el.hidden = false; el.textContent = "⏱ " + Math.max(0, Math.ceil(J.tid)) + " s · " + J.q.ic + " " + Object.keys(J.taget).length + "/" + QANTAL.jagt; }
+
+/* ---------- Sætningssmeden ---------- */
+let WS = null;
+const hashT = t => { let h = 0; for (const ch of String(t).toLowerCase().replace(/[^\p{L}]/gu, "")) h = (h * 31 + ch.charCodeAt(0)) | 0; return h; };
+const krav = vi => SMED[vi] || SMED[0];
+/* A4: smedens emne = kvarteret og sagen om Skyggen (som Din tur: M.omEmnet med kvarterets nøgleord) */
+const tekstAf = (o, ks) => ks.map(k => { const v = (o || {})[k]; return typeof v === "string" ? v : Array.isArray(v) ? v.filter(x => typeof x === "string").join(" ") : ""; }).join(" ");
+const SMED_EMNE = KV.map(K => [K.navn, tekstAf(K, ["steder_navne", "laas_sted"]), (K.steder || []).map(st => tekstAf(st, ["navn", "ledetraad"])).join(" "), tekstAf(K.ankomst, ["npc", "sted", "replik", "gaade"]), tekstAf(K.stortekst, ["sted", "titel", "intro"]), tekstAf(K.dintur, ["npc", "ramme"]), "Skyggen sagen mysteriet ledetråden sporet Havnstrup"].join(" "));
+/* som M.omEmnet, men bøjninger tæller også (kamp/kampen, træner/træneren: samme første 4 bogstaver) */
+const smedOmEmnet = (t, vi) => { const r = SMED_EMNE[vi] || ""; if (M.omEmnet(t, r)) return true; const s4 = x => x.slice(0, 4), k = new Set(M.noegleord(r).map(s4)); return (t.toLowerCase().match(/\p{L}+/gu) || []).some(w => w.length >= 4 && k.has(s4(w))); };
+/* småord, der ikke tæller som indhold (jeg siger, at jeg ved noget …) */
+const SMAAORD = new Set(("siger sige sagde sagt ved vide vidste være været noget nogen nogle meget mere mest bare også ikke kunne kan skulle skal ville vil havde have blev blive bliver gøre gjorde gør fordi selvom efter inden både eller alle helt lige godt rigtig sådan derfor hvis når mens hvor hvad hvem hvorfor hvordan dette disse denne igen altid aldrig synes tror måske").split(" "));
+const indholdsord = words => new Set(words.filter(w => w.length >= 4 && !SMAAORD.has(w))).size;
+function smedKort(typer) { return typer.map((t, i) => '<span class="del ' + t + '">' + esc(DEL_NAVN[t]) + "</span>").join(' <b class="plus">+</b> '); }
+function smedAaben(vi) {
+  if (!SA) { flash("Sætningssmeden er ikke klar – prøv igen senere"); return; }
+  const k = krav(vi), K = KV[vi];
+  WS = {vi, tries: 0, set: new Set()};
+  $("smKunde").textContent = "⚒️ Sætningssmeden · " + K.navn;
+  $("smKrav").innerHTML = smedKort(k.kort);
+  $("smTask").innerHTML = "Skriv <b>én</b> sætning om " + esc(K.navn.toLowerCase()) + " eller sagen om Skyggen, der er bygget som en <b>" + esc(k.navn) + "</b>. Husk startkomma. " + '<span class="sub">Eksempel: ' + esc(k.eks) + "</span>";
+  $("smTip").textContent = "💡 " + k.tip + " Længere korrekte konstruktioner giver ekstra mønter og et mærke.";
+  $("smText").value = ""; $("smOut").innerHTML = ""; $("smErr").textContent = "";
+  show("sSmed"); setTimeout(() => $("smText").focus(), 30);
+}
+/* farvet analyse af sætningen: HS/LS/indskud i hver sin farve; sikre kommafejl rødt, spørgsmål gult */
+function smedFarv(tekst, S0) {
+  const marks = {};
+  S0.kommaFejl.forEach(f => { if (f.slags === "overflødigt") return; (marks[f.pos] = marks[f.pos] || []).push(f.sikker ? "fejl" : "spm"); });
+  const overfl = new Map(S0.kommaFejl.filter(f => f.slags === "overflødigt").map(f => [f.pos, f.sikker ? "fejl" : "spm"]));
+  (S0.spoergsmaal || []).filter(q => q.slags === "punktum-mulighed").forEach(q => overfl.set(q.pos, "spm"));
+  let h = "";
+  for (let i = S0.start; i <= S0.slut; i++) {
+    if (marks[i]) marks[i].forEach(kd => h += '<b class="mark ' + kd + '" title="Her mangler et komma">,</b>');
+    if (i === S0.slut) break;
+    const d = S0.dele.find(x => x.start === i); if (d) h += '<span class="del ' + d.type + '" title="' + esc(DEL_NAVN[d.type] || d.type) + '">';
+    h += overfl.has(i) ? '<b class="mark ' + overfl.get(i) + '">' + esc(tekst[i]) + "</b>" : esc(tekst[i] || "");
+    if (S0.dele.some(x => x.slut === i + 1)) h += "</span>";
+  }
+  return h;
+}
+function smedTjek() {
+  const vi = WS.vi, k = krav(vi), K = KV[vi], t = $("smText").value.trim(), kst0 = kst(vi);
+  const words = t.toLowerCase().match(/\p{L}+/gu) || [];
+  $("smErr").textContent = ""; $("smOut").innerHTML = "";
+  if (!t) { $("smErr").textContent = "Skriv din sætning først."; return; }
+  if (M.volapyk(t)) { $("smErr").textContent = "Det ligner ikke rigtige ord. Skriv en rigtig sætning med dine egne ord."; return; }
+  if (words.length < k.minOrd) { $("smErr").textContent = "Smed en længere sætning – mindst " + k.minOrd + " ord."; return; }
+  if (new Set(words).size / words.length < .6) { $("smErr").textContent = "Brug forskellige ord – ikke de samme igen og igen."; return; }
+  if (M.kopi(t, [k.eks].concat(SMED.map(x => x.eks))) >= .5) { $("smErr").textContent = "Det er smedens eksempel. Skriv din egen sætning."; return; }
+  if (indholdsord(words) < 2) { $("smErr").textContent = "Din sætning skal sige noget. Brug mindst to rigtige indholdsord (fx personer, ting, steder og handlinger) – ikke kun småord som jeg, siger, ved og noget."; return; }
+  if (!smedOmEmnet(t, vi)) { $("smErr").textContent = "Handler din sætning om " + K.navn.toLowerCase() + " eller sagen om Skyggen? Brug fx ordene: " + M.noegleord(SMED_EMNE[vi] || K.navn).slice(0, 4).join(", ") + "."; return; }
+  const A = SA.analyser(t), S0 = A.saetninger[0];
+  if (A.saetninger.length !== 1 || !S0) { $("smErr").textContent = "Skriv præcis én sætning – med ét punktum (eller ? !) til sidst."; return; }
+  /* Pakke 2 (saetning.js): S0.aabneSpoergsmaal = kommaspørgsmål, der spærrer for point; S0.pointOk = ingen sikre fejl og ingen åbne spørgsmål.
+     Uden pakke 2 (ældre saetning.js) falder det tilbage til de usikre kommafejl, og pointOk = ingen sikre fejl. */
+  const aabne = S0.aabneSpoergsmaal || S0.kommaFejl.filter(f => !f.sikker);
+  const sikre = S0.kommaFejl.filter(f => f.sikker).concat(S0.andreFejl || []), spm = aabne.concat(S0.spoergsmaal || []);
+  const pointOk = S0.pointOk !== undefined ? !!S0.pointOk : !sikre.length;
+  const stj = "★".repeat(S0.stjerner) + "☆".repeat(Math.max(0, 5 - S0.stjerner));
+  const typer = [...new Set(S0.dele.map(d => d.type))].map(x => '<span class="del ' + x + '">' + esc(DEL_NAVN[x] || x) + "</span>").join(" ");
+  let h = '<div class="smres"><div class="txt smtxt">' + smedFarv(t, S0) + '</div><p class="smleg">' + typer + ' <span class="sub">· din konstruktion: ' + esc(S0.struktur.split("+").map(x => DEL_NAVN[x] || x).join(" + ")) + '</span> <span class="stars">' + stj + "</span></p>";
+  const punkter = sikre.map(f => '<li class="fejl">' + esc(f.besked) + "</li>").concat(spm.map(q => '<li class="spm">' + esc(q.besked) + "</li>")).join("");
+  /* krav opfyldt (mønter, "Videre") kun uden sikre fejl OG uden åbne kommaspørgsmål */
+  const opnaaet = pointOk && !sikre.length && k.ok(S0);
+  WS.sidst = {t, S0, sikre, spm};
+  /* A3: kun forsøg med ændret tekst tæller (3 forskellige forsøg før "Gå videre") */
+  const tn = t.replace(/\s+/g, " ").toLowerCase(), nytForsoeg = !WS.set.has(tn); WS.set.add(tn);
+  if (!opnaaet && nytForsoeg) WS.tries++;
+  const uaendret = !opnaaet && !nytForsoeg ? '<p class="sub" style="margin:6px 0 0">Du har ikke ændret sætningen. Ret den, før du tjekker igen.</p>' : "";
+  if (sikre.length) { SND.hm(); h += '<div class="fb"><b>Næsten!</b> Ret det røde, og tryk igen.<ul>' + punkter + "</ul>" + uaendret + "</div>"; }
+  else if (!pointOk) { SND.hm(); h += '<div class="fb"><b>Smeden har et spørgsmål til dig.</b> Tjek de gule steder: skal der stå et komma eller ej? Ret sætningen, og tryk igen.<ul>' + punkter + "</ul>" + uaendret + "</div>"; }
+  else if (!opnaaet) { SND.hm(); h += '<div class="fb"><b>Kommaerne er rigtige – men smeden bad om en anden konstruktion.</b> Du skrev: ' + esc(S0.struktur.split("+").map(x => DEL_NAVN[x] || x).join(" + ")) + ". Smeden vil have: <b>" + esc(k.navn) + "</b>. " + esc(k.tip) + (punkter ? "<ul>" + punkter + "</ul>" : "") + uaendret + "</div>"; }
+  else {
+    const ny = !(kst0.smT || []).includes(hashT(t)), foerste = !kst0.sm || kst0.smSprang;
+    const mester = S0.niveau > k.niveau && !spm.length, varMester = SV.maerker && SV.maerker["SM-" + K.id];
+    let c = 0;
+    if (ny && foerste) c = 10; else if (ny && (kst0.smN || 0) < 6) c = 3;
+    if (ny && mester && !varMester) c += 8;
+    kst0.sm = true; kst0.smSprang = false; kst0.smN = (kst0.smN || 0) + (ny ? 1 : 0); kst0.smBest = Math.max(kst0.smBest || 0, S0.niveau); kst0.smT = (kst0.smT || []).concat(ny ? [hashT(t)] : []).slice(-10);
+    if (mester && !varMester) { SV.maerker = SV.maerker || {}; SV.maerker["SM-" + K.id] = {ic: "⚒️", navn: "Mestersmed", kv: K.navn}; }
+    save(); updateGaade(); OBJ = null;
+    if (c) addCoins(c); SND.star();
+    h += '<div class="fb good pop"><b>' + esc(S0.ros) + "</b> " + (c ? '<span class="pill">🪙 +' + c + "</span>" : ny ? "" : '<span class="sub">Den sætning har du smedet før – skriv en ny for at få mønter.</span>') + (mester && !varMester ? '<p style="margin:6px 0 0">🏅 <b>Mestersmed!</b> Din sætning er længere end kravet. Mærket står i notesbogen.</p>' : mester ? "" : S0.niveau <= k.niveau ? '<p class="sub" style="margin:6px 0 0">Vil du have ekstra mønter og mærket Mestersmed? Smed en endnu længere sætning – fx med en ledsætning mere.</p>' : "") + (spm.length ? '<p class="sub" style="margin:6px 0 0">Smeden har et spørgsmål – læs det, og tænk over det:</p><ul>' + punkter + "</ul>" : "") + "</div>";
+    gemSmed(vi, t, S0, "korrekt", spm);
+  }
+  h += '<div class="row" style="margin-top:10px;justify-content:flex-end">' + (!opnaaet && WS.tries >= 3 && !kst0.sm && maal(vi) && maal(vi).type === "smed" ? '<button id="smSpring">Gå videre uden mønter</button>' : "") + (opnaaet ? '<button id="smIgen">Smed en sætning mere</button><button class="main" id="smVidere">Videre →</button>' : "") + "</div></div>";
+  $("smOut").innerHTML = h;
+  /* A8: resultatet og knapperne må ikke ligge under skærmkanten */
+  try { $("smOut").scrollIntoView({block: "nearest"}); } catch (e) {}
+  if ($("smIgen")) $("smIgen").onclick = () => { $("smText").value = ""; $("smOut").innerHTML = ""; $("smText").focus(); };
+  if ($("smVidere")) $("smVidere").onclick = smedLuk;
+  if ($("smSpring")) $("smSpring").onclick = () => { const k2 = kst(vi); k2.sm = true; k2.smSprang = true; save(); updateGaade(); OBJ = null; const L0 = WS.sidst; if (L0) gemSmed(vi, L0.t, L0.S0, "sprunget over efter " + WS.tries + " forsøg: " + L0.sikre.map(f => f.besked).concat(L0.sikre.length ? [] : ["konstruktionen " + L0.S0.struktur]).join(" "), []); smedLuk(); };
+}
+/* gem sætningen hos læreren som Din tur (rv_gem_tekst). Spørgsmål, eleven har fået, markeres i teksten */
+function gemSmed(vi, t, S0, resultat, spm) {
+  if (!S.token || !sb) return;
+  const k = krav(vi), marks = (spm || []).filter(q => q.pos >= 0).map(q => ({start: q.pos, slut: Math.min(t.length, Math.max(q.pos + 1, q.slut || q.pos + 1)), "spørgsmål": q.besked, ord: q.ord || t.slice(q.pos, q.pos + 12), valg: "rigtigt", sikker: false}));
+  const opg = "⚒️ Sætningssmeden (" + KV[vi].navn + ") · krav: " + k.navn + " · elevens konstruktion: " + S0.struktur + " (" + S0.stjerner + "★) · " + resultat;
+  sb.rpc("rv_gem_tekst", {p_token: S.token, p_bane: k.bane, p_opgave: opg, p_tekst: t, p_markeringer: marks}).then(r => { if (r.error) flash("Sætningen blev ikke gemt hos læreren"); }).catch(() => flash("Sætningen blev ikke gemt hos læreren"));
+}
+function smedLuk() {
+  const vi = WS ? WS.vi : 0; WS = null; closeTask();
+  const g = gaade(vi), k = kst(vi);
+  if (k.sm && g && !SV.story.laas[vi]) modal('<span class="kunde">⚒️ Sætningssmeden</span><p>Godt smedet! Sætningen er gemt' + (S.token ? " hos din lærer" : "") + '.</p><div class="note" style="border-color:#9b5de5"><b>Næste skridt:</b> ' + esc(g.txt) + "</div>" + btnRow('<button class="main" data-ok>Videre</button>'));
+}
+$("smCheck").onclick = () => { if (WS) smedTjek(); };
+$("smBack").onclick = () => { WS = null; closeTask(); };
+$("smText").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); if (WS) smedTjek(); } });
+
 /* ---------- start ---------- */
 /* navne: ord med stort midt i en sætning, som aldrig står med lille, + personernes egennavne (motor.js navnesaet) */
 const NAMES = M.navnesaet(BANK, KV, H);
@@ -1126,15 +1554,31 @@ if (!KV.length) { $("le").textContent = "Byen mangler (verden.json). Spørg din 
 if (TEST) window.__rv = {
   get T() { return T; }, get R() { return R; }, get SV() { return SV; }, G, S, M, V, WD, KV, BANK, H, NAMES,
   facit: sys => M.facit(T.m, sys == null ? 1 : sys),
+  grade: () => M.grade(T.m, T.ans),
   set(a) { T.ans = a.slice(); render(); },
   vaelgFacit: () => T.order.indexOf(T.o.facit),
-  sys(k) { const b = document.querySelector('.sysbox button[data-sys="' + k + '"]'); if (b) b.click(); },
-  objs: () => objs().map(o => ({type: o.type, vi: o.vi, x: o.x, y: o.y, id: o.sted ? o.sted.id : o.type + ":" + o.vi + (o.ch ? ":" + o.ch : ""), label: o.label, marker: o.marker, skjult: !!o.skjult})),
+  objs: () => objs().map(o => ({type: o.type, vi: o.vi, x: o.x, y: o.y, id: oid(o), label: o.label, marker: o.marker, skjult: !!o.skjult})),
   maal: vi => { const m = maal(vi); return m && (m.type === "sted" ? m.sted.id : m.type); },
   gaade: vi => gaade(vi),
   /* teleport: stil spilleren ved et sted (id = sted-id eller "npc:0", "st:0", "dintur:0", "oeve:0", "laas:0", "lokke:0:e") */
-  teleport(id) { const o = objs().find(o => (o.sted ? o.sted.id : o.type + ":" + o.vi + (o.ch ? ":" + o.ch : "")) === id); if (!o) return false; const n = V.nabo(WD, aabent(), o.x, o.y, null); G.p.x = n[0] + .5; G.p.y = n[1] + .5; G.path = []; G.naer = null; G.kv = -2; return true; },
-  naer: () => G.naer && (G.naer.sted ? G.naer.sted.id : G.naer.type + ":" + G.naer.vi),
+  teleport(id) { const o = objs().find(o => oid(o) === id); if (!o) return false; const n = V.nabo(WD, aabent(), o.x, o.y, null); G.p.x = n[0] + .5; G.p.y = n[1] + .5; G.path = []; G.naer = null; G.kv = -2; return true; },
+  naer: () => G.naer && (G.naer.type === "beboer" ? G.naer.id : G.naer.q ? oid(G.naer) : G.naer.sted ? G.naer.sted.id : G.naer.type + ":" + G.naer.vi),
+  frysBeboere(on) { G.frys = !!on; },
+  /* v3 §4 */
+  BEB, LIV, SMED, SMEDPOS, QPOS, get jagt() { return G.jagt; },
+  beb: () => BEB.map(p => ({id: p.id, vi: p.vi, rolle: p.b.rolle, navn: p.b.navn, x: p.m.x, y: p.m.y, staa: !!p.m.staa, marker: p.marker, boble: p.boble, celler: p.m.rute.celler})),
+  quest: id => JSON.parse(JSON.stringify(qst(id))),
+  /* stil spilleren lige ved siden af en person (frit nabofelt) */
+  tilPerson(id) { const p = BEB.find(x => x.id === id); if (!p) return false; const n = V.nabo(WD, aabent(), Math.floor(p.m.x), Math.floor(p.m.y), null) || [Math.floor(p.m.x), Math.floor(p.m.y)]; G.p.x = n[0] + .5; G.p.y = n[1] + .5; G.path = []; G.naer = null;
+    /* andre personer for tæt på flyttes til det fjerneste felt på deres rute (ellers kan de "stjæle" samtalen i testen) */
+    BEB.forEach(q => { if (q === p || Math.hypot(q.m.x - G.p.x, q.m.y - G.p.y) > 2.6) return; const c = q.m.rute.celler.reduce((a, f) => Math.hypot(f[0] - G.p.x, f[1] - G.p.y) > Math.hypot(a[0] - G.p.x, a[1] - G.p.y) ? f : a); q.m.x = c[0] + .5; q.m.y = c[1] + .5; q.x = c[0]; q.y = c[1]; });
+    return true; },
+  saetJagtTid(n) { if (G.jagt) G.jagt.tid = n; },
+  /* v3 pakke 1: koden ligger i en IIFE, så testene når disse funktioner gennem krogen */
+  updateGaade: () => updateGaade(), trykfejl: vi => trykfejl(vi), tfFacit: () => TF && TF.facit, promptBoks: () => promptBoks(),
+  flytPerson(id, x, y) { const p = BEB.find(q => q.id === id); p.m.x = x; p.m.y = y; p.x = x - .5; p.y = y - .5; },
+  /* åbn kvartererne før vi (kun test), så quests i senere kvarterer kan prøves */
+  aabnKvarter(vi) { for (let i = 0; i < vi; i++) SV.story.laas[i] = true; save(); updateGaade(); return synlig(vi); },
   pos: () => ({x: G.p.x, y: G.p.y}),
   /* skærmkoordinat (i canvas) for et felt – til klik-test */
   skaerm(x, y) { const c = cam(); return {x: (x + .5 - c.x) * G.T + G.w / 2, y: (y + .5 - c.y) * G.T + G.h / 2}; },
@@ -1143,7 +1587,7 @@ if (TEST) window.__rv = {
   klarTilStor(vi) { const k = kst(vi); k.ank = true; kaede(vi).forEach(st => k.fundet[st.id] = true); save(); updateGaade(); const m = maal(vi); return m && m.type; }
 };
 /*/TEST*/
-}
+})();
 </script>
 </body>
 </html>

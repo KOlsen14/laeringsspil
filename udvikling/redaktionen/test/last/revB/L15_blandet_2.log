@@ -1,0 +1,8 @@
+tilstand: blandet · join-storm spids: 36
+rundestart spids: 36 {"ind":12,"privat":8,"hoved":16}
+midt i runden: gns 20.5 /s · spids 42 {"ind":22,"hoved":16,"privat":4} · sek ≥70: 0 · ≥80: 0 · ≥100: 0 af 76 · posMs 1000
+figurforsinkelse (Anna med piletaster; px, 260 px = 1 s): hos Bo p50 156 p90 334 max 537 · hos værten p50 50 p90 186 max 522 (n=310)
+svartid bots: median 564 ms p95 868
+rundeslut + tavle + rundestart 2 spids: 28 {"ind":10,"hoved":16,"privat":4}
+rundestart 2 spids: 34 {"hoved":16,"privat":6,"ind":12} · typer hos værten (±): {"pos":2,"ping":4} · spids 3.8 s efter runde 2
+frakoblede: 0 · konsolfejl: []

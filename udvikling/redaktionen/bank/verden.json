@@ -227,7 +227,7 @@
      "id": "K2-4",
      "ting": "skilt",
      "navn": "Arkivet",
-     "foer": "På reolen i arkivet hænger en seddel om lån af gamle aviser. Vælg et system for startkomma.",
+     "foer": "På reolen i arkivet hænger en seddel om lån af gamle aviser. Husk startkomma foran hver ledsætning.",
      "opgave": {
       "kilde": "bank",
       "bane": "R4"
@@ -269,13 +269,13 @@
    "stortekst": {
     "sted": "Trykkeriet",
     "titel": "Forsiden: Natløbet samlede byen",
-    "intro": "Her er morgenens forside, trykt uden et eneste komma. Ret den i én runde: komma efter ledsætningen – og vælg selv system for startkomma foran at.",
-    "tekst": "Da klokken slog tolv i nat, startede byens første natløb ved hallen. Selvom det var koldt, mødte over to hundrede løbere op med pandelamper. Pedellen Viggo stod ved målstregen hele natten. Når en løber kom i mål, råbte han navnet højt. Hvis en løber frøs, gav Viggo ham en kop varm kakao. Den sidste løber kom i mål klokken fire. Da solen stod op, var alle løberne kommet sikkert hjem. Arrangørerne siger(,) at løbet bliver gentaget næste år. De håber(,) at endnu flere vil være med. Mens byen sov, gik løberne gennem mørke gader og tomme parker. Mange fortæller(,) at det var den bedste nat i hele året.",
+    "intro": "Her er morgenens forside, trykt uden et eneste komma. Ret den i én runde: komma efter ledsætningen – og startkomma foran at.",
+    "tekst": "Da klokken slog tolv i nat, startede byens første natløb ved hallen. Selvom det var koldt, mødte over to hundrede løbere op med pandelamper. Pedellen Viggo stod ved målstregen hele natten. Når en løber kom i mål, råbte han navnet højt. Hvis en løber frøs, gav Viggo ham en kop varm kakao. Den sidste løber kom i mål klokken fire. Da solen stod op, var alle løberne kommet sikkert hjem. Arrangørerne siger, at løbet bliver gentaget næste år. De håber, at endnu flere vil være med. Mens byen sov, gik løberne gennem mørke gader og tomme parker. Mange fortæller, at det var den bedste nat i hele året.",
     "runder": [
      "R3"
     ],
     "forklaringer": {
-     "R3": "Står en ledsætning først, sættes komma, hvor helsætningen fortsætter (da, selvom, hvis, når, mens). Komma foran at er valgfrit: vælg med eller uden startkomma, og hold samme system på hele forsiden."
+     "R3": "Står en ledsætning først, sættes komma, hvor helsætningen fortsætter (da, selvom, hvis, når, mens). Sæt også komma foran at (startkomma) hver gang."
     },
     "afsloerer": "Nederst på forsiden står en ekstra linje skrevet med rød kuglepen: Den, der passede på jeres tegn, har stadig sin nøgle.",
     "runde_regler": {
@@ -605,7 +605,7 @@
     "sted": "Plakatvæggen",
     "titel": "Maltes opslag til hele byen",
     "intro": "Malte Storm har svaret Natugle med et langt opslag, men det står i én lang klump uden store bogstaver. Ret det i to runder.",
-    "tekst": "Det har været en mærkelig uge i Havnstrup. Opslag på byens app har mistet deres tegn, og folk har misforstået hinanden over hele byen. Min søster Liv troede(,) at hendes træning var aflyst. Hun sad derhjemme(,) mens holdet ventede på hende. ¶ På fredag sender jeg live fra studiet ved havnen som altid. Ida fra avisen kommer forbi, og vi skal tale om tekster uden tegn. Asta fra fodboldklubben er også med. Skriv jeres spørgsmål i chatten. ¶ Til sidst har jeg en besked til den(,) der står bag det hele. Du er velkommen i studiet. Vi lover at lytte til dig. (¶) Hilsen Malte Storm",
+    "tekst": "Det har været en mærkelig uge i Havnstrup. Opslag på byens app har mistet deres tegn, og folk har misforstået hinanden over hele byen. Min søster Liv troede, at hendes træning var aflyst. Hun sad derhjemme, mens holdet ventede på hende. ¶ På fredag sender jeg live fra studiet ved havnen som altid. Ida fra avisen kommer forbi, og vi skal tale om tekster uden tegn. Asta fra fodboldklubben er også med. Skriv jeres spørgsmål i chatten. ¶ Til sidst har jeg en besked til den, der står bag det hele. Du er velkommen i studiet. Vi lover at lytte til dig. (¶) Hilsen Malte Storm",
     "runder": [
      "R7",
      "R8"
@@ -761,7 +761,7 @@
     "sted": "Teleprompteren",
     "titel": "Skyggens manus",
     "intro": "Nogen har skiftet Maltes manus ud på teleprompteren, og teksten mangler alle tegn. Ret den i fire runder, før Malte læser den højt.",
-    "tekst": "Nu har hele byen mærket(,) hvad der sker uden tegn. Beskeder blev misforstået, og et fodboldhold stod det forkerte sted. Avisen var svær at læse, og Holms nye gyserhistorie mistede sin uhygge. (¶) Jeg er ked af besværet. Jeg gjorde det ikke for sjov. ¶ I mange år rettede jeg tegnene i Havnstrups avis. Da avisen købte et program, mistede jeg mit job. Programmet finder stavefejl, men det forstår ikke kommaer. Ingen på redaktionen sagde noget. ¶ I sidste uge fjernede jeg tegnene i hele byen. Hvis byen savnede dem, ville jeg stoppe igen. Byen savnede dem hurtigt. En ung tekstretter begyndte endda at rette det hele. ¶ Nu træder jeg frem i lyset. Jeg sidder tættere på dig(,) end du tror.",
+    "tekst": "Nu har hele byen mærket, hvad der sker uden tegn. Beskeder blev misforstået, og et fodboldhold stod det forkerte sted. Avisen var svær at læse, og Holms nye gyserhistorie mistede sin uhygge. (¶) Jeg er ked af besværet. Jeg gjorde det ikke for sjov. ¶ I mange år rettede jeg tegnene i Havnstrups avis. Da avisen købte et program, mistede jeg mit job. Programmet finder stavefejl, men det forstår ikke kommaer. Ingen på redaktionen sagde noget. ¶ I sidste uge fjernede jeg tegnene i hele byen. Hvis byen savnede dem, ville jeg stoppe igen. Byen savnede dem hurtigt. En ung tekstretter begyndte endda at rette det hele. ¶ Nu træder jeg frem i lyset. Jeg sidder tættere på dig, end du tror.",
     "runder": [
      "R1",
      "R2",
@@ -785,7 +785,7 @@
     },
     "forklaringer": {
      "R1": "Manuset består af mange sætninger. Sæt punktum, hvor en sætning slutter, og en ny begynder.",
-     "R2": "Komma foran og og men mellem to hele sætninger. Komma efter en ledsætning, der står først. Startkomma er valgfrit.",
+     "R2": "Komma foran og og men mellem to hele sætninger. Komma efter en ledsætning, der står først. Sæt også startkomma, fx foran hvad og end.",
      "R7": "Stort bogstav først i hver sætning og i navne på personer og byer. Ordet jeg skrives med lille inde i sætningen.",
      "R8": "Nyt afsnit, når manuset skifter tid. Se efter ord, der fortæller, hvornår noget sker."
     },

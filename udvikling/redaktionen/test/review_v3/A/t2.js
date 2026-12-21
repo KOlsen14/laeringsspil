@@ -1,0 +1,20 @@
+const H=require("./h.js");
+(async()=>{const b=await H.chromium.launch();
+let {page}=await H.newPage(b,H.PROD);
+await page.click("#g8"); await page.waitForTimeout(300); await H.closeAll(page);
+const fns=await page.evaluate(()=>["startAs","addCoins","afterLock","finale","stedLoest","rundeKlar","dinTurKlar","questFaerdig","smedLuk","lockQuiz","kst","objs","gaaTil","pushNow","flet"].filter(n=>typeof window[n]==="function"));
+console.log("globale funktioner i elevversionen:",fns.join(","));
+await page.evaluate(()=>{startAs("rv-gaest-8",8,{coins:5000,story:{laas:{0:true,1:true,2:true,3:true,4:true},slut:true}});});
+await page.waitForTimeout(300);await H.closeAll(page);
+const after=await page.evaluate(()=>({coins:document.getElementById("coins").textContent,gaade:document.getElementById("gTxt").textContent,ls:JSON.parse(localStorage.getItem("rv-gaest-8")).story.laas}));
+console.log("efter konsol-snyd:",JSON.stringify(after));
+await page.evaluate(()=>gaaTil(60,27)); await page.waitForTimeout(4000);
+await page.screenshot({path:"/tmp/revA_scripts/prod_snyd.png"});
+/* logget ind: snyd synkes til serveren */
+({page}=await H.newPage(b,H.PROD));
+await H.login(page); await H.closeAll(page);
+await page.evaluate(()=>{startAs("rv-Lynræv-17",8,{coins:5000,story:{laas:{0:true,1:true,2:true,3:true,4:true}}});});
+await page.waitForTimeout(1500);
+const srv=await page.evaluate(()=>{const c=window.__log.filter(x=>x[0]==="rv_gem_fremskridt").pop();return c&&{coins:c[1].p_fremskridt.coins,laas:c[1].p_fremskridt.story.laas};});
+console.log("sendt til serveren:",JSON.stringify(srv));
+await b.close();})();

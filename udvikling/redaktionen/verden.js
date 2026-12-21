@@ -207,6 +207,63 @@ function flyt(wd, aabent, p, dx, dy, r) {
 }
 const kvarterVed = (wd, x, y) => wd.dist[Math.floor(y) * W + Math.floor(x)];
 
+/* ---------------- v3 §4: liv i byen (personer, quest-ting, smedjen) ----------------
+   Alt her er ren geometri: hvilke felter er ledige, ruter for personer, der går rundt, og bevægelse.
+   Personer og quest-ting er IKKE fast i kollisionen – de kan aldrig spærre vejen. */
+const GAA = new Set([".", ",", "="]);
+/* felter i kvarter vi, man kan gå på og nå fra ankomst-personen (med alle porte lukket), og som ikke støder op til et sted */
+function ledige(wd, vi, medVej) {
+  const N = wd.slots.find(s => s.vi === vi && s.ch === "N"); if (!N) return [];
+  const start = nabo(wd, [], N.x, N.y, null); if (!start) return [];
+  const seen = new Uint8Array(W * H), q = [start[1] * W + start[0]]; seen[q[0]] = 1;
+  for (let h = 0; h < q.length; h++) { const c = q[h], cx = c % W, cy = (c / W) | 0;
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nx = cx + dx, ny = cy + dy, n = ny * W + nx; if (seen[n] || fast(wd, nx, ny, []) || wd.dist[n] !== vi) continue; seen[n] = 1; q.push(n); } }
+  const naerSlot = (x, y) => wd.slots.some(s => Math.abs(s.x - x) <= 1 && Math.abs(s.y - y) <= 1);
+  return q.map(c => [c % W, (c / W) | 0]).filter(([x, y]) => GAA.has(at(wd, x, y)) && (medVej || at(wd, x, y) !== "=") && !naerSlot(x, y));
+}
+/* vælg n felter (deterministisk ud fra seed), mindst minAfst fra hinanden og fra felterne i undgaa */
+function vaelgFelter(wd, vi, n, seed, undgaa, minAfst, medVej) {
+  const L = ledige(wd, vi, medVej).map(f => ({f, h: hash(f[0] * 31 + seed * 7, f[1] * 17 + seed * 13)})).sort((a, b) => a.h - b.h);
+  const ud = [], md = minAfst == null ? 3 : minAfst, alle = (undgaa || []).slice();
+  for (const {f} of L) { if (ud.length >= n) break; if (alle.some(g => Math.abs(g[0] - f[0]) + Math.abs(g[1] - f[1]) < md)) continue; ud.push(f); alle.push(f); }
+  return ud;
+}
+/* rute for en person: k stoppesteder i kvarteret, forbundet med korteste vej (porte lukket, så personen bliver i sit kvarter).
+   Returnerer {celler:[[x,y]…] (en løkke), stop:Set(indeks i celler)} */
+function rute(wd, vi, seed, k, undgaa) {
+  const wp = vaelgFelter(wd, vi, k || 3, seed, undgaa, 5, true);
+  if (wp.length < 2) return {celler: wp.length ? [wp[0]] : [], stop: new Set([0])};
+  const celler = [wp[0]], stop = new Set([0]);
+  for (let i = 0; i < wp.length; i++) {
+    const p = sti(wd, [], wp[i], wp[(i + 1) % wp.length]) || [];
+    for (const c of p) celler.push(c);
+    if (i < wp.length - 1) stop.add(celler.length - 1);
+  }
+  celler.pop();   /* løkken slutter, hvor den begyndte */
+  return {celler, stop};
+}
+/* flyt en person langs sin rute. pe = {rute, i, x, y (midten af figuren i felter), pause, staa (står stille, fx når spilleren er tæt på)} */
+function gaaRute(pe, dt, fart) {
+  const R = pe.rute; pe.gaar = false;
+  if (!R || R.celler.length < 2 || pe.staa) return pe;
+  if (pe.pause > 0) { pe.pause -= dt; return pe; }
+  const [nx, ny] = R.celler[pe.i], tx = nx + .5, ty = ny + .5, dx = tx - pe.x, dy = ty - pe.y, d = Math.hypot(dx, dy), s = (fart || 1.6) * dt;
+  if (d <= s) { pe.x = tx; pe.y = ty; if (R.stop.has(pe.i)) pe.pause = 1.2 + hash(pe.i, nx) * 1.6; pe.i = (pe.i + 1) % R.celler.length; }
+  else { pe.x += dx / d * s; pe.y += dy / d * s; pe.gaar = true; pe.vend = dx < 0 ? -1 : dx > 0 ? 1 : pe.vend; }
+  return pe;
+}
+/* taleboble over en person (kort replik). Ombrydes til højst ca. 5 felters bredde */
+function boble(c, txt, px, py, T) {
+  c.font = "700 " + Math.max(12, T * .3 | 0) + "px Nunito,sans-serif";
+  const maxW = T * 5.2, ord = String(txt).split(" "), lin = []; let cur = "";
+  for (const o of ord) { const t = cur ? cur + " " + o : o; if (c.measureText(t).width > maxW && cur) { lin.push(cur); cur = o; } else cur = t; }
+  if (cur) lin.push(cur);
+  const lh = Math.max(15, T * .38), w = Math.min(maxW, Math.max(...lin.map(l => c.measureText(l).width))) + 16, h = lin.length * lh + 10, x = px - w / 2, y = py - T * 1.25 - h;
+  c.fillStyle = "#fff"; c.strokeStyle = INK; c.lineWidth = 2; rr(c, x, y, w, h, 9); c.fill(); c.stroke();
+  c.beginPath(); c.moveTo(px - 6, y + h - 1); c.lineTo(px, y + h + 9); c.lineTo(px + 6, y + h - 1); c.closePath(); c.fill(); c.beginPath(); c.moveTo(px - 6, y + h); c.lineTo(px, y + h + 9); c.lineTo(px + 6, y + h); c.stroke();
+  c.fillStyle = INK; c.textAlign = "center"; c.textBaseline = "middle"; lin.forEach((l, k) => c.fillText(l, px, y + 5 + lh * (k + .5))); c.textAlign = "start"; c.textBaseline = "alphabetic";
+}
+
 /* ---------------- tegning ---------------- */
 const INK = "#14202b";
 function hash(x, y) { let h = x * 374761393 + y * 668265263; h = (h ^ (h >> 13)) * 1274126177; return ((h ^ (h >> 16)) >>> 0) / 4294967296; }
@@ -311,7 +368,18 @@ function tegnTing(c, o, T, t) {
   c.lineWidth = 2; c.strokeStyle = INK;
   c.fillStyle = "rgba(0,0,0,.2)"; c.beginPath(); c.ellipse(px, py + T * .38, T * .38, T * .12, 0, 0, 7); c.fill();
   const tt = o.ting;
-  if (tt === "person" || tt === "npc") return tegnPerson(c, px, py, T, o.farve || "#9b5de5", t, o.hat);
+  if (tt === "person" || tt === "npc") return tegnPerson(c, px, py, T, o.farve || "#9b5de5", t, o.hat, o.gaar);
+  if (tt === "smed") {   /* Sætningssmeden: person bag en ambolt */
+    tegnPerson(c, px - T * .18, py - T * .05, T, "#5b3a2e", t, "#ff8a2a");
+    box(c, px - T * .05, py + T * .02, T * .5, T * .16, "#5d6475", 3); box(c, px + T * .07, py + T * .16, T * .26, T * .2, "#3a3f4b", 2);
+    const sl = Math.sin(t * 5) > .6; c.strokeStyle = INK; c.lineWidth = 3; c.beginPath(); c.moveTo(px + T * .38, py - T * (sl ? .35 : .15)); c.lineTo(px + T * .2, py - T * (sl ? .05 : .02)); c.stroke();
+    if (sl) { c.fillStyle = "#ffd84d"; for (let k = 0; k < 3; k++) { c.beginPath(); c.arc(px + T * (.1 + .12 * k), py - T * (.1 + .08 * (k % 2)), 2, 0, 7); c.fill(); } }
+    return;
+  }
+  if (tt === "lys") { box(c, px - T * .09, py - T * .2, T * .18, T * .5, "#fffbe8", 2); c.fillStyle = "rgba(255,200,80," + (.35 + .2 * Math.sin(t * 7 + o.x)) + ")"; c.beginPath(); c.arc(px, py - T * .32, T * .28, 0, 7); c.fill(); c.fillStyle = "#ff8a2a"; c.beginPath(); c.ellipse(px, py - T * .3, T * .06, T * .12, 0, 0, 7); c.fill(); return; }
+  if (tt === "avis") { c.save(); c.translate(px, py + T * .05); c.rotate(.12 + Math.sin(t * 3 + o.x) * .08); box(c, -T * .3, -T * .22, T * .6, T * .44, "#f1ece0", 2); c.fillStyle = INK; c.fillRect(-T * .22, -T * .14, T * .44, 4); c.fillStyle = "#9fb0cf"; for (let k = 0; k < 3; k++) c.fillRect(-T * .22, -T * .02 + k * T * .08, T * .44, 2); c.restore(); return; }
+  if (tt === "hashtag" || tt === "troeje") { const b = Math.sin(t * 4 + o.x) * 3; if (tt === "troeje") { box(c, px - T * .26, py - T * .22 + b, T * .52, T * .46, "#e2504c", 4); c.fillStyle = "#fff"; c.font = "900 " + (T * .26 | 0) + "px Nunito,sans-serif"; c.textAlign = "center"; c.fillText(String((o.nr || 7)), px, py + T * .1 + b); c.textAlign = "start"; return; }
+    c.fillStyle = "#7b5cff"; c.font = "900 " + (T * .62 | 0) + "px Nunito,sans-serif"; c.textAlign = "center"; c.fillText("#", px, py + T * .2 + b); c.strokeStyle = "#fff"; c.lineWidth = 1; c.strokeText("#", px, py + T * .2 + b); c.textAlign = "start"; return; }
   if (tt === "opslagstavle") { c.fillStyle = "#6b4226"; c.fillRect(px - T * .32, py, 4, T * .4); c.fillRect(px + T * .28, py, 4, T * .4); box(c, px - T * .42, py - T * .5, T * .84, T * .62, "#d9a066", 3); c.fillStyle = "#fff"; c.fillRect(px - T * .3, py - T * .4, T * .24, T * .2); c.fillStyle = "#ffd84d"; c.fillRect(px + T * .02, py - T * .36, T * .24, T * .28); c.fillStyle = "#e2504c"; c.beginPath(); c.arc(px - T * .18, py - T * .4, 2.5, 0, 7); c.fill(); return; }
   if (tt === "seddel") { c.save(); c.translate(px, py + T * .12); c.rotate(-.18 + Math.sin(t * 2 + o.x) * .05); box(c, -T * .26, -T * .2, T * .52, T * .4, "#fffbe8", 2); c.fillStyle = "#9fb0cf"; for (let k = 0; k < 3; k++) c.fillRect(-T * .18, -T * .1 + k * T * .1, T * .36, 2); c.restore(); return; }
   if (tt === "bænk" || tt === "baenk") { box(c, px - T * .46, py - T * .05, T * .92, T * .18, "#b07040", 2); box(c, px - T * .46, py - T * .28, T * .92, T * .14, "#c98f55", 2); c.fillStyle = INK; c.fillRect(px - T * .4, py + T * .13, 3, T * .22); c.fillRect(px + T * .37, py + T * .13, 3, T * .22); box(c, px + T * .05, py - T * .12, T * .2, T * .1, "#1e1f2b", 2); return; }
@@ -362,12 +430,14 @@ function etiket(c, txt, px, py, T) {
 }
 
 /* lille navneskilt under et sted, så gåden kan løses på kortet */
-function skilt(c, txt, px, py, T) {
+function skilt(c, txt, px, py, T, uden) {
   c.font = "800 " + Math.max(10, T * .25 | 0) + "px Nunito,sans-serif"; const w = c.measureText(txt).width + 8, h = Math.max(13, T * .34);
+  /* REVIEW_V3 A7: ligger skiltet bag prompt-knappen (uden = {x,y,w,h} i skærm-px, ox/oy = forskydning), løftes det op over knappen */
+  if (uden) { const sx = px + uden.ox, sy = py + uden.oy; if (sx + w / 2 > uden.x && sx - w / 2 < uden.x + uden.w && sy + h / 2 > uden.y && sy - h / 2 < uden.y + uden.h) py = uden.y - h / 2 - 4 - uden.oy; }
   c.fillStyle = "rgba(255,255,255,.88)"; rr(c, px - w / 2, py - h / 2, w, h, 4); c.fill(); c.lineWidth = 1; c.strokeStyle = "rgba(20,32,43,.5)"; c.stroke();
   c.fillStyle = INK; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(txt, px, py + .5); c.textAlign = "start"; c.textBaseline = "alphabetic";
 }
-/* v = {cam:{x,y} (i felter, midt i billedet), T (px pr. felt), w, h (canvas-px), t (sek.), aabent[], synlig[vi], objs[], spiller, maal:{x,y}|null, naer:obj|null} */
+/* v = {cam:{x,y} (i felter, midt i billedet), T (px pr. felt), w, h (canvas-px), t (sek.), aabent[], synlig[vi], objs[], spiller, maal:{x,y}|null, naer:obj|null, prompt:{x,y,w,h}|null (prompt-knappen i canvas-px)} */
 function tegn(c, wd, v) {
   const T = v.T, t = v.t;
   c.save();
@@ -413,7 +483,10 @@ function tegn(c, wd, v) {
   }
   /* markører og navne øverst */
   for (const o of v.objs) { if (!v.synlig[o.vi]) continue; if (o.marker) markor(c, (o.x + .5) * T, (o.y + .5) * T, T, o.marker, t + o.x, o.mfarve); }
-  for (const o of v.objs) { if (!v.synlig[o.vi] || !o.skilt || o === v.naer) continue; skilt(c, o.label, (o.x + .5) * T, (o.y + 1) * T + T * .12, T); }
+  const uden = v.prompt ? Object.assign({ox, oy}, v.prompt) : null;
+  for (const o of v.objs) { if (!v.synlig[o.vi] || !o.skilt || o === v.naer) continue; skilt(c, o.label, (o.x + .5) * T, (o.y + 1) * T + T * .12, T, uden); }
+  /* talebobler (v3 §4): korte replikker fra personer, der går rundt */
+  for (const o of v.objs) { if (!v.synlig[o.vi] || !o.boble) continue; boble(c, o.boble, (o.x + .5) * T, (o.y + .5) * T - (o.marker ? T * .55 : 0), T); }
   if (v.naer && v.naer.label) etiket(c, v.naer.label, (v.naer.x + .5) * T, (v.naer.y + .5) * T - (v.naer.marker ? T * .7 : 0), T);
   /* nat-tone i gyserkvarteret */
   const vh = kvarterVed(wd, sp.x, sp.y); if (vh >= 0 && TEMA[ORDEN[vh]].nat) { c.restore(); c.save(); c.fillStyle = "rgba(20,10,40," + TEMA[ORDEN[vh]].nat * .6 + ")"; c.fillRect(0, 0, v.w, v.h); const gx = v.w / 2 + (sp.x - v.cam.x) * T, gy = v.h / 2 + (sp.y - v.cam.y) * T; const g = c.createRadialGradient(gx, gy, T, gx, gy, T * 6); g.addColorStop(0, "rgba(255,220,150,.18)"); g.addColorStop(1, "rgba(255,220,150,0)"); c.fillStyle = g; c.fillRect(0, 0, v.w, v.h); }
@@ -446,6 +519,6 @@ function minikort(c, wd, box0, info) {
   return {s, ox, oy};
 }
 
-const API = {W, H, CW, CH, KORT, CELLE, ORDEN, PORTE, PLADSER, TEMA, placer, lav, at, fast, sti, nabo, flyt, kvarterVed, tegn, minikort};
+const API = {W, H, CW, CH, KORT, CELLE, ORDEN, PORTE, PLADSER, TEMA, placer, lav, at, fast, sti, nabo, flyt, kvarterVed, tegn, minikort, GAA, ledige, vaelgFelter, rute, gaaRute, boble};
 if (typeof module !== "undefined" && module.exports) module.exports = API; else root.VERDEN = API;
 })(typeof window !== "undefined" ? window : globalThis);
