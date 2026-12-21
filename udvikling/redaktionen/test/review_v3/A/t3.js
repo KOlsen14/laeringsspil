@@ -1,5 +1,5 @@
 const H=require("./h.js");
-async function tilSmed(page,vi){await page.evaluate(vi=>{const r=window.__rv;r.aabnKvarter(vi);r.klarTilStor(vi);r.SV.by.k[r.KV[vi].id].stDone=true;updateGaade();},vi);
+async function tilSmed(page,vi){await page.evaluate(vi=>{const r=window.__rv;r.aabnKvarter(vi);r.klarTilStor(vi);r.SV.by.k[r.KV[vi].id].stDone=true;r.updateGaade();},vi);
   await page.evaluate(vi=>window.__rv.teleport("smed:"+vi),vi);await page.waitForTimeout(150);await page.keyboard.press("e");await page.waitForTimeout(150);}
 async function prøv(page,t){await page.fill("#smText",t);await page.click("#smCheck");await page.waitForTimeout(80);
   return page.evaluate(()=>({err:document.getElementById("smErr").textContent,out:document.getElementById("smOut").innerText.slice(0,160),spring:!!document.getElementById("smSpring"),videre:!!document.getElementById("smVidere")}));}

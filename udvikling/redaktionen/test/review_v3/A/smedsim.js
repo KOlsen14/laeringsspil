@@ -1,5 +1,5 @@
 /* simulerer smedTjek-filtrene + krav uden UI */
-const R="/tmp/revA/udvikling/redaktionen/";
+const R=require("path").resolve(__dirname,"../../..")+"/";
 const SA=require(R+"saetning.js"), M=require(R+"motor.js");
 const tael=(s,t)=>s.dele.filter(d=>t.includes(d.type)).length, harHS=s=>s.dele.some(d=>d.type==="HS");
 const SMED=[

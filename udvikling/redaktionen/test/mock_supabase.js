@@ -2,6 +2,46 @@
    Som PostgREST: ukendte eller manglende parametre giver fejl. Tilfældig forsinkelse 20–150 ms.
    Testen læser window.__mock.calls / sigErr / tbl. */
 (function () {
+  /* ---------- fletning af fremskridt: 1:1 som sql/v3_flet_fremskridt.sql (rv_flet_fremskridt) ----------
+     g = den gemte stilling, n = den nye. test/test_flet_sql.js sammenligner med den rigtige SQL i en lokal Postgres. */
+  const jtrue = v => v !== undefined && v !== null && v !== false && v !== 0 && v !== "";
+  const jobj = v => v && typeof v === "object" && !Array.isArray(v) ? v : {};
+  const jnum = v => typeof v === "number" ? v : 0;
+  const jarr = v => Array.isArray(v) ? v : [];
+  const union = (a, b, sidste) => { const seen = new Set(), out = []; for (const v of jarr(a).concat(jarr(b))) { const k = JSON.stringify(v); if (!seen.has(k)) { seen.add(k); out.push(v); } } return sidste > 0 ? out.slice(-sidste) : out; };
+  const keys = (a, b) => [...new Set(Object.keys(jobj(a)).concat(Object.keys(jobj(b))))];
+  const point = o => { let n = Object.values(jobj(jobj(jobj(o).story).laas)).filter(jtrue).length * 100;
+    for (const k of Object.values(jobj(jobj(jobj(o).by).k))) { const q = jobj(k); n += Object.keys(jobj(q.fundet)).length * 3 + jnum(q.st) * 2 + (jtrue(q.dt) ? 2 : 0) + (jtrue(q.sm) ? 2 : 0) + (jtrue(q.ank) ? 1 : 0); }
+    return n; };
+  function fletKvarter(a0, b0) {
+    const a = jobj(a0), b = jobj(b0), vg = jnum(a.st) >= jnum(b.st) ? a : b, f = {};
+    for (const k of keys(a.forkert, b.forkert)) f[k] = Math.max(jnum(jobj(a.forkert)[k]), jnum(jobj(b.forkert)[k]));
+    const sa = jtrue(a.sm), sb = jtrue(b.sm);
+    return Object.assign({}, a, b, {ank: jtrue(a.ank) || jtrue(b.ank), fundet: Object.assign({}, jobj(a.fundet), jobj(b.fundet)), forkert: f, set: Object.assign({}, jobj(a.set), jobj(b.set)),
+      st: Math.max(jnum(a.st), jnum(b.st)), valg: Array.isArray(vg.valg) ? vg.valg : [], stDone: jtrue(a.stDone) || jtrue(b.stDone), dt: jtrue(a.dt) || jtrue(b.dt), sm: sa || sb,
+      smSprang: sa && sb ? jtrue(a.smSprang) && jtrue(b.smSprang) : sa ? jtrue(a.smSprang) : jtrue(b.smSprang),
+      smN: Math.max(jnum(a.smN), jnum(b.smN)), smBest: Math.max(jnum(a.smBest), jnum(b.smBest)), smT: union(a.smT, b.smT, 10)});
+  }
+  const QR = {aktiv: 1, klar: 2, done: 3};
+  function fletFremskridt(g0, n) {
+    const g = jobj(g0); if (!Object.keys(g).length) return n;
+    const win = point(n) >= point(g) ? n : g, stars = {}, laas = {}, kk = {}, qq = {};
+    for (const k of keys(g.stars, n.stars)) stars[k] = Math.max(jnum(jobj(g.stars)[k]), jnum(jobj(n.stars)[k]));
+    const sg = jobj(g.story), sn = jobj(n.story);
+    for (const k of keys(sg.laas, sn.laas)) laas[k] = jtrue(jobj(sg.laas)[k]) || jtrue(jobj(sn.laas)[k]);
+    const bg = jobj(g.by), bn = jobj(n.by), bw = win === n ? bn : bg;
+    for (const k of keys(bg.k, bn.k)) kk[k] = fletKvarter(jobj(bg.k)[k], jobj(bn.k)[k]);
+    for (const k of keys(bg.q, bn.q)) { const x = jobj(jobj(bg.q)[k]), y = jobj(jobj(bn.q)[k]); qq[k] = !Object.keys(y).length || (QR[x.s] || 0) > (QR[y.s] || 0) ? x : y; }
+    const nn = v => v === undefined || v === null ? null : v;
+    const o = Object.assign({}, win, {stars,
+      story: Object.assign({}, sg, sn, {intro: jtrue(sg.intro) || jtrue(sn.intro), slut: jtrue(sg.slut) || jtrue(sn.slut), kap: Object.assign({}, jobj(sg.kap), jobj(sn.kap)), spor: Object.assign({}, jobj(sg.spor), jobj(sn.spor)), laas}),
+      by: Object.assign({}, bw, {pos: nn(bw.pos) ?? nn(bg.pos) ?? nn(bn.pos) ?? null, k: kk, q: qq, lille: Object.assign({}, jobj(bg.lille), jobj(bn.lille))}),
+      maerker: Object.assign({}, jobj(g.maerker), jobj(n.maerker)), owned: union(g.owned, n.owned)});
+    if (JSON.stringify(o).length > 20000) delete o.hist;
+    return o;
+  }
+  if (typeof window === "undefined") { module.exports = {fletFremskridt, point}; return; }
+
   /* Tekstværkstedets eget Supabase-projekt: præcis de signaturer, lead har oprettet ("påkrævede", "valgfrie") */
   const SIG = {
     student_login: ["p_code p_alias p_pin", ""],
@@ -36,13 +76,19 @@
     tbl.rv_tekster.push({id: "t1", student_id: "s1", class_id: "c1", bane: "R1", opgave: "Klubben har fået en ny boldmaskine. Skriv 2 sætninger.", tekst: "Boldmaskinen er sej, vi trænede længe. Den skyder hårdt.", markeringer: [{start: 17, slut: 18, "spørgsmål": "Kunne der stå punktum her? Begynder der en ny sætning?", ord: ",", valg: "rigtigt"}], created_at: new Date(now() - 864e5).toISOString()});
   })();
   /* fremskridt pr. elev; testen kan "flytte computer" ved at give window.__mockSeed = {fremskridt} før siden indlæses */
-  const st = {calls: [], sigErr: [], deleted: [], lvl: {}, hist: {}, tbl, fremskridt: (window.__mockSeed && window.__mockSeed.fremskridt) || null};
+  /* Som serveren: student_login giver et nyt token; elev-RPC'erne afviser ukendte/udløbne tokens (st.udloeb()).
+     Fejlinjektion (netværksfejl): st.fail = {rpcnavn: n} fejler de næste n kald (true = altid). Kan gives før indlæsning via __mockSeed.fail. */
+  const seed0 = window.__mockSeed || {};
+  const st = {calls: [], sigErr: [], deleted: [], lvl: {}, hist: {}, tbl, fremskridt: seed0.fremskridt || null, fail: Object.assign({}, seed0.fail || {}), tokens: new Set(), gemt: 0,
+    udloeb() { st.tokens.clear(); }, flet: fletFremskridt};
   window.__mock = st;
+  const tokOK = t => st.tokens.has(t);
   const ok = data => ({data, error: null}), err = message => ({data: null, error: {message}});
   function rpc(n, a) {
     switch (n) {
-      case "student_login": return a.p_pin === "0000" ? err("P0001: Forkert kode") : ok({token: "tok", alias: "Lynræv-17", lvl: {}, hist: {}, klassetrin: 8});
+      case "student_login": { if (a.p_pin === "0000") return err("P0001: Forkert kode"); const tok = "tok-" + Math.random().toString(36).slice(2); st.tokens.add(tok); return ok({token: tok, alias: "Lynræv-17", lvl: {}, hist: {}, klassetrin: 8}); }
       case "record_answer": {
+        if (!tokOK(a.p_token)) return err("P0001: Sessionen er udløbet. Log ind igen");
         /* som serveren: sidste 5 svar pr. bane; ≥4 rigtige → op, ≤1 → ned */
         const b = a.p_bane; if (!/^R([1-9]|10)$/.test(b)) return err("ukendt bane");
         const h = st.hist[b] = (st.hist[b] || []).concat(a.p_correct ? 1 : 0).slice(-5); let l = st.lvl[b] || a.p_niveau || 1, msg = null;
@@ -51,7 +97,7 @@
         tbl.answers.push({student_id: "s0", class_id: "c1", bane: b, correct: a.p_correct, qid: a.p_qid, context: a.p_context, created_at: new Date().toISOString()});
         return ok({lvl: l, msg});
       }
-      case "rv_gem_tekst": if (!Array.isArray(a.p_markeringer)) return err("p_markeringer skal være en liste"); tbl.rv_tekster.push({id: "t" + (tbl.rv_tekster.length + 1), student_id: "s0", class_id: "c1", bane: a.p_bane, opgave: a.p_opgave, tekst: a.p_tekst, markeringer: a.p_markeringer, created_at: new Date().toISOString()}); return ok(null);
+      case "rv_gem_tekst": if (!tokOK(a.p_token)) return err("P0001: Sessionen er udløbet. Log ind igen"); if (!Array.isArray(a.p_markeringer)) return err("p_markeringer skal være en liste"); tbl.rv_tekster.push({id: "t" + (tbl.rv_tekster.length + 1), student_id: "s0", class_id: "c1", bane: a.p_bane, opgave: a.p_opgave, tekst: a.p_tekst, markeringer: a.p_markeringer, created_at: new Date().toISOString()}); return ok(null);
       case "create_class": { if (!String(a.p_name || "").trim()) return err("Navn mangler"); const kt = a.p_klassetrin == null ? 8 : a.p_klassetrin; if (![7, 8, 9].includes(kt)) return err("klassetrin 7-9"); const c = {id: "c" + (tbl.classes.length + 1) + "n", teacher_id: "t", name: a.p_name, join_code: String(100000 + Math.floor(Math.random() * 899999)), klassetrin: kt, created_at: new Date().toISOString()}; tbl.classes.push(c); return ok(Object.assign({}, c)); }
       case "teacher_add_students": {
         if (!Array.isArray(a.p_aliases) || !Array.isArray(a.p_pins) || a.p_aliases.length !== a.p_pins.length) return err("lister skal være lige lange");
@@ -60,11 +106,13 @@
         return ok(a.p_aliases.length);
       }
       case "teacher_reset_pin": { const x = tbl.students.find(q => q.id === a.p_student); if (!x || !/^\d{4}$/.test(a.p_pin)) return err("ukendt elev eller kode"); x._pin = a.p_pin; return ok(null); }
-      case "rv_hent_fremskridt": return a.p_token !== "tok" ? err("Ugyldigt login") : ok(st.fremskridt ? JSON.parse(JSON.stringify(st.fremskridt)) : {});
+      /* som serveren: null, hvis eleven intet har gemt endnu */
+      case "rv_hent_fremskridt": return !tokOK(a.p_token) ? err("P0001: Sessionen er udløbet. Log ind igen") : ok(st.fremskridt ? JSON.parse(JSON.stringify(st.fremskridt)) : null);
       case "rv_gem_fremskridt": {
-        const f = a.p_fremskridt; if (!f || typeof f !== "object" || Array.isArray(f)) return err("fremskridt skal være et objekt");
-        if (JSON.stringify(f).length > 20000) return err("fremskridt er for stort");
-        st.fremskridt = JSON.parse(JSON.stringify(f)); return ok({ok: true});
+        if (!tokOK(a.p_token)) return err("P0001: Sessionen er udløbet. Log ind igen");
+        const f = a.p_fremskridt; if (!f || typeof f !== "object" || Array.isArray(f) || JSON.stringify(f).length > 20000) return err("P0001: Ugyldigt fremskridt");
+        /* v3 (sql/v3_flet_fremskridt.sql): flet med det gemte – aldrig blind overskrivning */
+        st.fremskridt = fletFremskridt(st.fremskridt, JSON.parse(JSON.stringify(f))); st.gemt++; return ok({ok: true});
       }
       default: return err("PGRST202 ukendt rpc " + n);
     }
@@ -99,6 +147,7 @@
     return {
       rpc: (n, a) => new Promise(res => setTimeout(() => {
         st.calls.push([n, a]);
+        const fl = st.fail[n]; if (fl) { if (typeof fl === "number") st.fail[n] = fl - 1; return res(err("TypeError: Failed to fetch")); }
         const sig = sigOf(n);
         if (sig) {
           const keys = Object.keys(a || {}).filter(k => a[k] !== undefined);

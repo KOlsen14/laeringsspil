@@ -250,7 +250,8 @@ body.lag{overflow:hidden}
 /*SAETNING*/
 </script>
 <script>
-{
+/* IIFE (REVIEW_V3 A2): intet af spillets funktioner eller tilstand ligger på window, så de ikke kan kaldes fra konsollen */
+(function () {
 "use strict";
 /* ---------- data (indsat af build.py, kodet så facit ikke står i kildeteksten) ---------- */
 const RAW = "__DATA__";
@@ -343,10 +344,15 @@ let pushT = 0;
 function pushSoon() { clearTimeout(pushT); pushT = setTimeout(pushNow, 700); }
 function pushNow() {
   clearTimeout(pushT); pushT = 0;
-  if (!S.token || !sb) return;
+  /* A1: aldrig gemme, før serverens fremskridt er hentet – ellers kan en tom stilling overskrive det */
+  if (!S.token || !sb || S.noPush) return;
   const p = progOf(SV); if (JSON.stringify(p).length > 19000) delete p.hist;
   sb.rpc("rv_gem_fremskridt", {p_token: S.token, p_fremskridt: p}).then(r => { if (r.error) flash("Dit fremskridt blev ikke gemt på serveren – prøv igen senere"); }).catch(() => {});
 }
+
+/* A9: gem, når fanen lukkes eller skjules (ellers når de sidste ≤ 0,7 s ikke serveren) */
+addEventListener("pagehide", () => { if (S.token && SV) { saveLocal(); pushNow(); } });
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden" && pushT && S.token) pushNow(); });
 
 /* ---------- hjælpere ---------- */
 const $ = id => document.getElementById(id);
@@ -417,7 +423,30 @@ $("bSound").onclick = () => { SV.sound = !SV.sound; save(); hud(); };
 /* Tekstværkstedets eget Supabase-projekt – ikke Stavejagtens database */
 const SB_URL = "https://psrhvryccxezmukmoawk.supabase.co", SB_KEY = "sb_publishable_GOW9k3lqGGJWg9gghCJP-g_qmkE1zVO";
 let sb = null; try { sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, {auth: {persistSession: false}}) : null; } catch (e) { sb = null; }
-const S = {token: null, alias: null, srvLvl: {}};
+const S = {token: null, alias: null, srvLvl: {}, noPush: false, hentT: 0, gen: 0};
+/* hent fremskridt: prøv op til 3 gange. Svar: {ok:true, data} eller {ok:false, udloebet} */
+async function hentFremskridt(token, forsoeg) {
+  let sidst = null;
+  for (let i = 0; i < (forsoeg || 3); i++) {
+    if (i) await new Promise(r => setTimeout(r, 700 * i));
+    try { const f = await sb.rpc("rv_hent_fremskridt", {p_token: token}); if (!f.error) return {ok: true, data: f.data}; sidst = f.error; } catch (e) { sidst = e; }
+    if (/udløbet|log ind igen/i.test(String((sidst && sidst.message) || ""))) return {ok: false, udloebet: true};
+  }
+  return {ok: false};
+}
+/* hentning fejlede ved login: spil videre lokalt UDEN at gemme på serveren, og prøv igen i baggrunden */
+function hentIBaggrunden(gen) {
+  clearTimeout(S.hentT);
+  S.hentT = setTimeout(async () => {
+    if (gen !== S.gen || !S.token || !S.noPush) return;
+    const h = await hentFremskridt(S.token, 1);
+    if (gen !== S.gen || !S.token) return;
+    if (!h.ok) { if (!h.udloebet) hentIBaggrunden(gen); return; }
+    if (h.data) SV = flet(SV, h.data);
+    S.noPush = false; save(); hud(); updateGaade(); OBJ = null; pushNow();
+    flash("✓ Dit fremskridt er hentet – nu gemmes det igen");
+  }, 15000);
+}
 function startAs(key, kl, srv) {
   LS = key; loadSV(); if (srv) SV = flet(SV, srv); if (kl) SV.kl = kl; save(); hud();
   placeSpiller();
@@ -425,8 +454,8 @@ function startAs(key, kl, srv) {
   enterWorld();
   if (!kst(0).ank) ankomst(0);
 }
-$("g7").onclick = () => { S.token = null; S.alias = null; startAs("rv-gaest-7", 7); };
-$("g8").onclick = () => { S.token = null; S.alias = null; startAs("rv-gaest-8", 8); };
+$("g7").onclick = () => { S.gen++; S.noPush = false; S.token = null; S.alias = null; startAs("rv-gaest-7", 7); };
+$("g8").onclick = () => { S.gen++; S.noPush = false; S.token = null; S.alias = null; startAs("rv-gaest-8", 8); };
 $("fLogin").onsubmit = async e => {
   e.preventDefault();
   if (!sb) { $("le").textContent = "Ingen forbindelse til serveren. Spil som gæst."; return; }
@@ -437,10 +466,15 @@ $("fLogin").onsubmit = async e => {
   /* Holdkampen (holdkamp/index.html) læser samme nøgle, så eleven kun logger ind én gang. Udløber efter 90 min (ca. en lektion), så næste elev på en fælles computer ikke arver login. */
   try { localStorage.setItem("rv-token", JSON.stringify({token: d.token, alias: d.alias, klassetrin: d.klassetrin, udloeber: Date.now() + 90 * 60e3})); } catch (err) {}
   $("le").textContent = "Henter dit fremskridt …";
-  let srv = null; try { const f = await sb.rpc("rv_hent_fremskridt", {p_token: d.token}); if (!f.error) srv = f.data; else flash("Kunne ikke hente dit fremskridt – du spiller videre fra denne computer"); } catch (err) { srv = null; }
-  $("le").textContent = ""; startAs("rv-" + d.alias, [7, 8, 9].includes(d.klassetrin) ? Math.min(8, d.klassetrin) : 8, srv);
+  const gen = ++S.gen, h = await hentFremskridt(d.token, 3);
+  if (gen !== S.gen) return;
+  if (!h.ok && h.udloebet) { S.token = null; $("le").textContent = "Dit login er udløbet. Log ind igen."; return; }
+  S.noPush = !h.ok; $("le").textContent = "";
+  const kl = [7, 8, 9].includes(d.klassetrin) ? Math.min(8, d.klassetrin) : 8;
+  if (h.ok) return startAs("rv-" + d.alias, kl, h.data);
+  modal('<span class="kunde">⚠️ Forbindelsen drillede</span><h3>Dit fremskridt kunne ikke hentes</h3><p>Du kan spille videre, men intet bliver gemt på serveren, før dit fremskridt er hentet. Spillet prøver igen af sig selv.</p><p class="sub">Bliver det ved: log ud og ind igen, eller sig det til din lærer.</p>' + btnRow('<button class="main" data-ok>Spil videre</button>'), () => { if (gen !== S.gen) return; startAs("rv-" + d.alias, kl, null); hentIBaggrunden(gen); });
 };
-$("bOut").onclick = () => { G.jagt = null; jagtHud(); if (SV) { SV.by.pos = {x: G.p.x, y: G.p.y}; saveLocal(); } if (pushT || S.token) pushNow(); S.token = null; S.alias = null; try { localStorage.removeItem("rv-token"); sessionStorage.removeItem("rv-token"); } catch (e) {} G.on = false; show("sLogin"); };
+$("bOut").onclick = () => { S.gen++; clearTimeout(S.hentT); G.jagt = null; jagtHud(); if (SV) { SV.by.pos = {x: G.p.x, y: G.p.y}; saveLocal(); } if (pushT || S.token) pushNow(); S.token = null; S.alias = null; S.noPush = false; try { localStorage.removeItem("rv-token"); sessionStorage.removeItem("rv-token"); } catch (e) {} G.on = false; show("sLogin"); };
 
 /* ---------- niveau ---------- */
 const startLvl = b => SV.kl >= 8 && ["R1", "R2", "R3"].includes(b) ? 2 : 1;
@@ -608,6 +642,8 @@ function gaaTilPerson(pe) {
 function loop(ts) {
   G.raf = requestAnimationFrame(loop);
   const dt = Math.min(.05, (ts - (G.last || ts)) / 1000); G.last = ts;
+  /* A6: jagtens ur løber også, mens en modal, notesbogen, en opgave eller butikken er åben (afgørelsen kommer i jagtStep, når byen er aktiv igen) */
+  if (G.on && G.jagt && !G.jagt.slut && !active()) { G.jagt.tid = Math.max(0, G.jagt.tid - dt); jagtHud(); }
   if (!G.on || $("sWorld").hidden) return;
   G.t += dt;
   if (active()) step(dt);
@@ -642,10 +678,16 @@ function step(dt) {
   if (G.moved > 2) { G.moved = 0; SV.by.pos = {x: +G.p.x.toFixed(2), y: +G.p.y.toFixed(2)}; saveLocal(); }
 }
 $("bAct").onclick = () => { if (G.naer) interact(G.naer); };
+/* A7: prompt-knappens felt i canvas-px, så verden.js kan løfte navneskilte, der ellers ligger skjult bag den */
+function promptBoks() {
+  const pr = $("prompt"); if (pr.hidden) return null;
+  const a = pr.getBoundingClientRect(), c = cv.getBoundingClientRect(), k = G.w / (c.width || G.w);
+  return a.width ? {x: (a.left - c.left) * k, y: (a.top - c.top) * k, w: a.width * k, h: a.height * k} : null;
+}
 function draw() {
   const c = cam(), look = SV.look, capC = (LOOK.cap.items.find(x => x[0] === look.cap) || LOOK.cap.items[0])[3];
   const ob = objs().concat(BEB.filter(p => synlig(p.vi))), syn = [0, 1, 2, 3, 4].map(synlig);
-  V.tegn(cx, WD, {cam: c, T: G.T, w: G.w, h: G.h, t: G.t, aabent: aabent(), synlig: syn, objs: ob.filter(o => !o.skjult), spiller: {x: G.p.x, y: G.p.y, gaar: G.p.gaar, kasket: capC, glas: look.glas, jakke: "#d9a066"}, maal: G.path.length ? {x: G.path[G.path.length - 1][0], y: G.path[G.path.length - 1][1]} : null, naer: G.naer});
+  V.tegn(cx, WD, {cam: c, T: G.T, w: G.w, h: G.h, t: G.t, aabent: aabent(), synlig: syn, objs: ob.filter(o => !o.skjult), spiller: {x: G.p.x, y: G.p.y, gaar: G.p.gaar, kasket: capC, glas: look.glas, jakke: "#d9a066"}, maal: G.path.length ? {x: G.path[G.path.length - 1][0], y: G.path[G.path.length - 1][1]} : null, naer: G.naer, prompt: promptBoks()});
   if (G.mini) { const mw = Math.min(G.w * .42, 252), s = mw / V.W; MINI = V.minikort(cx, WD, {x: G.w - mw - 12, y: 12 + (G.w < 600 ? 50 : 0), w: mw, h: V.H * s}, {synlig: syn, aabent: aabent(), objs: ob.filter(o => !o.skjult), spiller: G.p}); }
 }
 function updateGaade() {
@@ -757,14 +799,16 @@ function oevehjoerne(vi) {
     openTask({o, niveau: o.niveau});
   });
 }
+let TF = null;
 function trykfejl(vi) {
   const b = KV[vi].baner[rnd(KV[vi].baner.length)], t = M.trykfejl(BANK, b);
   if (!t) return oevehjoerne(vi);
+  TF = t;
   modal('<span class="kunde">🔍 Trykfejl-jagt</span><h2>Find trykfejlen</h2><p>Én af sætningerne har en fejl i tegnene. Hvilken?</p><div class="cards" id="tf">' + t.svar.map((x, i) => '<button class="choice" data-i="' + i + '">' + esc(x) + "</button>").join("") + '</div><p id="tfOut"></p>');
   let tries = 0;
   $("tf").querySelectorAll("button").forEach(x => x.onclick = () => {
     const ok = t.svar[+x.dataset.i] === t.facit; tries++;
-    if (ok) { x.classList.add("rt"); SND.ok(); const c = tries === 1 ? 8 : 3; addCoins(c); $("tfOut").innerHTML = "<b>Fundet! +" + c + " mønter</b>" + btnRow('<button id="tfBy">Tilbage til byen</button><button class="main" id="tfGo">Øv mere</button>'); $("tf").querySelectorAll("button").forEach(y => y.disabled = true); $("tfGo").onclick = () => oevehjoerne(vi); $("tfBy").onclick = closeModal; }
+    if (ok) { x.classList.add("rt"); SND.ok(); const c = tries === 1 ? 8 : tries === 2 ? 3 : 0; if (c) addCoins(c); $("tfOut").innerHTML = (c ? "<b>Fundet! +" + c + " mønter</b>" : "<b>Fundet!</b> <span class=\"sub\">Ingen mønter efter mere end to forsøg – læs sætningerne, før du klikker.</span>") + btnRow('<button id="tfBy">Tilbage til byen</button><button class="main" id="tfGo">Øv mere</button>'); $("tf").querySelectorAll("button").forEach(y => y.disabled = true); $("tfGo").onclick = () => oevehjoerne(vi); $("tfBy").onclick = closeModal; }
     else { x.classList.add("wr"); x.disabled = true; SND.hm(); $("tfOut").textContent = "Den sætning er faktisk rigtig. Prøv en af de andre."; }
   });
 }
@@ -1252,7 +1296,10 @@ const QBELOEN = {sedler: 15, skilt: 12, jagt: 15}, QANTAL = {sedler: 3, skilt: 1
 const SA = window.SAETNING || null;
 
 /* faste pladser (deterministiske): smedjen og quest-tingene pr. kvarter. Ingen står ved siden af et sted, og alle kan nås. */
-const SMEDPOS = KV.map((_, vi) => V.vaelgFelter(WD, vi, 1, 101 + vi, [], 3, false)[0] || null);
+/* A7: smedjen må ikke stå lige over låsen/porten – så dækker prompt-knappen ("⚒️ Sætningssmeden (E)") låsens skilt (K5: "Den røde lampe") */
+const laasFelter = vi => vi < 4 ? (WD.porte[vi] ? WD.porte[vi].felter : []) : WD.slots.filter(s => s.vi === vi && s.ch === "L").map(s => [s.x, s.y]);
+const underPrompt = (f, vi) => laasFelter(vi).some(([x, y]) => Math.abs(x - f[0]) <= 3 && y - f[1] >= 2 && y - f[1] <= 8);
+const SMEDPOS = KV.map((_, vi) => { const c = V.vaelgFelter(WD, vi, 12, 101 + vi, [], 3, false); return c.find(f => !underPrompt(f, vi)) || c[0] || null; });
 const QPOS = {};
 KV.forEach((K, vi) => { const L = LIV[vi]; if (!L) return; const brugt = SMEDPOS[vi] ? [SMEDPOS[vi]] : [];
   L.quests.forEach((q, n) => { q.id = K.id + "-Q" + (n + 1); q.vi = vi; q.n = n; q.giver = L.beboere.find(b => b.rolle === "q" + n); const f = V.vaelgFelter(WD, vi, QANTAL[q.type], 201 + vi * 10 + n, brugt, 4, true); brugt.push(...f); QPOS[q.id] = f; }); });
@@ -1309,10 +1356,11 @@ function beboerTal(pe) {
   const q = questFor(pe), vi = pe.vi;
   if (q) {
     const s = qst(q.id);
+    /* A5: under jagten står questen stadig som "tilbud" – tjek jagten først, ellers nulstiller "Start questen" uret */
+    if (q.type === "jagt" && G.jagt && G.jagt.q === q && !G.jagt.slut) return flash("Skynd dig – " + Math.ceil(G.jagt.tid) + " sekunder tilbage!");
     if (s.s === "tilbud") return questKort(q, pe);
     if (s.s === "klar") return questFaerdig(q);
     if (s.s === "aktiv") { const n = Object.keys(s.hentet).length; return modal('<span class="kunde">' + esc(q.ic) + " " + esc(q.titel) + "</span><p><b>" + esc(pe.b.navn) + ":</b> " + (q.type === "sedler" ? "Du har rettet " + n + " af 3 sedler. Find resten (★)!" : "Har du fundet skiltet? Det står et sted i kvarteret (★).") + "</p>" + btnRow('<button class="main" data-ok>OK</button>')); }
-    if (q.type === "jagt" && G.jagt && G.jagt.q === q) return flash("Skynd dig – " + Math.ceil(G.jagt.tid) + " sekunder tilbage!");
     return siger(pe, q.tak);
   }
   if (pe.b.rolle === "opgave" && lilleKlar(pe)) return lilleOpgave(pe);
@@ -1384,11 +1432,19 @@ function jagtHud() { const J = G.jagt, el = $("jagtHud"); if (!J || J.slut) { el
 let WS = null;
 const hashT = t => { let h = 0; for (const ch of String(t).toLowerCase().replace(/[^\p{L}]/gu, "")) h = (h * 31 + ch.charCodeAt(0)) | 0; return h; };
 const krav = vi => SMED[vi] || SMED[0];
+/* A4: smedens emne = kvarteret og sagen om Skyggen (som Din tur: M.omEmnet med kvarterets nøgleord) */
+const tekstAf = (o, ks) => ks.map(k => { const v = (o || {})[k]; return typeof v === "string" ? v : Array.isArray(v) ? v.filter(x => typeof x === "string").join(" ") : ""; }).join(" ");
+const SMED_EMNE = KV.map(K => [K.navn, tekstAf(K, ["steder_navne", "laas_sted"]), (K.steder || []).map(st => tekstAf(st, ["navn", "ledetraad"])).join(" "), tekstAf(K.ankomst, ["npc", "sted", "replik", "gaade"]), tekstAf(K.stortekst, ["sted", "titel", "intro"]), tekstAf(K.dintur, ["npc", "ramme"]), "Skyggen sagen mysteriet ledetråden sporet Havnstrup"].join(" "));
+/* som M.omEmnet, men bøjninger tæller også (kamp/kampen, træner/træneren: samme første 4 bogstaver) */
+const smedOmEmnet = (t, vi) => { const r = SMED_EMNE[vi] || ""; if (M.omEmnet(t, r)) return true; const s4 = x => x.slice(0, 4), k = new Set(M.noegleord(r).map(s4)); return (t.toLowerCase().match(/\p{L}+/gu) || []).some(w => w.length >= 4 && k.has(s4(w))); };
+/* småord, der ikke tæller som indhold (jeg siger, at jeg ved noget …) */
+const SMAAORD = new Set(("siger sige sagde sagt ved vide vidste være været noget nogen nogle meget mere mest bare også ikke kunne kan skulle skal ville vil havde have blev blive bliver gøre gjorde gør fordi selvom efter inden både eller alle helt lige godt rigtig sådan derfor hvis når mens hvor hvad hvem hvorfor hvordan dette disse denne igen altid aldrig synes tror måske").split(" "));
+const indholdsord = words => new Set(words.filter(w => w.length >= 4 && !SMAAORD.has(w))).size;
 function smedKort(typer) { return typer.map((t, i) => '<span class="del ' + t + '">' + esc(DEL_NAVN[t]) + "</span>").join(' <b class="plus">+</b> '); }
 function smedAaben(vi) {
   if (!SA) { flash("Sætningssmeden er ikke klar – prøv igen senere"); return; }
   const k = krav(vi), K = KV[vi];
-  WS = {vi, tries: 0};
+  WS = {vi, tries: 0, set: new Set()};
   $("smKunde").textContent = "⚒️ Sætningssmeden · " + K.navn;
   $("smKrav").innerHTML = smedKort(k.kort);
   $("smTask").innerHTML = "Skriv <b>én</b> sætning om " + esc(K.navn.toLowerCase()) + " eller sagen om Skyggen, der er bygget som en <b>" + esc(k.navn) + "</b>. Husk startkomma. " + '<span class="sub">Eksempel: ' + esc(k.eks) + "</span>";
@@ -1421,17 +1477,29 @@ function smedTjek() {
   if (words.length < k.minOrd) { $("smErr").textContent = "Smed en længere sætning – mindst " + k.minOrd + " ord."; return; }
   if (new Set(words).size / words.length < .6) { $("smErr").textContent = "Brug forskellige ord – ikke de samme igen og igen."; return; }
   if (M.kopi(t, [k.eks].concat(SMED.map(x => x.eks))) >= .5) { $("smErr").textContent = "Det er smedens eksempel. Skriv din egen sætning."; return; }
+  if (indholdsord(words) < 2) { $("smErr").textContent = "Din sætning skal sige noget. Brug mindst to rigtige indholdsord (fx personer, ting, steder og handlinger) – ikke kun småord som jeg, siger, ved og noget."; return; }
+  if (!smedOmEmnet(t, vi)) { $("smErr").textContent = "Handler din sætning om " + K.navn.toLowerCase() + " eller sagen om Skyggen? Brug fx ordene: " + M.noegleord(SMED_EMNE[vi] || K.navn).slice(0, 4).join(", ") + "."; return; }
   const A = SA.analyser(t), S0 = A.saetninger[0];
   if (A.saetninger.length !== 1 || !S0) { $("smErr").textContent = "Skriv præcis én sætning – med ét punktum (eller ? !) til sidst."; return; }
-  const sikre = S0.kommaFejl.filter(f => f.sikker).concat(S0.andreFejl || []), spm = S0.kommaFejl.filter(f => !f.sikker).concat(S0.spoergsmaal || []);
+  /* Pakke 2 (saetning.js): S0.aabneSpoergsmaal = kommaspørgsmål, der spærrer for point; S0.pointOk = ingen sikre fejl og ingen åbne spørgsmål.
+     Uden pakke 2 (ældre saetning.js) falder det tilbage til de usikre kommafejl, og pointOk = ingen sikre fejl. */
+  const aabne = S0.aabneSpoergsmaal || S0.kommaFejl.filter(f => !f.sikker);
+  const sikre = S0.kommaFejl.filter(f => f.sikker).concat(S0.andreFejl || []), spm = aabne.concat(S0.spoergsmaal || []);
+  const pointOk = S0.pointOk !== undefined ? !!S0.pointOk : !sikre.length;
   const stj = "★".repeat(S0.stjerner) + "☆".repeat(Math.max(0, 5 - S0.stjerner));
   const typer = [...new Set(S0.dele.map(d => d.type))].map(x => '<span class="del ' + x + '">' + esc(DEL_NAVN[x] || x) + "</span>").join(" ");
   let h = '<div class="smres"><div class="txt smtxt">' + smedFarv(t, S0) + '</div><p class="smleg">' + typer + ' <span class="sub">· din konstruktion: ' + esc(S0.struktur.split("+").map(x => DEL_NAVN[x] || x).join(" + ")) + '</span> <span class="stars">' + stj + "</span></p>";
   const punkter = sikre.map(f => '<li class="fejl">' + esc(f.besked) + "</li>").concat(spm.map(q => '<li class="spm">' + esc(q.besked) + "</li>")).join("");
-  const opnaaet = !sikre.length && k.ok(S0);
+  /* krav opfyldt (mønter, "Videre") kun uden sikre fejl OG uden åbne kommaspørgsmål */
+  const opnaaet = pointOk && !sikre.length && k.ok(S0);
   WS.sidst = {t, S0, sikre, spm};
-  if (sikre.length) { WS.tries++; SND.hm(); h += '<div class="fb"><b>Næsten!</b> Ret det røde, og tryk igen.<ul>' + punkter + "</ul></div>"; }
-  else if (!opnaaet) { WS.tries++; SND.hm(); h += '<div class="fb"><b>Kommaerne er rigtige – men smeden bad om en anden konstruktion.</b> Du skrev: ' + esc(S0.struktur.split("+").map(x => DEL_NAVN[x] || x).join(" + ")) + ". Smeden vil have: <b>" + esc(k.navn) + "</b>. " + esc(k.tip) + (punkter ? "<ul>" + punkter + "</ul>" : "") + "</div>"; }
+  /* A3: kun forsøg med ændret tekst tæller (3 forskellige forsøg før "Gå videre") */
+  const tn = t.replace(/\s+/g, " ").toLowerCase(), nytForsoeg = !WS.set.has(tn); WS.set.add(tn);
+  if (!opnaaet && nytForsoeg) WS.tries++;
+  const uaendret = !opnaaet && !nytForsoeg ? '<p class="sub" style="margin:6px 0 0">Du har ikke ændret sætningen. Ret den, før du tjekker igen.</p>' : "";
+  if (sikre.length) { SND.hm(); h += '<div class="fb"><b>Næsten!</b> Ret det røde, og tryk igen.<ul>' + punkter + "</ul>" + uaendret + "</div>"; }
+  else if (!pointOk) { SND.hm(); h += '<div class="fb"><b>Smeden har et spørgsmål til dig.</b> Tjek de gule steder: skal der stå et komma eller ej? Ret sætningen, og tryk igen.<ul>' + punkter + "</ul>" + uaendret + "</div>"; }
+  else if (!opnaaet) { SND.hm(); h += '<div class="fb"><b>Kommaerne er rigtige – men smeden bad om en anden konstruktion.</b> Du skrev: ' + esc(S0.struktur.split("+").map(x => DEL_NAVN[x] || x).join(" + ")) + ". Smeden vil have: <b>" + esc(k.navn) + "</b>. " + esc(k.tip) + (punkter ? "<ul>" + punkter + "</ul>" : "") + uaendret + "</div>"; }
   else {
     const ny = !(kst0.smT || []).includes(hashT(t)), foerste = !kst0.sm || kst0.smSprang;
     const mester = S0.niveau > k.niveau && !spm.length, varMester = SV.maerker && SV.maerker["SM-" + K.id];
@@ -1447,6 +1515,8 @@ function smedTjek() {
   }
   h += '<div class="row" style="margin-top:10px;justify-content:flex-end">' + (!opnaaet && WS.tries >= 3 && !kst0.sm && maal(vi) && maal(vi).type === "smed" ? '<button id="smSpring">Gå videre uden mønter</button>' : "") + (opnaaet ? '<button id="smIgen">Smed en sætning mere</button><button class="main" id="smVidere">Videre →</button>' : "") + "</div></div>";
   $("smOut").innerHTML = h;
+  /* A8: resultatet og knapperne må ikke ligge under skærmkanten */
+  try { $("smOut").scrollIntoView({block: "nearest"}); } catch (e) {}
   if ($("smIgen")) $("smIgen").onclick = () => { $("smText").value = ""; $("smOut").innerHTML = ""; $("smText").focus(); };
   if ($("smVidere")) $("smVidere").onclick = smedLuk;
   if ($("smSpring")) $("smSpring").onclick = () => { const k2 = kst(vi); k2.sm = true; k2.smSprang = true; save(); updateGaade(); OBJ = null; const L0 = WS.sidst; if (L0) gemSmed(vi, L0.t, L0.S0, "sprunget over efter " + WS.tries + " forsøg: " + L0.sikre.map(f => f.besked).concat(L0.sikre.length ? [] : ["konstruktionen " + L0.S0.struktur]).join(" "), []); smedLuk(); };
@@ -1497,6 +1567,8 @@ if (TEST) window.__rv = {
     BEB.forEach(q => { if (q === p || Math.hypot(q.m.x - G.p.x, q.m.y - G.p.y) > 2.6) return; const c = q.m.rute.celler.reduce((a, f) => Math.hypot(f[0] - G.p.x, f[1] - G.p.y) > Math.hypot(a[0] - G.p.x, a[1] - G.p.y) ? f : a); q.m.x = c[0] + .5; q.m.y = c[1] + .5; q.x = c[0]; q.y = c[1]; });
     return true; },
   saetJagtTid(n) { if (G.jagt) G.jagt.tid = n; },
+  /* v3 pakke 1: koden ligger i en IIFE, så testene når disse funktioner gennem krogen */
+  updateGaade: () => updateGaade(), trykfejl: vi => trykfejl(vi), tfFacit: () => TF && TF.facit, promptBoks: () => promptBoks(),
   flytPerson(id, x, y) { const p = BEB.find(q => q.id === id); p.m.x = x; p.m.y = y; p.x = x - .5; p.y = y - .5; },
   /* åbn kvartererne før vi (kun test), så quests i senere kvarterer kan prøves */
   aabnKvarter(vi) { for (let i = 0; i < vi; i++) SV.story.laas[i] = true; save(); updateGaade(); return synlig(vi); },
@@ -1508,7 +1580,7 @@ if (TEST) window.__rv = {
   klarTilStor(vi) { const k = kst(vi); k.ank = true; kaede(vi).forEach(st => k.fundet[st.id] = true); save(); updateGaade(); const m = maal(vi); return m && m.type; }
 };
 /*/TEST*/
-}
+})();
 </script>
 </body>
 </html>

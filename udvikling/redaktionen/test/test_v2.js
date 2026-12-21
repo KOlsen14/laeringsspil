@@ -17,7 +17,9 @@ const v1Foer = fs.readFileSync(LIVE_V1, "utf8");
 execSync("python3 build.py && python3 build.py --test", {cwd: HER, stdio: "inherit"});
 ok(fs.readFileSync(LIVE_V1, "utf8") === v1Foer, "build.py rører ikke live-siden redaktionen/index.html (v1)");
 try { execSync("node test/test_motor.js", {cwd: HER, stdio: "inherit"}); ok(true, "unit-test af motor, tre v2-regler og byens kort"); } catch (e) { ok(false, "unit-test af motor, tre v2-regler og byens kort"); }
-for (const f of [PROD, GAME, TEACH]) { try { execSync("bash " + path.join(ROOT, "udvikling/stavejagten/chkjs.sh") + " " + f); ok(true, "chkjs " + path.relative(ROOT, f)); } catch (e) { ok(false, "chkjs " + f); } }
+/* chkjs.sh skriver altid /tmp/_chk.js – parallelle agenter overskrev hinandens fil. Her bruges en egen sti. */
+const CHK = "sed 's#/tmp/_chk.js#/tmp/_chk_v2_" + process.pid + ".js#g' " + path.join(ROOT, "udvikling/stavejagten/chkjs.sh") + " | sh -s ";
+for (const f of [PROD, GAME, TEACH]) { try { execSync(CHK + f); ok(true, "chkjs " + path.relative(ROOT, f)); } catch (e) { ok(false, "chkjs " + f); } }
 { const src = fs.readFileSync(PROD, "utf8");
   ok(!src.includes('"facit"') && !src.includes("Lørdag skulle vi spille mod Strandby"), "facit og de store tekster står ikke i sidens kildetekst");
   ok(!src.includes("__rv") && !src.includes("test=1") && !src.includes("/*TEST*/"), "elevversionen har ingen testkrog (window.__rv, ?test=1)"); }
@@ -633,12 +635,166 @@ async function spilKvarter(page, vi, hooks, stats) {
     await undersoeg(page, "smed:0", "E");
     for (let i = 0; i < 4; i++) { await page.fill("#smText", "Qwrt zxcv, fordi plkm nbvc trew."); await page.click("#smCheck"); await page.waitForTimeout(20); }
     ok(!(await page.$("#smSpring")), "fire gange volapyk: ingen vej udenom");
-    for (const t of ["Vi gik hjem fra skolen fordi det regnede meget.", "Vi gik hjem fra skolen fordi det regnede rigtig meget.", "Vi gik hjem fra skolen fordi det sneede rigtig meget."]) { await page.fill("#smText", t); await page.click("#smCheck"); await page.waitForTimeout(20); }
+    /* A3: samme tekst 3 gange (også med Enter) tæller som ÉT forsøg */
+    for (let i = 0; i < 3; i++) { await page.fill("#smText", "Vi gik hjem fra træningen fordi det regnede meget."); await page.focus("#smText"); await page.keyboard.press("Enter"); await page.waitForTimeout(20); }
+    ok(!(await page.$("#smSpring")) && (await page.$eval("#smOut", e => e.innerText)).includes("ikke ændret"), "A3: samme sætning 3× (Enter): ingen 'gå videre', og smeden siger, at sætningen ikke er ændret");
+    /* A4: ordsalat og indholdstomme sætninger tæller ikke som forsøg */
+    for (const t of ["Hund kat bil, at hus træ sko mus.", "Jeg siger nu, at jeg siger noget mere.", "Jeg ved, at du ved, at jeg ved det nu."]) { await page.fill("#smText", t); await page.click("#smCheck"); await page.waitForTimeout(20); }
+    ok(!(await page.$("#smSpring")), "A4: ordsalat og tomme sætninger giver ingen vej udenom");
+    for (const t of ["Vi gik hjem fra træningen fordi det regnede rigtig meget.", "Vi gik hjem fra træningen fordi det sneede rigtig meget."]) { await page.fill("#smText", t); await page.click("#smCheck"); await page.waitForTimeout(20); }
     const c = await page.evaluate(() => window.__rv.SV.coins);
-    ok(!!(await page.$("#smSpring")), "efter 3 ægte forsøg: 'Gå videre uden mønter'");
+    ok(!!(await page.$("#smSpring")), "efter 3 forskellige ægte forsøg: 'Gå videre uden mønter'");
     await page.click("#smSpring"); await page.waitForTimeout(40);
     ok(await page.evaluate(() => window.__rv.SV.by.k.K1.sm && window.__rv.SV.by.k.K1.smSprang) && await page.evaluate(() => window.__rv.SV.coins) === c && await page.evaluate(() => window.__rv.maal(0)) === "dintur", "sprunget over: ingen mønter, missionen fortsætter");
     await page.close();
+  }
+
+
+  console.log("v3 pakke 1 · A2: elevkoden ligger i en IIFE (intet konsolsnyd)");
+  {
+    const page = await newPage(browser, PROD);
+    const g = await page.evaluate(() => ["kst", "startAs", "addCoins", "afterLock", "finale", "pushNow", "gaaTil", "S", "SV", "G", "__rv"].filter(n => typeof window[n] !== "undefined"));
+    ok(g.length === 0, "elevversionen: typeof window.kst === \"undefined\" (heller ikke startAs, addCoins, pushNow, S, SV, __rv)" + (g.length ? " – fundet: " + g.join(", ") : ""));
+    await page.click("#g8"); await page.waitForTimeout(200);
+    ok(await page.evaluate(() => typeof window.kst === "undefined" && !document.getElementById("sWorld").hidden), "elevversionen virker stadig (gæst kommer ind i byen)");
+    await page.close();
+    const p2 = await newPage(browser, GAME + "?test=1");
+    ok(await p2.evaluate(() => typeof window.kst === "undefined" && typeof window.__rv === "object" && typeof window.__rv.objs === "function" && Array.isArray(window.__rv.objs())), "testversionen: window.kst findes ikke, men testkrogen window.__rv virker");
+    await p2.close();
+  }
+
+  console.log("v3 pakke 1 · A1: fremskridt slettes ikke, når hentningen fejler (REVIEW_V3_A t6)");
+  const SRV6 = {coins: 321, story: {intro: true, kap: {}, spor: {}, laas: {0: true, 1: true}, slut: false}, by: {k: {K1: {ank: true, stDone: true, sm: true, dt: true}, K2: {ank: true, stDone: true, sm: true, dt: true}}, q: {}, lille: {}}};
+  const login = async (page, vent) => { await page.fill("#lc", "482913"); await page.fill("#la", "Lynræv-17"); await page.fill("#lp", "1234"); await page.click("#fLogin button"); if (vent !== false) await page.waitForFunction(() => !document.getElementById("ov").hidden || !document.getElementById("sWorld").hidden, null, {timeout: 8000}); };
+  const gemKald = page => page.evaluate(() => window.__mock.calls.filter(c => c[0] === "rv_gem_fremskridt").map(c => c[1].p_fremskridt));
+  {
+    /* hentningen fejler hver gang (ny computer, ustabilt net) */
+    const page = await newPage(browser, GAME + "?test=1", {seed: {fremskridt: SRV6, fail: {rv_hent_fremskridt: true}}});
+    await login(page);
+    const s0 = await st(page);
+    ok(s0.ov && s0.md.includes("kunne ikke hentes") && s0.md.includes("intet bliver gemt"), "hentning fejler 3 gange: tydelig besked om, at fremskridtet ikke kunne hentes");
+    ok((await page.evaluate(() => window.__mock.calls.filter(c => c[0] === "rv_hent_fremskridt").length)) === 3, "klienten prøver at hente 3 gange");
+    while ((await st(page)).ov) await okModal(page);
+    await page.evaluate(() => { window.__rv.SV.coins += 5; }); await page.keyboard.press("n"); await page.waitForTimeout(40); while ((await st(page)).ov) await okModal(page);
+    await page.evaluate(() => window.__rv.updateGaade());
+    await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent("pagehide"))); await page.waitForTimeout(400);
+    await page.click("#bOut"); await page.waitForTimeout(400);
+    ok((await gemKald(page)).length === 0, "intet rv_gem_fremskridt, så længe hentningen ikke er lykkedes (heller ikke ved pagehide og log ud)");
+    const srv = await page.evaluate(() => window.__mock.fremskridt);
+    ok(srv.coins === 321 && srv.story.laas[0] && srv.story.laas[1], "serveren har stadig 321 mønter og 2 låse");
+    await page.close();
+  }
+  {
+    /* hentningen fejler 2 gange og lykkes 3. gang: ingen besked, serverens fremskridt hentes */
+    const page = await newPage(browser, GAME + "?test=1", {seed: {fremskridt: SRV6, fail: {rv_hent_fremskridt: 2}}});
+    await login(page); await page.waitForTimeout(300);
+    ok(!(await st(page)).md.includes("kunne ikke hentes") && await page.evaluate(() => window.__rv.SV.coins === 321 && window.__rv.SV.story.laas[1] && !window.__rv.fast(47, 8)), "2 fejl + 1 succes: fremskridtet hentes (321 mønter, Avisens port åben)");
+    await page.evaluate(() => { window.__rv.SV.coins -= 21; window.__rv.SV.owned.push("roed"); window.dispatchEvent(new PageTransitionEvent("pagehide")); }); await page.waitForTimeout(400);
+    const g = await gemKald(page);
+    ok(g.length >= 1 && g[g.length - 1].coins === 300, "A9: pagehide gemmer straks (rv_gem_fremskridt med 300 mønter)");
+    ok((await page.evaluate(() => window.__mock.fremskridt.coins)) === 300, "server: køb på samme stade gemmes (færre mønter), ikke max");
+    await page.close();
+  }
+  {
+    /* hentningen fejler ved login, men lykkes i baggrunden: flettes, og så gemmes der igen */
+    const page = await newPage(browser, GAME + "?test=1", {seed: {fremskridt: SRV6, fail: {rv_hent_fremskridt: 3}}});
+    await login(page); while ((await st(page)).ov) await okModal(page);
+    ok(await page.evaluate(() => !window.__rv.SV.story.laas[0]), "før baggrundshentningen: kun den lokale (tomme) stilling");
+    await page.waitForFunction(() => window.__rv.SV.story.laas[1] === true, null, {timeout: 20000}).catch(() => {});
+    await page.waitForTimeout(500);
+    const r = await page.evaluate(() => ({c: window.__rv.SV.coins, l: window.__rv.SV.story.laas, srv: window.__mock.fremskridt, n: window.__mock.calls.filter(c => c[0] === "rv_gem_fremskridt").length}));
+    ok(r.c === 321 && r.l[0] && r.l[1] && r.n >= 1 && r.srv.coins === 321 && r.srv.by.k.K2.stDone, "baggrundshentning efter 15 s: serverens fremskridt flettes ind, og der gemmes igen (" + r.n + " gem)");
+    await page.close();
+  }
+  {
+    /* gammel klient / to faner: en tom eller ældre stilling må ikke overskrive serveren (mocken fletter som sql/v3_flet_fremskridt.sql) */
+    const page = await newPage(browser, GAME + "?test=1", {seed: {fremskridt: SRV6}});
+    await login(page); while ((await st(page)).ov) await okModal(page);
+    const tok = await page.evaluate(() => window.__rv.S.token);
+    const r = await page.evaluate(async tok => {
+      const sb = window.supabase.createClient();
+      const a = await sb.rpc("rv_gem_fremskridt", {p_token: tok, p_fremskridt: {coins: 0, story: {intro: true, laas: {}}, by: {k: {K3: {ank: true, fundet: {"K3-1": true}}}, q: {}}}});
+      const b = await sb.rpc("rv_gem_fremskridt", {p_token: "falsk", p_fremskridt: {coins: 9999}});
+      const c = await sb.rpc("rv_hent_fremskridt", {p_token: "falsk"});
+      return {a: a.error, b: b.error && b.error.message, c: c.error && c.error.message, srv: window.__mock.fremskridt};
+    }, tok);
+    ok(!r.a && r.srv.coins === 321 && r.srv.story.laas[0] && r.srv.story.laas[1] && r.srv.by.k.K2.stDone && r.srv.by.k.K3.fundet["K3-1"], "ældre fane gemmer: serveren fletter (beholder 321 mønter og låse, lægger det nye fund til)");
+    ok(/udløbet/.test(r.b || "") && /udløbet/.test(r.c || ""), "mocken afviser ukendt token som serveren (gem og hent)");
+    await page.evaluate(() => window.__mock.udloeb());
+    await page.evaluate(() => { window.__rv.SV.coins += 1; window.dispatchEvent(new PageTransitionEvent("pagehide")); }); await page.waitForTimeout(400);
+    ok((await page.evaluate(() => window.__mock.fremskridt.coins)) === 321, "udløbet token: intet gemmes");
+    await page.close();
+  }
+
+  console.log("v3 pakke 1 · A4: Sætningssmeden kræver emne og indhold (reviewerens tomme sætninger)");
+  {
+    const page = await newPage(browser, GAME + "?test=1");
+    await page.click("#g8"); await okModal(page); await okModal(page);
+    const tilSmed = async vi => { await page.evaluate(vi => { const r = window.__rv; r.aabnKvarter(vi); r.klarTilStor(vi); r.SV.by.k[r.KV[vi].id].stDone = true; r.updateGaade(); }, vi); await undersoeg(page, "smed:" + vi, "E"); };
+    const tjek = async t => { await page.fill("#smText", t); await page.click("#smCheck"); await page.waitForTimeout(40); return page.evaluate(() => ({err: document.getElementById("smErr").textContent, videre: !!document.getElementById("smVidere"), out: document.getElementById("smOut").innerText})); };
+    const c0 = await page.evaluate(() => window.__rv.SV.coins);
+    await tilSmed(0);
+    for (const t of ["Jeg siger nu, at jeg siger noget mere.", "Jeg ved, at du ved, at jeg ved det nu.", "Manden, som er en mand, er en mand der.", "Blå kage løber, fordi stol synger grønt."]) {
+      const r = await tjek(t); ok(r.err && !r.videre, "tom/emneløs sætning afvist: \"" + t + "\" → \"" + r.err.slice(0, 70) + "…\"");
+    }
+    ok((await tjek("Blå kage løber, fordi stol synger grønt.")).err.includes("Brug fx ordene"), "emne-tjekket foreslår kvarterets nøgleord");
+    ok((await tjek("Vi blev længe på banen, fordi Viggo ledte efter boldene.")).videre, "en rigtig sætning om kvarteret godkendes");
+    await page.click("#smVidere"); await page.waitForTimeout(40); while ((await st(page)).ov) await okModal(page);
+    await tilSmed(4);
+    const r = await tjek("Lydmanden, som stod ved pulten, fortalte, at Skyggen var gået, fordi lampen blev rød.");
+    ok(r.videre, "Studiet: lang korrekt sætning med emne godkendt");
+    { /* A8: resultatet ligger ikke under skærmkanten */
+      const b = await page.evaluate(() => { const e = document.getElementById("smVidere").getBoundingClientRect(); return {bund: e.bottom, h: innerHeight}; });
+      ok(b.bund <= b.h + 1, "A8: 'Videre →' er synlig uden at rulle (" + Math.round(b.bund) + " ≤ " + b.h + " px)"); }
+    ok(await page.evaluate(() => window.__rv.SV.coins) > c0, "mønter for de godkendte sætninger");
+    await page.close();
+  }
+
+  console.log("v3 pakke 1 · A5/A6/A7/A11: jagt, skilte og trykfejl");
+  {
+    const page = await newPage(browser, GAME + "?test=1");
+    await page.click("#g8"); await okModal(page); await okModal(page);
+    await page.evaluate(() => window.__rv.aabnKvarter(1));
+    await page.evaluate(() => { window.__rv.frysBeboere(true); window.__rv.tilPerson("K2-B0"); }); await page.waitForTimeout(150); await page.keyboard.press("e"); await page.waitForTimeout(60); await okModal(page);
+    await page.waitForTimeout(100);
+    const t0 = await page.evaluate(() => window.__rv.jagt.tid);
+    await page.keyboard.press("n"); await page.waitForTimeout(1500);
+    const t1 = await page.evaluate(() => window.__rv.jagt.tid);
+    ok(t0 - t1 >= 1.2, "A6: jagtens ur løber, mens notesbogen er åben (" + (t0 - t1).toFixed(2) + " s på 1,5 s)");
+    while ((await st(page)).ov) await okModal(page);
+    await page.evaluate(() => { window.__rv.tilPerson("K2-B0"); window.__rv.saetJagtTid(20); }); await page.waitForTimeout(150); await page.keyboard.press("e"); await page.waitForTimeout(80);
+    const s = await st(page), tid = await page.evaluate(() => window.__rv.jagt && window.__rv.jagt.tid);
+    ok(!s.ov && tid > 15 && tid <= 20, "A5: tal med Bilal midt i jagten: intet quest-kort, uret nulstilles ikke (" + (tid || 0).toFixed(1) + " s)");
+    await page.evaluate(() => window.__rv.frysBeboere(false));
+    /* A7: smedjen står ikke lige over låsen i Studiet, og skilte bag prompt-knappen løftes */
+    const sp = await page.evaluate(() => { const r = window.__rv, L = r.WD.slots.find(s => s.vi === 4 && s.ch === "L"), p = r.SMEDPOS[4]; return {dx: L.x - p[0], dy: L.y - p[1]}; });
+    ok(!(Math.abs(sp.dx) <= 3 && sp.dy >= 2 && sp.dy <= 8), "A7: Sætningssmeden i Studiet står ikke lige over Den røde lampe (dx " + sp.dx + ", dy " + sp.dy + ")");
+    /* A11: trykfejl – 0 mønter efter 2. forsøg */
+    let tf = null;
+    for (let n = 0; n < 6 && !tf; n++) {
+      await page.evaluate(() => window.__rv.trykfejl(0)); await page.waitForTimeout(40);
+      const fac = await page.evaluate(() => window.__rv.tfFacit()), knapper = await page.$$eval("#tf button", b => b.map(x => x.textContent));
+      if (knapper.length >= 3) tf = {fac, knapper}; else await page.evaluate(() => document.getElementById("ov").hidden = true);
+    }
+    if (!tf) ok(false, "trykfejl-jagt med mindst 3 kort"); else {
+      const c = await page.evaluate(() => window.__rv.SV.coins), forkerte = tf.knapper.map((x, i) => [x, i]).filter(([x]) => x !== tf.fac).map(([, i]) => i);
+      for (const i of forkerte.slice(0, 2)) { await page.click("#tf button[data-i='" + i + "']"); await page.waitForTimeout(20); }
+      await page.click("#tf button[data-i='" + tf.knapper.indexOf(tf.fac) + "']"); await page.waitForTimeout(40);
+      ok((await page.evaluate(() => window.__rv.SV.coins)) === c && (await page.$eval("#tfOut", e => e.innerText)).includes("Ingen mønter"), "A11: trykfejl fundet i 3. forsøg: 0 mønter");
+    }
+    if (await page.$("#tfBy")) await page.click("#tfBy"); await page.waitForTimeout(40);
+    await page.close();
+  }
+  { /* A7: verden.js løfter et navneskilt, der ligger bag prompt-knappen */
+    const V = require(path.join(HER, "verden.js")), WD = V.lav(), tekster = [];
+    const ctx = new Proxy({}, {get: (o, k) => k === "measureText" ? () => ({width: 60}) : k === "fillText" ? (t, x, y) => tekster.push({t, x, y, tr: o._tr || [0, 0]}) : k === "translate" ? (x, y) => { const t = o._tr || [0, 0]; o._tr = [t[0] + x, t[1] + y]; } : k === "save" ? () => { (o._st = o._st || []).push(o._tr || [0, 0]); } : k === "restore" ? () => { o._tr = (o._st || []).pop() || [0, 0]; } : k === "createRadialGradient" ? () => ({addColorStop() {}}) : k in o ? o[k] : () => {}, set: (o, k, v) => { o[k] = v; return true; }});
+    const T = 40, w = 800, h = 600, cam = {x: 20, y: 12};
+    /* et skilt lige under midten: skærm-y = h/2 + (y + 1 - cam.y) * T + .12T */
+    const o = {x: 19, y: 17, vi: 0, label: "Testskiltet", skilt: true}, sy = h / 2 + (o.y + 1 - cam.y) * T + T * .12;
+    const prompt = {x: w / 2 - 120, y: sy - 20, w: 240, h: 48};
+    const kør = pr => { tekster.length = 0; ctx._tr = [0, 0]; ctx._st = []; V.tegn(ctx, WD, {cam, T, w, h, t: 0, aabent: [1, 1, 1, 1, 1], synlig: [1, 1, 1, 1, 1], objs: [o], spiller: {x: 20, y: 12}, maal: null, naer: null, prompt: pr}); const f = tekster.find(x => x.t === "Testskiltet"); return f && f.y + f.tr[1]; };
+    const uden = kør(null), med = kør(prompt);
+    ok(Math.abs(uden - sy) < 2 && med < prompt.y, "A7: skiltet bag prompt-knappen tegnes over knappen (" + Math.round(uden) + " → " + Math.round(med) + " px, knap fra " + prompt.y + ")");
   }
 
   console.log("Konsolfejl");
