@@ -430,12 +430,14 @@ function etiket(c, txt, px, py, T) {
 }
 
 /* lille navneskilt under et sted, så gåden kan løses på kortet */
-function skilt(c, txt, px, py, T) {
+function skilt(c, txt, px, py, T, uden) {
   c.font = "800 " + Math.max(10, T * .25 | 0) + "px Nunito,sans-serif"; const w = c.measureText(txt).width + 8, h = Math.max(13, T * .34);
+  /* REVIEW_V3 A7: ligger skiltet bag prompt-knappen (uden = {x,y,w,h} i skærm-px, ox/oy = forskydning), løftes det op over knappen */
+  if (uden) { const sx = px + uden.ox, sy = py + uden.oy; if (sx + w / 2 > uden.x && sx - w / 2 < uden.x + uden.w && sy + h / 2 > uden.y && sy - h / 2 < uden.y + uden.h) py = uden.y - h / 2 - 4 - uden.oy; }
   c.fillStyle = "rgba(255,255,255,.88)"; rr(c, px - w / 2, py - h / 2, w, h, 4); c.fill(); c.lineWidth = 1; c.strokeStyle = "rgba(20,32,43,.5)"; c.stroke();
   c.fillStyle = INK; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(txt, px, py + .5); c.textAlign = "start"; c.textBaseline = "alphabetic";
 }
-/* v = {cam:{x,y} (i felter, midt i billedet), T (px pr. felt), w, h (canvas-px), t (sek.), aabent[], synlig[vi], objs[], spiller, maal:{x,y}|null, naer:obj|null} */
+/* v = {cam:{x,y} (i felter, midt i billedet), T (px pr. felt), w, h (canvas-px), t (sek.), aabent[], synlig[vi], objs[], spiller, maal:{x,y}|null, naer:obj|null, prompt:{x,y,w,h}|null (prompt-knappen i canvas-px)} */
 function tegn(c, wd, v) {
   const T = v.T, t = v.t;
   c.save();
@@ -481,7 +483,8 @@ function tegn(c, wd, v) {
   }
   /* markører og navne øverst */
   for (const o of v.objs) { if (!v.synlig[o.vi]) continue; if (o.marker) markor(c, (o.x + .5) * T, (o.y + .5) * T, T, o.marker, t + o.x, o.mfarve); }
-  for (const o of v.objs) { if (!v.synlig[o.vi] || !o.skilt || o === v.naer) continue; skilt(c, o.label, (o.x + .5) * T, (o.y + 1) * T + T * .12, T); }
+  const uden = v.prompt ? Object.assign({ox, oy}, v.prompt) : null;
+  for (const o of v.objs) { if (!v.synlig[o.vi] || !o.skilt || o === v.naer) continue; skilt(c, o.label, (o.x + .5) * T, (o.y + 1) * T + T * .12, T, uden); }
   /* talebobler (v3 §4): korte replikker fra personer, der går rundt */
   for (const o of v.objs) { if (!v.synlig[o.vi] || !o.boble) continue; boble(c, o.boble, (o.x + .5) * T, (o.y + .5) * T - (o.marker ? T * .55 : 0), T); }
   if (v.naer && v.naer.label) etiket(c, v.naer.label, (v.naer.x + .5) * T, (v.naer.y + .5) * T - (v.naer.marker ? T * .7 : 0), T);

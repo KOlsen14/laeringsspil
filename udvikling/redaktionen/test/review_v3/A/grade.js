@@ -1,4 +1,4 @@
-const M=require("/tmp/revA/udvikling/redaktionen/motor.js");
+const M=require(require("path").resolve(__dirname,"../../../motor.js"));
 function run(o,setter,label){const m=M.parse(o,new Set());const a=M.blank(m);const f=M.facit(m,1);
  m.words.forEach((w,i)=>a[i]=f[i]);setter(a,m);const g=M.grade(m,a);
  console.log(label.padEnd(48),"ok="+g.ok,"gul="+g.gul.length,"res=",g.res.map((r,i)=>r?i+":"+r:"").filter(Boolean).join(" "),"| menu:",M.menuFor(o.bane).map(x=>x[1]).join("/"));}
