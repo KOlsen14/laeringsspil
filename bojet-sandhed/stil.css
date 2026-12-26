@@ -94,3 +94,5 @@ details summary{cursor:pointer;color:var(--svag);font-size:15px;font-weight:700;
 .tre .panel{background:#0b0d16d9}.tre .perg{max-height:64%;min-height:0;width:min(100%,820px);align-self:center;padding:13px 22px;gap:8px}.tre .spil .perg h2{font-size:29px}
 .tre .slut{background:linear-gradient(transparent 55vh,#06070dcc 90vh)}.tre .slut .hul{height:54vh;min-height:0;flex:none}.tre .slut .indre{gap:16px}.tre .slut .perg{width:100%}.tre .slut h1{position:relative;z-index:5}
 @media(max-width:980px){.tre .spil,.tre .spil.udenbog{display:flex}.tre .hul{flex:0 0 300px}.tre .slut .hul{flex:0 0 46vh}.tre .midt{min-height:0}.tre .perg{max-height:none;width:100%}.bord.tre .fig .sk{font-size:14px;padding:2px 7px}}
+/* navne og overskrifter på pergamentet skal kunne læses af alle: den gotiske skrifts J og I ligner D */
+.perg h2,.panel h2{font-family:Alegreya,serif;font-weight:700}
