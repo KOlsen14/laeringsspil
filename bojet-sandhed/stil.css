@@ -60,7 +60,7 @@ details summary{cursor:pointer;color:var(--svag);font-size:15px;font-weight:700;
 .bog .n{font-size:15px;color:#d8c08e;margin-top:4px}.bog .mini{background:none;border:0;border-bottom:1.5px solid var(--svag);font-size:14px;color:var(--svag);padding:4px 0 0;margin-right:14px}.bog .mini:hover:not(:disabled){color:var(--ild)}
 .chips{display:flex;gap:6px;margin-bottom:9px;flex-wrap:wrap}.chips button{background:none;border:1.5px solid var(--kant);border-radius:99px;padding:3px 12px;font-size:15px;min-height:32px}.chips .til{background:var(--tekst);color:#111}
 #lag{position:fixed;inset:0;background:#05060bd9;display:grid;place-items:center;z-index:30;padding:20px;overflow:auto}
-#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,90px);background:var(--tekst);color:#111;padding:10px 20px;border-radius:8px;font-weight:700;transition:transform .3s;z-index:40;max-width:90vw}#toast.vis{transform:translate(-50%,0)}
+#toast{position:fixed;left:50%;top:62px;transform:translate(-50%,-160px);background:var(--tekst);color:#111;padding:10px 20px;border-radius:8px;font-weight:700;transition:transform .3s;z-index:40;max-width:90vw}#toast.vis{transform:translate(-50%,0)}
 .hold{user-select:none;touch-action:none}
 /* slutningen */
 .slut{height:100%;overflow:auto;padding:16px 20px 60px}.slut .indre{max-width:1060px;margin:0 auto;display:flex;flex-direction:column;gap:20px}.slut .bord{flex:none;height:230px;padding-top:26px}.slut h1{font-size:clamp(40px,6vw,68px);text-align:center;text-shadow:0 3px 20px #000}.slut .perg{max-height:none}
@@ -74,3 +74,23 @@ details summary{cursor:pointer;color:var(--svag);font-size:15px;font-weight:700;
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media(max-height:700px){.ved li{padding:4px 0;font-size:15px;line-height:1.25}.panel{padding:10px 12px}.panel h2{font-size:24px;margin-bottom:4px}}
 @media(max-width:700px){.bord{flex-wrap:wrap;height:auto;flex:none;padding-top:10px}.fig{flex:0 0 30%;height:128px;margin:0 1% 6px}.fig .sk{font-size:14px}.valgliste.tre{grid-template-columns:1fr 1fr}.perg{padding:14px 16px}}
+
+/* ---------- 3D: man sidder ved bordet ---------- */
+#scene{position:fixed;inset:0;width:100%;height:100%;display:block}
+#haette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(74% 96% at 50% 46%,transparent 62%,#05050acc 84%,#030306 100%)}
+#haette::before{content:"";position:absolute;inset:-6% -4%;border-radius:46% 46% 30% 30%/40% 40% 30% 30%;box-shadow:inset 0 26px 40px #07070d,inset 0 0 0 5px #14141f66}
+#laag{position:fixed;inset:0;pointer-events:none;z-index:2;overflow:hidden}#laag i{position:absolute;left:-10%;right:-10%;height:56%;background:#020204;transition:transform .34s ease-in}#laag i:first-child{top:0;transform:translateY(-104%);border-radius:0 0 50% 50%/0 0 18% 18%}#laag i:last-child{bottom:0;transform:translateY(104%);border-radius:50% 50% 0 0/18% 18% 0 0}#laag.luk i{transform:none}
+.tre #mur,.tre #moerke{display:none}.tre #app{z-index:3}
+.tre .forside{background:linear-gradient(#08091022,#080910b8 70%)}
+.hul{flex:1 1 0;min-height:150px}
+.bord.tre{position:fixed;inset:0;pointer-events:none;z-index:4;display:block;padding:0;height:auto!important;min-height:0}
+.bord.tre .fig,.bord.tre .medsk{position:absolute;left:0;top:0;width:auto;height:auto;margin:0;transition:none;filter:none;visibility:hidden;will-change:transform}
+.bord.tre .fig{pointer-events:auto;display:flex;flex-direction:column;align-items:center;gap:3px;padding:3px;background:none}.bord.tre .fig:disabled{pointer-events:none}
+.bord.tre .fig .sk,.bord.tre .fig .mist,.bord.tre .fig .gl{position:static;transform:none}.bord.tre .fig .sk{font-size:17px;padding:3px 12px;background:#07080ed9}.bord.tre .fig:hover:not(:disabled) .sk{background:#262a42}.bord.tre .fig.valgt .sk{background:var(--c);color:#08080c}
+.bord.tre .fig .brev{display:none}.bord.tre .fig.v .sk::before{content:"‹ "}.bord.tre .fig.h .sk::after{content:" ›"}.bord.tre .fig.v,.bord.tre .fig.h{flex-direction:row}.bord.tre .fig.h{flex-direction:row-reverse}
+.medsk{font-weight:700;font-size:14px;color:var(--c);background:#07080eb0;border-radius:6px;padding:1px 8px;white-space:nowrap}
+.kunlaes{position:absolute!important;width:1px;height:1px!important;overflow:hidden;clip-path:inset(50%);margin:0!important}
+.tre .spil{grid-template-columns:minmax(190px,232px) minmax(0,1fr) minmax(260px,320px)}.tre .spil.udenbog{grid-template-columns:minmax(190px,232px) minmax(0,1fr) 0}.tre .udenbog .bog{display:none}
+.tre .panel{background:#0b0d16d9}.tre .perg{max-height:64%;min-height:0;width:min(100%,820px);align-self:center;padding:13px 22px;gap:8px}.tre .spil .perg h2{font-size:29px}
+.tre .slut{background:linear-gradient(transparent 55vh,#06070dcc 90vh)}.tre .slut .hul{height:54vh;min-height:0;flex:none}.tre .slut .indre{gap:16px}.tre .slut .perg{width:100%}.tre .slut h1{position:relative;z-index:5}
+@media(max-width:980px){.tre .spil,.tre .spil.udenbog{display:flex}.tre .hul{flex:0 0 300px}.tre .slut .hul{flex:0 0 46vh}.tre .midt{min-height:0}.tre .perg{max-height:none;width:100%}.bord.tre .fig .sk{font-size:14px;padding:2px 7px}}

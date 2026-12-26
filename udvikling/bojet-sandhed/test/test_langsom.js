@@ -1,0 +1,10 @@
+/* Kører 3D-rummet med rigtig animationsløkke på en computer uden grafikkort: Spillet skal selv skrue ned og ende i enkel grafik uden at miste noget. */
+const { chromium } = require("playwright"), path = require("path"), http = require("http"), fs = require("fs"), rod = path.resolve(__dirname, "../../.."), three = fs.readFileSync(process.env.THREE || "/tmp/three/node_modules/three/build/three.module.min.js", "utf8");
+(async () => {
+  const srv = http.createServer((q, r) => { const f = path.join(rod, decodeURIComponent(q.url.split("?")[0]).replace(/\/$/, "/index.html")); fs.readFile(f, (e, d) => { r.writeHead(e ? 404 : 200, { "content-type": f.endsWith(".js") ? "text/javascript" : f.endsWith(".css") ? "text/css" : "text/html" }); r.end(d); }); }).listen(0);
+  const b = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"] }), p = await b.newPage({ viewport: { width: 1366, height: 680 } }), fejl = []; p.on("pageerror", e => fejl.push(e.message)); p.setDefaultTimeout(60000);
+  await p.route(/googleapis|gstatic/, r => r.abort()); await p.route(/jsdelivr/, r => /three/.test(r.request().url()) ? r.fulfill({ contentType: "text/javascript", headers: { "access-control-allow-origin": "*" }, body: three }) : r.abort());
+  await p.goto(`http://localhost:${srv.address().port}/bojet-sandhed/`); await p.waitForFunction(() => window.Bord3D && Bord3D.klar); await p.click('[data-g="solo"]'); await p.click('.perg [data-g="klar"]'); await p.click('.perg [data-g="klar"]'); await p.fill("#seglF", "halvskrevet");
+  const t = Date.now(); await p.waitForFunction(() => !Bord3D.klar, null, { timeout: 120000 }).catch(() => { }); const s = await p.evaluate(() => ({ tre: Bord3D.klar, felt: document.querySelector("#seglF").value, figurer: document.querySelectorAll(".fig svg").length, lys: document.querySelectorAll(".lys").length }));
+  console.log(s.tre ? "3D kører stadig" : `skiftede til enkel grafik efter ${Math.round((Date.now() - t) / 1000)} sek.`, s, fejl.length ? fejl : "ingen fejl"); await b.close(); srv.close();
+})();

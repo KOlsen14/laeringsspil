@@ -14,7 +14,7 @@ let t = 0; const ok = (x, m) => { t++; assert(x, m); };
   await ps[0].waitForFunction(() => document.querySelectorAll(".spl li").length === 4); ok(!(await ps[1].$(".spl li b")), "navne bliver ikke til HTML"); await ps[0].click('[data-g="start"]');
   const H = () => ps[0].evaluate(() => JSON.parse(sessionStorage.getItem("bs-vaert")));
   global.PS = ps; const alle = f => Promise.all(ps.map(f)); let h;
-  await alle(p => p.waitForSelector("text=Din hemmelige rolle")); h = await H(); ps.forEach((p, i) => p._i = i); var forrFane = ps[h.spillere.findIndex(x => x.id === h.forr)]; const ids = h.spillere.map(s => s.id), fi = ids.indexOf(h.forr); ok(fi >= 0);
+  await alle(p => p.waitForSelector(".perg [data-hold]")); h = await H(); ps.forEach((p, i) => p._i = i); var forrFane = ps[h.spillere.findIndex(x => x.id === h.forr)]; const ids = h.spillere.map(s => s.id), fi = ids.indexOf(h.forr); ok(fi >= 0);
   for (let i = 0; i < 4; i++) { const x = await ps[i].$("[data-hold]"), bb = await x.boundingBox(); await ps[i].bringToFront(); await ps[i].mouse.move(bb.x + 9, bb.y + 9); await ps[i].mouse.down(); const r = await ps[i].textContent("#rolle"); ok(r.includes("FORRÆDER") === (i === fi), "rolle"); await ps[i].mouse.up(); ok(!(await ps[i].textContent("#rolle"))); }
   await alle(p => p.click('.perg [data-g="klar"]'));
   for (let n = 0; n < 5; n++) {
@@ -49,7 +49,7 @@ let t = 0; const ok = (x, m) => { t++; assert(x, m); };
   const tre = SAG.FIGURER.map(f => f.id).filter(f => f !== ulv); await Promise.all(ps.map((p, i) => doem(p, i ? tre[i] : ulv, i))); await alle(p => p.waitForSelector("text=I er ikke enige")); await ps[1].screenshot({ path: ud + "/dom.jpg", type: "jpeg" });
   await Promise.all(ps.map((p, i) => doem(p, ulv, i))); await alle(p => p.waitForSelector("text=Ulven er fanget!")); ok((await ps[1].textContent(".perg")).includes("var forræderen")); await ps[1].waitForTimeout(4300); await ps[1].screenshot({ path: ud + "/slut.jpg", type: "jpeg" });
   await ps[1].fill("#till", "Min tekst"); await ps[1].waitForTimeout(6500); ok(await ps[1].inputValue("#till") === "Min tekst", "teksten bliver stående");
-  await ps[0].click('[data-g="start"]'); await ps[0].click('#lag [data-g="start"]'); await alle(p => p.waitForSelector("text=Din hemmelige rolle")); h = await H(); ok(h.G.ulv !== ulv, "ny ulv");
+  await ps[0].click('[data-g="start"]'); await ps[0].click('#lag [data-g="start"]'); await alle(p => p.waitForSelector(".perg [data-hold]")); h = await H(); ok(h.G.ulv !== ulv, "ny ulv");
   const sen = await ny(); await sen.click('[data-g="gruppe"]'); await sen.fill("#navn", "Sen"); await sen.fill("#kode", kode); await sen.click('[data-g="deltag"]'); await sen.waitForSelector("text=allerede i gang"); await ps[0].click('.top [data-g="stop"]'); await ps[0].click('#lag [data-g="forlad"]'); await ps[1].waitForSelector("text=Værten har lukket spillet");
   const tal = await ps[0].evaluate(() => window.__mock.count); console.log(fejl.length ? "SKÆRMFEJL " + fejl.join(" | ") : "ingen skærmfejl"); ok(!fejl.length); console.log("BESTÅET:", t, "tjek"); await b.close(); srv.close();
 })().catch(e => { console.error("FEJLET efter", t, String(e).slice(0,400)); (async()=>{ for (const [i,p] of (global.PS||[]).entries()) console.log(i, await p.evaluate(() => [...document.querySelectorAll(".perg,.boks,#toast.vis")].map(x => x.innerText.slice(0,260)).join("//")).catch(() => "lukket")); process.exit(1); })(); });

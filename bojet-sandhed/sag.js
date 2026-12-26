@@ -13,6 +13,15 @@ const FIGURER = [
   { id: "vagten", navn: "Vagten", farve: "#6f8fc9" }
 ];
 
+/* den, eleven ER: hver spiller har sin egen person og sin egen plads ved det runde bord */
+const PERSONER = [
+  { navn: "Novicen", farve: "#d9c27a", hvem: "Du er ny på borgen og lægger mærke til alt." },
+  { navn: "Skriveren", farve: "#d98a5a", hvem: "Du skriver alt ned, der bliver sagt på borgen." },
+  { navn: "Klokkeren", farve: "#8fb7d9", hvem: "Du ringer med klokken og hører alle lyde." },
+  { navn: "Urtesamleren", farve: "#8fc48a", hvem: "Du samler urter og kender alle stier omkring borgen." },
+  { navn: "Budbringeren", farve: "#c79bd6", hvem: "Du løber med breve og kender alle på borgen." }
+];
+
 const TYPER = {
   best: { navn: "Bestemt og ubestemt form", kort: "en/et eller endelsen -en/-et", roeber: "Vidnet taler om noget bestemt, som ingen har fortalt os om.",
     ok: f => `”${f}” er bestemt form. Den bruger man om noget kendt. Men ingen har fortalt os om det.`,
@@ -149,6 +158,6 @@ const ULV = [
 ];
 /* det, ulven gjorde – bruges, når eleverne skriver tilståelsen */
 const SANDHED = ["Ulven stjal et bæger i kapellet.", "Ulven fulgtes med køkkendrengen ud i mørket.", "Ulven hylede to gange og knuste to vinduer.", "Ulven var løbet, længe før porten smækkede.", "Ulven havde gemt drengen bag en af dørene i kælderen."];
-const api = { FIGURER, TYPER, NAETTER, SEGL, ULV, SANDHED, titel: "Fem nætter på Ulveborg" };
+const api = { FIGURER, PERSONER, TYPER, NAETTER, SEGL, ULV, SANDHED, titel: "Fem nætter på Ulveborg" };
 if (typeof module !== "undefined") module.exports = api; else root.SAG = api;
 })(typeof self !== "undefined" ? self : this);
