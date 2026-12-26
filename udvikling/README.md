@@ -27,3 +27,6 @@ Grammatip har ingen åben adgang (API) – rapporten angiver det emne, læreren 
 
 ## Minispil
 `miniGame()` (Stavefuglen) vises i lobbyen og mens eleven venter på arenaresultatet. Giver ingen point; rekord gemmes kun i browseren.
+
+## bojet-sandhed/
+Varulvespillet om bøjning. Se `bojet-sandhed/README.md`. Spillet har ingen byggetrin; rediger direkte i `../bojet-sandhed/`.
