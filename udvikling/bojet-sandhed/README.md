@@ -26,6 +26,7 @@ Kendt begrænsning: Værten kan med konsollen se hemmelighederne i sin egen brow
 ## Test
 - `node test/test_motor.js`
 - `NODE_PATH=/opt/npm-tools/node_modules node test/test_gruppe.js` (fire faner, genindlæsning, spiller der går, uenig dom)
+- `NODE_PATH=/opt/npm-tools/node_modules node test/test_rigtig_server.js` (vært + 2 elever mod den rigtige server; `LIVE=1` = den udgivne side). Kør før hver udgivelse, der ændrer gruppespillet.
 - `NODE_PATH=/opt/npm-tools/node_modules node test/skud.js /tmp/skud` (alene-spillet + skærmbilleder)
 
 ## Ny sag

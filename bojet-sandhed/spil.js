@@ -141,7 +141,7 @@ async function vaertNet(gemt) {
   }).subscribe(st => { if (st === "SUBSCRIBED") ud(); });
 }
 function mistet(s) { if (H.fase === "vidner") { const f = (H.breve[s.id] || []).filter(f => !H.doemt[M.k(H.nat, f)]); H.breve[s.id] = (H.breve[s.id] || []).filter(x => !f.includes(x)); fordel(f); brevKlar(); } tjekVidere(); }
-setInterval(() => { if (!H || H.solo) return; let ny = false; H.spillere.forEach(s => { if (s.id !== H.vaert && !s.off && Date.now() - s.set > 20000) { s.off = true; ny = true; mistet(s); } }); if (ny) aendret(); else if (Date.now() - sidsteUdsendt > 5000) ud(); }, 1500);
+setInterval(() => { if (!H || H.solo) return; let ny = false; H.spillere.forEach(s => { if (s.id !== H.vaert && !s.off && Date.now() - s.set > 20000) { s.off = true; ny = true; mistet(s); } }); if (ny) aendret(); else if (Date.now() - sidsteUdsendt > (H.fase === "lobby" ? 1400 : 5000)) ud(); }, 1500);
 
 /* ============================================================ KLIENTEN */
 let V = null, P = { pv: 0 }, U = {}, mig = null, D = null, koe = [], seq = 0, sidstV = 0;
@@ -187,7 +187,7 @@ const lydKnap = () => `<button class="knap stille" data-g="lyd" aria-pressed="${
 function forside() {
   mur(0, 4); lysstyrke(5);
   app.innerHTML = `<main class="forside"><h1>Bøjet sandhed</h1><p>Seks hætteklædte vidner sidder i borgen. Ét af dem er ulven. Ingen har et ansigt, så du kan kun dømme på sproget.</p>
-  <div class="valg3"><button data-g="gruppe"><b>I gruppe</b><span>2–5 elever på hver sin computer. Løs sagen sammen. Er I mindst tre, er én af jer i hemmelighed forræder.</span><small>25–35 minutter</small></button>
+  <div class="valg3"><button data-g="gruppe"><b>Gruppe</b><span>2–5 elever på hver sin computer. Løs sagen sammen. Er I mindst tre, er én af jer i hemmelighed forræder.</span><small>25–35 minutter</small></button>
   <button data-g="solo"><b>Efterforsker</b><span>Spil alene. Læs vidnerne, saml beviser, og find ulven.</span><small>20–25 minutter</small></button>
   <button data-g="ulv"><b>Ulven</b><span>Spil alene. Abbeden forhører dig. Svar uden at røbe, hvad du ved.</span><small>10 minutter</small></button></div>
   <div class="raekke">${lydKnap()}<a class="knap stille" style="text-decoration:none" href="../">Alle spil</a></div></main>`;
