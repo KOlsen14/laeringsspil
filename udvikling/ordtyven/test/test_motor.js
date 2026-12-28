@@ -1,0 +1,30 @@
+/* node test_motor.js – alle virkninger findes, og en maskine spiller sig frem til løsninger under spillets rigtige adgangsregler */
+const M = require("../../../ordtyven/motor.js"), assert = require("assert"), { ORD, PLADS, UDFALD } = M.D; let t = 0; const ok = (x, m) => { t++; assert(x, m); };
+for (const p of M.IDS) { const P = PLADS[p], o = Object.keys(ORD).filter(x => ORD[x].kl === P.kl); ok(o.length === Object.keys(P.v).length - 1, p); o.concat("").forEach(x => { ok(P.v[x], p + "/" + x); ok(/^[+\-0][A-ZÆØÅ].*[.!?]$/.test(P.v[x]), p + "/" + x + ": " + P.v[x]); ok(P.v[x].length < 125, "for lang " + p + "/" + x + " " + P.v[x].length); }); ok(P.s.includes("___")); }
+for (const kl of ["til", "uds", "nav"]) ok(Object.values(ORD).filter(o => o.kl === kl).length === M.IDS.filter(p => PLADS[p].kl === kl).length, "lige mange ord og pladser");
+/* hvor kan man nå hen? gaard → by → broen → øen → fyrets top */
+const OMR = { gaard: ["laage"], by: ["laage", "vind", "sten", "ovn", "bager", "kat", "asta", "dukke", "snegl", "hav", "slot", "spille", "moelle", "smed", "muskler", "skib"], bro: ["hund", "bro"], oe: ["bro", "passer", "hjerte", "doer"], top: ["lampe"] };
+function naa(S, fra) { const o = new Set([fra]); let n = -1; while (n !== o.size) { n = o.size; if (o.has("gaard") && M.laage(S)) o.add("by"); if (o.has("by") && M.laage(S)) o.add("gaard"); if (o.has("by") && M.sten(S)) o.add("bro"); if (o.has("bro") && M.sten(S)) o.add("by"); if (o.has("bro")) o.add("by"); if (o.has("bro") && M.hund(S) && M.bro(S) === "holder") o.add("oe"); if (o.has("by") && M.paaHavet(S)) o.add("oe"); if (o.has("oe")) { o.add("by"); if (!M.doer(S)) o.add("top"); } if (o.has("top")) o.add("oe"); } return o; }
+const kopi = S => ({ w: { ...S.w }, lomme: S.lomme.slice(), fundet: {}, begreb: {}, traek: S.traek });
+const noegle = (S, z) => M.IDS.map(p => S.w[p]).join() + "|" + S.lomme.slice().sort() + "|" + (z.has("by") ? 1 : 0);
+/* strålesøgning med tilfældighed: find korteste kendte vej til hvert udfald og til "ingen betalte" */
+let sr = 7; const r = () => (sr = (sr * 48271) % 2147483647) / 2147483647; const bedst = {}, gratis = {}; const seriel = +process.argv[2] || 60;
+for (let k = 0; k < seriel; k++) { let lag = [{ S: M.ny(), z: naa(M.ny(), "gaard"), vej: [] }]; const set = new Set();
+  for (let d = 0; d < 22; d++) { const nyt = []; for (const { S, z, vej } of lag) { const mul = []; for (const o of z) for (const p of OMR[o]) { if (S.lomme.length < M.MAX && S.w[p]) mul.push([p, -1]); S.lomme.forEach((w, i) => { if (ORD[w].kl === PLADS[p].kl) mul.push([p, i]); }); }
+      for (let q = 0; q < 14; q++) { const [p, i] = mul[Math.floor(r() * mul.length)], T = kopi(S), w = i < 0 ? S.w[p] : S.lomme[i]; i < 0 ? M.tag(T, p) : M.saet(T, p, i); const start = [...z].filter(o => o !== "top" && o !== "oe" && o !== "bro")[0] || "by", hvor = ["oe", "top"].some(o => OMR[o].includes(p)) && p !== "bro" ? "oe" : start; const z2 = naa(T, hvor); const n = noegle(T, z2); if (set.has(n)) continue; set.add(n); const v2 = vej.concat((i < 0 ? "tag " : "sæt ") + ORD[w].n + (i < 0 ? " fra " : " i ") + PLADS[p].navn); nyt.push({ S: T, z: z2, vej: v2 });
+        if (z2.has("by")) { const u = M.udfald(T), g = M.regning(T); if (!bedst[u] || v2.length < bedst[u].length) bedst[u] = v2; if (UDFALD[u].ok && !UDFALD[u].pris && !g.vaerre.length && !T.lomme.length && (!gratis[u] || v2.length < gratis[u].length)) gratis[u] = v2; } } }
+    const vaerdi = x => { const u = M.udfald(x.S), g = M.regning(x.S); return (UDFALD[u].ok ? 3 : 0) + (M.lys(x.S) ? 3 : 0) + x.z.size + (k % 2 ? (g.bedre.length - 1.5 * g.vaerre.length - x.S.lomme.length * .5) : 0) + r() * 5; }; lag = nyt.map(x => [vaerdi(x), x]).sort((a, b) => b[0] - a[0]).slice(0, 90).map(x => x[1]); } }
+Object.keys(UDFALD).forEach(u => ok(bedst[u], "udfaldet kan ikke nås: " + u)); 
+/* den perfekte nat: Håbet i havn, ingen har betalt, og alle ord har fået et sted. Spilles trin for trin med adgangskontrol. */
+{ const S = M.ny(); let hvor = "gaard"; const gaa = o => { ok(naa(S, hvor).has(o), "kan ikke nå " + o + " fra " + hvor + " efter " + S.traek + " træk"); hvor = o; }, T = p => { ok(Object.entries(OMR).some(([o, l]) => l.includes(p) && (o === hvor)), p + " er ikke i " + hvor); ok(M.tag(S, p).ok, "tag " + p); }, L = (p, w) => { ok(OMR[hvor].includes(p), p + " er ikke i " + hvor); const i = S.lomme.indexOf(w); ok(i >= 0 && M.saet(S, p, i).ok, "sæt " + w + " i " + p); };
+  T("laage"); gaa("by"); L("laage", "laast"); T("sten"); L("snegl", "kaempe"); L("sten", "lille");           // vejen er fri, sneglen er glad
+  T("smed"); gaa("bro"); T("hund"); gaa("by"); L("smed", "knurrer");                                            // hunden tier
+  T("muskler"); gaa("bro"); L("bro", "staal"); gaa("by"); L("muskler", "glas");                                // broen holder
+  T("dukke"); gaa("oe"); L("passer", "arbejder"); L("hjerte", "trae"); gaa("bro"); L("bro", "sten"); gaa("oe"); L("hjerte", "staal"); gaa("by"); L("dukke", "trae");
+  T("hav"); gaa("oe"); L("doer", "vred"); gaa("by"); L("hav", "tung"); L("smed", "sover");                      // døren smækker, havet ligger fladt, smeden har fri
+  T("muskler"); gaa("bro"); L("bro", "glas"); L("hund", "knurrer"); gaa("by"); L("muskler", "sten");
+  const g = M.regning(S); ok(M.udfald(S) === "havn", M.udfald(S)); ok(!g.vaerre.length, g.vaerre.join()); ok(!S.lomme.length); console.log("Den perfekte nat:", S.traek, "træk. Fik det bedre:", g.bedre.map(p => PLADS[p].navn).join(", ")); }
+
+if (process.argv[3]) { console.log("Korteste kendte vej:"); for (const u in bedst) console.log(" ", u, bedst[u].length, "→", bedst[u].join(" · ")); console.log("Ingen betaler:"); for (const u in gratis) console.log(" ", u, gratis[u].length, "→", gratis[u].join(" · ")); }
+/* man kan altid komme videre fra gården */ { const S = M.ny(); ok(!M.laage(S)); M.tag(S, "laage"); ok(M.laage(S)); }
+console.log("BESTÅET:", t, "tjek.", M.ANTAL, "virkninger,", Object.keys(bedst).length, "udfald nået, uden regning:", Object.keys(gratis).join(", "));

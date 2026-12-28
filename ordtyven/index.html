@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ordtyven</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Literata:opsz,wght@7..72,500;7..72,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div id="skilte"></div>
+<div id="hud" hidden>
+  <div id="maal"></div>
+  <div id="knapper"></div>
+  <div id="besked" role="status" aria-live="polite" hidden></div>
+  <div id="lomme"></div>
+  <div id="handling"></div>
+</div>
+<div id="lag"></div>
+<script src="data.js"></script>
+<script src="motor.js"></script>
+<script src="spil.js"></script>
+<script type="module" src="verden.js"></script>
+</body>
+</html>

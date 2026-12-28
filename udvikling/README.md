@@ -30,3 +30,6 @@ Grammatip har ingen åben adgang (API) – rapporten angiver det emne, læreren 
 
 ## bojet-sandhed/
 Varulvespillet om bøjning. Se `bojet-sandhed/README.md`. Spillet har ingen byggetrin; rediger direkte i `../bojet-sandhed/`.
+
+## ordtyven/
+Åben 3D-by, hvor eleven flytter ord mellem sætninger, og verden følger med. Se `ordtyven/README.md`. Ingen byggetrin; rediger direkte i `../ordtyven/`.
