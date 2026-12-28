@@ -1,0 +1,27 @@
+/* Lavet af udvikling/ordtyven/lav_naetter.js. Hver nat: ordene i samme rækkefølge som Motor.IDS, og de korteste kendte veje til 2 og 3 mål. */
+(function (r) { const N = [
+  {"o":"laast kaempe tung kold gloed modig sulten lille vred skroeb sover knurrer danser snurrer arbejder hyler sten glas staal guld trae sand","to":7,"tre":10},
+  {"o":"laast kaempe gloed tung skroeb lille vred kold sulten modig snurrer knurrer sover danser arbejder hyler staal sand sten glas trae guld","to":5,"tre":6},
+  {"o":"laast kaempe lille tung skroeb modig vred sulten gloed kold hyler knurrer snurrer sover arbejder danser guld glas staal trae sand sten","to":5,"tre":7},
+  {"o":"laast kaempe gloed lille skroeb sulten kold modig vred tung danser knurrer sover snurrer hyler arbejder glas sand staal guld trae sten","to":5,"tre":8},
+  {"o":"tung kaempe gloed vred laast sulten lille kold skroeb modig danser knurrer hyler sover snurrer arbejder sten glas trae staal sand guld","to":6,"tre":7},
+  {"o":"laast vred tung skroeb lille kold sulten modig gloed kaempe hyler arbejder snurrer knurrer sover danser staal sand trae guld sten glas","to":6,"tre":8},
+  {"o":"laast kaempe lille vred kold sulten modig tung gloed skroeb hyler knurrer danser snurrer sover arbejder staal glas trae guld sand sten","to":6,"tre":8},
+  {"o":"laast kaempe lille sulten tung modig gloed skroeb vred kold arbejder knurrer hyler snurrer sover danser trae sand guld sten glas staal","to":6,"tre":8},
+  {"o":"tung kaempe lille vred laast skroeb modig gloed sulten kold arbejder knurrer danser hyler sover snurrer staal glas sten sand guld trae","to":5,"tre":10},
+  {"o":"laast vred gloed kaempe modig tung kold sulten skroeb lille sover arbejder snurrer danser hyler knurrer sand glas trae staal guld sten","to":7,"tre":9},
+  {"o":"laast tung gloed lille kaempe kold modig sulten skroeb vred arbejder knurrer sover danser hyler snurrer trae glas staal guld sten sand","to":7,"tre":10},
+  {"o":"tung vred lille kold sulten skroeb kaempe gloed modig laast danser arbejder sover hyler snurrer knurrer guld sand sten trae staal glas","to":8,"tre":10},
+  {"o":"laast vred gloed modig sulten skroeb tung kold kaempe lille hyler knurrer snurrer arbejder danser sover guld sand trae glas staal sten","to":9,"tre":11},
+  {"o":"laast tung gloed skroeb lille kold vred modig kaempe sulten knurrer arbejder danser snurrer hyler sover guld sand trae glas sten staal","to":9,"tre":11},
+  {"o":"tung laast lille kold gloed sulten modig vred kaempe skroeb hyler knurrer arbejder snurrer danser sover staal glas trae guld sten sand","to":9,"tre":11},
+  {"o":"tung vred lille kaempe skroeb kold modig gloed sulten laast knurrer arbejder danser sover snurrer hyler trae glas staal sand sten guld","to":10,"tre":12},
+  {"o":"laast tung lille skroeb kaempe gloed modig kold sulten vred danser arbejder sover snurrer hyler knurrer trae sand sten glas staal guld","to":10,"tre":12},
+  {"o":"laast vred lille skroeb tung kold modig kaempe gloed sulten danser arbejder hyler knurrer snurrer sover trae sand staal guld glas sten","to":10,"tre":12},
+  {"o":"tung laast sulten lille gloed modig vred kold kaempe skroeb knurrer arbejder sover danser hyler snurrer sand glas staal guld sten trae","to":10,"tre":12},
+  {"o":"tung vred skroeb laast kold kaempe lille gloed modig sulten knurrer arbejder danser hyler snurrer sover sten sand trae glas staal guld","to":10,"tre":12},
+  {"o":"tung vred gloed sulten skroeb laast lille kold modig kaempe arbejder knurrer snurrer hyler danser sover guld glas sten sand staal trae","to":10,"tre":12},
+  {"o":"laast tung lille modig gloed kaempe kold skroeb vred sulten sover knurrer arbejder hyler snurrer danser trae sand glas staal sten guld","to":11,"tre":13},
+  {"o":"tung kaempe lille laast vred kold gloed sulten skroeb modig snurrer arbejder knurrer sover hyler danser sten sand trae guld staal glas","to":11,"tre":14},
+  {"o":"laast kaempe skroeb lille kold gloed sulten vred modig tung knurrer arbejder snurrer danser hyler sover sten glas staal sand guld trae","to":17,"tre":19}
+]; if (typeof module !== "undefined") module.exports = N; else r.NAETTER = N; })(typeof self !== "undefined" ? self : this);

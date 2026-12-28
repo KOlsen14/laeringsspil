@@ -14,7 +14,11 @@
 - `verden.js`: Three.js-byen, gang, stifinder, slutfilm. API: `window.Verden`.
 - `spil.js`: lomme, valg, bog, råd, slutning, skriveopgave. Gemmer i localStorage (`ordtyven-*`). Ingen database.
 
+- `naetter.js`: 24 nætter (samme ord, nye pladser) med længden på de korteste kendte veje. Laves af `node lav_naetter.js 24`, som også skriver `test/veje.json`. Nat 1 er den, der står i data.js.
+
+**Duel:** to hold på hver sin computer vælger samme nat og tid. Intet net eller login. Uret ringer selv med klokken, der er ét forsøg, og regnskabet slutter med et mundtligt forsvar på 0–3 point. Pointene står i `point()` i spil.js.
+
 ## Test
-- `node test/test_motor.js 60`: alle virkninger, alle slutninger kan nås, "den perfekte nat" på 25 træk.
-- `NODE_PATH=… node test/spil_test.js [url] [billedmappe]`: spiller med rigtige klik i siden. Uden url bruges de lokale filer (THREE=<three.module.min.js>).
+- `node test/test_motor.js 60`: alle virkninger, alle slutninger kan nås, en gennemspillet nat på 25 træk (søgeren i lav_naetter.js kender kortere veje).
+- `NODE_PATH=… node test/spil_test.js [url] [billedmappe]`: spiller med rigtige klik i siden, også de kendte veje i fire nætter (`ALLE=1` tager alle 24). Uden url bruges de lokale filer (THREE=<three.module.min.js>).
 - `node test/skud.js <mappe>`: billeder. `?stop3d` tegner kun på kommando.

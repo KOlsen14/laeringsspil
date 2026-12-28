@@ -41,4 +41,10 @@ h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:800;line-height:1.05;letter-spacing:-.0
 /* knapperne i et ark kan altid nås */
 .ark{max-height:calc(100dvh - 32px);overflow:auto}.ark>.rk:last-child{position:sticky;bottom:-26px;background:var(--papir);padding:12px 0 26px;margin-bottom:-26px}.ark>*{flex-shrink:0}
 .lygter{display:flex;gap:10px;list-style:none;padding:0;margin:0;flex-wrap:wrap}.lygter li{flex:1;min-width:150px;border:2px dashed #cfc4a4;border-radius:9px;padding:9px 13px;font-weight:700;color:#6b6681}.lygter .taendt{background:var(--til);border:2px solid var(--til);color:var(--blaek)}
-@media(max-width:1130px){#besked{top:106px}}@media(max-width:760px){#besked{top:122px}.ark>.rk:last-child{bottom:-18px;padding-bottom:18px;margin-bottom:-18px}}
+.ark{scroll-padding-bottom:95px}@media(max-width:1130px){#besked{top:134px}}@media(max-width:760px){#besked{top:150px}.ark>.rk:last-child{bottom:-18px;padding-bottom:18px;margin-bottom:-18px}}
+/* valg af nat og duel */
+.nat{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:10px}.nat button{background:#fff;border:2px solid #cfc4a4;border-radius:10px;padding:10px 13px;text-align:left;display:flex;flex-direction:column;gap:5px;font:500 16px/1.45 Literata,Georgia,serif}.nat button:hover{border-color:var(--blaek)}.nat button.valgt_{border-color:var(--blaek);box-shadow:inset 0 0 0 2px var(--blaek)}.nat b{font:800 18px "Bricolage Grotesque",sans-serif;display:flex;justify-content:space-between;align-items:center}.prik{display:inline-flex;gap:4px}.prik i{width:13px;height:13px;border-radius:50%;border:2px solid #b9ae8c}.prik i.t{background:var(--til);border-color:#c57f14}
+#ur{font:800 30px/1.1 "Bricolage Grotesque",sans-serif;font-variant-numeric:tabular-nums;display:block}#ur.lidt{color:var(--uds)}
+.point{width:100%;border-collapse:collapse;font-size:18px}.point td{padding:6px 0;border-top:1px solid #ddd2b4}.point td:last-child{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}.point .sum td{font-size:26px;font-weight:800;border-top:3px solid var(--blaek)}
+.trin{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px;font-size:18px}
+.skift{display:block;margin-bottom:3px;font:700 15px "Bricolage Grotesque",sans-serif}.skift s{opacity:.65}.duelhoved{font-weight:700}

@@ -2,7 +2,9 @@
 (function (root) {
 "use strict";
 const D = typeof module !== "undefined" ? require("./data.js") : root.DATA, { ORD, PLADS } = D, IDS = Object.keys(PLADS), MAX = 2;
-const ny = () => ({ w: Object.fromEntries(IDS.map(i => [i, PLADS[i].start])), lomme: [], fundet: {}, traek: 0, begreb: {} });
+/* start = {sted: ord}. Uden start er det nat 1, som den står i data.js. Starten huskes, så regningen kan måle bedre og værre. */
+const startOrd = (S, p) => S.start ? S.start[p] : PLADS[p].start;
+const ny = start => { const st = Object.fromEntries(IDS.map(i => [i, start ? start[i] : PLADS[i].start])); return { w: { ...st }, start: st, lomme: [], fundet: {}, traek: 0, begreb: {} }; };
 const form = (p, o) => o ? (PLADS[p].g === "t" ? ORD[o].t : ORD[o].n) || ORD[o].n : "";
 const virk = (p, o) => { const v = PLADS[p].v[o || ""]; return { f: v[0], t: v.slice(1) }; };
 const saetning = (S, p) => PLADS[p].s.split("___");
@@ -39,8 +41,8 @@ function udfald(S) {
   return uro ? "storm" : "havn";
 }
 /* regningen: hvem har fået det bedre og værre, end da natten begyndte? */
-function regning(S) { const ud = { bedre: [], vaerre: [], samme: [] }, T = { "+": 1, "0": 0, "-": -1 }; IDS.filter(p => PLADS[p].borger).forEach(p => { const a = T[virk(p, PLADS[p].start).f], b = T[virk(p, S.w[p]).f]; ud[b > a ? "bedre" : b < a ? "vaerre" : "samme"].push(p); }); return ud; }
+function regning(S) { const ud = { bedre: [], vaerre: [], samme: [] }, T = { "+": 1, "0": 0, "-": -1 }; IDS.filter(p => PLADS[p].borger).forEach(p => { const a = T[virk(p, startOrd(S, p)).f], b = T[virk(p, S.w[p]).f]; ud[b > a ? "bedre" : b < a ? "vaerre" : "samme"].push(p); }); return ud; }
 const ANTAL = IDS.reduce((a, p) => a + Object.keys(PLADS[p].v).length - 1, 0);
-const api = { D, IDS, MAX, ny, form, virk, saetning, begreb, tag, saet, laage, sten, hund, bro, paaHavet, passerSur, doer, passerTaender, lys, udfald, regning, ANTAL };
+const api = { D, IDS, MAX, ny, form, virk, saetning, begreb, tag, saet, laage, sten, hund, bro, paaHavet, passerSur, doer, passerTaender, lys, udfald, regning, startOrd, ANTAL };
 if (typeof module !== "undefined") module.exports = api; else root.Motor = api;
 })(typeof self !== "undefined" ? self : this);
