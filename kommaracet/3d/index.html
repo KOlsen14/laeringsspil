@@ -143,7 +143,8 @@ tr.me td { background: var(--accent-soft); font-weight: 700; }
 let THREE = null;
 if (!/[?&]2d\b/.test(location.search)) import("https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js").then(m => { THREE = m; }).catch(() => {});
 /* ================= KONSTANTER ================= */
-const WORLD_W = 1000, WORLD_H = 640, TRACK_W = 84;
+const TRACK_SCALE = 1.35;   // 3D-betaen: banen er 35 % længere end i 2D-udgaven
+const WORLD_W = Math.round(1000 * TRACK_SCALE), WORLD_H = Math.round(640 * TRACK_SCALE), TRACK_W = 84;
 const MAX_V = 200, BOOST_V = 320, OFF_V = 80, ACC = 220, BRAKE = 380, DRAG = 90, STEER = 2.9;
 const BOOST_TIME = 2.6, MAX_CHARGES = 3;
 const Q_TIMEOUT = 25;               // sekunder før et ubesvaret spørgsmål tæller som forkert
@@ -155,13 +156,13 @@ const RIGHT_SHOW = 1.0;
 const BONUS_WRONG_EXTRA = 1.5;
 const GATES = [0.2, 0.47, 0.74];    // spørgsmålsporte (andel af omgangen)
 const BONUS_SPOTS = [0.33, 0.6, 0.88];
-const PREFIX = "kommaracet-v1-";
+const PREFIX = "kommaracet-3d-";   // egen kode-kanal, så 3D-løb (længere bane) ikke blandes med 2D-løb
 const COLORS = ["#e63946", "#2a9df4", "#ffb703", "#8338ec", "#06d6a0", "#ff6fb5", "#fb8500", "#3a86ff"];
 const BOT_NAMES = ["Bot Punktum", "Bot Kolon", "Bot Udråb", "Bot Semikolon", "Bot Bindestreg"];
 const LEVELS = window.LEVELS || [];
 
 /* ================= BANE ================= */
-const CP = [[130,330],[150,170],[290,90],[450,150],[600,95],[790,100],[890,220],[800,330],[890,450],[820,565],[600,560],[470,470],[330,565],[160,520]];
+const CP = [[130,330],[150,170],[290,90],[450,150],[600,95],[790,100],[890,220],[800,330],[890,450],[820,565],[600,560],[470,470],[330,565],[160,520]].map(([x, y]) => [x * TRACK_SCALE, y * TRACK_SCALE]);
 const TRACK = (() => {
   const pts = [], n = CP.length, steps = 60;
   for (let i = 0; i < n; i++) {
@@ -900,7 +901,7 @@ const R3 = (() => {
     renderer.domElement.className = "gl"; renderer.domElement.setAttribute("aria-label", "Racerbanen set fra førersædet");
     scene = new THREE.Scene(); tmp = new THREE.Vector3();
     const fogCol = new THREE.Color().setRGB(0.50, 0.68, 0.92);
-    scene.fog = new THREE.Fog(fogCol, 420, 1700);
+    scene.fog = new THREE.Fog(fogCol, 520, 2100);
     cam = new THREE.PerspectiveCamera(72, 16 / 9, 0.1, 7000);
     mirrorCam = new THREE.PerspectiveCamera(55, 3, 0.5, 7000);
     scene.add(cam);
@@ -922,7 +923,7 @@ const R3 = (() => {
     for (let i = 0; i < 46; i++) {
       const ang = i / 46 * Math.PI * 2 + rand(-.05, .05), r = rand(2300, 2900), hh = rand(180, 520);
       const m = new THREE.Mesh(new THREE.ConeGeometry(rand(260, 480), hh, 6), mMat[i % 3]);
-      m.position.set(500 + Math.cos(ang) * r, hh / 2 - 20, 320 + Math.sin(ang) * r); m.rotation.y = rand(0, 3); scene.add(m);
+      m.position.set(WORLD_W / 2 + Math.cos(ang) * r, hh / 2 - 20, WORLD_H / 2 + Math.sin(ang) * r); m.rotation.y = rand(0, 3); scene.add(m);
       const snow = new THREE.Mesh(new THREE.ConeGeometry(m.geometry.parameters.radius * 0.28, hh * 0.28, 6), new THREE.MeshBasicMaterial({ color: new THREE.Color().setRGB(0.8, 0.85, 0.92), fog: false }));
       snow.position.set(m.position.x, hh - 20 - hh * 0.14 + 1, m.position.z); snow.rotation.y = m.rotation.y; if (hh > 330) scene.add(snow);
     }
@@ -930,7 +931,7 @@ const R3 = (() => {
     for (let i = 0; i < 16; i++) {
       const g = new THREE.Group(), ang = rand(0, Math.PI * 2), r = rand(900, 2200);
       for (let k = 0; k < 6; k++) { const s = new THREE.Mesh(new THREE.IcosahedronGeometry(rand(40, 85), 2), cloudMat); s.position.set(k * 50 - 125, rand(-10, 18), rand(-25, 25)); s.scale.y = .5; g.add(s); }
-      g.position.set(500 + Math.cos(ang) * r, rand(420, 680), 320 + Math.sin(ang) * r); g.lookAt(500, g.position.y, 320); scene.add(g);
+      g.position.set(WORLD_W / 2 + Math.cos(ang) * r, rand(420, 680), WORLD_H / 2 + Math.sin(ang) * r); g.lookAt(WORLD_W / 2, g.position.y, WORLD_H / 2); scene.add(g);
     }
 
     // Græs
@@ -941,7 +942,7 @@ const R3 = (() => {
       for (let i = 0; i < 16000; i++) { g.fillStyle = `rgba(${Math.random() < .5 ? "20,50,10" : "150,200,90"},${Math.random() * .35})`; g.fillRect(Math.random() * w, Math.random() * h, 1, 2 + Math.random() * 3); }
     }, 70, 70);
     const ground = new THREE.Mesh(new THREE.PlaneGeometry(6000, 6000), std(0xffffff, { map: grass, roughness: 1 }));
-    ground.rotation.x = -Math.PI / 2; ground.position.set(500, -0.2, 320); ground.receiveShadow = true; world.add(ground);
+    ground.rotation.x = -Math.PI / 2; ground.position.set(WORLD_W / 2, -0.2, WORLD_H / 2); ground.receiveShadow = true; world.add(ground);
     // Grus langs banen
     const sand = cTex(256, 256, (g, w, h) => { g.fillStyle = "#c9b183"; g.fillRect(0, 0, w, h); speckle(g, w, h, 6000, .3, 2); });
     world.add(ribbon(W2 + 7, W2 + 19, 0.02, 0.02, std(0xffffff, { map: sand, roughness: 1 }), 50));
@@ -1000,6 +1001,22 @@ const R3 = (() => {
       bonusObjs.push({ m, glow });
     });
 
+    // Pileskilte i ydersiden af skarpe sving, så svinget kan ses i god tid
+    const chev = cTex(256, 96, (g, w, h) => { g.fillStyle = "#15213b"; g.fillRect(0, 0, w, h); g.fillStyle = "#ffcf4a"; for (let k = 0; k < 3; k++) { const x0 = 40 + k * 70; g.beginPath(); g.moveTo(x0, 14); g.lineTo(x0 + 34, h / 2); g.lineTo(x0, h - 14); g.lineTo(x0 + 18, h - 14); g.lineTo(x0 + 52, h / 2); g.lineTo(x0 + 18, 14); g.closePath(); g.fill(); } }, 1, 1);
+    const chevM = new THREE.MeshStandardMaterial({ map: chev, emissiveMap: chev, emissive: 0xffffff, emissiveIntensity: .5, roughness: .5, side: THREE.DoubleSide });
+    const turnAt = i => { const a0 = TRACK.pts[i].a, a1 = TRACK.pts[(i + 45) % N].a; return Math.atan2(Math.sin(a1 - a0), Math.cos(a1 - a0)); };
+    let lastSign = -999;
+    for (let i = 0; i < N; i += 6) {
+      const turn = turnAt(i); if (Math.abs(turn) < 0.75 || i - lastSign < 70) continue;
+      lastSign = i;
+      const j = (i + 32) % N, p = TRACK.pts[j], side = turn > 0 ? -1 : 1, off = W2 + 26;
+      const x = p.x + p.nx * side * off, z = p.y + p.ny * side * off;
+      if (!trackFree(x, z, 14)) continue;
+      const g = new THREE.Group(), board = new THREE.Mesh(new THREE.PlaneGeometry(22, 8), chevM); board.position.y = 7; g.add(board);
+      [-9, 9].forEach(px => g.add(box(0.8, 7, 0.8, std(0x888c94, { metalness: .6, roughness: .4 }), px, 3.5, -0.3)));
+      if (turn < 0) board.scale.x = -1;
+      g.position.set(x, 0, z); g.lookAt(p.x - Math.cos(p.a) * 80, 0, p.y - Math.sin(p.a) * 80); world.add(g);
+    }
     // Bander med reklameskilte om komma
     const ads = ["HUSK STARTKOMMA", "KOMMA FØR OG?", "PUNKTUM . KOMMA ,", "IKKE-TESTEN", "LEDSÆTNING = KOMMA", "KØR STÆRKT – SKRIV RIGTIGT"];
     const adCols = ["#2442c9", "#c8233a", "#17805a", "#15213b", "#c98a00", "#8338ec"];
@@ -1014,14 +1031,14 @@ const R3 = (() => {
         m.position.set(x, 3, z); m.rotation.y = -Math.atan2(z2 - z1, x2 - x1); m.castShadow = m.receiveShadow = true; world.add(m);
       }
     };
-    wallSeg(-6, -6, 1006, -6); wallSeg(1006, -6, 1006, 646); wallSeg(1006, 646, -6, 646); wallSeg(-6, 646, -6, -6);
+    const WX = WORLD_W + 6, WZ = WORLD_H + 6; wallSeg(-6, -6, WX, -6); wallSeg(WX, -6, WX, WZ); wallSeg(WX, WZ, -6, WZ); wallSeg(-6, WZ, -6, -6);
 
     // Tribuner med publikum
     const crowd = cTex(256, 128, (g, w, h) => { g.fillStyle = "#30343d"; g.fillRect(0, 0, w, h); const c = ["#e63946", "#2a9df4", "#ffb703", "#ffffff", "#06d6a0", "#ff6fb5", "#f4d6b0", "#8d5b3a", "#c8233a"]; for (let y = 4; y < h; y += 9) for (let x = 2; x < w; x += 6) { g.fillStyle = c[Math.floor(Math.random() * c.length)]; g.fillRect(x + Math.random() * 2, y, 4, 6); } }, 1, 1);
     const crowdM = std(0xffffff, { map: crowd }), stepM = std(0x9aa3b2, { roughness: .7 }), roofM = std(0xc8233a, { roughness: .4, metalness: .3 }), postM = std(0x555a63, { metalness: .7, roughness: .4 });
     const standAt = (i, side) => {
       const p = TRACK.pts[i], off = W2 + 48, x = p.x + p.nx * side * off, z = p.y + p.ny * side * off;
-      if (!trackFree(x, z, 26) || x < 20 || x > 980 || z < 20 || z > 620) return;
+      if (!trackFree(x, z, 26) || x < 20 || x > WORLD_W - 20 || z < 20 || z > WORLD_H - 20) return;
       const g = new THREE.Group();
       for (let r = 0; r < 4; r++) { g.add(box(70, 4, 7, stepM, 0, 2 + r * 4, -r * 7)); const ppl = new THREE.Mesh(new THREE.PlaneGeometry(70, 4), crowdM); ppl.position.set(0, 6 + r * 4, -r * 7 + 3.6); g.add(ppl); }
       g.add(box(74, 1.2, 34, roofM, 0, 26, -12));
@@ -1033,8 +1050,8 @@ const R3 = (() => {
     // Træer: graner og løvtræer (instanser), holdes væk fra banen
     const spots = [];
     for (let tries = 0; spots.length < 380 && tries < 6000; tries++) {
-      const x = rand(-700, 1700), z = rand(-600, 1240);
-      const inside = x > -2 && x < 1002 && z > -2 && z < 642;
+      const x = rand(-700, WORLD_W + 700), z = rand(-600, WORLD_H + 600);
+      const inside = x > -2 && x < WORLD_W + 2 && z > -2 && z < WORLD_H + 2;
       if (inside && !trackFree(x, z, 36)) continue;
       spots.push([x, z, rand(.75, 1.55), Math.random() < .62]);
     }
@@ -1047,7 +1064,7 @@ const R3 = (() => {
     inst(new THREE.IcosahedronGeometry(8, 1), leaf, leafs, (s, P, S) => { S.set(s[2], s[2] * 1.05, s[2]); P.set(s[0], 13 * s[2], s[1]); }, c => c.setHSL(rand(.2, .3), rand(.45, .65), rand(.22, .34)));
     // Buske langs grusset
     const bushes = [];
-    for (let i = 0; i < N; i += 7) { const p = TRACK.pts[i]; [-1, 1].forEach(sd => { if (Math.random() < .45) return; const o = W2 + rand(26, 44), x = p.x + p.nx * sd * o, z = p.y + p.ny * sd * o; if (trackFree(x, z, 22) && x > 4 && x < 996 && z > 4 && z < 636) bushes.push([x, z, rand(.6, 1.2)]); }); }
+    for (let i = 0; i < N; i += 7) { const p = TRACK.pts[i]; [-1, 1].forEach(sd => { if (Math.random() < .45) return; const o = W2 + rand(26, 44), x = p.x + p.nx * sd * o, z = p.y + p.ny * sd * o; if (trackFree(x, z, 22) && x > 4 && x < WORLD_W - 4 && z > 4 && z < WORLD_H - 4) bushes.push([x, z, rand(.6, 1.2)]); }); }
     inst(new THREE.IcosahedronGeometry(3.2, 1), leaf, bushes, (s, P, S) => { S.set(s[2] * 1.3, s[2], s[2] * 1.3); P.set(s[0], 1.6 * s[2], s[1]); }, c => c.setHSL(rand(.22, .32), rand(.4, .6), rand(.18, .28)));
 
     // Støv, når man kører i græs eller grus
@@ -1064,7 +1081,7 @@ const R3 = (() => {
   /* --- cockpit: næse, forhjul, ophæng og F1-rat hænger på kameraet (kameraet kigger mod -Z) --- */
   function buildCockpit() {
     carParts();
-    cockpit = new THREE.Group(); cam.add(cockpit);
+    cockpit = new THREE.Group(); cam.add(cockpit); cockpit.position.set(0, -1.7, 0.6); // sæde højere over næsen = mere udsyn
     cp.paint = paint(0xe63946);
     const ns = new THREE.Shape(); ns.moveTo(-3.8, 2); ns.lineTo(3.8, 2); ns.quadraticCurveTo(2.6, 14, 1.4, 22); ns.quadraticCurveTo(0, 24, -1.4, 22); ns.quadraticCurveTo(-2.6, 14, -3.8, 2);
     const nose = new THREE.ExtrudeGeometry(ns, { depth: 1.0, bevelEnabled: true, bevelThickness: 0.7, bevelSize: 0.6, bevelSegments: 4, curveSegments: 10 }); nose.rotateX(-Math.PI / 2);
@@ -1082,7 +1099,7 @@ const R3 = (() => {
     // cockpitkanter i kulfiber
     [-1, 1].forEach(s => { const side = box(2.2, 2.0, 9, mat.carbon, s * 5.8, -4.8, -4.2, false); side.rotation.y = s * 0.12; cockpit.add(side); });
     // F1-rat med lille skærm
-    cp.wheel = new THREE.Group(); cp.wheel.position.set(0, -2.45, -3.9); cp.wheel.rotation.x = -0.25; cp.wheel.scale.setScalar(0.52);
+    cp.wheel = new THREE.Group(); cp.wheel.position.set(0, -0.95, -4.5); cp.wheel.rotation.x = -0.25; cp.wheel.scale.setScalar(0.52);
     const ws = new THREE.Shape(); ws.moveTo(-2.4, -0.9); ws.lineTo(2.4, -0.9); ws.quadraticCurveTo(2.9, 0, 2.3, 1.0); ws.lineTo(-2.3, 1.0); ws.quadraticCurveTo(-2.9, 0, -2.4, -0.9);
     const wheelBody = new THREE.Mesh(new THREE.ExtrudeGeometry(ws, { depth: 0.35, bevelEnabled: true, bevelThickness: 0.08, bevelSize: 0.08, bevelSegments: 2 }), mat.carbon); wheelBody.position.z = -0.2; cp.wheel.add(wheelBody);
     [-1, 1].forEach(s => { const grip = new THREE.Mesh(new THREE.CapsuleGeometry(0.42, 1.2, 4, 10), std(0x1a1a1a, { roughness: .95 })); grip.position.set(s * 2.45, -0.1, 0); grip.rotation.z = s * 0.15; cp.wheel.add(grip); });
@@ -1215,7 +1232,7 @@ const R3 = (() => {
       const fx = Math.cos(yawS), fz = Math.sin(yawS);
       const boost = t < me.boostUntil, off = !!me.off && Math.abs(me.v) > 30;
       const sx = off ? rand(-.25, .25) : 0, sy = off ? rand(-.2, .2) : 0;
-      if (camMode === "cockpit") { cam.position.set(me.x - fx * 1 + sx, 6.4 + sy, me.y - fz * 1); cam.lookAt(tmp.set(me.x + fx * 90, 4.2, me.y + fz * 90)); }
+      if (camMode === "cockpit") { cam.position.set(me.x - fx * 4 + sx, 9.6 + sy, me.y - fz * 4); cam.lookAt(tmp.set(me.x + fx * 120, 3.2, me.y + fz * 120)); }
       else { cam.position.set(me.x - fx * 36, 15, me.y - fz * 36); cam.lookAt(tmp.set(me.x + fx * 30, 4, me.y + fz * 30)); }
       cockpit.visible = camMode === "cockpit";
       const steer = G.q ? 0 : (keys.ArrowRight || keys.KeyD ? 1 : 0) - (keys.ArrowLeft || keys.KeyA ? 1 : 0);
