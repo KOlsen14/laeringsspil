@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Krøniken – tidslinjedysten</title>
+<meta name="claude:search" content="Et online tidslinjespil om historie for voksne. Hvert hold får fire begivenhedskort og skal lægge dem på det rigtige sted på en fælles tidslinje. Senere kort giver flere point. Man kan bytte kort og bedrevide, når en modstander lægger forkert. Brikkerne rykker rundt på en pointring. Spilles alene mod computeren, 1 mod 1 eller i hold på én skærm.">
+<style>
+:root{--ink:#121c26;--ink2:#1b2a38;--ink3:#243748;--line:#33495d;--perg:#f3ead6;--brun:#3b2d1c;
+  --messing:#d4ac4f;--messing2:#f0cf7a;--hvid:#f7f3ea;--graa:#9fb0bf;--ok:#3fae6e;--fejl:#d45050;--lilla:#5b3f8f}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%}
+body{background:radial-gradient(ellipse at top,#1f3142 0%,var(--ink) 65%);color:var(--hvid);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",serif;font-weight:normal}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:.65em 1.1em;background:var(--ink3);color:var(--hvid);transition:filter .15s}
+button:hover:not(:disabled){filter:brightness(1.18)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:3px solid var(--messing2);outline-offset:2px}
+.prim{background:linear-gradient(180deg,var(--messing2),var(--messing));color:#2a1f0c;font-weight:600}
+.ghost{background:transparent;border:1px solid var(--line)}
+.lille{font-size:.85em;padding:.4em .8em}
+input,select{font:inherit;padding:.5em .7em;border-radius:8px;border:1px solid var(--line);background:var(--ink);color:var(--hvid)}
+.prik{width:20px;height:20px;border-radius:50%;flex:none;border:2px solid #fff;display:inline-block}
+.knapper{display:flex;gap:8px;flex-wrap:wrap}
+.knapper .prim{flex:1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#opsaet{max-width:980px;margin:0 auto;padding:32px 20px}
+.logo{display:flex;align-items:center;gap:18px}
+.logo h1{font-size:3.2em;margin:0;color:var(--messing2);line-height:1.05}
+.tag{color:var(--graa);margin:6px 0 24px;font-size:1.1em}
+.panel{background:rgba(27,42,56,.85);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin-bottom:16px}
+.panel h3{margin:0 0 12px;color:var(--messing2);font-size:1.25em}
+.valg{display:flex;gap:10px;flex-wrap:wrap}
+.valg button{background:var(--ink);border:1px solid var(--line)}
+.valg button.on{border-color:var(--messing);background:#2c2a20;color:var(--messing2)}
+.hold-raekke{display:flex;gap:10px;align-items:center;margin:8px 0}
+.hold-raekke input{flex:1}
+.indst{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.indst label{display:block;color:var(--graa);font-size:.9em;margin-bottom:4px}
+.indst select{width:100%}
+.start-linje{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.start-linje .prim{font-size:1.2em;padding:.8em 2em}
+</style>
+<section id="opsaet">
+  <div class="logo">
+    <svg width="72" height="72" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="33" fill="none" stroke="#d4ac4f" stroke-width="3"/><circle cx="36" cy="36" r="25" fill="#1b2a38" stroke="#f0cf7a" stroke-width="1.5"/><path d="M36 16v20l12 8" stroke="#f0cf7a" stroke-width="4" stroke-linecap="round" fill="none"/><circle cx="36" cy="36" r="3.5" fill="#d4ac4f"/></svg>
+    <h1>Krøniken</h1>
+  </div>
+  <p class="tag">Tidslinjedysten. Læg historiens begivenheder i den rigtige rækkefølge, før de andre gør det bedre.</p>
+  <div class="panel"><h3>Hvordan spiller I?</h3>
+    <div class="valg" id="tilstand">
+      <button data-t="solo" class="on">Alene mod computeren</button>
+      <button data-t="duel">1 mod 1</button>
+      <button data-t="hold">Hold (2–4)</button>
+    </div></div>
+  <div class="panel"><h3>Deltagere</h3><div id="holdrk"></div>
+    <div class="knapper" style="margin-top:8px"><button class="ghost lille" id="tilfoej">+ Tilføj hold</button><button class="ghost lille" id="fjern">– Fjern hold</button></div></div>
+  <div class="panel"><h3>Indstillinger</h3>
+    <div class="indst">
+      <div><label for="taenketid">Tænketid pr. kort</label><select id="taenketid"><option value="0">Ingen tidsgrænse</option><option value="45" selected>45 sekunder</option><option value="90">90 sekunder</option></select></div>
+      <div><label for="maal">Spillets længde</label><select id="maal"><option value="20">Kort (20 point)</option><option value="30" selected>Normal (30 point)</option><option value="40">Lang (40 point)</option></select></div>
+      <div><label for="niveau">Computerens niveau</label><select id="niveau"><option value="let">Let</option><option value="mellem" selected>Mellem</option><option value="svaer">Svær</option></select></div>
+      <div><label for="startkort">Kort på tidslinjen ved start</label><select id="startkort"><option value="1">1 kort</option><option value="3" selected>3 kort</option><option value="5">5 kort</option></select></div>
+    </div></div>
+  <div class="start-linje"><button class="ghost" id="visRegler">Sådan spiller man</button><button class="prim" id="start">Start spillet</button></div>
+</section>
+
+<style>
+#spil{display:grid;grid-template-columns:minmax(0,1fr) clamp(320px,26vw,440px);grid-template-rows:auto minmax(0,1fr);grid-template-areas:"top top" "plade side";gap:12px;padding:10px 14px 14px;height:100vh;
+  background:radial-gradient(ellipse at 40% 20%,#2b2117 0%,#120d09 80%)}
+#topbar{grid-area:top;display:flex;align-items:center;gap:16px}
+#topbar .titel{font-family:Georgia,serif;font-size:1.6em;color:var(--messing2)}
+#topbar .info{color:#c8b89a}
+#topbar .hoejre{margin-left:auto;display:flex;gap:8px}
+
+/* Pladen: brunt træ omkring dybblå filt */
+#plade{grid-area:plade;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:14px;min-height:0;padding:18px;border-radius:34px;
+  background:radial-gradient(ellipse at 45% 35%,#2f5f8c 0%,#1d4166 45%,#132c47 100%);
+  border:16px solid #6b4426;box-shadow:inset 0 0 0 3px #d4ac4f66,inset 0 0 60px rgba(0,0,0,.45),0 0 0 3px #3b2614,0 16px 50px rgba(0,0,0,.7)}
+#midte{display:flex;align-items:center;justify-content:center;min-height:0;position:relative}
+#ringboks{position:relative;height:100%;aspect-ratio:1;max-width:100%;min-height:320px}
+#ringsvg{position:absolute;inset:0;width:100%;height:100%}
+#scene{position:absolute;left:23%;top:23%;width:54%;height:54%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center}
+#scene .turhoved{color:#eef3f8;font-size:1.05em}
+.ur{font-family:Georgia,serif;font-size:1.4em;color:var(--messing2)}
+.ur.lav{color:var(--fejl)}
+
+/* Kort */
+.scenekort,.tk{background:var(--perg);color:var(--brun);border-radius:14px;display:flex;flex-direction:column;overflow:hidden;border:3px solid var(--k);box-shadow:0 8px 20px rgba(0,0,0,.45)}
+.scenekort{width:clamp(108px,min(12vw,16.5vh),200px);flex:none;touch-action:none;user-select:none}
+#scene .illu svg{max-height:min(110px,9vh)}
+@media (max-height:820px){#scene .scenekort .tt{font-size:.95em;padding:5px 7px}}
+.scenekort.traek{cursor:grab;animation:vugge 2.4s ease-in-out infinite}
+.scenekort.traek:active{cursor:grabbing}
+@keyframes vugge{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg) translateY(-3px)}}
+.illu{background:color-mix(in srgb,var(--k) 22%,#f3ead6);display:flex;align-items:center;justify-content:center;padding:8px 0 6px;position:relative}
+.illu svg{width:58%;height:auto;max-height:110px}
+.illu .katik{position:absolute;top:5px;left:6px;font-size:.9em;background:rgba(255,255,255,.75);border-radius:6px;padding:0 4px}
+.scenekort .tt{font-family:Georgia,serif;font-size:1.12em;font-weight:bold;line-height:1.2;padding:8px 10px;flex:1;display:flex;align-items:center;justify-content:center;hyphens:auto;overflow-wrap:break-word}
+.aar{background:var(--k);color:#fff;font-family:Georgia,serif;font-size:1.35em;text-align:center;padding:5px 2px;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.aar.skjult{background:#2b2117;color:#f0cf7a;font-size:.95em;padding:8px 2px;letter-spacing:.02em}
+
+/* Tidslinjen i bunden */
+#skinne{background:linear-gradient(180deg,#7a5232,#5b3a20);border-radius:18px;padding:8px 12px 8px;box-shadow:inset 0 0 0 2px #d4ac4f77,inset 0 8px 14px rgba(0,0,0,.35)}
+#skinne .hoved{display:flex;justify-content:space-between;color:#f6e7cf;font-size:.95em;padding:0 6px;font-weight:600}
+#tl{display:flex;align-items:stretch;overflow-x:auto;padding:14px 6px 10px;scroll-behavior:smooth;min-height:236px}
+.tk{flex:none;width:clamp(132px,10.5vw,160px);cursor:pointer;transition:transform .12s}
+.tk:hover{transform:translateY(-4px)}
+.tk.valgt{box-shadow:0 0 0 4px var(--messing2)}
+.tk .illu svg{max-height:74px;width:56%}
+.tk .tt{font-size:.88em;font-weight:600;line-height:1.2;padding:6px 8px;flex:1;text-align:center;hyphens:auto;overflow-wrap:break-word;display:flex;align-items:center;justify-content:center}
+.tk.ny{animation:pop .7s ease-out}
+.tk.nyfejl{box-shadow:0 0 0 4px var(--fejl)}.tk.nyok{box-shadow:0 0 0 4px var(--ok)}
+@keyframes pop{0%{transform:translateY(-20px) scale(1.08)}100%{transform:none}}
+.gap{flex:none;width:12px;margin:0 3px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:transparent;font-weight:800;font-size:1.6em;transition:width .14s,background .14s}
+.gap.aaben{width:42px;cursor:pointer;background:rgba(240,207,122,.14);border:3px dashed rgba(240,207,122,.75);color:var(--messing2)}
+.gap.aaben:hover,.gap.hover{width:96px;background:rgba(240,207,122,.42);border-style:solid;color:#2a1f0c}
+.gap.d{width:52px;background:var(--dfarve);border:3px solid #fff;color:#fff}
+.gap.a{width:52px;background:var(--afarve);border:3px dashed #fff;color:#fff}
+#skinne.slipzone{box-shadow:inset 0 0 0 4px var(--messing2),inset 0 8px 14px rgba(0,0,0,.35)}
+
+/* Højre side */
+#side{grid-area:side;display:flex;flex-direction:column;gap:10px;min-height:0;overflow:auto;padding-right:2px}
+#fakta{background:var(--perg);color:var(--brun);border-radius:16px;overflow:hidden;border:3px solid var(--k,#d4ac4f);box-shadow:0 8px 22px rgba(0,0,0,.5);flex:none}
+#fakta.nyt{animation:fremhaev 1.2s ease-out}
+@keyframes fremhaev{0%{transform:scale(.96);box-shadow:0 0 0 8px rgba(240,207,122,.7)}100%{transform:none}}
+#fakta .illu svg{max-height:90px;width:34%}
+#fakta .krop{padding:12px 16px 14px}
+#fakta .top{display:flex;gap:10px;align-items:baseline}
+#fakta h3{margin:0;font-size:1.25em;line-height:1.2;color:var(--brun);font-family:Georgia,serif}
+#fakta .aarstal{font-family:Georgia,serif;font-size:1.6em;color:#8a2b3a;margin-left:auto;white-space:nowrap}
+#fakta p{margin:8px 0 0;line-height:1.55;font-size:1.02em}
+#fakta .kat{font-size:.82em;color:#7a6a50}
+#fakta.tom{padding:14px 16px;color:#7a6a50;font-style:italic;border-color:#d4ac4f}
+#styr .styrtop{display:flex;justify-content:space-between;align-items:center;color:#efe3cc;font-size:1.05em}
+#styr .turhoved{color:#efe3cc}
+#styr{display:flex;flex-direction:column;gap:8px;background:#241b14;border-radius:14px;padding:12px 14px;border:1px solid #d4ac4f55;flex:none}
+.hint{color:#efe3cc;line-height:1.4}
+.hint b{color:var(--messing2)}
+.besked{border-radius:10px;padding:9px 12px;background:rgba(0,0,0,.35);line-height:1.4}
+.besked.ok{background:#1f4d33}.besked.fejl{background:#5a2424}.besked.lilla{background:#3f2d66}
+.udfordr{display:flex;gap:6px;flex-wrap:wrap}
+.udfordr button{background:var(--lilla);padding:.5em .9em}
+#holdliste{display:flex;flex-direction:column;gap:8px;flex:none}
+.holdkort{background:#241b14;border:2px solid #4a3a2a;border-radius:14px;padding:8px 10px}
+.holdkort.aktiv{border-color:var(--messing);box-shadow:0 0 0 3px rgba(212,172,79,.3)}
+.holdkort .navn{display:flex;align-items:center;gap:8px;font-weight:600}
+.holdkort .navn .pos{margin-left:auto;font-family:Georgia,serif;font-size:1.35em;color:var(--messing2)}
+.cpu{font-size:.75em;color:#a8987c;font-weight:normal}
+.haand{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}
+.hk{position:relative;border-radius:9px;background:var(--perg);color:var(--brun);font-size:.7em;line-height:1.15;border:2px solid var(--k);overflow:hidden;transition:transform .12s;hyphens:auto;overflow-wrap:break-word}
+.hk .mini{background:color-mix(in srgb,var(--k) 22%,#f3ead6);display:flex;justify-content:center;padding:3px 0}
+.hk .mini svg{width:30px;height:30px}
+.hk .txt{padding:3px 4px 4px;min-height:34px}
+.hk .pt{position:absolute;top:2px;left:2px;background:#1b130d;color:var(--messing2);border-radius:50%;width:17px;height:17px;font-size:1em;line-height:17px;font-weight:700;text-align:center}
+.hk.brugt{opacity:.22;filter:grayscale(1)}
+.hk.nu{box-shadow:0 0 0 3px var(--messing2)}
+.hk.bytmaal{cursor:pointer;outline:3px dashed #6fd0d6;outline-offset:1px}
+.hk.bytmaal:hover,.hk.hover{transform:translateY(-3px);outline-style:solid}
+.brikker{display:flex;gap:6px;margin-top:7px;font-size:.8em;color:#a8987c;align-items:center}
+.brik{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:7px;font-weight:800;color:#fff;padding:0;font-size:1em;box-shadow:0 2px 0 rgba(0,0,0,.4)}
+.brik.b{background:var(--lilla)}.brik.z{background:#2f7f86}.brik.brugt{opacity:.2;box-shadow:none}
+button.brik.kan{animation:puls 1.6s infinite;cursor:pointer}
+@keyframes puls{0%,100%{box-shadow:0 0 0 0 rgba(240,207,122,0)}50%{box-shadow:0 0 0 5px rgba(240,207,122,.6)}}
+#log{font-size:.84em;color:#d9c8a8;background:rgba(0,0,0,.3);border-radius:12px;padding:8px 12px;max-height:140px;overflow:auto;flex:none}
+#log div{padding:2px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+#ghost{position:fixed;left:0;top:0;z-index:80;pointer-events:none}
+#ghost .scenekort{width:150px;transform:rotate(4deg);box-shadow:0 22px 44px rgba(0,0,0,.65);animation:none}
+.modal{position:fixed;inset:0;background:rgba(8,6,4,.8);display:flex;align-items:center;justify-content:center;z-index:50;padding:20px}
+.modal .indhold{background:#241b14;border:1px solid #5b3d22;border-radius:18px;padding:24px;max-width:1000px;width:100%;max-height:92vh;overflow:auto}
+.modal h2{margin:0 0 6px;color:var(--messing2)}
+.plac-hold{margin:16px 0;padding:14px;border-radius:14px;background:#16110c;border:1px solid #4a3a2a}
+.plac-hold .haand{gap:12px;margin-top:12px}
+.plac-hold .hk{font-size:.92em;cursor:pointer}
+.plac-hold .hk .mini svg{width:52px;height:52px}
+.plac-hold .hk .pt{width:24px;height:24px;line-height:24px}
+.plac-hold .hk.valgt{box-shadow:0 0 0 4px #fff}
+.regler p,.regler li{line-height:1.5;color:#efe3cc}
+.regler h3{color:var(--messing2);margin:18px 0 6px}
+.podie{display:flex;flex-direction:column;gap:8px;max-width:420px;margin:16px auto}
+.podie div{display:flex;gap:10px;align-items:center;background:#16110c;padding:10px 14px;border-radius:10px}
+.podie div b{margin-left:auto;color:var(--messing2)}
+@media (max-width:1050px){#spil{grid-template-columns:1fr;grid-template-areas:"top" "plade" "side";height:auto}#ringboks{width:min(100%,560px);height:auto}}
+</style>
+<section id="spil" hidden>
+  <div id="topbar"><span class="titel">Krøniken</span><span class="info" id="rundeinfo"></span>
+    <div class="hoejre"><button class="ghost lille" id="regler2">Regler</button><button class="ghost lille" id="afslut">Afslut</button></div></div>
+  <div id="plade">
+    <div id="midte"><div id="ringboks"><svg id="ringsvg" viewBox="0 0 400 400" role="img" aria-label="Pointring med holdenes brikker"></svg><div id="scene"></div></div></div>
+    <div id="skinne"><div class="hoved"><span>◂ Tidligere</span><span id="tlinfo"></span><span>Senere ▸</span></div><div id="tl"></div></div>
+  </div>
+  <div id="side"><div id="fakta" class="tom"></div><div id="styr"></div><div id="holdliste"></div><div id="log"></div></div>
+</section>
+<div id="ghost" hidden></div>
+
+<div class="modal" id="modal" hidden><div class="indhold" id="modalind"></div></div>
+
+<script src="events.js"></script>
+<script src="billeder.js"></script>
+<script>
+{
+'use strict';
+const FARVER=['#d1495b','#3d7dd8','#3aa36a','#e0a526'];
+const STDNAVNE=['Røde','Blå','Grønne','Gule'];
+const SD={let:1.6, mellem:1, svaer:.55};
+const KAT=Object.fromEntries(KATEGORIER.map(k=>[k.k,k]));
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bland=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const vent=ms=>new Promise(r=>setTimeout(r,ms));
+const aarTxt=e=>(e.ca?'ca. ':'')+(e.y<0?(-e.y)+' f.Kr.':e.y);
+const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);};
+
+/* ---------- Opsætning ---------- */
+let tilstand='solo', holdOps=[];
+const standard=t=>t==='solo'?[{navn:'Dig',cpu:false},{navn:'Computer 1',cpu:true},{navn:'Computer 2',cpu:true}]
+  :t==='duel'?[{navn:'Spiller 1',cpu:false},{navn:'Spiller 2',cpu:false}]:[{navn:'Røde',cpu:false},{navn:'Blå',cpu:false},{navn:'Grønne',cpu:false}];
+function tegnOps(){
+  $('#holdrk').innerHTML=holdOps.map((h,i)=>`<div class="hold-raekke"><span class="prik" style="background:${FARVER[i]}"></span>
+    <input data-i="${i}" maxlength="18" value="${esc(h.navn)}" aria-label="Navn på hold ${i+1}">
+    <select data-c="${i}" aria-label="Type"><option value="0" ${!h.cpu?'selected':''}>Menneske</option><option value="1" ${h.cpu?'selected':''}>Computer</option></select></div>`).join('');
+  $('#holdrk').querySelectorAll('input').forEach(el=>el.oninput=()=>holdOps[+el.dataset.i].navn=el.value);
+  $('#holdrk').querySelectorAll('select').forEach(el=>el.onchange=()=>holdOps[+el.dataset.c].cpu=el.value==='1');
+  $('#tilfoej').disabled=holdOps.length>=4; $('#fjern').disabled=holdOps.length<=2;
+}
+document.querySelectorAll('#tilstand button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#tilstand button').forEach(x=>x.classList.remove('on')); b.classList.add('on');
+  tilstand=b.dataset.t; holdOps=standard(tilstand); tegnOps();
+});
+$('#tilfoej').onclick=()=>{ if(holdOps.length<4){const i=holdOps.length; holdOps.push({navn:tilstand==='solo'?'Computer '+i:STDNAVNE[i],cpu:tilstand==='solo'}); tegnOps();} };
+$('#fjern').onclick=()=>{ if(holdOps.length>2){holdOps.pop(); tegnOps();} };
+holdOps=standard('solo'); tegnOps();
+$('#visRegler').onclick=visRegler; $('#regler2').onclick=visRegler;
+$('#start').onclick=startSpil; $('#afslut').onclick=spoergAfslut;
+
+/* ---------- Tilstand ---------- */
+let S=null;
+function startSpil(){
+  if(holdOps.every(h=>h.cpu)) holdOps[0].cpu=false;
+  const bunke=bland(BEGIV.map((e,i)=>({...e,id:i})));
+  S={hold:holdOps.map((h,i)=>({navn:(h.navn||'').trim()||STDNAVNE[i],farve:FARVER[i],cpu:h.cpu,pos:0,kort:[],bed:2,byt:1})),
+    tid:+$('#taenketid').value, maal:+$('#maal').value, niveau:$('#niveau').value,
+    bunke, tl:[], runde:0, slot:0, tur:0, fase:'', log:[], token:0, timer:null, tilbage:0,
+    gapD:null, gapA:null, fakta:null, angriber:null, foer:false, bytValg:null, besked:null, sidst:null, flytter:0, tb:null, tbIdx:0, tbOk:[]};
+  const n=+$('#startkort').value;
+  /* startkort spredt over historien */
+  const sorteret=S.bunke.slice().sort((a,b)=>a.y-b.y);
+  for(let i=0;i<n;i++){ const e=sorteret[Math.floor((i+.5)*sorteret.length/n)]; S.bunke=S.bunke.filter(x=>x.id!==e.id); S.tl.push(e); }
+  S.tl.sort((a,b)=>a.y-b.y);
+  $('#opsaet').hidden=true; $('#spil').hidden=false;
+  nyRunde();
+}
+const log=t=>{S.log.unshift(t); if(S.log.length>80) S.log.pop();};
+const traek=()=>S.bunke.pop()||null;
+
+function nyRunde(){
+  if(S.bunke.length<4*S.hold.length){ /* kortene er brugt op: højeste score vinder */
+    const top=Math.max(...S.hold.map(h=>h.pos)); log('Kortene er brugt op.'); slut(S.hold.findIndex(h=>h.pos===top)); return; }
+  S.runde++; S.slot=0; S.tur=(S.runde-1)%S.hold.length; S.startTur=S.tur;
+  S.hold.forEach(h=>{ h.bed=2; h.byt=1; h.kort=[0,1,2,3].map(()=>({e:traek(),brugt:false}));
+    if(h.cpu) h.kort.sort((a,b)=>Math.abs(b.e.y-1900)-Math.abs(a.e.y-1900)); /* gemmer de nemmeste til sidst */ });
+  log(`— Runde ${S.runde} —`);
+  if(S.hold.some(h=>!h.cpu)) visPlacering(); else startTur();
+}
+
+function hkHtml(c,ci,o={}){
+  const k=KAT[c.e.k]; const kl=['hk']; if(c.brugt)kl.push('brugt'); if(o.nu)kl.push('nu'); if(o.valgt)kl.push('valgt'); if(o.bytmaal)kl.push('bytmaal');
+  return `<div class="${kl.join(' ')}" style="--k:${k.farve}" ${o.klik?`data-klik="${o.klik}" role="button" tabindex="0"`:''} ${o.bytmaal?`data-bytmaal="${o.bytmaal}" role="button" tabindex="0" title="Byt jeres kort med dette"`:`title="${esc(c.e.t)} – ${ci+1} point"`}>
+    <span class="pt">${ci+1}</span><div class="mini">${billedeSvg(c.e,k.farve)}</div><div class="txt">${esc(c.e.t)}</div></div>`;
+}
+function visPlacering(){
+  S.fase='placering'; S.pv=null; render();
+  const tegn=()=>{
+    $('#modalind').innerHTML=`<h2 class="serif">Runde ${S.runde}: Læg jeres kort</h2>
+      <p style="color:var(--graa);margin:0">Hvert hold har fået fire begivenheder. Kortet på plads 1 lægges først og giver 1 point, kortet på plads 4 lægges sidst og giver 4 point. Senere kort er sværere, fordi tidslinjen er længere. Klik på to kort for at bytte dem.</p>
+      ${S.hold.map((h,hi)=>h.cpu?'':`<div class="plac-hold"><div style="display:flex;gap:8px;align-items:center;font-weight:600"><span class="prik" style="background:${h.farve}"></span>${esc(h.navn)}</div>
+        <div class="haand">${h.kort.map((c,ci)=>hkHtml(c,ci,{klik:`p-${hi}-${ci}`,valgt:S.pv&&S.pv[0]===hi&&S.pv[1]===ci})).join('')}</div></div>`).join('')}
+      ${S.hold.some(h=>h.cpu)?'<p style="color:var(--graa);font-size:.9em">Computerholdene har lagt deres kort.</p>':''}
+      <div class="knapper"><button class="prim" id="placOK">Start runde ${S.runde}</button></div>`;
+    $('#modalind').querySelectorAll('[data-klik]').forEach(el=>el.onclick=()=>{
+      const [,hi,ci]=el.dataset.klik.split('-').map(Number);
+      if(S.pv && S.pv[0]===hi){ const k=S.hold[hi].kort; [k[ci],k[S.pv[1]]]=[k[S.pv[1]],k[ci]]; S.pv=null; } else S.pv=[hi,ci];
+      tegn();
+    });
+    $('#placOK').onclick=()=>{ $('#modal').hidden=true; startTur(); };
+  };
+  $('#modal').hidden=false; tegn();
+}
+
+/* ---------- Tidslinjelogik ---------- */
+const aktiv=()=>S.hold[S.tur];
+const kortNu=()=>S.fase==='tb'||S.fase==='tbres'?S.tbKort:aktiv().kort[S.slot];
+function gapOk(g,e){ return g>=0 && (g===0||S.tl[g-1].y<=e.y) && (g===S.tl.length||e.y<=S.tl[g].y); }
+function gapFor(aar){ let g=0; while(g<S.tl.length && S.tl[g].y<aar) g++; return g; }
+function cpuGaet(e){
+  const afstand=Math.max(15,2030-e.y); const sd=SD[S.niveau]*(4+afstand*.07)*(e.ca?1.4:1);
+  return gapFor(e.y+gauss()*sd);
+}
+function gapTekst(g){
+  if(g===null||g<0) return 'ingen placering';
+  if(!S.tl.length) return 'tidslinjen';
+  if(g===0) return 'før '+aarTxt(S.tl[0]);
+  if(g===S.tl.length) return 'efter '+aarTxt(S.tl[S.tl.length-1]);
+  return 'mellem '+aarTxt(S.tl[g-1])+' og '+aarTxt(S.tl[g]);
+}
+
+/* ---------- Turen ---------- */
+function startTur(){
+  S.fase='foer'; S.gapD=null; S.gapA=null; S.angriber=null; S.foer=false; S.besked=null; S.sidst=null;
+  S.token++; const tok=S.token; render();
+  const h=aktiv();
+  if(h.cpu){
+    cpuOvervejByt();
+    /* menneskene får et øjeblik til at bedrevide før */
+    setTimeout(()=>{ if(S.token===tok && S.fase==='foer') vaelgGapD(cpuGaet(kortNu().e)); }, 2600);
+  } else startUr(()=>vaelgGapD(-1));
+  cpuAngrebFoer(tok);
+}
+function cpuOvervejByt(){
+  const h=aktiv(), mit=kortNu(); if(h.byt<1 || Math.random()>.4) return;
+  /* computeren bytter et svært (gammelt) kort væk */
+  if(2030-mit.e.y<300) return;
+  let bedst=null;
+  S.hold.forEach((a,ai)=>{ if(ai===S.tur)return; a.kort.forEach((c,ci)=>{ if(!c.brugt && (!bedst||c.e.y>bedst.c.e.y)) bedst={ai,ci,c}; }); });
+  if(bedst && bedst.c.e.y>mit.e.y+300) udfoerByt([S.tur,S.slot],[bedst.ai,bedst.ci]);
+}
+function udfoerByt(a,b){
+  const A=S.hold[a[0]].kort[a[1]], B=S.hold[b[0]].kort[b[1]];
+  [A.e,B.e]=[B.e,A.e]; aktiv().byt=0;
+  const t=`⇄ ${aktiv().navn} byttede "${B.e.t}" væk og fik "${A.e.t}" fra ${S.hold[b[0]].navn}.`;
+  log(t); S.besked={kl:'',t:esc(t)}; render();
+}
+function cpuAngrebFoer(tok){
+  const kand=bland(S.hold.map((h,i)=>i).filter(i=>i!==S.tur && S.hold[i].cpu && S.hold[i].bed>0));
+  const e=kortNu().e;
+  for(const i of kand){ if(2030-e.y>350 && Math.random()<.14){ setTimeout(()=>{ if(S.token===tok&&S.fase==='foer') erklaer(i,true); },900); break; } }
+}
+function erklaer(ai,foer){
+  if(S.angriber!==null || S.hold[ai].bed<1) return;
+  S.hold[ai].bed--; S.angriber=ai; S.foer=foer;
+  const t=`🦉 ${S.hold[ai].navn} bedrevider ${foer?'før kortet lægges (3 point)':'efter kortet er lagt (1 point)'}!`;
+  log(t); S.besked={kl:'lilla',t:esc(t)}; render();
+  if(S.fase==='lagt') klarTilAngreb();
+}
+function vaelgGapD(g){
+  if(S.fase!=='foer' && !(S.fase==='lagt' && !aktiv().cpu && S.angriber===null)) return;
+  stopUr(); S.gapD=g; S.fase='lagt'; S.token++; const tok=S.token;
+  if(g<0) log(`⏱️ ${aktiv().navn} nåede ikke at lægge kortet.`);
+  render();
+  if(S.angriber!==null){ klarTilAngreb(); return; }
+  /* computerhold kan bedrevide efter */
+  const e=kortNu().e;
+  for(const i of bland(S.hold.map((h,i)=>i).filter(i=>i!==S.tur&&S.hold[i].cpu&&S.hold[i].bed>0))){
+    const gg=cpuGaet(e); if(gg!==g && Math.random()<.5){ setTimeout(()=>{ if(S.token===tok&&S.fase==='lagt'&&S.angriber===null){ S.cpuGapA=gg; erklaer(i,false);} },800); break; }
+  }
+  /* ingen mennesker kan angribe og forsvareren er computer → vend selv */
+  if(aktiv().cpu && !S.hold.some((h,i)=>i!==S.tur&&!h.cpu&&h.bed>0)) setTimeout(()=>{ if(S.token===tok&&S.fase==='lagt'&&S.angriber===null) vend(); },1400);
+}
+function klarTilAngreb(){
+  const a=S.hold[S.angriber];
+  if(a.cpu){
+    let gg=S.cpuGapA!=null?S.cpuGapA:cpuGaet(kortNu().e); S.cpuGapA=null;
+    if(gg===S.gapD){ gg = gg>0 && (gg===S.tl.length||Math.random()<.5) ? gg-1 : gg+1; }
+    S.gapA=gg; S.fase='angrebvalgt'; render();
+    const tok=++S.token; setTimeout(()=>{ if(S.token===tok) vend(); },1400);
+  } else { S.fase='angreb'; S.token++; render(); startUr(()=>{ S.gapA=-1; S.fase='angrebvalgt'; vend(); }); }
+}
+function vaelgGapA(g){
+  if(S.fase!=='angreb' || g===S.gapD) return;
+  stopUr(); S.gapA=g; S.fase='angrebvalgt'; render();
+}
+
+function vend(){
+  if(!['lagt','angrebvalgt'].includes(S.fase)) return;
+  stopUr(); S.token++;
+  const h=aktiv(), c=kortNu(), e=c.e, pts=S.slot+1;
+  const okD=gapOk(S.gapD,e);
+  const ind = okD ? S.gapD : gapFor(e.y);
+  S.tl.splice(ind,0,e); S.sidst={id:e.id,ok:okD}; S.fakta=e;
+  let flyt=[];
+  if(okD){
+    log(`✅ ${h.navn}: "${e.t}" (${aarTxt(e)}) +${pts}`);
+    S.besked={kl:'ok',t:`✅ Rigtigt! <b>${esc(h.navn)}</b> får ${pts} point.${S.angriber!==null?` ${esc(S.hold[S.angriber].navn)} har brugt sin bedrevider forgæves.`:''}`};
+    flyt.push([S.tur,pts]);
+  } else {
+    let t=`❌ Forkert. "${esc(e.t)}" hører hjemme i ${aarTxt(e)}${aarTxt(e).endsWith('.')?'':'.'}`;
+    if(S.angriber!==null){
+      const a=S.hold[S.angriber], ap=S.foer?3:1;
+      /* angriberens mellemrum regnes på tidslinjen før kortet blev sat ind */
+      const okA = S.gapA>=0 && (S.gapA===0||S.tl.filter(x=>x.id!==e.id)[S.gapA-1].y<=e.y) && (S.gapA===S.tl.length-1||e.y<=S.tl.filter(x=>x.id!==e.id)[S.gapA].y);
+      if(okA){
+        if(h.pos>=S.maal-5 && !a.cpu){ S.fase='skubvalg'; S.besked={kl:'ok',t:t+` <b>${esc(a.navn)}</b> havde ret! ${esc(h.navn)} er på opløbsstrækningen. Vælg:`}; render(); return; }
+        if(h.pos>=S.maal-5 && a.cpu && h.pos>a.pos){ t+=` 🦉 <b>${esc(a.navn)}</b> havde ret og skubber ${esc(h.navn)} ${ap} tilbage.`; flyt.push([S.tur,-ap]); log(`🦉 ${a.navn} skubbede ${h.navn} ${ap} tilbage`); }
+        else { t+=` 🦉 <b>${esc(a.navn)}</b> havde ret og får ${ap} point.`; flyt.push([S.angriber,ap]); log(`🦉 ${a.navn} bedrevidede rigtigt +${ap}`); }
+        S.besked={kl:'ok',t};
+      } else {
+        t+=` <b>${esc(a.navn)}</b> tog også fejl og rykker 1 tilbage.`; flyt.push([S.angriber,-1]); log(`🦉 ${a.navn} bedrevidede forkert −1`);
+        S.besked={kl:'fejl',t};
+      }
+    } else { S.besked={kl:'fejl',t}; log(`❌ ${h.navn}: "${e.t}" (${aarTxt(e)})`); }
+  }
+  S.fase='resultat'; render(); rulTil(e.id);
+  flyt.forEach(([i,n])=>rykBrik(i,n));
+}
+function skub(retning){
+  const a=S.hold[S.angriber], h=aktiv(), ap=S.foer?3:1;
+  if(retning==='skub'){ S.besked.t=S.besked.t.replace(' Vælg:',` 🦉 ${esc(a.navn)} skubber ${esc(h.navn)} ${ap} tilbage.`); rykBrik(S.tur,-ap); }
+  else { S.besked.t=S.besked.t.replace(' Vælg:',` 🦉 ${esc(a.navn)} får ${ap} point.`); rykBrik(S.angriber,ap); }
+  S.fase='resultat'; render(); rulTil(kortNu().e.id);
+}
+async function rykBrik(i,n){
+  const h=S.hold[i], mål=Math.max(0,Math.min(S.maal,h.pos+n)), trin=mål>h.pos?1:-1;
+  S.flytter++; render();
+  while(h.pos!==mål){ h.pos+=trin; tegnRing(); await vent(170); }
+  S.flytter--; render();
+}
+
+/* ---------- Næste, sejr, omspil ---------- */
+function naeste(){
+  if(S.flytter) return;
+  aktiv().kort[S.slot].brugt=true;
+  S.tur=(S.tur+1)%S.hold.length;
+  if(S.tur===S.startTur){
+    if(tjekSejr()) return;
+    S.slot++; if(S.slot>=4){ nyRunde(); return; }
+  }
+  startTur();
+}
+function tjekSejr(){
+  const top=Math.max(...S.hold.map(h=>h.pos)); if(top<S.maal) return false;
+  const i=S.hold.map((h,i)=>i).filter(i=>S.hold[i].pos===top);
+  if(i.length===1){ slut(i[0]); return true; }
+  S.tb=i; S.tbIdx=0; S.tbOk=[]; log('⚖️ Uafgjort i mål – omspil!'); tbTur(); return true;
+}
+function tbTur(){
+  if(S.tbIdx>=S.tb.length){
+    if(S.tbOk.length===1){ slut(S.tbOk[0]); return; }
+    if(S.tbOk.length>1) S.tb=S.tbOk; S.tbIdx=0; S.tbOk=[];
+  }
+  const tk=traek(); if(!tk){ slut(S.tb[0]); return; }
+  S.tur=S.tb[S.tbIdx]; S.tbKort={e:tk,brugt:false}; S.fase='tb'; S.gapD=null; S.angriber=null; S.sidst=null;
+  S.besked={kl:'lilla',t:`⚖️ Omspil mellem ${S.tb.map(i=>esc(S.hold[i].navn)).join(' og ')}. Hvert hold lægger ét kort. Den eneste, der lægger rigtigt i en omgang, vinder.`};
+  const tok=++S.token; render();
+  if(aktiv().cpu) setTimeout(()=>{ if(S.token===tok) tbLæg(cpuGaet(S.tbKort.e)); },1500); else startUr(()=>tbLæg(-1));
+}
+function tbLæg(g){
+  if(S.fase!=='tb') return; stopUr(); S.token++;
+  const e=S.tbKort.e, ok=gapOk(g,e); S.gapD=g;
+  S.tl.splice(ok?g:gapFor(e.y),0,e); S.sidst={id:e.id,ok}; S.fakta=e;
+  if(ok) S.tbOk.push(S.tur);
+  S.besked={kl:ok?'ok':'fejl',t:`${ok?'✅':'❌'} <b>${esc(aktiv().navn)}</b> ${ok?'lagde rigtigt':'lagde forkert'}. "${esc(e.t)}": ${aarTxt(e)}${aarTxt(e).endsWith('.')?'':'.'}`};
+  S.fase='tbres'; render(); rulTil(e.id);
+}
+function slut(vi){
+  stopUr(); S.fase='slut'; S.vinder=vi; render();
+  const v=S.hold[vi], r=S.hold.map((h,i)=>({h,i})).sort((a,b)=>(b.i===vi)-(a.i===vi)||b.h.pos-a.h.pos);
+  $('#modalind').innerHTML=`<div style="text-align:center">
+    <svg width="90" height="90" viewBox="0 0 72 72"><circle cx="36" cy="36" r="33" fill="${v.farve}" stroke="#f0cf7a" stroke-width="4"/><text x="36" y="47" text-anchor="middle" font-size="30" fill="#fff" font-family="Georgia">★</text></svg>
+    <h2 class="serif" style="font-size:2.2em">${esc(v.navn)} vinder Krøniken!</h2>
+    <p style="color:var(--graa)">${S.bunke.length<4*S.hold.length&&S.hold[vi].pos<S.maal?'Kortene slap op, så flest point vinder. ':''}Tidslinjen nåede ${S.tl.length} begivenheder på ${S.runde} runde${S.runde>1?'r':''}.</p>
+    <div class="podie">${r.map((x,n)=>`<div><span class="prik" style="background:${x.h.farve}"></span>${n+1}. ${esc(x.h.navn)}<b>${x.h.pos} point</b></div>`).join('')}</div>
+    <div class="knapper" style="justify-content:center"><button class="prim" id="igen">Spil igen</button><button class="ghost" id="tilMenu">Ny opsætning</button></div></div>`;
+  $('#modal').hidden=false; $('#igen').onclick=()=>{ $('#modal').hidden=true; startSpil(); }; $('#tilMenu').onclick=tilMenu;
+}
+function tilMenu(){ stopUr(); S=null; $('#modal').hidden=true; $('#spil').hidden=true; $('#opsaet').hidden=false; }
+function spoergAfslut(){
+  $('#modalind').innerHTML=`<h2 class="serif">Afslut spillet?</h2><p>Stillingen bliver ikke gemt.</p><div class="knapper"><button class="prim" id="ja">Ja, afslut</button><button class="ghost" id="nej">Fortsæt</button></div>`;
+  $('#modal').hidden=false; $('#ja').onclick=tilMenu; $('#nej').onclick=()=>{ $('#modal').hidden=true; if(S&&S.fase==='placering') visPlacering(); };
+}
+
+/* ---------- Ur ---------- */
+function startUr(f){ stopUr(); if(!S.tid) return; S.tilbage=S.tid; const tok=S.token;
+  S.timer=setInterval(()=>{ if(S.token!==tok){stopUr();return;} S.tilbage--; const el=$('#ur'); if(el){el.textContent=S.tilbage+' s'; el.classList.toggle('lav',S.tilbage<=5);} if(S.tilbage<=0){stopUr(); f();} },1000); }
+function stopUr(){ if(S&&S.timer){ clearInterval(S.timer); S.timer=null; } }
+
+/* ---------- Tegning ---------- */
+function render(){
+  if(!S) return;
+  $('#rundeinfo').textContent=`Runde ${S.runde} · kort ${Math.min(4,S.slot+1)} af 4 · først til ${S.maal} point`;
+  tegnHold(); tegnRing(); tegnTL(); tegnScene(); tegnFakta();
+  $('#log').innerHTML=S.log.slice(0,40).map(t=>`<div>${esc(t)}</div>`).join('');
+}
+const kanUdfordre=hi=>S.angriber===null && hi!==S.tur && !S.hold[hi].cpu && S.hold[hi].bed>0 && ['foer','lagt'].includes(S.fase);
+const kanBytte=()=>S.fase==='foer' && !aktiv().cpu && aktiv().byt>0;
+function tegnHold(){
+  const byt=kanBytte();
+  $('#holdliste').innerHTML=S.hold.map((h,hi)=>{
+    const udf=kanUdfordre(hi);
+    return `<div class="holdkort ${hi===S.tur&&!['placering','slut'].includes(S.fase)?'aktiv':''}" style="border-left:7px solid ${h.farve}">
+    <div class="navn"><span class="prik" style="background:${h.farve}"></span>${esc(h.navn)} ${h.cpu?'<span class="cpu">computer</span>':''}<span class="pos">${h.pos}</span></div>
+    <div class="haand">${h.kort.map((c,ci)=>{
+      const maal=byt && hi!==S.tur && !c.brugt;
+      return hkHtml(c,ci,{nu:hi===S.tur&&ci===S.slot&&!['placering','slut','tb','tbres'].includes(S.fase), bytmaal:maal?`${hi}-${ci}`:''});
+    }).join('')}</div>
+    <div class="brikker">
+      ${[0,1].map(n=>`<button class="brik b ${h.bed<=n?'brugt':''} ${udf&&n===h.bed-1?'kan':''}" ${udf&&n===h.bed-1?`data-udf="${hi}"`:'disabled'} title="Udfordr-brik${udf?': klik for at udfordre':''}">B</button>`).join('')}
+      <button class="brik z ${h.byt<1?'brugt':''} ${byt&&hi===S.tur?'kan':''}" disabled title="Byt-brik: træk dit kort over på en modstanders kort">⇄</button>
+      <span style="margin-left:auto">${Math.max(0,S.maal-h.pos)} til mål</span></div></div>`;
+  }).join('');
+  $('#holdliste').querySelectorAll('[data-udf]').forEach(b=>b.onclick=()=>erklaer(+b.dataset.udf,S.fase==='foer'));
+  $('#holdliste').querySelectorAll('[data-bytmaal]').forEach(el=>el.onclick=()=>{ const [hi,ci]=el.dataset.bytmaal.split('-').map(Number); udfoerByt([S.tur,S.slot],[hi,ci]); });
+}
+function tegnRing(){
+  const N=S.maal+1, cx=200, cy=200, R=172;
+  const p=i=>{ const v=-Math.PI/2+i*2*Math.PI/N; return [cx+R*Math.cos(v), cy+R*Math.sin(v)]; };
+  let s=`<circle cx="${cx}" cy="${cy}" r="${R+22}" fill="#5b3a20" stroke="#d4ac4f" stroke-width="2.5"/>
+    <circle cx="${cx}" cy="${cy}" r="${R-22}" fill="#163555"/>
+    <circle cx="${cx}" cy="${cy}" r="${R-22}" fill="none" stroke="#d4ac4f" stroke-width="1.5"/>`;
+  for(let i=0;i<N;i++){ const [x,y]=p(i), hjem=i>S.maal-5&&i<S.maal;
+    s+= i===0?`<circle cx="${x}" cy="${y}" r="16" fill="#1b130d" stroke="#d4ac4f" stroke-width="2.5"/><text x="${x}" y="${y+3.5}" text-anchor="middle" font-size="8.5" fill="#f0cf7a">START</text>`
+      : i===S.maal?`<circle cx="${x}" cy="${y}" r="18" fill="#d4ac4f"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="10" font-weight="bold" fill="#2a1f0c">MÅL</text>`
+      : `<circle cx="${x}" cy="${y}" r="11.5" fill="#f3ead6" stroke="${hjem?'#f0cf7a':'#8a5a3a'}" stroke-width="${hjem?3.5:1.5}"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="10" fill="#3b2d1c">${i}</text>`; }
+  const gr={}; S.hold.forEach((h,i)=>(gr[h.pos]=gr[h.pos]||[]).push(i));
+  Object.entries(gr).forEach(([pos,ids])=>{ const [x,y]=p(+pos);
+    ids.forEach((hi,n)=>{ const v=n*2*Math.PI/ids.length, ox=ids.length>1?Math.cos(v)*12:0, oy=ids.length>1?Math.sin(v)*12:0, h=S.hold[hi];
+      s+=`<g transform="translate(${(x+ox).toFixed(1)},${(y+oy).toFixed(1)})"><ellipse cy="5" rx="12" ry="5" fill="rgba(0,0,0,.45)"/><circle r="12" fill="${h.farve}" stroke="#fff" stroke-width="2.5"/><text y="4.5" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">${esc(h.navn.charAt(0).toUpperCase())}</text></g>`; }); });
+  $('#ringsvg').innerHTML=s;
+}
+function aktiveGaps(){
+  const mine=(S.fase==='foer'&&!aktiv().cpu)||(S.fase==='lagt'&&!aktiv().cpu&&S.angriber===null)||(S.fase==='tb'&&!aktiv().cpu);
+  return {mine, ang:S.fase==='angreb'&&!S.hold[S.angriber].cpu};
+}
+function tegnTL(){
+  const {mine,ang}=aktiveGaps();
+  const visD=['lagt','angreb','angrebvalgt','skubvalg'].includes(S.fase)&&S.gapD>=0;
+  const d=aktiv().farve, a=S.angriber!==null?S.hold[S.angriber].farve:'#fff';
+  const gap=g=>{
+    let kl='gap',txt='+',attr='';
+    if(visD&&g===S.gapD){kl+=' d';txt='?';}
+    else if(S.gapA!==null&&S.gapA>=0&&g===S.gapA&&['angrebvalgt','skubvalg'].includes(S.fase)){kl+=' a';txt='B';}
+    else if(mine||(ang&&g!==S.gapD)){kl+=' aaben';attr=`data-gap="${g}" role="button" tabindex="0" aria-label="Læg kortet ${esc(gapTekst(g))}"`;}
+    return `<div class="${kl}" style="--dfarve:${d};--afarve:${a}" ${attr}>${txt}</div>`;
+  };
+  let html='';
+  S.tl.forEach((e,i)=>{ const k=KAT[e.k]; const ny=S.sidst&&S.sidst.id===e.id&&['resultat','skubvalg','tbres'].includes(S.fase);
+    html+=gap(i)+`<div class="tk ${ny?'ny '+(S.sidst.ok?'nyok':'nyfejl'):''} ${S.fakta&&S.fakta.id===e.id?'valgt':''}" id="tk${e.id}" data-fakta="${e.id}" style="--k:${k.farve}" title="Klik for fakta"><div class="illu">${billedeSvg(e,k.farve)}</div><div class="tt">${esc(e.t)}</div><div class="aar">${aarTxt(e)}</div></div>`; });
+  html+=gap(S.tl.length);
+  const tl=$('#tl'), sx=tl.scrollLeft; tl.innerHTML=html; tl.scrollLeft=sx;
+  $('#tlinfo').textContent=mine?'Træk kortet ned i et mellemrum, eller klik på et +':ang?'Udfordrer: træk kortet derhen, hvor I mener, det hører hjemme':`${S.tl.length} kort · klik på et kort for at læse om det`;
+  tl.querySelectorAll('[data-gap]').forEach(el=>{ const f=()=>gapValgt(+el.dataset.gap); el.onclick=f; el.onkeydown=ev=>{ if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();f();} }; });
+  tl.querySelectorAll('[data-fakta]').forEach(el=>el.onclick=()=>{ S.fakta=S.tl.find(x=>x.id===+el.dataset.fakta); tegnFakta(); tl.querySelectorAll('.tk.valgt').forEach(x=>x.classList.remove('valgt')); el.classList.add('valgt'); });
+}
+function gapValgt(g){ if(S.fase==='angreb') vaelgGapA(g); else if(S.fase==='tb') tbLæg(g); else vaelgGapD(g); }
+function rulTil(id){ const el=document.getElementById('tk'+id); if(el) el.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'}); }
+
+function kortHtml(e,visAar,traek,farve){
+  const k=KAT[e.k];
+  return `<div class="scenekort ${traek?'traek':''}" ${traek?'id="traekkort"':''} style="--k:${farve||k.farve}"><div class="illu"><span class="katik">${k.ikon}</span>${billedeSvg(e,k.farve)}</div><div class="tt">${esc(e.t)}</div>
+    <div class="aar ${visAar?'':'skjult'}">${visAar?aarTxt(e):'Hvornår?'}</div></div>`;
+}
+function udfordrKnapper(foer){
+  const m=S.hold.map((h,i)=>i).filter(kanUdfordre); if(!m.length) return '';
+  return `<div class="hint">Tror I, det går galt? <b>Udfordr</b> (+${foer?3:1}):</div><div class="udfordr">${m.map(i=>`<button data-udf="${i}" style="border-left:5px solid ${S.hold[i].farve}">🦉 ${esc(S.hold[i].navn)}</button>`).join('')}</div>`;
+}
+function tegnScene(){
+  const h=aktiv(); const ur=S.tid&&['foer','angreb','tb'].includes(S.fase)&&(S.fase==='angreb'?!S.hold[S.angriber].cpu:!h.cpu)?`<div class="ur" id="ur">${S.tilbage||S.tid} s</div>`:'';
+  const hoved=`<div class="turhoved">Tur: <b style="color:${h.farve}">${esc(h.navn)}</b> · ${S.fase==='tb'||S.fase==='tbres'?'omspil':(S.slot+1)+' point'}</div>`;
+  const besk=S.besked?`<div class="besked ${S.besked.kl}">${S.besked.t}</div>`:'';
+  const c=kortNu(); let sc='', st='';
+  if(!c||S.fase==='placering'){ $('#scene').innerHTML=''; $('#styr').innerHTML='<div class="hint">Læg kortene for runden.</div>'; return; }
+  const e=c.e;
+  switch(S.fase){
+    case 'foer':
+      sc=kortHtml(e,false,!h.cpu);
+      st=(h.cpu?`<div class="hint">${esc(h.navn)} overvejer, hvor kortet skal ligge …</div>`:
+        `<div class="hint"><b>Træk kortet</b> fra midten af pladen ned i et mellemrum på tidslinjen.${h.byt>0?'<br>Vil I ikke have kortet? Træk det op på en modstanders kort for at <b>bytte</b> (⇄).':''}</div>`)+besk+udfordrKnapper(true); break;
+    case 'lagt':
+      sc=kortHtml(e,false,!h.cpu&&S.angriber===null);
+      st=`<div class="hint">${esc(h.navn)} lægger kortet <b>${esc(gapTekst(S.gapD))}</b>.${!h.cpu&&S.angriber===null?' Træk det igen for at flytte det.':''}</div>`+besk+udfordrKnapper(false)+`<div class="knapper"><button class="prim" id="vend">Vend kortet ▸</button></div>`; break;
+    case 'angreb': { const a=S.hold[S.angriber];
+      sc=kortHtml(e,false,!a.cpu,a.farve); st=`<div class="turhoved"><b style="color:${a.farve}">${esc(a.navn)}</b> udfordrer (+${S.foer?3:1})</div>`+ur;
+      st+=besk+`<div class="hint">${esc(h.navn)} lagde det <b>${esc(gapTekst(S.gapD))}</b>.<br><b>${esc(a.navn)}</b>: træk kortet derhen, hvor I mener, det hører hjemme.</div>`; break; }
+    case 'angrebvalgt': { const a=S.hold[S.angriber];
+      sc=kortHtml(e,false,false);
+      st=besk+`<div class="hint">${esc(h.navn)}: <b>${esc(gapTekst(S.gapD))}</b><br>${esc(a.navn)}: <b>${esc(gapTekst(S.gapA))}</b></div>`+(a.cpu?'':`<div class="knapper"><button class="prim" id="vend">Vend kortet ▸</button></div>`); break; }
+    case 'skubvalg': { const a=S.hold[S.angriber], ap=S.foer?3:1;
+      sc=kortHtml(e,true,false); st=besk+`<div class="knapper"><button class="prim" id="selv">${esc(a.navn)} +${ap}</button><button id="skub" style="background:var(--lilla)">Skub ${esc(h.navn)} −${ap}</button></div>`; break; }
+    case 'resultat':
+      sc=kortHtml(e,true,false); st=besk+`<div class="knapper"><button class="prim" id="naeste" ${S.flytter?'disabled':''}>Næste tur ▸</button></div>`; break;
+    case 'tb':
+      sc=kortHtml(e,false,!h.cpu); st=besk+(h.cpu?`<div class="hint">${esc(h.navn)} overvejer …</div>`:'<div class="hint">Træk kortet ned på tidslinjen.</div>'); break;
+    case 'tbres':
+      sc=kortHtml(e,true,false); st=besk+`<div class="knapper"><button class="prim" id="tbVidere">Videre ▸</button></div>`; break;
+    case 'slut': st=`<div class="besked ok">${esc(S.hold[S.vinder].navn)} har vundet!</div><div class="knapper"><button class="prim" id="igen2">Spil igen</button></div>`; break;
+  }
+  if(S.fase!=='angreb' && S.fase!=='slut') st=`<div class="styrtop">${hoved}${ur}</div>`+st;
+  $('#scene').innerHTML=sc; const el=$('#styr'); el.innerHTML=st;
+  const on=(id,f)=>{ const b=document.getElementById(id); if(b) b.onclick=f; };
+  on('vend',vend); on('naeste',naeste); on('tbVidere',()=>{ S.tbIdx++; tbTur(); }); on('igen2',startSpil);
+  on('selv',()=>skub('selv')); on('skub',()=>skub('skub'));
+  el.querySelectorAll('[data-udf]').forEach(b=>b.onclick=()=>erklaer(+b.dataset.udf,S.fase==='foer'));
+  const tk=document.getElementById('traekkort'); if(tk) tk.onpointerdown=startTraek;
+}
+let sidsteFakta=null;
+function tegnFakta(){
+  const f=$('#fakta'), e=S.fakta;
+  if(!e){ f.className='tom'; f.style.removeProperty('--k'); f.innerHTML='Når et kort er vendt, står historien bag begivenheden her. Klik på et kort på tidslinjen for at læse om det igen.'; return; }
+  const k=KAT[e.k]; f.style.setProperty('--k',k.farve);
+  f.innerHTML=`<div class="illu">${billedeSvg(e,k.farve)}</div><div class="krop"><div class="top"><div><h3>${esc(e.t)}</h3><div class="kat">${k.ikon} ${esc(k.navn)}</div></div><span class="aarstal">${aarTxt(e)}</span></div><p>${esc(e.l||e.f)}</p></div>`;
+  f.className = sidsteFakta!==e.id ? 'nyt' : ''; sidsteFakta=e.id;
+}
+/* ---------- Træk og slip ---------- */
+let drag=null;
+function startTraek(ev){
+  const {mine,ang}=aktiveGaps(); if(!mine&&!ang) return;
+  ev.preventDefault();
+  const g=$('#ghost'); g.innerHTML=ev.currentTarget.outerHTML.replace('id="traekkort"',''); g.hidden=false;
+  drag={x0:ev.clientX,y0:ev.clientY,maal:null,flyttet:false};
+  flytGhost(ev);
+  window.addEventListener('pointermove',traekFlyt); window.addEventListener('pointerup',traekSlip,{once:true});
+}
+function flytGhost(ev){ $('#ghost').style.transform=`translate(${ev.clientX-75}px,${ev.clientY-80}px)`; }
+function traekFlyt(ev){
+  if(!drag) return; flytGhost(ev);
+  if(Math.hypot(ev.clientX-drag.x0,ev.clientY-drag.y0)>6) drag.flyttet=true;
+  const el=document.elementFromPoint(ev.clientX,ev.clientY);
+  let m=el&&el.closest('[data-gap],[data-bytmaal]');
+  const sk=$('#skinne').getBoundingClientRect(), overSkinne=ev.clientY>sk.top-30&&ev.clientY<sk.bottom+10&&ev.clientX>sk.left&&ev.clientX<sk.right;
+  $('#skinne').classList.toggle('slipzone',overSkinne);
+  if(!m && overSkinne){ let bedst=null,d=1e9; document.querySelectorAll('#tl [data-gap]').forEach(g=>{ const r=g.getBoundingClientRect(), dd=Math.abs(r.left+r.width/2-ev.clientX); if(dd<d){d=dd;bedst=g;} }); m=bedst; }
+  if(drag.maal&&drag.maal!==m) drag.maal.classList.remove('hover');
+  drag.maal=m; if(m) m.classList.add('hover');
+  /* rul tidslinjen, når kortet er nær kanten */
+  const tl=$('#tl').getBoundingClientRect();
+  if(ev.clientY>tl.top-40 && ev.clientY<tl.bottom+20){ if(ev.clientX<tl.left+70) $('#tl').scrollLeft-=18; else if(ev.clientX>tl.right-70) $('#tl').scrollLeft+=18; }
+}
+function traekSlip(){
+  window.removeEventListener('pointermove',traekFlyt); $('#ghost').hidden=true; $('#skinne').classList.remove('slipzone');
+  const t=drag; drag=null; if(!t||!t.maal) return;
+  t.maal.classList.remove('hover');
+  if(t.maal.dataset.gap!==undefined) gapValgt(+t.maal.dataset.gap);
+  else if(t.maal.dataset.bytmaal && kanBytte()){ const [hi,ci]=t.maal.dataset.bytmaal.split('-').map(Number); udfoerByt([S.tur,S.slot],[hi,ci]); }
+}
+
+/* ---------- Regler ---------- */
+function visRegler(){
+  $('#modalind').innerHTML=`<div class="regler"><h2 class="serif">Sådan spiller man Krøniken</h2>
+  <p>Holdene dyster om at nå først rundt på pointringen. Point får man ved at lægge historiske begivenheder på det rigtige sted på den fælles tidslinje.</p>
+  <h3>1. Fire kort pr. runde</h3><p>Hvert hold får fire begivenheder uden årstal og lægger dem på plads 1–4. Kortet på plads 1 spilles først og giver 1 point. Kortet på plads 4 spilles sidst og giver 4 point. Jo senere, jo flere kort ligger der på tidslinjen, og jo sværere bliver det.</p>
+  <h3>2. Læg kortet</h3><p>På jeres tur lægger I kortet i et mellemrum på tidslinjen og vender det. Passer årstallet mellem naboerne, får I pointene. Ellers lægges kortet på sin rigtige plads uden point. Samme årstal tæller som rigtigt på begge sider.</p>
+  <h3>3. Bedrevid (B): to pr. runde</h3><ul><li>Før kortet lægges: <b>3 point</b>, hvis holdet lægger forkert og I peger på det rigtige sted.</li><li>Efter kortet er lagt, men før det vendes: <b>1 point</b>.</li><li>Lægger holdet rigtigt, har I brugt brikken forgæves. Peger I selv forkert, ryger I 1 tilbage.</li><li>Står holdet på opløbsstrækningen (guldkant), kan I i stedet skubbe dem tilbage.</li></ul>
+  <h3>4. Byt (⇄): én pr. runde</h3><p>På jeres egen tur, før kortet lægges, kan I bytte to kort, der ikke er spillet. Også mellem modstanderne. Byt et svært kort væk, eller giv en modstander et kort, de næppe kan placere.</p>
+  <h3>5. Sejr</h3><p>Først i mål vinder, men alle får lige mange kort i omgangen. Står flere lige i mål, afgør et omspil det.</p>
+  <div class="knapper"><button class="prim" id="lukR">Forstået</button></div></div>`;
+  $('#modal').hidden=false; $('#lukR').onclick=()=>{ $('#modal').hidden=true; if(S&&S.fase==='placering') visPlacering(); };
+}
+document.addEventListener('keydown',ev=>{ if(!S||!$('#modal').hidden) return; if(ev.key==='Enter'&&!(ev.target.dataset&&ev.target.dataset.gap!==undefined)){ const b=$('#naeste')||$('#vend')||$('#tbVidere'); if(b&&!b.disabled) b.click(); } });
+window.__kroniken={get S(){return S;}};
+}
+</script>
+</body>
+</html>
