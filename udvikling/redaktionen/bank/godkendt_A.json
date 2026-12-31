@@ -106,7 +106,7 @@
   "type": "klik",
   "verden": "Sportsklubben",
   "tekst": "Pigeholdet spillede en vild kamp mod Bøgely i lørdags. Efter første halvleg stod det nul til nul. I anden halvleg scorede Asta to flotte mål. Publikum jublede på sidelinjen. Næste kamp er på udebane om en uge.",
-  "forklaring": "Referatet har fem hele sætninger. Find ud af, hvor hver tanke slutter, og sæt punktum.",
+  "forklaring": "Referatet har fem hele sætninger. Find ud af, hvor hver tanke slutter, og sæt punktum. \"I anden halvleg\" har intet udsagnsled og er ikke en sætning, så der er intet komma efter halvleg.",
   "delregel": "punktum"
  },
  {
@@ -166,7 +166,7 @@
   "type": "klik",
   "verden": "Sportsklubben",
   "tekst": "Hvor er I henne? Kampen starter om ti minutter. Træneren leder efter jer. Jeg har jeres trøjer i min taske. Vi venter ved indgangen.",
-  "forklaring": "Sms'en starter med et spørgsmål. Bagefter kommer udsagn og en opfordring med punktum.",
+  "forklaring": "Sms'en starter med et spørgsmål. Bagefter kommer fire udsagn, der slutter med punktum.",
   "delregel": "spørgsmål"
  },
  {

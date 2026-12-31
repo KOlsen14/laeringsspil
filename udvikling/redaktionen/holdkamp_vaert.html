@@ -616,7 +616,7 @@ function rens(m, ans) {
   if (m.type === "afsnit") return ans.map((a, i) => !!a && m.gaps[i].click);
   return ans.map(a => !!a);
 }
-const SAT_FORKERT = new Set(["ekstra", "forkert", "splejs", "stort-ekstra", "afsnit-ekstra"]);
+const SAT_FORKERT = new Set(["ekstra", "komma-ekstra", "forkert", "splejs", "stort-ekstra", "afsnit-ekstra"]);
 const MANGLER = new Set(["mangler", "stort-mangler", "afsnit-mangler"]);
 /* feedback som i Tekstværkstedet: kun tegn, eleven SELV har sat forkert, markeres; manglende tegn meldes som et antal.
    Står over halvdelen forkert, markeres intet (gæt overalt må ikke afsløre facit). */

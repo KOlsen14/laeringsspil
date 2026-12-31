@@ -359,7 +359,7 @@
      "id": "S4-2",
      "bane": "R7",
      "type": "stort",
-     "tekst": "Youtuberen Malte Storm har fået tusind nye følgere på en uge. Han sender live fra studiet ved havnen hver fredag klokken tolv. Hans søster Liv siger, at han aldrig står op før klokken elleve.",
+     "tekst": "Youtuberen Malte Storm har fået tusind nye følgere på en uge. Han sender live fra studiet ved havnen hver fredag klokken tolv. Hans søster siger, at han aldrig står op før klokken elleve.",
      "forklaring": "Personers fornavn og efternavn får stort. Ugedage skrives med lille.",
      "delregel": "navn-person+ugedag",
      "spoergsmaal": {
@@ -399,7 +399,7 @@
      "id": "S4-4",
      "bane": "R8",
      "type": "afsnit",
-     "tekst": "I en hel uge har I læst opslag uden tegn. Mange af jer har misforstået hinanden og er blevet sure. ¶ På fredag kommer jeg forbi studiet, mens Malte sender live. Når den røde lampe lyser, træder jeg frem i lyset. Så får I hele historien. (¶) Hilsen Natugle.",
+     "tekst": "I en hel uge har I læst opslag uden tegn. Mange af jer har misforstået hinanden og er blevet sure. ¶ På fredag kommer jeg forbi studiet, mens Malte sender live. Når den røde lampe lyser, træder jeg frem i lyset. Så får I hele historien. (¶) Hilsen Natugle",
      "forklaring": "Opslaget skifter fra det, der er sket, til det, der skal ske. Skiftet i tid giver nyt afsnit. Hilsenen må gerne stå for sig.",
      "delregel": "afsnit-tid",
      "spoergsmaal": {
@@ -448,7 +448,7 @@
      "id": "S5-1",
      "bane": "R9",
      "type": "vaelg",
-     "opgave": "I brevet står der: Nu har I mærket, hvad der sker uden tegn. Brevet slutter med to korte sætninger: Jeg mistede mit job. Et program skulle rette byens tekster. Den anden sætning er grunden til den første. Hvilken version samler dem rigtigt?",
+     "opgave": "I brevet står der: Nu har hele byen mærket, hvad der sker uden tegn. Brevet slutter med to korte sætninger: Jeg mistede mit job. Et program skulle rette byens tekster. Den anden sætning er grunden til den første. Hvilken version samler dem rigtigt?",
      "svar": [
       "Jeg mistede mit job, fordi et program skulle rette byens tekster.",
       "Jeg mistede mit job fordi, et program skulle rette byens tekster.",
@@ -467,7 +467,7 @@
       ],
       "facit": "Hun ville vise byen, at tegnene betyder noget.",
       "hint": "Læs, hvad hun skriver lige før de to korte sætninger.",
-      "forklaring": "Hun mistede jobbet til et program og skriver: Nu har I mærket, hvad der sker uden tegn."
+      "forklaring": "Hun mistede jobbet til et program og skriver: Nu har hele byen mærket, hvad der sker uden tegn."
      }
     },
     {
@@ -529,11 +529,11 @@
      "opgave": "Ellen Vinter stiller en kop kaffe fra klubbens kiosk på bordet. Bag øret har hun en rød kuglepen. Asta er ikke sikker endnu og vil spørge hende. Hvilken version passer?",
      "svar": [
       "Mormor, er du Skyggen.",
-      "Mormor, du er Skyggen.",
+      "Mormor er du Skyggen?",
       "Mormor, er du Skyggen?"
      ],
      "facit": "Mormor, er du Skyggen?",
-     "forklaring": "Et spørgsmål slutter med spørgsmålstegn. Et punktum gør det til en påstand eller en fejl.",
+     "forklaring": "Asta spørger, og et spørgsmål slutter med spørgsmålstegn. Mormor får komma, fordi Asta taler til hende.",
      "delregel": "spørgsmål-udsagn",
      "spoergsmaal": {
       "type": "mellem",

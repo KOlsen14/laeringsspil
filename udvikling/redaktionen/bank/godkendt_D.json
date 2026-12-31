@@ -700,7 +700,7 @@
    "Tak til min klipper, Malte og Sofie."
   ],
   "facit": "Tak til min klipper, Malte, og Sofie.",
-  "forklaring": "Malte forklarer, hvem klipperen er, og står derfor mellem kommaer. Uden komma efter Malte kan det læses som tre personer.",
+  "forklaring": "Malte forklarer, hvem klipperen er, og står derfor mellem kommaer. Uden komma efter Malte kan det læses som tre personer. Uden komma foran Malte står kommaet foran og forkert.",
   "delregel": "opremsning-tilfoejelse"
  },
  {

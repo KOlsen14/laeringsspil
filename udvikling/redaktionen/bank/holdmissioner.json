@@ -307,7 +307,7 @@
     "bane": "R3",
     "tekst": "Hvis I vil finde skatten, skal I starte ved isboden. Der venter den næste besked.",
     "ledetraad": "BADE",
-    "forklaring": "Ledsætningen med hvis står først. Sæt komma, hvor helsætningen begynder.",
+    "forklaring": "Ledsætningen med hvis står først. Sæt komma, hvor ledsætningen slutter og helsætningen fortsætter.",
     "delregel": "slutkomma-hvis"
    },
    {

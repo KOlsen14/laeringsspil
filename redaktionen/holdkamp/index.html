@@ -303,7 +303,7 @@ function grade(m, ans) {
       else if (!a && g.opt) res.push(null);
       else if ((g.alt || []).includes(a)) res.push(g.req ? "ok" : null);
       else if ((g.gul || []).includes(a)) res.push("gul");
-      else if (!g.req) res.push("ekstra");
+      else if (!g.req) res.push(a === "," && !/R5/.test(m.bane || "") ? "komma-ekstra" : "ekstra");
       else if (!a) res.push("mangler");
       else if (a === "," && /[.?!]/.test(g.req)) res.push("splejs");
       else res.push("forkert");
@@ -321,6 +321,8 @@ function grade(m, ans) {
 const HVORFOR = {
   mangler: "Her mangler et tegn.",
   ekstra: "Her skal der ikke stå noget.",
+  /* v3.1 (31.12): overflødigt komma – udsagnsledstesten (ikke i R5, hvor opremsning, tiltale og svarord har komma uden udsagnsled) */
+  "komma-ekstra": "Her skal der ikke være komma. Har begge sider sit eget udsagnsled (og grundled)? Mangler det på den ene side, er det ikke to sætninger – så intet komma.",
   forkert: "Her skal der stå et andet tegn.",
   splejs: "Her slutter en sætning. Prøv et andet tegn.",
   gul: "Her kan du sætte punktum eller bruge et bindeord – det gør sætningen tydeligere.",

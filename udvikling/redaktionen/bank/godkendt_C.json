@@ -656,7 +656,7 @@
   "type": "afsnit",
   "verden": "Feedet",
   "tekst": "Da vi vågnede, var hele vejen dækket af sne. Det var begyndt at sne, mens vi sov. ¶ Om eftermiddagen byggede min bror og jeg en kæmpe snemand. Vi gav den fars gamle hat på. ¶ Om aftenen kom tøvejret. Da vi kiggede ud, var snemanden blevet til en lille bunke med en hat.",
-  "forklaring": "Historien følger én dag fra nat til aften. Nyt afsnit, når tiden tager et tydeligt spring.",
+  "forklaring": "Historien følger én dag fra morgen til aften. Nyt afsnit, når tiden tager et tydeligt spring.",
   "delregel": "afsnit-tid"
  },
  {

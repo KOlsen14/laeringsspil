@@ -883,7 +883,7 @@ function play(s) {
 }
 /* Feedback, der ikke kan klikkes igennem (REVIEW_V2 hul 3): i ret til-fasen markeres KUN tegn, eleven selv har sat
    forkert/i overskud. Manglende tegn meldes som et antal pr. linje. Grønt vises først, når teksten er rettet. */
-const SAT_FORKERT = new Set(["ekstra", "forkert", "splejs", "stort-ekstra", "afsnit-ekstra"]);
+const SAT_FORKERT = new Set(["ekstra", "komma-ekstra", "forkert", "splejs", "stort-ekstra", "afsnit-ekstra"]);
 const MANGLER = new Set(["mangler", "stort-mangler", "afsnit-mangler"]);
 /* "gul" (v3): komma, hvor et punktum eller et bindeord var tydeligere – godkendt, men markeret gult */
 function stOf(i) { if (T.phase === "work" || !T.gr) return null; const r = T.gr.res[i]; if (r === "gul" && T.ans[i] === ",") return "gul"; if (T.phase === "done") return r === "ok" ? "ok" : null; return T.marks && T.marks.has(i) ? r : null; }

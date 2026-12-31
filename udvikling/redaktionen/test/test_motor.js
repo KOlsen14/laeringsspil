@@ -90,6 +90,13 @@ for (const b of ["R1", "R2", "R3", "R4", "R5", "R9", "R10"]) ok(JSON.stringify(M
   const b2 = f.slice(); b2[9] = "."; ok(!M.grade(m, b2).ok && M.grade(m, b2).res[9] === "forkert", "R2: punktum uden bindeord (facit komma) = forkert");
   const c = f.slice(); c[1] = "?"; ok(!M.grade(m, c).ok, "R2: ? foran 'men' = forkert");
   const d = f.slice(); d[3] = "."; ok(!M.grade(m, d).ok && M.grade(m, d).res[3] === "ekstra", "R2: punktum, hvor der intet skal stå = forkert"); }
+/* v3.1: overflødigt komma giver udsagnsledstesten (ikke i R5) */
+{ const m = M.parse({bane: "R1", type: "klik", tekst: "I anden halvleg scorede Asta to flotte mål. Publikum jublede."}, nm); const f = M.facit(m);
+  const a = f.slice(); a[2] = ","; const r = M.grade(m, a);
+  ok(!r.ok && r.res[2] === "komma-ekstra" && /udsagnsled/.test(M.HVORFOR["komma-ekstra"]), "R1: komma efter adverbial forrest = komma-ekstra med udsagnsledstest");
+  const m5 = M.parse({bane: "R5", type: "klik", tekst: "Vi skal bruge mel, sukker og smør."}, nm); const f5 = M.facit(m5);
+  const i5 = m5.words.findIndex(w => /sukker/.test(w.base)); const b5 = f5.slice(); b5[i5] = ",";
+  ok(M.grade(m5, b5).res[i5] === "ekstra", "R5: komma foran sidste og = almindelig ekstra (ingen udsagnsledstest)"); }
 /* startkomma kræves: (,) og , virker ens */
 { for (const t of ["Mor sagde(,) at den var træt.", "Mor sagde, at den var træt."]) for (const b of ["R2", "R3", "R4"]) {
     const m = M.parse({bane: b, type: "klik", tekst: t}, nm); const f = M.facit(m);

@@ -666,7 +666,7 @@
   "type": "stort",
   "verden": "Feedet",
   "tekst": "Kan du hente Ida efter skole? Hun står ved kiosken på Vestergade. Kys fra din mor.",
-  "forklaring": "Gadenavne og personnavne får stort. Mor er ikke et navn, når der står din foran.",
+  "forklaring": "Gadenavne og personnavne får stort. Mor er her et almindeligt ord efter din og skrives med lille.",
   "delregel": "navn-gade"
  },
  {
